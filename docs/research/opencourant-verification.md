@@ -4233,3 +4233,140 @@ the cross pairs it is −1.4854 / +0.4710 / +0.0143 on A in every case, and the 
   4. The first cases run was not committed. It showed the BCT sign error (fixed in `0ec8a458c`) and the KC-f residual.
      It was then rerun complete.
 - Stage B was not started.
+
+## 44. Edge-energy check r1: Stage 0 passes, the model checks fail, not determinable (task 2026-11-28-a)
+
+**Verdict by the frozen rule: not determinable.** Stage 0 passed (S0-1 to S0-4, with the modeller's answers). The
+estimator then failed its model checks: M1 and M2 missed their class under both readings of r_ref (spec section 5:
+"not determinable" if a model check fails). Stage A was coded but **not run**; no Stage A energy output was read.
+`kind = check`. r2 (frozen 39293db) follows as task 2026-11-28-b, §45.
+
+- Spec: `docs/research/edge-energy-check-2026-11-28.md`, frozen 929afee; amendment 1 (16843c1, Peter "I approve":
+  interface excess fitted against layer volume). Modeller's answers in the task, clarifications, not spec changes:
+  c450306 (S0-3 from binary P with a frame floor; S0-4 on the numerator), 29fe082 (W_d in the A2 round-off set; S0-4's
+  Σ(h + q) judged at t_last), 33571d2 (r_ref lateral; centre sampling; not determinable stands).
+- Engine: fork branch `energy-out`, `f01cf5b79` (the §30 engine `27e53d5f0` plus the output-only key `out.energy`),
+  binary `~/oc_runs/ocroot_f01cf5b79`. Fork scripts on `cs12`: `hvi/scripts/read_energy.py`,
+  `hvi/decks/al_energy.py`, `hvi/scripts/edge_energy_s0.py`, `hvi/scripts/edge_energy.py` (definitions in the
+  docstring), `hvi/scripts/edge_energy_diag1d.py`, `hvi/scripts/edge_energy_f2layers.py`.
+- Rows (`opencourant/results/`): `edge_energy_s0.csv` and `edge_energy_s0_tb2_series.csv` (d45073a),
+  `edge_energy_model_checks.csv` (95be908), `edge_energy_f2_layers.csv` (bb336da). Fork: `energy_a0.csv`,
+  `edge_energy_runs.csv`, `edge_energy_tb2.csv`, `edge_energy_diag1d.txt`.
+
+**Preflight** (source at `27e53d5f0`; in the commit message of `f01cf5b79`):
+- `tl_diag` sums per body at `tl_mod.F90:1011–1013`: w_hourglass = Σ tl_whg(n) (accumulated at :912), w_viscous =
+  Σ wvis(n) (:927, lammps form), e_int = Σ eint(n) (:647). All are sums of per-particle terms, so S0-1 can be met as
+  written.
+- Cauchy stress: `GBUF%SIG`, copied to WA(1:6) at `spback3.F:58`, read by `tl_stress` (`tl_mod.F90:641`). The
+  animation pressure is −(s11 + s22 + s33)/3 of `GBUF%SIG` (`dfunc6.F:266–281`; the viscous term enters only with
+  IVISC > 0, and the decks have no /VISC). det F from `tl_fdef` (:63, set at :596).
+- `TL_ENERGY_OUT` is called in `resol.F` next to `TL_OUTPUT` and writes when TT ≥ TANIM and TT ≤ TANIM_STOP, the
+  test `SORTIE_MAIN` applies in the same cycle (TT advances after both). The records therefore fall on the animation
+  cycles: 50 records = the 50 animation files of §30's AL08off (A001 at t = 0, A019 at 24.01 ns, the last at 65.3 ns;
+  the task text's "51 frames" counts one more than the runs write).
+
+**The build** (`f01cf5b79`): sidecar key `out.energy = on|off` (default off; needs `tl.bodies`). File
+`tl_energy.bin`, little-endian stream, SI: header 'TLE1', version 1, NTL, NB, NF = 16, the field names, uid, body,
+mass, V⁰, X0; per record time, cycle, the per-body sums of w, h, q, then the fields w, h, q, sxx, syy, szz, sxy, syz,
+szx (Cauchy, float64), J, x, y, z, vx, vy, vz. The stress is copied in `tl_stress` only when the key is on.
+`check_untouched` passes; `check_codemap` shows the 4 problems that were already there at `27e53d5f0`, none new.
+- **T-A0, key off:** 55 of 55 runs identical on the written metrics, headers masked (fork `5de75487d`,
+  `energy_a0.csv`).
+
+**Stage 0** (`edge_energy_s0.csv`). AL08off rerun with the key on (`~/oc_runs/hvi_energy/runs/off/AL08`, 100 s), and
+T-B2 at R/16 with the key on (`~/oc_runs/hvi_energy/tb2/bct_off/B2n016k030cot22`, 720 s, normal termination).
+
+| Item | Result | Limit | Pass |
+|---|---|---|---|
+| S0-1 sums: Σw, Σh, Σq per body against `tl_diag.csv` (same cycle), worst over 50 records | 9.8·10⁻¹² KE₀ | 10⁻³ KE₀ | yes |
+| S0-2 neutrality against §30: TH file, `tl_diag.csv`, 50 animation files, interface t / cycle / fields / contact lists, e = 0.09362992273674861 | identical (A2 mask) | bit for bit | yes |
+| S0-2: interface globals with round-off (A2 set plus W_d) | largest 2.9·10⁻¹⁶ relative; W_d 9.1·10⁻¹⁷ on 7 of 100 records | 10⁻¹² | yes |
+| S0-3 stress: \|−tr σ_i / 3 − P_i\| / max_j \|P_j\|, every particle, 50 frames | 5.0·10⁻⁸ | 10⁻⁶ | yes |
+| S0-4: \|ΔE_b(ρ, t_last)\| / in-contact peak, particle, ρ = 1.25 / 2.5 / 3.75 / 5 µm | 0.0110 / 0.0117 / 0.0112 / 0.0107 | 0.05 | yes |
+| S0-4: same, substrate | 0.0043 / 0.0036 / 0.0033 / 0.0032 | 0.05 | yes |
+| S0-4: \|Σ(h + q)(t_last)\| over both bodies | 0.0036 KE₀ | 0.01 KE₀ | yes |
+
+- S0-3: P is read from the binary animation file (big-endian float32), not from the VTK text (6 digits). The array
+  was located in each frame by matching the VTK `SPHELEM_Pressure` column (one offset, 988486, in every frame). σ in
+  `tl_energy.bin` is float64. No frame has P = 0 everywhere (frame 0 included).
+- S0-4 set-up: T-B2 (§22.1) at R/16, run to **2.2 t_Hertz** (83.3 ns, 220 frames) instead of 1.6: the earlier T-B2
+  runs separate at 0.93–0.94 t_Hertz, so 1.6 left less than one contact duration after separation (modeller,
+  c450306). Contact ends at 35.2 ns; the run continues 1.35 contact durations after it. Rebound 0.998.
+- S0-4, reported: centre-of-mass-frame ratios 0.003–0.004 (both bodies); the volume-fitted excess numerator 0.0005
+  (particle) and 0.0044 (substrate). The in-contact maximum of Σ(h + q) is 0.038 KE₀ at 17.4 ns (0.46 t_Hertz),
+  nearly all hourglass work stored and returned: Σh per body −0.018 KE₀ at the peak, −0.00016 after separation,
+  with a post-separation range of 1.2·10⁻⁵ / 9.4·10⁻⁶ KE₀ (particle / substrate). Σq accumulates to −0.0015 /
+  −0.0018 KE₀. Series in `edge_energy_s0_tb2_series.csv`.
+
+**Model checks** (`edge_energy_model_checks.csv`; `edge_energy.py checks`, committed in fork `2d8754947` before any
+real profile was read). Manufactured w = V⁰ f(d) sampled at the frame-0 particle centres of AL08, AL16, AL32 (built
+by `al_cs22`'s deck code; AL08 matches the rerun's `tl_energy.bin` header in X0, V⁰ and body). **A_c was fixed at
+1 m² on every mesh** (the classes are ratios, so a common A_c cancels). Body 1 = particle, body 2 = substrate.
+r_ref was undefined in the table; both readings were computed, `lateral8` (the field only for √(X0² + Y0²) ≤ 8 µm,
+as the modeller meant) and `whole`.
+
+| Check | Required | lateral8, particle (Δ_8,16 / Δ_16,32) | lateral8, substrate | whole, particle | whole, substrate |
+|---|---|---|---|---|---|
+| M0 uniform | ε_ex = 0 | — | — | 1.2·10⁻¹⁵, pass | 3.9·10⁻¹⁶, pass |
+| M1 band | converged | converging (0.296 / 0.062), **fail** | converging (0.172 / 0.077), **fail** | converged (0.057 / 0.016) | not converging (0.126 / 0.094), **fail** |
+| M2 d^−0.5 | converging or better | not converging (4.53 / 0.312), **fail** | converging (0.237 / 0.128) | not converging (0.159 / 0.108), **fail** | not converging (0.194 / 0.145), **fail** |
+| M3 spike | not converging | not converging (0.824 / 0.484) | not converging (0.503 / 0.435) | not converging (0.442 / 0.397) | not converging (0.475 / 0.446) |
+| M4 log wake | reported | not converging (0.593 / 0.256) | not converging (0.328 / 0.225) | not converging (0.283 / 0.228) | not converging (0.290 / 0.240) |
+
+**Why they missed** (the modeller's reading, 33571d2, with WSL A's facts):
+- **M2's bar was unreachable.** A centre-sampled d^−0.5 field has a cut-off error ∝ s^½, so Δ shrinks by about 0.71
+  per halving; the spec required ≤ 0.6. Observed ratios 0.68–0.75.
+- **The substrate's F2 surface layers under-count volume** (`edge_energy_f2_layers.csv`, frame-0 lattices, no run):
+
+  | Layer (0 = top) | d / s | V⁰ / s³ | M1 layer sum ÷ exact slab, R/8 / R/16 / R/32 | cumulative ÷ exact |
+  |---|---|---|---|---|
+  | 0 | 0.5 | 0.71 | 0.677 / 0.701 / 0.708 | 0.677 / 0.701 / 0.708 |
+  | 1 | 1.554 | 0.89 | 0.841 / 0.861 / 0.876 | 0.730 / 0.763 / 0.782 |
+  | 2 | 2.554 | 1 | 0.977 / 0.975 / 0.986 | 0.774 / 0.808 / 0.834 |
+  | 3 | 3.554 | 1 | 0.992 / 0.982 / 0.987 | 0.803 / 0.832 / 0.861 |
+
+  The deficit is a fixed fraction of a layer of thickness s, so sums of surface-concentrated fields are first order
+  in s. Below layer 0 every layer sits 0.054 s deeper than its cell centre (the F2 bulk shift), which also enters at
+  first order. A 1D layer sum reproduces the 3D substrate M1 row exactly (`edge_energy_diag1d.txt`): on the plain
+  lattice M1 is converged (0.047 / 0.012); with exact cell integrals and the F2 weights it is not converging (0.087 /
+  0.079); M2 is not converging on all three variants.
+- **The volume-fitted excess cancels only a uniform bulk.** A laterally confined bulk is not uniform over the layer
+  and leaks into the excess; the real bulk is laterally confined too.
+
+**Deviations from the spec:** none in the judged part. Readings and set-up choices, all disclosed above or here:
+- S0-3 reads P from the binary animation, and its criterion is the modeller's (c450306).
+- S0-4 runs T-B2 to 2.2 t_Hertz (c450306) through a new option `HVI_TFAC` in `b2_hertz.py` (fork `f5d83f5a3`; default
+  unchanged).
+- The model checks were computed under both readings of r_ref.
+
+**Corrections on the way** (none touches a judged number):
+- `tl_a0.py` and `al_cs22.fork_sha()` record the last engine commit of the `cs12` checkout (38639859c), not the
+  engine that ran. The `fork_sha` column of `energy_a0.csv` was set by hand to `f01cf5b79` (the run log names it);
+  `al_energy.py` records `f01cf5b79` and refuses another OC_ROOT (fork `c9f560fb1`).
+- The first Stage 0 start ran the stock engine: SF pointed at a schemeforge worktree whose `ocdeck.py` ignores
+  OC_ROOT. Noticed within two minutes (no `tl_diag.csv` or `tl_energy.bin` in the run directory), killed; the run
+  directory and its row were deleted. `al_energy.py` now refuses such an SF. T-A0 was not affected (it used the
+  patched copy).
+- In S0-3 the first evaluation failed to locate the binary P array in 2 of 50 frames: the matching tolerance (2·10⁻⁶
+  of the frame maximum) was tighter than the VTK text's rounding. Raised to 10⁻⁵ before the rows were committed. The
+  criterion itself is unchanged.
+
+**Against the prediction** (spec section 6, before any number):
+- Stage 0 passes, 0.70: right (with two clarifications from the modeller).
+- Given Stage 0: finite interface energy 0.20, bulk only 0.35, nothing converges 0.30, not determinable 0.15. Outcome:
+  **not determinable**, through the model checks, not through the impact.
+
+**Disclosure of what was read.**
+- Read: the spec and its amendment, the task and the modeller's answers; the §30 AL08off files (for S0-2); the
+  AL08off rerun's `tl_diag.csv`, `tl_energy.bin` (sums, w, h, q, σ, and the header) and its animation files (P); the
+  T-B2 R/16 run's `tl_energy.bin`, interface file and `tl_diag.csv` (for S0-4); the frame-0 lattices (built, and the
+  AL08 header). Source lines as listed in the preflight.
+- Not read: no AL16 or AL32 Stage A rerun exists; no Stage A energy profile, layer sum or excess of an impact run was
+  computed. `stage_a` in `edge_energy.py` was never run.
+- Order of events:
+  1. Build and T-A0 (commit `5de75487d`).
+  2. Stage 0 runs; S0-2 failed on W_d and S0-4 on the in-contact Σ(h + q) as first read; WSL A stopped and asked.
+  3. Re-judged after 29fe082 (`93bc1048d`).
+  4. Model checks after `2d8754947`; stopped; F2 facts on request (`b5a57802f`).
+- Raw `out.energy` files kept until this section is merged: AL08off rerun `tl_energy.bin` 119 MB, T-B2 R/16
+  `tl_energy.bin` 2.1 GB.
