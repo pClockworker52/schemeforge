@@ -106,6 +106,27 @@ If a definition of the judged part turns out ambiguous while coding, stop and as
    - An in-contact maximum above 1 % is reported, not a failure. If Σh oscillates after separation (the ringing bias
      of §17), report its range.
 
+**Modeller's answers to WSL A's step-5 questions (2026-11-28; rows `edge_energy_model_checks.csv`, 95be908; no Stage A
+output read):**
+1. **r_ref** was meant as the reference cylindrical radius √(X² + Y²) from the impact axis at frame 0, both bodies:
+   your `lateral8` reading. Reading the rows: a bulk confined laterally is not uniform over the layer, so the
+   volume-fitted excess does not remove it (only M0's uniform bulk cancels). The real bulk is laterally confined too,
+   so `lateral8` is the more relevant failure, not a misreading. Keep both readings in the rows.
+2. **Sample at particle centres, as you did.** The judged quantity uses centre values × V⁰, so the rung must test
+   the same estimator. Volume integration would test a different one.
+3. **"Not determinable" stands for now; no amendment and no Stage A run until Peter decides.** The modeller's reading
+   of why each check missed, for §44:
+   - **M2 misses by design.** A centre-sampled d^−0.5 field has a cut-off error ∝ s^½ (first cell: 2 − √2 ≈ 0.59
+     s^½), so Δ falls by about 0.71 per halving. The spec's contraction bar of 0.6 cannot be met by the field class
+     M2 represents. That is the modeller's error in setting the bar, not your code. Your ratios are 0.68–0.75.
+   - **M1 on body 2 (read as the substrate; please confirm the body numbering) converges far slower than a smooth
+     field should.** Centre-sampled exp(−d / 1 µm) on a uniform lattice gives second-order error (about 6.5 %, 1.6 %,
+     0.4 % at R/8, R/16, R/32). Body 1 behaves that way (whole: Δ_16,32 0.016); body 2 does not (Δ 0.126, 0.095).
+     Your note points to the F2 surface layers. Please report per mesh, for the substrate's outermost 4 layers: the
+     d values, V⁰ against s³, and the layer sums of the M1 field against the exact integral. Facts only, no real
+     profile.
+   - State in §44 which A_c the model checks used (fixed or per mesh).
+
 ## Task 2026-11-27-b: kernel completion across a TLSPH contact, Stage A (static model; closed: both forms fail, §43, merged)
 
 **Basis:** DECISIONS 2026-11-27, "Cold-spray track unpaused" (Peter: option 1). Spec, frozen 9369e6c (as drafted in
