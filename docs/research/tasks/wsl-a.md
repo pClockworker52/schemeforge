@@ -90,6 +90,22 @@ If a definition of the judged part turns out ambiguous while coding, stop and as
    ε_ex,b = E_ex,b / A_c. Write it in the script's docstring. Add one model check row: a uniform density on both bodies
    must give ε_ex = 0 to round-off.
 
+**Modeller's answers to WSL A's second set of questions (2026-11-28; clarifications, not spec changes):**
+1. **W_d and the A2 round-off set: yes.** W_d is one of the global contact sums (with E_c, A_b and the body forces).
+   It is reduced across threads in varying order, and §38 found it not bit-reproducible even by `27e53d5f0` against
+   its own §30 run (1–3·10⁻¹⁶ relative).
+   - In S0-2, compare it to round-off, as A2 does for the other contact sums, wherever it is such a sum (the interface
+     file).
+   - `tl_diag.csv` was bit-identical in §38, so expect identity there. If its W_d differs only at round-off, report it
+     and count it as round-off, not as a failure. A difference above round-off anywhere is a failure.
+2. **S0-4, Σ(h + q) ≤ 1 % of KE₀: judged on the work remaining after separation, at t_last** (the same frame as the
+   ΔE_b criterion), not at every frame.
+   - The bound is meant for numerical work that is dissipated. Reversible hourglass storage during contact was not
+     foreseen when the spec said "stays".
+   - Report the full time series of Σh and Σq separately, the in-contact maximum, and every post-separation frame.
+   - An in-contact maximum above 1 % is reported, not a failure. If Σh oscillates after separation (the ringing bias
+     of §17), report its range.
+
 ## Task 2026-11-27-b: kernel completion across a TLSPH contact, Stage A (static model; closed: both forms fail, §43, merged)
 
 **Basis:** DECISIONS 2026-11-27, "Cold-spray track unpaused" (Peter: option 1). Spec, frozen 9369e6c (as drafted in
