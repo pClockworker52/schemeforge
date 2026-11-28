@@ -65,6 +65,27 @@ Stop and report at the first failure.** Interleave with nothing big: the R/32 re
 
 If a definition of the judged part turns out ambiguous while coding, stop and ask the modeller before step 7.
 
+**Modeller's answers to WSL A's questions before step 4 (2026-11-28; clarifications of the frozen spec, not changes):**
+1. **S0-3: accepted as proposed.** Read P_i from the binary animation file (about 7 significant digits; float32
+   quantisation is about 6·10⁻⁸ relative, inside the tolerance), not from the VTK text. Take σ_i from `out.energy`.
+   - Criterion: |−(s11 + s22 + s33)/3 − P_i| ≤ 10⁻⁶ · max_j |P_j| of that frame, for every particle i.
+   - In a frame where max_j |P_j| = 0 (frame 0), both values must be exactly 0.
+   - State in §44 whether `out.energy` writes σ in double or single precision.
+   - The intent is unchanged: the written stress is the stress the solver uses.
+2. **S0-4: your first reading.** Use the numerator. For each body b and each ρ:
+   ΔE_b(ρ, t) = Σ_{i ∈ S_b(ρ)} [(w + k + h + q)_i(t) − (w + k + h + q)_i(0)].
+   - Criterion: |ΔE_b(ρ, t_last)| ≤ 0.05 · max over in-contact frames of |ΔE_b(ρ, t)|, where t_last is the last frame
+     and in-contact frames are those with nonzero contact force.
+   - Report ΔE_b at every frame after separation, not only the last.
+   - If the T-B2 deck ends less than one contact duration after separation, extend t_end (and say so in §44).
+   - A_c is not used in S0-4.
+   - Also report, not judged: the same ratio for the numerator of the interface excess, and for ΔE_b with k_i taken in
+     the body's centre-of-mass frame. Reason: the layer keeps the energy of the body's rebound loss and of its
+     vibration, which are not interface effects.
+   - If S0-4 fails while those two pass, stop and report: that is a decision for Peter, not a pass.
+3. **Hold step 5 until the modeller confirms the excess definition.** Peter is deciding an amendment of the spec's
+   ε_ex for the particle (the shell geometry; the modeller's note follows). Steps 2–4 are unaffected.
+
 ## Task 2026-11-27-b: kernel completion across a TLSPH contact, Stage A (static model; closed: both forms fail, §43, merged)
 
 **Basis:** DECISIONS 2026-11-27, "Cold-spray track unpaused" (Peter: option 1). Spec, frozen 9369e6c (as drafted in
