@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-11-28-a: edge-energy check (Stage 0 fork outputs and rung, then Stage A reruns)
+## Task 2026-11-28-a: edge-energy check r1 (closed: Stage 0 passed; model checks failed, r1 not determinable; rows d45073a, 95be908, bb336da; keep the `out.energy` build and the coded stage_a for r2; write §44 for r1 now)
 
 **Basis:** DECISIONS 2026-11-28 (Peter's priority: "finding something that converges"). Spec, frozen 929afee (as
 drafted in 46a4a53): [../edge-energy-check-2026-11-28.md](../edge-energy-check-2026-11-28.md). Where this task and

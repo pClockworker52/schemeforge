@@ -203,3 +203,25 @@ lattice counting.
 **Applies to:** the judged ε_ex (section 5), the partner share, the model checks M1–M4 (fields unchanged), S0-4's
 reported excess ratio, and Part C's excess (reported). Nothing else changes: classes, thresholds, the 0.2 share bar,
 outcomes and the prediction stay as frozen.
+
+## Result of r1 (2026-11-28): NOT DETERMINABLE (the estimator failed its model checks)
+
+Task 2026-11-28-a (WSL A; rows on `coldspray/opencourant-sph`). **Stage 0 passed**, after the modeller's answers
+(29fe082; rows `edge_energy_s0.csv`, d45073a). **The model checks failed** (rows `edge_energy_model_checks.csv`,
+95be908), so the outcome is "not determinable" by section 5. Stage A was coded but not run; no Stage A energy output
+was read.
+
+- **M1 and M2 missed their class under both readings of r_ref** (lateral confinement of the bulk, as meant, and a bulk
+  over the whole body). M3 classified as required; M0 (uniform bulk) cancelled to round-off.
+- **Causes** (modeller's reading, with WSL A's F2 facts, `edge_energy_f2_layers.csv`, bb336da):
+  1. **M2's bar was unreachable.** A centre-sampled d^−0.5 field converges as s^½, so Δ shrinks by about 0.71 per
+     halving; the spec required ≤ 0.6. Observed 0.68–0.75.
+  2. **The substrate's F2 surface layers under-count volume.** The outermost layer is V⁰ = 0.71 s³ at d = 0.5 s, the
+     next 0.89 s³ at 1.554 s, the rest regular. The top two layers carry 1.6 s³ per column for about 2.05 s of depth.
+     Sums of surface-concentrated fields are then first-order in s. M1 on the substrate: Δ 0.126 / 0.095; layer 0
+     holds 0.68–0.71 of the exact slab integral.
+  3. **The volume-fitted excess cancels only a uniform bulk.** A laterally confined bulk, which is what the real data
+     have, leaks into it.
+- Peter chose to let this stand and draft r2 (chat 2026-11-28: "(a), draft r2"). r2:
+  [edge-energy-check-r2-2026-11-28.md](edge-energy-check-r2-2026-11-28.md).
+
