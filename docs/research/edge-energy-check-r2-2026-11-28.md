@@ -1,6 +1,7 @@
-# Edge-energy check r2, 2026-11-28 (does the energy delivered to the interface layer converge on TLSPH?), draft
+# Edge-energy check r2, 2026-11-28 (does the energy delivered to the interface layer converge on TLSPH?), frozen
 
-**Status: DRAFT, not frozen.** `kind = check`; the hunch budget is unaffected. Drafted 2026-11-28 (cloud, modeller) on
+**Frozen 2026-11-28, approved by Peter ("Freeze r2"), as drafted in d2c3611, before any impact energy was read.**
+Was: draft. `kind = check`; the hunch budget is unaffected. Drafted 2026-11-28 (cloud, modeller) on
 Peter's choice "(a), draft r2", after r1 ([edge-energy-check-2026-11-28.md](edge-energy-check-2026-11-28.md), frozen
 929afee, amendment 1) came out **not determinable**: its estimator failed the model checks. Stage 0 of r1 passed and
 carries over unchanged.
