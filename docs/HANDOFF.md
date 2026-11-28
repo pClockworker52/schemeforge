@@ -1,4 +1,4 @@
-# Handoff — 2026-11-28: edge-energy check r1 frozen; WSL A task 2026-11-28-a open (current state only)
+# Handoff — 2026-11-28: edge-energy r2 frozen; WSL A task 2026-11-28-b open (current state only)
 
 Earlier versions: docs/handoff-archive.md (verbatim, 2026-11-21; track state at the pause, 2026-11-27) and git history.
 
@@ -8,14 +8,13 @@ entries (2026-11-28), coldspray-hunch-cs25.md (result section), problem-formalis
 Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep it in step). Two sessions may write:
 `git fetch` and fast-forward before every commit; never force-push.
 
-## Current task: edge-energy check, WSL A task 2026-11-28-a
+## Current task: edge-energy check r2, WSL A task 2026-11-28-b
 
-- **Spec frozen:** docs/research/edge-energy-check-2026-11-28.md r1 (929afee; as drafted in 46a4a53). Judged: energy
-  delivered to the interface layer per contact area by body, and its excess; Stage 0 output-only fork change first.
-- **Task:** docs/research/tasks/wsl-a.md, 2026-11-28-a (fork branch `energy-out` from `27e53d5f0`; results to
-  `coldspray/opencourant-sph`, §44). Stops at the first failure: preflight (per-particle accumulators), S0-1..S0-4,
-  model checks, Q1.
-- **Next for the modeller:** merge §44 when WSL A reports; record the verdict (DECISIONS, solver-facts lines).
+- **r1:** NOT DETERMINABLE (model checks); WSL A writes §44 as step 0 of the new task.
+- **r2 frozen:** docs/research/edge-energy-check-r2-2026-11-28.md (39293db; as drafted in d2c3611). Judged: 2.5 µm
+  layer energy per contact area by body (geometric cell weights), then the ring-local quadratic excess.
+- **Task:** tasks/wsl-a.md 2026-11-28-b; stops at model checks, rerun rungs or Q1. Results → §45.
+- **Next for the modeller:** merge §44 and §45; record the verdict (DECISIONS, solver-facts).
 
 - **Peter's priority** (DECISIONS 2026-11-28): "Finding something that converges has priority now."
 - **CS-25 done:** undetermined, because the judged rows H20-04/05/07 have no v_cr window (drafting error); parked.
@@ -44,8 +43,8 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | merge §44 when WSL A reports |
-| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | task 2026-11-28-a (edge-energy check) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | merge §44 / §45 when WSL A reports |
+| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | task 2026-11-28-b (edge-energy r2; §44 first) |
 | WSL B | — | none (b9: only Dai 2025 left, closed access) |
 
 ## Open for Peter

@@ -5,7 +5,53 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-11-28-a: edge-energy check (Stage 0 fork outputs and rung, then Stage A reruns)
+## Task 2026-11-28-b: edge-energy check r2 (model checks, then Stage A reruns)
+
+**Basis:** DECISIONS 2026-11-28 ("(a), draft r2"; Peter: "Freeze r2"). Spec, frozen 39293db (as drafted in d2c3611):
+[../edge-energy-check-r2-2026-11-28.md](../edge-energy-check-r2-2026-11-28.md). Where this task and the spec differ,
+the spec holds. Unchanged r1 definitions it cites are in
+[../edge-energy-check-2026-11-28.md](../edge-energy-check-2026-11-28.md) §4, with the answers recorded under task
+2026-11-28-a (S0-3, S0-4, W_d). `kind = check`. **Stop and report at the first failure.** The R/32 rerun runs alone on
+the machine.
+
+0. **First, close r1:** write verification §44 for task 2026-11-28-a: Stage 0 passed; the model checks failed, so
+   not determinable. Include the F2 layer rows, and say which A_c the r1 model checks used. Push it before step 1.
+1. **Set-up.**
+   - Pull `claude/exciting-fermi-qy077p`; bring `coldspray/opencourant-sph` up to date (merge, never force-push).
+   - Reuse the `out.energy` build that passed Stage 0 (rows d45073a); name its fork sha in §45. No new solver build.
+2. **Script, committed before any impact profile is read.** Extend the coded stage_a (or a new `hvi/scripts/edge_energy_r2.py`) with every
+   definition of spec §3:
+   - layers by distinct d (within 10⁻³ s), cell boundaries, the geometric volumes G_k (slab and spherical shell
+     sector, quarter model) and the weights V_g;
+   - the cumulative profile with linear interpolation inside a layer;
+   - ε_b(ρ);
+   - the ring-local quadratic excess and its share;
+   - the classes of spec §4.
+
+   Write the definitions in the docstring.
+3. **Model checks** (spec §5; on the frame-0 lattices of the three meshes; centre sampling; fixed A_c = π (5 µm)² / 4).
+   - Run G0, M0, M0L, M0D, M1, M2, M3, M4.
+   - Rows `edge_energy_r2_model_checks.csv`, with the requirement and pass flag per row, both bodies.
+   - Commit the rows. If any required check fails: stop, **not determinable**. No step 4.
+4. **Stage A reruns:** AL08off, AL16off and AL32off with `out.energy` on. If r1's AL08off Stage 0 rerun files are
+   kept and identical in build and deck, they count as the R/8 run.
+   - On each rerun: repeat S0-1 to S0-3 (sums against `tl_diag.csv`; neutrality on written metrics against §30 with
+     the A2 set, W_d included; stress against binary P with the frame floor).
+   - Q1: a(A019) on the three meshes within 5 %.
+   - Rows `edge_energy_r2_s0.csv`. Stop on any failure.
+5. **Compute and judge** by spec §6 at A019, both bodies: item 1 (ε_b(2.5) with Δ and class), then item 2 only if
+   item 1 converges.
+   - Reported (spec §3): ρ = 1.25, 3.75 and 5 µm; r1's quantities; ε without h + q; h + q per layer; the partner
+     share; Part B; Part C; the 0.5 t_p frame and the time series.
+   - Rows `edge_energy_r2_{a,b,c}.csv`.
+6. **Write-up:** verification **§45** on `coldspray/opencourant-sph`.
+   - Include the model checks, the rerun rungs, the tables, the verdict, the predictions against the outcome, a
+     disclosure of what was read, and any deviation (listed before the verdict).
+   - Observations beyond the rule are labelled. Keep the raw `out.energy` files until the modeller has merged §45.
+
+If a definition turns out ambiguous while coding, stop and ask the modeller before step 5.
+
+## Task 2026-11-28-a: edge-energy check r1 (closed: Stage 0 passed; model checks failed, r1 not determinable; rows d45073a, 95be908, bb336da; keep the `out.energy` build and the coded stage_a for r2; §44 is step 0 of task 2026-11-28-b)
 
 **Basis:** DECISIONS 2026-11-28 (Peter's priority: "finding something that converges"). Spec, frozen 929afee (as
 drafted in 46a4a53): [../edge-energy-check-2026-11-28.md](../edge-energy-check-2026-11-28.md). Where this task and
