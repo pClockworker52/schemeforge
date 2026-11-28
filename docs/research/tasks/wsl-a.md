@@ -83,8 +83,12 @@ If a definition of the judged part turns out ambiguous while coding, stop and as
      the body's centre-of-mass frame. Reason: the layer keeps the energy of the body's rebound loss and of its
      vibration, which are not interface effects.
    - If S0-4 fails while those two pass, stop and report: that is a decision for Peter, not a pass.
-3. **Hold step 5 until the modeller confirms the excess definition.** Peter is deciding an amendment of the spec's
-   ε_ex for the particle (the shell geometry; the modeller's note follows). Steps 2–4 are unaffected.
+3. ~~Hold step 5 until the modeller confirms the excess definition.~~ **Step 5 released (2026-11-28):** Peter approved
+   amendment 1 of the spec (DECISIONS 2026-11-28). Use the volume-fitted excess everywhere ε_ex appears (judged ε_ex,
+   partner share, M1–M4, S0-4's reported excess ratio, Part C):
+   E_ex,b = [ΔE_b(2.5) V_b(5) − ΔE_b(5) V_b(2.5)] / (V_b(5) − V_b(2.5)), V_b(ρ) = Σ_{i ∈ S_b(ρ)} V⁰_i,
+   ε_ex,b = E_ex,b / A_c. Write it in the script's docstring. Add one model check row: a uniform density on both bodies
+   must give ε_ex = 0 to round-off.
 
 ## Task 2026-11-27-b: kernel completion across a TLSPH contact, Stage A (static model; closed: both forms fail, §43, merged)
 

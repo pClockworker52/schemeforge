@@ -182,3 +182,24 @@ determinable**.
   - (ii) σ and J per particle in an impact run;
   - (iii) a(t) from the interface file of the §30 off runs;
   - (iv) the T-B2 deck at R/16 for S0-4 (run before at R/32 and R/64 only).
+
+## Amendment 1 (2026-11-28, approved by Peter: "I approve"; before any number was computed)
+
+**Reason.** The interface excess ε_ex,b = 2 ε_b(2.5) − ε_b(5) of section 4 assumes that layer volume grows linearly
+with ρ. That holds for the substrate slab but not for the particle, whose layers are spherical shells of R = 10 µm:
+V(2.5) : V(5) = 578 : 875, not 1 : 2. A uniform energy density in the particle would then give an excess of 49 % of
+ε_b(2.5), which passes the 0.2 share bar of section 5 on geometry alone. Found by the modeller while answering WSL A's
+S0-4 question (task 2026-11-28-a).
+
+**Change.** The bulk trend is fitted against layer volume, not thickness:
+- V_b(ρ) = Σ_{i ∈ S_b(ρ)} V⁰_i (the lattice volume of the layer set);
+- E_ex,b = [ΔE_b(2.5) V_b(5) − ΔE_b(5) V_b(2.5)] / (V_b(5) − V_b(2.5)), with ΔE_b(ρ) = A_c ε_b(ρ), the numerator of
+  ε_b;
+- ε_ex,b = E_ex,b / A_c.
+
+A uniform density gives exactly 0 on both bodies. For the substrate slab the result equals the old formula up to
+lattice counting.
+
+**Applies to:** the judged ε_ex (section 5), the partner share, the model checks M1–M4 (fields unchanged), S0-4's
+reported excess ratio, and Part C's excess (reported). Nothing else changes: classes, thresholds, the 0.2 share bar,
+outcomes and the prediction stay as frozen.
