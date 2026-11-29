@@ -13,8 +13,9 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 - **r2 result** (§45 merged; result section in docs/research/edge-energy-check-r2-2026-11-28.md; DECISIONS
   2026-11-29): substrate interface-layer energy rises with refinement, reaching 0.5 R deep; particle ΔE(2.5) converged
   (labelled, not a finding); the global impact (e, a) does not converge.
-- **Peter chose (1):** dissipation sweep DRAFTED, docs/research/dissipation-sweep-2026-11-29.md (not frozen). After a
-  freeze: WSL A task (preflight on the q1 key and bounds first).
+- **Dissipation sweep FROZEN** (be13a74): docs/research/dissipation-sweep-2026-11-29.md. WSL A task 2026-11-29-a
+  (tasks/wsl-a.md): preflight on q1 first; 16 runs; §46; plus the reported spike-layer diagnostic (existing r2 files).
+- **After the sweep:** reruns of earlier comparisons only if the outcome is dissipation-driven (spec §6).
 - WSL A keeps the `out.energy` files until Peter decides.
 - **Parked convergence survey:** candidates and rule below; premise weakened by the global drift.
 
@@ -45,8 +46,8 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | next step with Peter |
-| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | none (2026-11-28-b closed, §45) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | merge §46 when WSL A reports |
+| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | task 2026-11-29-a (dissipation sweep, §46) |
 | WSL B | — | none (b9: only Dai 2025 left, closed access) |
 
 ## Open for Peter

@@ -5,6 +5,54 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-11-29-a: dissipation sweep (α × q1 on AL08off and AL16off), plus a spike-layer diagnostic
+
+**Basis:** DECISIONS 2026-11-29 (edge-energy r2: nothing converges; Peter: "option 1"). Spec, frozen be13a74 (as
+drafted in 0aed1d6): [../dissipation-sweep-2026-11-29.md](../dissipation-sweep-2026-11-29.md). Where this task and the
+spec differ, the spec holds. `kind = check`. **Stop and report at the first failure.** No run alongside a big job.
+
+1. **Set-up.**
+   - Pull `claude/exciting-fermi-qy077p`; bring `coldspray/opencourant-sph` up to date (merge, never force-push).
+   - Engine: the `out.energy` build `f01cf5b79`, unchanged. Decks: AL08off and AL16off as in §45. Only `tl.hg_alpha`
+     and q1 change.
+2. **Preflight (source and deck reading only; spec §7 items i–iii).**
+   - Name the sidecar key that sets q1 as the §30/§45 decks write it, its parser bounds and its default, and check
+     that α = 0.5 and q1 = 0.01 are inside the bounds (file:line).
+   - If q1 cannot be set from the sidecar without a code change: **stop and report** (a build is not part of this
+     task).
+   - Commit the deck variants (one per setting) before any run.
+3. **Script, committed before any sweep run is read.** It covers:
+   - validity (t_end reached; B within 0.98–1.02 at every `tl_diag` record; no particle speed above 3 V at any
+     `out.energy` frame);
+   - X₁, X₂, X₃ (r2's script for X₃, unchanged);
+   - D(θ), G(θ), θ_min and the outcome rule of spec §4.
+
+   Definitions in the docstring.
+4. **Runs:** the 8 settings θ1 … θ8 on AL08off, then on AL16off (spec §2).
+   - θ0 is the §45 runs, not rerun.
+   - Per run, decide validity before reading any quantity, and write the run row (`dissipation_sweep_runs.csv`: setting,
+     mesh, valid, reason).
+   - An unstable or invalid run is not repeated with other settings.
+5. **Judge** by spec §4: X₁ and X₂ for the outcome; X₃ judged the same way but reported separately.
+   - Rows `dissipation_sweep_{x,d,g}.csv`.
+   - Reported (spec §3): a(A019), W_hg and W_visc per body, the particle's E_int, ΔE_particle(2.5) and ΔE(5), the
+     share of h + q in X₃, the time series.
+6. **Diagnostic, reported only (`kind = diagnostic`, no verdict). Defined here, before any of its numbers are read.**
+   From the **existing** r2 θ0 files (AL08off, AL16off, AL32off `tl_energy.bin` and the A019 animation frames; no
+   new run):
+   - **Stations:** the band check's two substrate stations, r_ref ∈ [r₀ − 0.5 µm, r₀ + 0.5 µm] for r₀ = 5.0 and 7.5 µm.
+   - **Per station, mesh and substrate layer 0–3** (the F2 layers of `edge_energy_f2_layers.csv`): the V⁰-weighted means
+     of ε_p, of w / V⁰ and of (h + q) / V⁰, and the ratio (h + q) / w.
+   - **The question it informs:** whether §41's outermost-layer ε_p spike carries the numerical work. Report the
+     numbers; no reading beyond them.
+   - Rows `spike_layer_diag.csv`. It may run at any time after step 2, since it needs no sweep run.
+7. **Write-up:** verification **§46** on `coldspray/opencourant-sph`.
+   - Include the preflight, the validity table, the judged tables, the outcome, the predictions against the outcome,
+     the diagnostic (labelled), a disclosure of what was read, and any deviation (listed before the verdict).
+   - Keep raw files until the modeller has merged §46.
+
+If a definition turns out ambiguous while coding, stop and ask the modeller before step 5.
+
 ## Task 2026-11-28-b: edge-energy check r2 (closed: nothing converges, §45, merged; keep the out.energy files until the modeller says)
 
 **Basis:** DECISIONS 2026-11-28 ("(a), draft r2"; Peter: "Freeze r2"). Spec, frozen 39293db (as drafted in d2c3611):
