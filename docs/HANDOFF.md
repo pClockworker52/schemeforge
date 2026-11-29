@@ -1,14 +1,17 @@
-# Handoff — 2026-11-29: edge-energy r2 done, nothing converges; next step open (current state only)
+# Handoff — 2026-11-29: dissipation sweep running on WSL A (task 2026-11-29-a); merge §46 next (current state only)
 
 Earlier versions: docs/handoff-archive.md (verbatim, 2026-11-21; track state at the pause, 2026-11-27) and git history.
 
-**Start the next session with:** "Read docs/HANDOFF.md." Then read docs/STATUS.md (top), the last three DECISIONS
-entries (2026-11-28), coldspray-hunch-cs25.md (result section), problem-formalism.md §2(c)-(d), driver-check-2026-11-17.md.
+**Start the next session with:** "Read docs/HANDOFF.md." Then read docs/STATUS.md (top), the last five DECISIONS
+entries (2026-11-29), docs/research/dissipation-sweep-2026-11-29.md (frozen), tasks/wsl-a.md task 2026-11-29-a, and the
+result section of docs/research/edge-energy-check-r2-2026-11-28.md. When WSL A pushes: fetch
+`coldspray/opencourant-sph`, read §46 and its rows, merge, record the outcome (spec result section, DECISIONS,
+solver-facts, STATUS, HANDOFF), and put spec §6's consequence to Peter.
 
 Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep it in step). Two sessions may write:
 `git fetch` and fast-forward before every commit; never force-push.
 
-## Current state: edge-energy r2 done (NOTHING CONVERGES); next step open for Peter
+## Current state: dissipation sweep running (WSL A); edge-energy r2 done (NOTHING CONVERGES)
 
 - **r2 result** (§45 merged; result section in docs/research/edge-energy-check-r2-2026-11-28.md; DECISIONS
   2026-11-29): substrate interface-layer energy rises with refinement, reaching 0.5 R deep; particle ΔE(2.5) converged
@@ -22,7 +25,8 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 - **Peter's priority** (DECISIONS 2026-11-28): "Finding something that converges has priority now."
 - **CS-25 done:** undetermined, because the judged rows H20-04/05/07 have no v_cr window (drafting error); parked.
   Reported: reversal symmetry fails (0.711, 0.764). Count 2 of 5.
-- **Open for Peter:** the proposed presence check of judged fields before a freeze (DECISIONS 2026-11-28).
+- **Procedure:** Peter declined changes (2026-11-29: "no change of procedure"); the proposed presence check and
+  the pre-freeze rule for open facts are not adopted.
 - **Known about convergence (record):** a(t) converges; annulus plastic work, pressure-slip history, ring stretch,
   v_edge and ring Y do not (driver check); e(off) drifts 14 % R/16 -> R/32 (§30); the edge field is singular
   (problem-formalism §2(c)); lesson of 2026-11-24: build criteria from finite (energy-type) quantities.
