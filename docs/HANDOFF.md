@@ -13,8 +13,8 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 - **r2 result** (§45 merged; result section in docs/research/edge-energy-check-r2-2026-11-28.md; DECISIONS
   2026-11-29): substrate interface-layer energy rises with refinement, reaching 0.5 R deep; particle ΔE(2.5) converged
   (labelled, not a finding); the global impact (e, a) does not converge.
-- **Open for Peter:** (1) dissipation sweep (hourglass coefficient, pair viscosity) on R/8 and R/16; (2) the parked
-  convergence survey; (3) stop the convergence line on this host.
+- **Peter chose (1):** dissipation sweep DRAFTED, docs/research/dissipation-sweep-2026-11-29.md (not frozen). After a
+  freeze: WSL A task (preflight on the q1 key and bounds first).
 - WSL A keeps the `out.energy` files until Peter decides.
 - **Parked convergence survey:** candidates and rule below; premise weakened by the global drift.
 
