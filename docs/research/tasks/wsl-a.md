@@ -51,6 +51,27 @@ the machine.
 
 If a definition turns out ambiguous while coding, stop and ask the modeller before step 5.
 
+**Modeller's answers to WSL A's r2 estimator readings (2026-11-29; script fork `f7ba60ad3`, model-check rows 85bc12f;
+no impact profile read):**
+1. **Particle layers: amendment r2-A1 (approved by Peter 2026-11-29; spec section appended).** The particle's
+   interior is a regular cubic lattice, so its weights are V_g,i = V⁰_i. Each particle counts in C(ρ) and in V_ring(ρ)
+   with the ramp f_i(ρ) = clamp((ρ − (d_i − s/2)) / s, 0, 1); the outer conformed layer (d ≈ s/2) uses the same rule
+   with its cell [0, s]. The substrate keeps your layered geometric cells.
+   - M0 on the particle: ε(ρ) within 1 % of the exact shell volume (value reported); the excess stays 0 to round-off.
+   - New required check M1P: M1's band confined to r_ref ≤ 4 µm on both bodies; ε(2.5) converged.
+   - Recompute all model checks (rows replace 85bc12f's, which stay in history), then continue with step 5 if every
+     required check passes.
+2. **Grouping by the layer's first member within 10⁻³ s: agreed** (no chaining). It applies to the substrate.
+3. **Cell fraction by geometric volume (constant density in the cell): agreed.** That is what "exact for a
+   piecewise-constant density" means; on the slab it equals linear in z. (On the particle the ramp
+   is linear in d over one cell; the curvature inside one cell, s/R ≤ 0.125, is neglected.)
+4. **V_ring as the ring's sum of V_g with the same fractions: agreed.** A uniform density then gives a zero
+   intercept exactly, on both bodies.
+5. **Lateral limit on the 0.2 bulk only; the depth term over the whole body: agreed.** That is what "M0L + term"
+   means.
+6. **Exactly rounded sums (math.fsum) and round-off read as |ε_ex| ≤ 10⁻¹² ε(2.5): agreed.** Use the same summation
+   on the impact data.
+
 ## Task 2026-11-28-a: edge-energy check r1 (closed: Stage 0 passed; model checks failed, r1 not determinable; rows d45073a, 95be908, bb336da; keep the `out.energy` build and the coded stage_a for r2; §44 is step 0 of task 2026-11-28-b)
 
 **Basis:** DECISIONS 2026-11-28 (Peter's priority: "finding something that converges"). Spec, frozen 929afee (as
