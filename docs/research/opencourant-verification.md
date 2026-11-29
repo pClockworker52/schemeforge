@@ -4370,3 +4370,184 @@ as the modeller meant) and `whole`.
   4. Model checks after `2d8754947`; stopped; F2 facts on request (`b5a57802f`).
 - Raw `out.energy` files kept until this section is merged: AL08off rerun `tl_energy.bin` 119 MB, T-B2 R/16
   `tl_energy.bin` 2.1 GB.
+
+## 45. Edge-energy check r2: model checks pass, Stage A reruns pass, nothing converges (task 2026-11-28-b)
+
+**Confirmation (amendment r2-A2, item 1).** Before r2-A2 (a19459a), no layer energy, interface excess or ε of the
+AL impact runs (AL08off, AL16off, AL32off at 600 m/s) was computed or read. The first `stage_a` run (fork
+`f5a3b6f46`) loaded `tl_energy.bin` and stopped at Q1 before any C(ρ). From those runs, only these were computed
+before r2-A2:
+- S0-1: whole-body sums of w, h and q, read only as differences against `tl_diag.csv`;
+- S0-2 and S0-3: the neutrality and stress checks;
+- a(t) and the contact-force distribution from the interface files (Q1, and a private explainer page for Peter).
+
+One exception outside the AL runs: r1's Stage 0 check S0-4 (required by r1's spec) computed layer energies at ρ =
+1.25–5 µm and the volume-fitted excess numerator on T-B2. T-B2 is the 20 m/s elastic rebound of the conforming
+sphere at R/16. Those values were used as return-to-zero ratios and are reported in §44.
+
+**Verdict by the frozen rule, with r2-A2's quantities: nothing converges.**
+- **Item 1, ΔE_b(2.5 µm) at A019:**
+  - particle: converged, *after three pre-data amendments*;
+  - substrate: not converging.
+- **Item 2:** not judged, since item 1 does not converge on both bodies. The excess is reported: not converging on
+  either body, with R/32 shares of 0.008 and 0.033.
+- **ΔE(5 µm):** not converging on either body.
+
+`kind = check`.
+
+- **Spec:** `docs/research/edge-energy-check-r2-2026-11-28.md`, frozen 39293db. Three changes after the freeze, none
+  made with an impact energy in view:
+  - amendment r2-A1 (1dc0f33): particle weights V⁰ with a one-spacing depth ramp; M0 tolerance on the particle; new
+    check M1P;
+  - Peter's M0 ruling (6ef2b02): M0 judged at 2.5, 3.75 and 5 µm; ε(1.25 µm) flagged with no class;
+  - amendment r2-A2 (a19459a): the judged quantities are energies in J, not ε = ΔE / A_c; Q1 is reported.
+- **Engine:** fork `energy-out` `f01cf5b79`, the build that passed r1's Stage 0 (no new build).
+- **Fork scripts on `cs12`:**
+  - `hvi/scripts/edge_energy_r2.py`: definitions in the docstring, committed `f7ba60ad3` before any impact profile
+    was read; r2-A1 in `851fcc0e3`, the ruling in `e54f1c0d2`, r2-A2 in `93e076d00`;
+  - `hvi/scripts/edge_energy_s0.py r2`;
+  - the r1 helpers in `hvi/scripts/edge_energy.py`.
+- **Rows (`opencourant/results/`):**
+  - `edge_energy_r2_model_checks.csv` (24c77ec);
+  - `edge_energy_r2_s0.csv` and `edge_energy_runs.csv` (3913c99);
+  - `edge_energy_r2_a.csv`: Q1 37203fc, then everything in cdb8656;
+  - `edge_energy_r2_a_series_AL{08,16,32}.csv` (all 50 / 51 / 51 frames);
+  - `edge_energy_r2_b.csv` (Part B) and `edge_energy_r2_c.csv` (Part C).
+
+**Deviations and readings, listed before the results:**
+- **Q1 failed** (a(A019) 11.500 / 12.230 / 12.583 µm, spread 0.094 against 0.05). WSL A stopped (37203fc). r2-A2 then
+  made Q1 a reported item and removed A_c from the judged quantities. Step 5 ran after that.
+- **The R/8 run** is r1's Stage 0 rerun: same build and deck (deck hash c5bd7cc37b7d19ac), as the task allows.
+- **Three bugs were fixed after the first `stage_a` attempt under r2-A2.** None touches a judged definition:
+  - the first attempt did not start: the "no engine running" guard (`pgrep -f`) matched its own command line;
+  - the share and partner share divided by zero at frame 0 of the time series, where ΔE = 0 exactly; now NaN there
+    (`3d477b37f`);
+  - Part C's `read_eps_p` from r1, never run before, looked for the scalar `Plastic_Strain`, but the animation
+    writes `SPHELEM_Plastic_Strain` (`2d007d6d9`).
+
+  The crashed attempts computed the A019 quantities in memory but neither wrote nor printed them; nothing from them
+  was read.
+- **ε(1.25 µm)** is reported with the ruling's flag and has no class, on both bodies and in all variants.
+- **Run rows:** the AL16 and AL32 run rows had inherited r1's task label from `al_energy.py`; relabelled to 28-b
+  (`3de5ae3e1`).
+- **Script commit on AL32's log line:** AL32 started at script commit `0db71dc6c`. The "done" line in its run log
+  names `e54f1c0d2`, the checkout at finish.
+
+**Model checks** (`edge_energy_r2_model_checks.csv`; frame-0 lattices of the three meshes; centre sampling; A_c = π
+(5 µm)² / 4). All required checks pass:
+
+| Check | Required | Particle (Δ8,16 / Δ16,32) | Substrate |
+|---|---|---|---|
+| G0 volumes | 10⁻⁹ | pass | pass |
+| M0 uniform: ε(ρ) against exact, ρ = 2.5–5 µm | 1 % (particle), 10⁻⁹ (substrate) | worst 0.0081 (R/8) | 1.2·10⁻¹³ |
+| M0 uniform: excess | round-off | ≤ 1.3·10⁻¹⁴ | ≤ 6.4·10⁻¹⁶ |
+| M0 reported: ε(1.25 µm) / exact − 1 | reported | +0.0997 / −0.0121 / −0.0051 | ~10⁻¹⁴ |
+| M0L, M0D shares | ≤ 0.05 | ≤ 0.032 | ≤ 0.027 |
+| M1 band | converged, R/32 within 2 % | converged (0.065 / 0.0067), 0.7 % | converged (0.047 / 0.011), 0.4 % |
+| M1P band, r_ref ≤ 4 µm | converged | converged (0.073 / 0.0096) | converged (0.042 / 0.0073) |
+| M2 d^−0.5 | converging or better | converged (0.089 / 0.047) | converging (0.072 / 0.048) |
+| M3 spike | not converging | not converging (0.359 / 0.332) | not converging (0.424 / 0.388) |
+| M4 log wake | reported | not converging (0.211 / 0.167) | not converging (0.204 / 0.169) |
+
+**Stage A reruns** (`edge_energy_r2_s0.csv`, `edge_energy_runs.csv`; AL16 and AL32 deck as §30 with `out.energy =
+on`):
+
+| Run | Time | e (TH) | S0-1 worst | S0-2 | S0-3 |
+|---|---|---|---|---|---|
+| AL08off | 100 s (r1) | 0.09362992273674861 | 9.8·10⁻¹² KE₀ | identical (A2 + W_d) | 5.0·10⁻⁸ |
+| AL16off | 1756 s, 24 threads | 0.06492715005684191 | 9.7·10⁻¹² KE₀ | identical; interface round-off 2.9·10⁻¹⁶ | 4.3·10⁻⁸ |
+| AL32off | 37329 s, 24 threads, 13.3 GB | 0.05712086428455304 | 9.8·10⁻¹² KE₀ | identical; interface round-off 4.4·10⁻¹⁶ | 5.5·10⁻⁸ |
+
+Each e is string-equal to §30. AL16 and AL32 write 51 animation files and 51 energy records, AL08 writes 50.
+
+**Q1, reported** (r2-A2): a(A019) = 11.500 / 12.230 / 12.583 µm; max / min − 1 = 0.094. a is the largest radius of
+a particle carrying contact force. On every mesh, 99.9 % of the contact force lies inside it.
+
+**Judged quantities at A019** (`edge_energy_r2_a.csv`; J, quarter model; t = 24.0 ns on all three meshes):
+
+| Quantity | R/8 | R/16 | R/32 | Δ8,16 | Δ16,32 | Class |
+|---|---|---|---|---|---|---|
+| **ΔE₁(2.5 µm)**, particle | −1.574·10⁻⁷ | −1.792·10⁻⁷ | −1.724·10⁻⁷ | 0.122 | 0.040 | **converged** (after three pre-data amendments) |
+| **ΔE₂(2.5 µm)**, substrate | 4.884·10⁻⁸ | 7.553·10⁻⁸ | 1.005·10⁻⁷ | 0.353 | 0.249 | **not converging** |
+| E_ex,1 (item 2, not judged) | 1.176·10⁻⁸ | 3.063·10⁻⁹ | 1.444·10⁻⁹ | 2.84 | 1.12 | not converging |
+| E_ex,2 (item 2, not judged) | 7.673·10⁻⁹ | −6.570·10⁻⁹ | −3.352·10⁻⁹ | 2.17 | 0.96 | not converging |
+| share₁ = \|E_ex,1\| / ΔE₁(2.5) | 0.075 | 0.017 | 0.008 | | | |
+| share₂ | 0.157 | 0.087 | 0.033 | | | |
+| ΔE₁(5 µm) | −2.705·10⁻⁷ | −2.752·10⁻⁷ | −2.632·10⁻⁷ | 0.017 | 0.046 | not converging (0.046 > 0.6 · 0.017) |
+| ΔE₂(5 µm) | 8.775·10⁻⁸ | 1.308·10⁻⁷ | 1.583·10⁻⁷ | 0.329 | 0.173 | not converging |
+
+Outcome (spec §6): item 1 is not converged or converging on both bodies, and ΔE(5) is not either. **Nothing
+converges.**
+
+**Reported** (spec §3, r2-A2; all in `edge_energy_r2_a.csv` unless named):
+- **ε = ΔE / A_c (J/m²) at A019:**
+  - ε₁(2.5) = −1515 / −1526 / −1387, not converging (A_c moves with a);
+  - ε₂(2.5) = 470 / 643 / 809, not converging;
+  - ε₂(5) is converging (0.241 / 0.125), where ΔE₂(5) is not.
+- **ΔE without h + q** (w + k only) at 2.5 µm:
+  - particle −1.662 / −1.675 / −1.602·10⁻⁷, not converging (0.008 / 0.046: the second difference exceeds 0.8 of the
+    first);
+  - substrate 7.98 / 10.67 / 12.54·10⁻⁸, converging (0.253 / 0.149).
+- **h + q per layer** at 2.5 µm: particle 8.8·10⁻⁹ / −1.17·10⁻⁸ / −1.22·10⁻⁸; substrate −3.09 / −3.12 / −2.49·10⁻⁸.
+- **ε(1.25 µm), flagged, no class:**
+  - ΔE₁(1.25) = −8.93 / −9.26 / −9.69·10⁻⁸;
+  - ΔE₂(1.25) = 2.77 / 3.95 / 5.22·10⁻⁸;
+  - flag: "M0 off by +10 % at R/8 (overlap of the outer layer's cell with the first interior ramps); R/8 at 1.25 µm
+    not interpretable".
+- **Partner share** E_ex,1 / (E_ex,1 + E_ex,2): 0.61 / −0.87 / −0.76.
+- **The frame nearest 0.5 t_p:**
+  - ΔE₁(2.5) not converging (0.023 / 0.051);
+  - ΔE₂(2.5) not converging (0.383 / 0.237);
+  - ΔE(5) converging on both bodies (0.059 / 0.045 and 0.335 / 0.117).
+- **r1's quantities** (`r1_` keys): ε₁(2.5) −1529 / −1529 / −1386, ε₂(2.5) 369 / 573 / 769; both not converging.
+- **Part B** (`edge_energy_r2_b.csv`, r1's flux into the edge domain, W, quarter model):
+  - F₁(2.5) = 1.37·10⁴ / 3.10·10⁴ / 1.37·10⁵;
+  - F₂(2.5) = 2.88·10⁴ / −4.98·10³ / 9.12·10⁴;
+  - not converging, with sign changes on the substrate.
+- **Part C** (`edge_energy_r2_c.csv`, Johnson–Cook plastic work, J):
+  - Γ₁(2.5) = 1.370 / 1.394 / 1.500·10⁻⁷ (0.017 / 0.071, not converging);
+  - Γ₂(2.5) = 0.840 / 1.187 / 1.446·10⁻⁷ (0.293 / 0.179, not converging).
+- **Time series** of all quantities, every frame and mesh: `edge_energy_r2_a_series_AL{08,16,32}.csv`.
+
+**Observations beyond the rule (labelled; not judged):**
+- **Where the substrate's drift sits.** Between R/16 and R/32, ΔE₂(2.5) rises by 2.50·10⁻⁸ J. Of that, 1.87·10⁻⁸ J is
+  in w + k and 0.64·10⁻⁸ J in h + q. Most of the drift is not in the numerical work. Spec §8's branch ("if it sits in
+  h + q, the dissipation sweep comes next") is therefore met only in part.
+- **Depth.** The substrate's drift falls slowly with depth (Δ16,32 = 0.24 / 0.25 / 0.21 / 0.17 at ρ = 1.25 / 2.5 /
+  3.75 / 5 µm), so it reaches at least 5 µm (0.5 R) below the surface.
+- **Part C** grows with refinement on the substrate in the same direction as ΔE₂ (ratios R/16 / R/8 and R/32 / R/16:
+  1.41 and 1.22, against 1.55 and 1.33 for ΔE₂).
+- **The particle's ΔE is dominated by its lost kinetic energy** (negative). Its convergence at 2.5 µm sits beside a
+  non-converging ΔE₁(5), which fails on the ratio condition, not the size (0.046 ≤ 0.05).
+- **The impact itself is mesh-dependent:** e = 0.094 / 0.065 / 0.057, a(A019) as in Q1.
+
+**Against the prediction** (spec §7, before any number):
+- Model checks pass, 0.75: right, after amendment r2-A1 and the M0 ruling (the first pass under r2's original
+  definitions passed; the r2-A1 recomputation needed the ruling on M0 at 1.25 µm).
+- Given that they pass: interface-concentrated 0.12, near-interface layer 0.25, only thicker layers 0.25, nothing
+  converges 0.38. Outcome: **nothing converges**, the outcome given the highest probability.
+- Q1's failure was not anticipated. The spec listed a(A019) as never read before.
+
+**What follows** (spec §8, as stated before the run; for the modeller and Peter):
+- "Only thicker layers converge / nothing converges: the drift is near the surface. Compare it with h + q per layer.
+  If it sits in h + q, the dissipation sweep comes next." The comparison is above: about three quarters of the
+  substrate's R/16 → R/32 drift at 2.5 µm sits in w + k, one quarter in h + q.
+- r2-A2's caveat stands for the one converged item (particle ΔE₁(2.5)). It is not a finding unless the same frozen
+  quantities converge on a case nobody designed around: Al–Al at 850–900 m/s, spec frozen before the run.
+
+**Disclosure of what was read.**
+- **Read:**
+  - the r2 spec with r2-A1, the M0 ruling and r2-A2, and the task with the modeller's answers;
+  - the §30 AL16 and AL32 run files (for S0-2);
+  - each rerun's `tl_diag.csv`, `tl_energy.bin`, interface file and animation files (P for S0-3; ε_p at A019 for Part
+    C);
+  - the frame-0 lattices.
+- **Order of events:**
+  1. Script `f7ba60ad3`.
+  2. Model checks: first pass, then r2-A1 (`851fcc0e3`), then the ruling (`e54f1c0d2`).
+  3. Reruns AL16 (`3c4e91a12`) and AL32 (`3de5ae3e1`), with S0 on each before the next.
+  4. Q1 stop (`f5a3b6f46`), with a(t) plots from the interface files only.
+  5. r2-A2 script (`93e076d00`) and two fixes (`3d477b37f`, `2d007d6d9`).
+  6. One full `stage_a` run (2 min 56 s, 17.5 GB peak), rows `9e1dbad9c`.
+- **Raw `out.energy` files kept until this section is merged:** `tl_energy.bin` of AL08off 119 MB, AL16off 971 MB,
+  AL32off 7.6 GB; T-B2 R/16 2.1 GB (all under `~/oc_runs/hvi_energy/`).
