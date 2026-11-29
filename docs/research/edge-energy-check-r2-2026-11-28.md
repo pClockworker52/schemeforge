@@ -159,3 +159,23 @@ contact. Raised by WSL A before step 5 (task 2026-11-28-b, reading 1).
   r_ref ≤ 4 µm); ε(2.5) converged.
 
 Everything else is unchanged: classes, outcomes, the prediction.
+
+## Amendment r2-A2 (2026-11-29, Peter: "(b), amend the normalisation"; after Q1, before any layer energy was read)
+
+**Reason.** Q1 failed: a(A019) = 11.50 / 12.23 / 12.58 µm at R/8 / R/16 / R/32, a spread of 0.094 against 0.05 (WSL A
+row `edge_energy_r2_a.csv`, 37203fc). a is the largest radius of a particle with contact force, so on R/8 it is
+quantised by one spacing (1.25 µm, about 10 % of a). The 5 % bar was set below the coarse mesh's resolution: the
+modeller's error. Q1 protected only the division by A_c, which serves the units, not the question.
+
+**Change.**
+- The judged quantities become the energies themselves, at A019 and per body:
+  - item 1: ΔE_b(2.5) = C_b(2.5) [J, quarter model];
+  - item 2: E_ex,b = Σ_rings E_ex,ring [J]. Its share |E_ex,b| / ΔE_b(2.5) is unchanged, since the normalisation
+    cancels in the ratio.
+- Classes, thresholds and outcomes are as frozen, applied to these quantities.
+- Q1 is reported, not a stop condition. ε = ΔE / A_c (J/m²) is reported beside them.
+
+**Caveat, fixed now.** This is r2's third change after its freeze: r2-A1, the M0 ruling and r2-A2. None was made with
+an impact energy in view. Any converging result of r2 is labelled "after three pre-data amendments". It is not
+called a finding until the same frozen quantities converge on a case nobody designed around: Al–Al at 850–900 m/s
+(above v_cr; r2's runs at 600 m/s are about 0.7–0.75 v_cr), with its spec frozen before the run.

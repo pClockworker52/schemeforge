@@ -21,6 +21,8 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
   pressure moments from r2's stress output; flattening, crater depth and volume; jet mass and energy; force/impulse
   history; TLSPH temperature (untested output).
 - **M0 ruling confirmed** (DECISIONS 2026-11-29): r2 model checks pass; WSL A continues with step 4 (AL32 rerun), then step 5.
+- **Q1 stop → amendment r2-A2** (DECISIONS 2026-11-29): judged ΔE_b(2.5) and E_ex,b without A_c; WSL A step 5 next.
+  Confirming case if r2 converges: Al–Al 850–900 m/s, spec frozen first.
 
 - **Peter's priority** (DECISIONS 2026-11-28): "Finding something that converges has priority now."
 - **CS-25 done:** undetermined, because the judged rows H20-04/05/07 have no v_cr window (drafting error); parked.

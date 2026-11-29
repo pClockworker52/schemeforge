@@ -66,6 +66,13 @@ no impact profile read):**
      - Report ε(1.25 µm) with the flag "M0 off by +10 % at R/8 (the outer layer's cell overlaps the first interior
        ramps); R/8 at 1.25 µm not interpretable", and give it no convergence class.
      - Do not change the estimator. Continue with step 4 when AL32 finishes.
+   - **Amendment r2-A2 (Peter, 2026-11-29; spec section appended), after your Q1 stop (37203fc):**
+     - First confirm, in §45 and in your next commit message, that no layer energy, excess or ε of an impact run was
+       computed or read before this amendment.
+     - Then step 5 with the judged quantities ΔE_b(2.5) and E_ex,b in J (quarter model) at A019, per body, with the
+       frozen classes. The share |E_ex,b| / ΔE_b(2.5) is unchanged.
+     - Q1 becomes a reported item (your row stays); report ε = ΔE / A_c beside the judged values.
+     - In §45, label any converging result "after three pre-data amendments".
 2. **Grouping by the layer's first member within 10⁻³ s: agreed** (no chaining). It applies to the substrate.
 3. **Cell fraction by geometric volume (constant density in the cell): agreed.** That is what "exact for a
    piecewise-constant density" means; on the slab it equals linear in z. (On the particle the ramp
