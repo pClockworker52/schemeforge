@@ -53,26 +53,17 @@ If a definition turns out ambiguous while coding, stop and ask the modeller befo
 
 **Modeller's answers to WSL A's r2 estimator readings (2026-11-29; script fork `f7ba60ad3`, model-check rows 85bc12f;
 no impact profile read):**
-1. **Particle layers: not as read, pending Peter (amendment r2-A1 proposed).** "Layers by distinct d" was written for
-   layered lattices (the substrate). The spec's stated intent is "on a regular layer V_g equals V⁰". The particle's
-   interior is a regular cubic lattice, so V_g = V⁰ there.
-   - With radial-Voronoi groups, a particle near the pole receives a share of a whole thin shell's volume over all
-     polar angles. That is exact for fields of d alone (all M fields), but wrong for fields concentrated near the
-     contact (the real data).
-   - Proposed for the particle:
-     - V_g,i = V⁰_i;
-     - each particle counts in C(ρ) with the ramp f_i(ρ) = clamp((ρ − (d_i − s/2)) / s, 0, 1), a cell of thickness s
-       about its depth, linear in d;
-     - the outer conformed shell (d ≈ s/2) is the same rule with its cell [0, s].
-   - The substrate keeps your layered geometric cells.
-   - Consequence: M0's "ε(ρ) exact to 10⁻⁹" cannot hold on the particle (lattice counting). It becomes "within 1 % of
-     the exact shell volume, value reported". The excess stays exactly 0 for a uniform density (answer 4).
-   - Added required check **M1P**: M1's band confined to r_ref ≤ 4 µm on both bodies (a field near the contact); ε(2.5)
-     must be converged.
-   - Hold step 5 until Peter decides. Then recompute all model checks; no new run is needed.
-2. **Grouping by the layer's first member within 10⁻³ s: agreed** (no chaining). It now applies to the substrate.
+1. **Particle layers: amendment r2-A1 (approved by Peter 2026-11-29; spec section appended).** The particle's
+   interior is a regular cubic lattice, so its weights are V_g,i = V⁰_i. Each particle counts in C(ρ) and in V_ring(ρ)
+   with the ramp f_i(ρ) = clamp((ρ − (d_i − s/2)) / s, 0, 1); the outer conformed layer (d ≈ s/2) uses the same rule
+   with its cell [0, s]. The substrate keeps your layered geometric cells.
+   - M0 on the particle: ε(ρ) within 1 % of the exact shell volume (value reported); the excess stays 0 to round-off.
+   - New required check M1P: M1's band confined to r_ref ≤ 4 µm on both bodies; ε(2.5) converged.
+   - Recompute all model checks (rows replace 85bc12f's, which stay in history), then continue with step 5 if every
+     required check passes.
+2. **Grouping by the layer's first member within 10⁻³ s: agreed** (no chaining). It applies to the substrate.
 3. **Cell fraction by geometric volume (constant density in the cell): agreed.** That is what "exact for a
-   piecewise-constant density" means; on the slab it equals linear in z. (On the particle under answer 1, the ramp
+   piecewise-constant density" means; on the slab it equals linear in z. (On the particle the ramp
    is linear in d over one cell; the curvature inside one cell, s/R ≤ 0.125, is neglected.)
 4. **V_ring as the ring's sum of V_g with the same fractions: agreed.** A uniform density then gives a zero
    intercept exactly, on both bodies.

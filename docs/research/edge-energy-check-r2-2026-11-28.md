@@ -140,3 +140,22 @@ If any required check fails: stop, **not determinable** for r2. No further revis
     R/8; r1 lattice rows);
   - (ii) the block's lateral extent for the substrate slab volume;
   - (iii) a(A019) from the interface file (as r1).
+
+## Amendment r2-A1 (2026-11-29, approved by Peter: "I approve r2-A1"; before any impact profile was read)
+
+**Reason.** "Layers by distinct d" assumed a layered lattice. The particle's interior is a cubic lattice; only its
+outer conformed layer is a shell. Read literally, each particle at one exact radius would get a share of a whole thin
+shell's volume over all polar angles. That is exact for fields of d alone but wrong for fields concentrated near the
+contact. Raised by WSL A before step 5 (task 2026-11-28-b, reading 1).
+
+**Change (particle only; the substrate keeps the layered geometric cells of section 3):**
+- V_g,i = V⁰_i (the spec's intent: on a regular lattice V_g equals V⁰).
+- Each particle counts in C(ρ), and in each ring's V_ring(ρ), with the ramp f_i(ρ) = clamp((ρ − (d_i − s/2)) / s, 0,
+  1): a cell of thickness s about its depth, linear in d. The outer conformed layer (d ≈ s/2) follows the same rule,
+  with its cell [0, s].
+- M0 on the particle: ε(ρ) within 1 % of the exact shell volume (value reported), instead of 10⁻⁹. The excess stays
+  exactly 0 for a uniform density.
+- New required model check **M1P:** M1's band confined to r_ref ≤ 4 µm on both bodies (M0L + exp(−d / 1 µm) for
+  r_ref ≤ 4 µm); ε(2.5) converged.
+
+Everything else is unchanged: classes, outcomes, the prediction.
