@@ -1,4 +1,4 @@
-# Handoff — 2026-11-28: edge-energy r2 frozen; WSL A task 2026-11-28-b open (current state only)
+# Handoff — 2026-11-29: edge-energy r2 done, nothing converges; next step open (current state only)
 
 Earlier versions: docs/handoff-archive.md (verbatim, 2026-11-21; track state at the pause, 2026-11-27) and git history.
 
@@ -8,21 +8,15 @@ entries (2026-11-28), coldspray-hunch-cs25.md (result section), problem-formalis
 Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep it in step). Two sessions may write:
 `git fetch` and fast-forward before every commit; never force-push.
 
-## Current task: edge-energy check r2, WSL A task 2026-11-28-b
+## Current state: edge-energy r2 done (NOTHING CONVERGES); next step open for Peter
 
-- **r1:** NOT DETERMINABLE (model checks); WSL A writes §44 as step 0 of the new task.
-- **r2 frozen:** docs/research/edge-energy-check-r2-2026-11-28.md (39293db; as drafted in d2c3611). Judged: 2.5 µm
-  layer energy per contact area by body (geometric cell weights), then the ring-local quadratic excess.
-- **Task:** tasks/wsl-a.md 2026-11-28-b; stops at model checks, rerun rungs or Q1. Results → §45.
-- **Next for the modeller:** merge §44 and §45; record the verdict (DECISIONS, solver-facts).
-- **Parked until r2's verdict (Peter, 2026-11-29: "We wait on r2 verdict"):** a convergence survey. List and classes
-  are fixed before computing, every result is reported, nothing counts as a finding until a frozen check confirms it.
-  Candidates: per-body Lagrangian contact radius a_ref,b(t) and mean patch expansion (a/a_ref,b)²; patch-integrated
-  pressure moments from r2's stress output; flattening, crater depth and volume; jet mass and energy; force/impulse
-  history; TLSPH temperature (untested output).
-- **M0 ruling confirmed** (DECISIONS 2026-11-29): r2 model checks pass; WSL A continues with step 4 (AL32 rerun), then step 5.
-- **Q1 stop → amendment r2-A2** (DECISIONS 2026-11-29): judged ΔE_b(2.5) and E_ex,b without A_c; WSL A step 5 next.
-  Confirming case if r2 converges: Al–Al 850–900 m/s, spec frozen first.
+- **r2 result** (§45 merged; result section in docs/research/edge-energy-check-r2-2026-11-28.md; DECISIONS
+  2026-11-29): substrate interface-layer energy rises with refinement, reaching 0.5 R deep; particle ΔE(2.5) converged
+  (labelled, not a finding); the global impact (e, a) does not converge.
+- **Open for Peter:** (1) dissipation sweep (hourglass coefficient, pair viscosity) on R/8 and R/16; (2) the parked
+  convergence survey; (3) stop the convergence line on this host.
+- WSL A keeps the `out.energy` files until Peter decides.
+- **Parked convergence survey:** candidates and rule below; premise weakened by the global drift.
 
 - **Peter's priority** (DECISIONS 2026-11-28): "Finding something that converges has priority now."
 - **CS-25 done:** undetermined, because the judged rows H20-04/05/07 have no v_cr window (drafting error); parked.
@@ -51,8 +45,8 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | merge §44 / §45 when WSL A reports |
-| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | task 2026-11-28-b (edge-energy r2; §44 first) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | next step with Peter |
+| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | none (2026-11-28-b closed, §45) |
 | WSL B | — | none (b9: only Dai 2025 left, closed access) |
 
 ## Open for Peter

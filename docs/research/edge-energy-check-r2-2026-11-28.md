@@ -179,3 +179,35 @@ modeller's error. Q1 protected only the division by A_c, which serves the units,
 an impact energy in view. Any converging result of r2 is labelled "after three pre-data amendments". It is not
 called a finding until the same frozen quantities converge on a case nobody designed around: Al–Al at 850–900 m/s
 (above v_cr; r2's runs at 600 m/s are about 0.7–0.75 v_cr), with its spec frozen before the run.
+
+## Result of r2 (2026-11-29): NOTHING CONVERGES
+
+Verification §45 (WSL A, 732dc5b; rows cdb8656). The model checks passed (with r2-A1 and the M0 ruling) and the
+rerun rungs passed. Q1 failed and was made a reported item by r2-A2. WSL A confirms that no layer energy of an impact
+run was computed or read before r2-A2.
+
+| Judged (J, quarter model, A019) | R/8 | R/16 | R/32 | Δ8,16 / Δ16,32 | Class |
+|---|---|---|---|---|---|
+| ΔE particle (2.5 µm) | −1.574·10⁻⁷ | −1.792·10⁻⁷ | −1.724·10⁻⁷ | 0.122 / 0.040 | converged (after three pre-data amendments) |
+| ΔE substrate (2.5 µm) | 4.884·10⁻⁸ | 7.553·10⁻⁸ | 1.005·10⁻⁷ | 0.353 / 0.249 | not converging |
+| ΔE particle (5 µm) | −2.705·10⁻⁷ | −2.752·10⁻⁷ | −2.632·10⁻⁷ | 0.017 / 0.046 | not converging (ratio condition) |
+| ΔE substrate (5 µm) | 8.775·10⁻⁸ | 1.308·10⁻⁷ | 1.583·10⁻⁷ | 0.329 / 0.173 | not converging |
+
+Item 2 was not judged. The excess is not converging on either body; R/32 shares 0.008 / 0.033.
+
+**Outcome by spec §6: nothing converges.** This was the most likely outcome in the prediction (0.38).
+
+**Modeller's reading (not a verdict):**
+- **The substrate's energy near the interface grows with refinement**, by factors 1.55 and 1.33. The growth reaches
+  at least 5 µm (0.5 R) deep (Δ16,32 0.24 → 0.17 from 1.25 to 5 µm), so it is not a surface-layer artefact.
+- **Locally, about three quarters of the R/16 → R/32 rise is physical energy** (w + k) and one quarter numerical work.
+- **Globally, the numerical sinks fall with refinement while the substrate's internal energy rises** (§41: |W_hg|
+  substrate 29.7 → 11.9 nJ; substrate E_int 224.6 → 255.5 nJ). The energy the numerical dissipation stops taking
+  plausibly ends up in the substrate. That is a reading, not shown.
+- **The impact itself does not converge on R/8–R/32** (e 0.094 / 0.065 / 0.057; a(A019) 11.50 / 12.23 / 12.58 µm). An
+  interface quantity on this host cannot converge before the global energy partition does.
+- **The particle's converged ΔE(2.5)** is dominated by its lost kinetic energy, and it sits beside a non-converging
+  ΔE(5). Not a finding; r2-A2's caveat stands.
+
+**Consequence as fixed in §8:** the drift is near the surface and reaches into the bulk. It sits in h + q only in
+part, so the dissipation-sweep branch is met only in part. Next step: Peter.

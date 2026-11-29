@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-11-28-b: edge-energy check r2 (model checks, then Stage A reruns)
+## Task 2026-11-28-b: edge-energy check r2 (closed: nothing converges, §45, merged; keep the out.energy files until the modeller says)
 
 **Basis:** DECISIONS 2026-11-28 ("(a), draft r2"; Peter: "Freeze r2"). Spec, frozen 39293db (as drafted in d2c3611):
 [../edge-energy-check-r2-2026-11-28.md](../edge-energy-check-r2-2026-11-28.md). Where this task and the spec differ,
