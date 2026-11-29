@@ -20,8 +20,7 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
   Candidates: per-body Lagrangian contact radius a_ref,b(t) and mean patch expansion (a/a_ref,b)²; patch-integrated
   pressure moments from r2's stress output; flattening, crater depth and volume; jet mass and energy; force/impulse
   history; TLSPH temperature (untested output).
-- **Pending Peter's confirmation:** the M0 ruling under r2-A1. Proposed: 1 % at the judged ρ (2.5, 3.75, 5 µm) → pass;
-  ε(1.25) flagged at R/8, no class. Relay text is in the chat of 2026-11-29.
+- **M0 ruling confirmed** (DECISIONS 2026-11-29): r2 model checks pass; WSL A continues with step 4 (AL32 rerun), then step 5.
 
 - **Peter's priority** (DECISIONS 2026-11-28): "Finding something that converges has priority now."
 - **CS-25 done:** undetermined, because the judged rows H20-04/05/07 have no v_cr window (drafting error); parked.

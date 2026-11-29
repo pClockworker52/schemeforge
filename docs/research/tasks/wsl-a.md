@@ -61,6 +61,11 @@ no impact profile read):**
    - New required check M1P: M1's band confined to r_ref ≤ 4 µm on both bodies; ε(2.5) converged.
    - Recompute all model checks (rows replace 85bc12f's, which stay in history), then continue with step 5 if every
      required check passes.
+   - **Ruling on M0 under r2-A1 (Peter, 2026-11-29: "Confirm"; rows 46742ec):** the 1 % applies at the ρ values that
+     enter the verdict (2.5, 3.75 and 5 µm), which every mesh resolves with at least two cells. **M0 passes.**
+     - Report ε(1.25 µm) with the flag "M0 off by +10 % at R/8 (the outer layer's cell overlaps the first interior
+       ramps); R/8 at 1.25 µm not interpretable", and give it no convergence class.
+     - Do not change the estimator. Continue with step 4 when AL32 finishes.
 2. **Grouping by the layer's first member within 10⁻³ s: agreed** (no chaining). It applies to the substrate.
 3. **Cell fraction by geometric volume (constant density in the cell): agreed.** That is what "exact for a
    piecewise-constant density" means; on the slab it equals linear in z. (On the particle the ramp
