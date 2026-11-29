@@ -1,6 +1,6 @@
-# Dissipation sweep, 2026-11-29 (is the TLSPH mesh drift carried by the numerical dissipation?), draft
+# Dissipation sweep, 2026-11-29 (is the TLSPH mesh drift carried by the numerical dissipation?), frozen
 
-**Status: DRAFT, not frozen.** `kind = check`; the hunch budget is unaffected. Drafted 2026-11-29 (cloud, modeller) on
+**Frozen 2026-11-29, approved by Peter ("freeze"), as drafted in 0aed1d6, before any run.** Was: draft. `kind = check`; the hunch budget is unaffected. Drafted 2026-11-29 (cloud, modeller) on
 Peter's choice "option 1" after edge-energy r2 (nothing converges; §45). Spec, rule and prediction are fixed before
 any run.
 
