@@ -4551,3 +4551,169 @@ converges.**
   6. One full `stage_a` run (2 min 56 s, 17.5 GB peak), rows `9e1dbad9c`.
 - **Raw `out.energy` files kept until this section is merged:** `tl_energy.bin` of AL08off 119 MB, AL16off 971 MB,
   AL32off 7.6 GB; T-B2 R/16 2.1 GB (all under `~/oc_runs/hvi_energy/`).
+
+## 46. Dissipation sweep: mixed; e(off) not dissipation-driven, substrate E_int and ΔE_sub(2.5) between (task 2026-11-29-a)
+
+**Verdict by the frozen rule: mixed.**
+- θ_min = θ5 (α = 2, q1 = 0.01).
+- X₁ = e(off): **not dissipation-driven**. D(θ_min) = 0.382 against D(θ0) = 0.442.
+- X₂ = substrate E_int at A019: **between**. D halves (0.032 against 0.071), but G = 0.97 > 0.5.
+- X₃ = ΔE_sub(2.5 µm), judged the same way and reported separately: **between** (D 0.254 against 0.353; G 0.32).
+
+Three of the eight reduced settings are valid on both meshes, the minimum for a determinable outcome. `kind = check`.
+
+- **Spec:** `docs/research/dissipation-sweep-2026-11-29.md`, frozen be13a74. No amendment.
+- **Engine:** fork `energy-out` `f01cf5b79`, unchanged (binary `~/oc_runs/ocroot_f01cf5b79`).
+- **Fork scripts on `cs12`, committed before any sweep run** (`05d0c0b77`, validity fix `e8e9a23e1`):
+  - `hvi/decks/al_sweep.py`: decks, runs and validity;
+  - `hvi/scripts/dissipation_sweep.py`: quantities, rule and diagnostic; definitions in both docstrings.
+- **Rows (`opencourant/results/`, d4368cb):**
+  - `dissipation_sweep_decks.csv`, `dissipation_sweep_runs.csv`;
+  - `dissipation_sweep_x.csv` (all quantities per setting and mesh), `dissipation_sweep_d.csv` (D and the outcome),
+    `dissipation_sweep_g.csv`;
+  - `dissipation_sweep_series_<θ>_AL<nn>.csv` (`tl_diag` series with B, every run that is valid on its mesh);
+  - `spike_layer_diag.csv`.
+
+**Preflight** (spec §7 items i–iii; source of `f01cf5b79`, decks of §45):
+- **q1** is the sidecar key `tl.visc_q1`, as the §30 and §45 decks write it (`tl.visc_q1 = 0.1`):
+  - parsed at `hvi_mod.F90:243` with `rval(val, lno, 0.0d0, .true.)` (:546–554), so the bound is ≥ 0 inclusive, with
+    no upper bound;
+  - default 0 (:47); required for, and only for, `tl.visc = lammps` (:323).
+- **α** is `tl.hg_alpha`: parsed at :233 with the same bound, default 10 (:45).
+- The starter echoes both values (:415–416). α = 0.5 and q1 = 0.01 are inside the bounds, so no code change was
+  needed.
+- **Deck variants** (`dissipation_sweep_decks.csv`, committed `05d0c0b77`): for all 16, `AL<nn>_0000.rad` and
+  `_0001.rad` are byte-identical to the §45 decks. The sidecar differs only in `tl.hg_alpha` and `tl.visc_q1`. The
+  CS-18b key list is edited in place, because the engine refuses a key given twice.
+- **Item (ii), α < 5 or q1 < 0.1 in a plastic impact:** see the validity table.
+- **Item (iii), the 3 V guard:** highest |v| = 2.60 V (θ7 R/16). The guard did not decide any run.
+
+**Deviations and readings, listed before the results:**
+- **Setting numbers:** the spec does not number θ1 … θ8. WSL A's order is α first: θ1 (5, 0.03), θ2 (5, 0.01),
+  θ3 (2, 0.1), θ4 (2, 0.03), θ5 (2, 0.01), θ6 (0.5, 0.1), θ7 (0.5, 0.03), θ8 (0.5, 0.01).
+- **"Reaches t_end"** = normal termination and the last `tl_diag.csv` record within one `tl_diag` interval (t_end /
+  200) of t_end. The first version (≥ 0.999 t_end) failed θ0's R/8 run, which terminated normally: `tl_diag` writes
+  on crossing a multiple of its interval, so its last record and the TH's fall at 66.33 of 66.67 ns. Changed before
+  any sweep run (`e8e9a23e1`).
+- **θ0 is held to the same validity rule** (the §45 runs, read for B, t_end and v only): valid on all three meshes.
+- **Energy balance B** = (KE + E_int + E_c − W_hg − W_visc − W_wall + W_d) / KE₀ (SPEC-TL-b 8.2,
+  `tl_cal5_survival.energy`, unchanged).
+- **θ_min uses the absolute total** |W_hg,1| + |W_hg,2| + |W_visc,1| + |W_visc,2| at t_end on R/16, since the
+  `tl_diag` works are signed. The signed-sum reading picks the same setting (θ5).
+- **Times:** "at A019" for `tl_diag` quantities is the `tl_diag` record nearest the A019 energy record. They coincide
+  (offset ≤ 3·10⁻¹⁸ s).
+- **X₃ uses r2's own functions unchanged** (`edge_energy.depth`, `edge_energy_r2.Layers`, `.C`). θ0 reproduces r2's
+  rows to one unit in the last place (relative 2·10⁻¹⁶, not bit-identical); X₁ of θ0 reproduces §30's e exactly.
+- **Run order:** θ1 and θ2 were run on R/16 although invalid on R/8; the task orders all 8 settings on both meshes.
+  Their R/16 quantities are reported and do not enter the rule. No run was repeated with another setting.
+- **The spike-layer diagnostic** (post-processing, 1.2 GB) ran beside the R/8 runs (8 threads, about 100 s each). It
+  did not run beside any R/16 run.
+
+**Validity** (`dissipation_sweep_runs.csv`; decided per run from t_end, B and |v| before any quantity was read). All
+16 runs: engine rc 0, normal termination, t_end reached.
+
+| Setting | α | q1 | R/8: B max, \|v\|max / V | valid | R/16: B max, \|v\|max / V | valid |
+|---|---|---|---|---|---|---|
+| θ0 (§45) | 5 | 0.1 | 1.018, 1.13 | yes | 1.009, 1.46 | yes |
+| θ1 | 5 | 0.03 | **1.021**, 1.15 | no | 1.012, 1.50 | yes |
+| θ2 | 5 | 0.01 | **1.024**, 1.15 | no | 1.015, 1.51 | yes |
+| θ3 | 2 | 0.1 | 1.016, 1.15 | yes | 1.006, 1.57 | yes |
+| θ4 | 2 | 0.03 | 1.017, 1.19 | yes | 1.007, 1.59 | yes |
+| θ5 | 2 | 0.01 | 1.018, 1.20 | yes | 1.007, 1.60 | yes |
+| θ6 | 0.5 | 0.1 | **1.102**, 1.26 | no | **1.163**, 1.64 | no |
+| θ7 | 0.5 | 0.03 | **1.123**, 1.24 | no | **1.224**, 2.60 | no |
+| θ8 | 0.5 | 0.01 | **1.124**, 1.25 | no | **1.198**, 2.40 | no |
+
+θ0 R/32: B max 1.011, |v|max 1.99 V, valid. B min is 1.000 in every run. Run times: about 105–170 s at R/8 (8
+threads); 1560–1760 s at R/16 for α = 5 and 2, 3070–3280 s for α = 0.5 (24 threads).
+
+**Judged quantities** (`dissipation_sweep_x.csv`; X₂ and X₃ in J, quarter model; R/32 θ0: X₁ = 0.05712, X₂ =
+2.590·10⁻⁷, X₃ = 1.005·10⁻⁷):
+
+| Setting | Work at t_end, R/16 (nJ) | X₁ R/8 | X₁ R/16 | D | G | X₂ R/8 | X₂ R/16 | D | G | X₃ R/8 | X₃ R/16 | D | G |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| θ0 | 49.0 | 0.0936 | 0.0649 | 0.442 | 1 | 2.269·10⁻⁷ | 2.441·10⁻⁷ | 0.071 | 1 | 4.88·10⁻⁸ | 7.55·10⁻⁸ | 0.353 | 1 |
+| θ3 | 46.8 | 0.0862 | 0.0709 | 0.216 | 1.76 | 2.535·10⁻⁷ | 2.644·10⁻⁷ | 0.041 | 0.37 | 6.54·10⁻⁸ | 9.31·10⁻⁸ | 0.297 | 0.30 |
+| θ4 | 31.9 | 0.0833 | 0.0622 | 0.339 | 0.65 | 2.616·10⁻⁷ | 2.709·10⁻⁷ | 0.034 | 0.80 | 7.69·10⁻⁸ | 1.046·10⁻⁷ | 0.264 | 0.16 |
+| **θ5 = θ_min** | **26.8** | 0.0815 | 0.0590 | **0.382** | **0.24** | 2.648·10⁻⁷ | 2.734·10⁻⁷ | **0.032** | **0.97** | 8.10·10⁻⁸ | 1.085·10⁻⁷ | **0.254** | **0.32** |
+
+| Quantity | D(θ_min) / D(θ0) | G(θ_min) | Class |
+|---|---|---|---|
+| X₁ e(off) | 0.86 (≥ 0.8) | 0.24 | not dissipation-driven |
+| X₂ substrate E_int(A019) | 0.45 (≤ 0.5) | 0.97 (> 0.5) | between |
+| X₃ ΔE_sub(2.5 µm), reported separately | 0.72 | 0.32 | between |
+
+Outcome (spec §4): X₁ and X₂ go different ways, so the result is **mixed**. X₁ is not dissipation-driven. X₂'s
+R/8 → R/16 drift halves, but its R/16 value does not move toward the R/32 baseline.
+
+**Reported** (`dissipation_sweep_x.csv`; R/8 / R/16):
+
+| Setting | a(A019) µm | W_hg 1 + 2 at t_end (nJ) | W_visc 1 + 2 at t_end (nJ) | particle E_int(A019) (nJ) | ΔE_particle(2.5) (nJ) | share of h + q in X₃ |
+|---|---|---|---|---|---|---|
+| θ0 | 11.50 / 12.23 | −32.5 / −24.6 | −33.6 / −24.5 | 213.8 / 210.6 | −157.4 / −179.3 | −0.63 / −0.41 |
+| θ3 | 11.79 / 12.66 | −30.8 / −20.5 | −37.0 / −26.3 | 183.7 / 191.5 | −191.4 / −194.9 | −0.65 / −0.38 |
+| θ4 | 11.89 / 12.76 | −33.2 / −22.3 | −13.5 / −9.5 | 196.1 / 199.0 | −176.5 / −182.6 | −0.48 / −0.29 |
+| θ5 | 11.92 / 12.80 | −34.5 / −23.2 | −5.3 / −3.6 | 200.1 / 201.5 | −171.3 / −178.5 | −0.44 / −0.27 |
+
+- θ0 R/32: a = 12.58 µm; W_hg −16.1 nJ; W_visc −17.3 nJ; share of h + q in X₃ −0.25.
+- θ1 and θ2 at R/16 (valid there only, not in the rule): X₁ 0.0641 / 0.0654, X₂ 2.488 / 2.507·10⁻⁷ J, X₃ 8.34 /
+  8.61·10⁻⁸ J.
+- ΔE(5 µm) on both bodies, W_hg and W_visc per body at A019, and every series: in the rows.
+
+**Observations beyond the rule (labelled; not judged):**
+- **Stability.** Only α = 2 is valid on both meshes. α = 0.5 breaks the energy balance on both (B up to 1.22).
+  α = 5 with q1 below 0.1 misses on R/8 by 0.001–0.004, but passes on R/16.
+- **X₁ (e).** Lowering α alone (θ3) halves the R/8 → R/16 drift, but moves R/16 away from the R/32 baseline (G
+  1.76). Lowering q1 then brings e down on both meshes. At θ_min, R/16's e (0.0590) is within 0.002 of R/32 θ0
+  (0.0571), but R/8 still sits 0.022 above R/16.
+- **X₂ (E_int).** Lowering the numerical work raises the substrate's E_int on both meshes. At θ5, R/16 (273.4 nJ)
+  overshoots the R/32 θ0 value (259.0 nJ) by about as much as θ0's R/16 fell short (244.1 nJ). Hence G ≈ 1 with the
+  sign reversed. The R/32 baseline itself carries θ0's numerical work (33.5 nJ at t_end, more than θ5's 26.8 nJ at
+  R/16).
+- **X₃.** It rises with lower dissipation. The h + q share inside it falls from −0.41 to −0.27 (R/16).
+- **a(A019)** grows by about 0.4–0.6 µm when the dissipation falls, on both meshes.
+
+**Against the prediction** (spec §5, before any run):
+- Not determinable 0.15: not the case, though with exactly 3 valid settings, the minimum.
+- Given determinable: dissipation-driven 0.30, mixed 0.40, not dissipation-driven 0.30. Outcome: **mixed**, the
+  most likely. The predicted reason (numerical sinks of the same order as the E_int rise, but e and the edge
+  resolution-bound) is consistent with X₁ not moving and X₂'s drift halving.
+
+**What follows** (spec §6, stated before the run): "Mixed: recorded; Peter decides, with the split by quantity."
+The split:
+- e(off) is not carried by the numerical dissipation;
+- the substrate's E_int drift is halved by it, but does not close on the R/32 baseline;
+- the interface-layer ΔE_sub(2.5) is in between.
+
+**Diagnostic: spike layer** (`spike_layer_diag.csv`; `kind = diagnostic`, reported only, no reading; defined in the
+task before any of its numbers were read). θ0 runs at A019. Stations r_ref ∈ [r₀ − 0.5, r₀ + 0.5] µm; substrate
+layers 0–3 (d / s = 0.5, 1.554, 2.554, 3.554); V⁰-weighted means; values at A019 minus record 0. R/8 / R/16 / R/32:
+
+| r₀ | Layer | n | ε_p | w / V⁰ (MJ/m³) | (h + q) / V⁰ (MJ/m³) | (h + q) / w |
+|---|---|---|---|---|---|---|
+| 5.0 | 0 | 4 / 21 / 80 | 0.74 / 1.28 / 2.06 | 283 / 458 / 686 | −350 / −470 / −777 | −1.24 / −1.03 / −1.13 |
+| 5.0 | 1 | 4 / 21 / 80 | 0.53 / 0.91 / 1.49 | 199 / 339 / 530 | −226 / −298 / −439 | −1.14 / −0.88 / −0.83 |
+| 5.0 | 2 | 4 / 21 / 80 | 0.43 / 0.73 / 1.20 | 158 / 273 / 439 | −116 / −111 / −103 | −0.74 / −0.41 / −0.23 |
+| 5.0 | 3 | 4 / 21 / 80 | 0.35 / 0.62 / 1.03 | 127 / 231 / 380 | −54 / −51 / −36 | −0.42 / −0.22 / −0.10 |
+| 7.5 | 0 | 7 / 33 / 122 | 0.85 / 1.38 / 2.06 | 317 / 500 / 700 | −147 / −256 / −357 | −0.46 / −0.51 / −0.51 |
+| 7.5 | 1 | 7 / 33 / 122 | 0.60 / 1.04 / 1.66 | 223 / 384 / 588 | −116 / −195 / −325 | −0.52 / −0.51 / −0.55 |
+| 7.5 | 2 | 7 / 33 / 122 | 0.45 / 0.81 / 1.37 | 168 / 305 / 498 | −105 / −126 / −162 | −0.63 / −0.41 / −0.32 |
+| 7.5 | 3 | 7 / 33 / 122 | 0.35 / 0.66 / 1.16 | 128 / 247 / 429 | −55 / −57 / −52 | −0.43 / −0.23 / −0.12 |
+
+**Disclosure of what was read.**
+- **Read:**
+  - the spec and the task;
+  - the engine source lines of the preflight; the §45 decks;
+  - for validity, before any quantity of the same run: each sweep run's listing (termination), `tl_diag.csv` (time,
+    B) and `tl_energy.bin` velocities;
+  - after all 16 runs and the run rows (`21c356ea3`): the TH, `tl_diag.csv`, interface file and `tl_energy.bin`
+    (records 0 and A019) of every run valid on its mesh, and of θ0 R/8, R/16, R/32;
+  - for the diagnostic: θ0's `tl_energy.bin` (records 0 and A019) and the A019 animation frames (ε_p).
+- **Order of events:**
+  1. Preflight and decks; scripts `05d0c0b77`.
+  2. Validity fix `e8e9a23e1`; θ0 validity rows `11805c67e`.
+  3. Diagnostic `217a4a243`, run before the judged quantities.
+  4. 16 runs (21:35 to 02:50); run rows `21c356ea3`.
+  5. Judge, rows `2d43ba43c`.
+- **Raw files kept until this section is merged:** `~/oc_runs/hvi_sweep` (16 run directories, 19 GB, no `.vtk`);
+  the §45 θ0 `tl_energy.bin` files as listed in §45.
