@@ -18,8 +18,8 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 - **Options put to Peter (2026-11-30):** (A) one R/32 run at θ5 (about 10 h) under a short frozen spec, to give
   substrate E_int a matching baseline; (B) stop the TLSPH convergence line for rebound and interface quantities and
   choose what replaces it (e.g. Phase 7); (C) not recommended: adopt α 2, q1 0.01 as the impact default.
-- **Peter chose A (2026-11-30).** Spec DRAFTED, not frozen: docs/research/sweep-r32-check-2026-11-30.md. Next: Peter
-  freezes (and rules on the shrink clause); then a WSL A task.
+- **Peter chose A (2026-11-30).** Spec FROZEN (shrink clause kept): docs/research/sweep-r32-check-2026-11-30.md.
+  WSL A task 2026-11-30-a (one R/32 run, ~10 h). When WSL A pushes: merge §47, record, apply spec §6.
 - WSL A keeps `~/oc_runs/hvi_sweep` (19 GB) and the §45 `out.energy` files until Peter decides.
 - **Parked convergence survey:** candidates and rule below; premise weakened by the global drift.
 
@@ -51,8 +51,8 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | Peter's choice after §46 |
-| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | none (task 2026-11-29-a closed; files kept) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | merge §47 when WSL A reports |
+| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | task 2026-11-30-a (R/32 θ5 run, §47) |
 | WSL B | — | none (b9: only Dai 2025 left, closed access) |
 
 ## Open for Peter

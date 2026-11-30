@@ -1,6 +1,7 @@
-# R/32 at the low-dissipation setting, 2026-11-30 (does the substrate's internal energy converge?), DRAFT
+# R/32 at the low-dissipation setting, 2026-11-30 (does the substrate's internal energy converge?), frozen
 
-Status: **draft, not frozen.** `kind = check`; the hunch budget is unaffected. Drafted 2026-11-30 (cloud, modeller)
+Status: **frozen 2026-11-30, approved by Peter ("Fine. We will ask, if it converges.": the shrink clause kept), before
+the run.** `kind = check`; the hunch budget is unaffected. Drafted 2026-11-30 (cloud, modeller)
 on Peter's choice "A" after the dissipation sweep (§46, mixed; DECISIONS 2026-11-30).
 
 **Post hoc label.** This check was chosen after §46's numbers were seen: the setting θ5 and the quantity X₂ were
@@ -52,7 +53,8 @@ Why the shrink clause: the driver-check rule (driver-check-2026-11-17.md §3) is
 already, because Δ8,16 is 3.15 % ≤ 3.5 %. It then reduces to D16,32 ≤ 0.035, which a drift that does not shrink at
 all (Δ16,32 = Δ8,16, D ≈ 3.1 %) would still pass. A 3.5 % bar on a quantity this large (about half the impact
 energy) cannot tell convergence from a constant drift with two increments. The shrink clause is the r2 "converging"
-contraction (≤ 0.8). **This is stricter than the driver-check rule; Peter decides at the freeze.**
+contraction (≤ 0.8). **This is stricter than the driver-check rule; Peter kept it (the question is "does it
+converge", not "is R/16 close enough").**
 
 ## 5. Prediction (judgment, before the run)
 
