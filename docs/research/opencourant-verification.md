@@ -4717,3 +4717,81 @@ layers 0–3 (d / s = 0.5, 1.554, 2.554, 3.554); V⁰-weighted means; values at 
   5. Judge, rows `2d43ba43c`.
 - **Raw files kept until this section is merged:** `~/oc_runs/hvi_sweep` (16 run directories, 19 GB, no `.vtk`);
   the §45 θ0 `tl_energy.bin` files as listed in §45.
+
+## 47. R/32 at θ5 (α 2, q1 0.01): the run is invalid (energy balance 1.025), not determinable (task 2026-11-30-a)
+
+**Verdict by the frozen rule: not determinable.** The single AL32off run at θ5 reached t_end normally, but its
+energy balance B left the validity band [0.98, 1.02] at 22.67 ns and stayed above it to the end (maximum 1.0251).
+Spec §2: an invalid run gives "not determinable". No quantity of the run (X₂ or any reported item) was computed or
+read. `kind = check`.
+
+- **Spec:** `docs/research/sweep-r32-check-2026-11-30.md`, frozen cdf089d. No amendment.
+- **Engine:** `f01cf5b79`, unchanged.
+- **Fork scripts on `cs12`**, committed before the run (`085a2f9b4`):
+  - `hvi/decks/al_sweep.py`: the new subcommand `deck` builds one variant deck; `run` and validity are unchanged
+    from §46;
+  - `hvi/scripts/dissipation_sweep.py`: the spec §4 rule as the separate functions `r32_class` and `judge_r32`;
+    `quantities()` unchanged.
+- **Rows (`opencourant/results/`, c73e656):**
+  - `dissipation_sweep_decks.csv` and `dissipation_sweep_runs.csv`, each with the θ5 R/32 row added;
+  - `sweep_r32_verdict.csv`.
+  - `sweep_r32_x.csv` and the R/32 θ5 series were **not** written, since the invalid run stops `judge_r32` before
+    any quantity.
+
+**Deviations and readings, listed before the verdict:**
+- **Validity rule:** the §46 rule and code, unchanged: normal termination with the last `tl_diag` record within one
+  interval of t_end; B in [0.98, 1.02] at every `tl_diag` record; |v| ≤ 3 V at every `out.energy` frame.
+- **Deck row:** written to `dissipation_sweep_decks.csv`, as the task asks.
+- **Cost against the spec's estimate:**
+  - engine time 56 160 s (15.6 h), against the estimated 10 h; θ0's R/32 run took 37 329 s;
+  - the θ5 run was 1.44–1.48× slower per animation frame throughout;
+  - peak RSS 13.3 GB (estimate about 15 GiB);
+  - output 16 GB including restart files (`tl_energy.bin` 8.1 GB).
+- **What else was read:** after the verdict, the B series of θ0 R/32 and θ5 R/16 was read from their existing
+  `energy.npy` files, for comparison (below). This is validity data only, no judged quantity.
+
+**Deck check** (`dissipation_sweep_decks.csv`, deck hash 01299dc576f67e5a): `AL32_0000.rad` and `AL32_0001.rad` are
+byte-identical to §45's R/32 deck. The sidecar differs only in `tl.hg_alpha = 2` (was 5) and `tl.visc_q1 = 0.01`
+(was 0.1).
+
+**Validity** (`dissipation_sweep_runs.csv`; decided before any quantity was read):
+
+| Item | θ5 R/32 | Limit | Pass |
+|---|---|---|---|
+| Normal termination; last `tl_diag` record | yes; 66.67 ns | within one interval of 66.67 ns | yes |
+| Energy balance B, min / max over 201 records | 1.0000 / **1.0251** | 0.98–1.02 | **no** |
+| \|v\|max / V over 51 frames | 2.15 | ≤ 3 | yes |
+
+B timing for this run, and the same validity data of the neighbouring runs:
+
+| Run | B max | First record above 1.02 | Records above 1.02 | B(t_end) |
+|---|---|---|---|---|
+| θ5 R/32 (this run) | 1.0251 at 60.67 ns | 22.67 ns (before A019 at 24.0 ns) | 133 of 201 | 1.0251 |
+| θ5 R/16 (§46) | 1.0074 at 22.01 ns | — | 0 | 1.0070 |
+| θ0 R/32 (§45) | 1.0113 at 45.33 ns | — | 0 | 1.0113 |
+
+Observation (labelled; not judged): at θ5 the balance error grows with refinement (R/8 1.018, R/16 1.007, R/32
+1.025). At θ0 it is 1.018, 1.009, 1.011. α = 2 was stable at R/8 and R/16 only. This is the risk the spec's prediction
+named: α 2 at R/32 had never been run.
+
+**Against the prediction** (spec §5, before the run): converged 0.40, within the bar 0.35, not converging 0.15,
+**not determinable 0.10**. Outcome: not determinable, the outcome given the lowest probability. Of the spec's three
+reasons, the third (the speed and energy-balance guards carry more risk at R/32 with α 2) is the one that decided
+it.
+
+**What follows** (spec §6, stated before the run): "Not determinable: recorded; no rerun at another setting."
+
+**Disclosure of what was read.**
+- **Read:**
+  - the spec and the task;
+  - the θ5 R/32 deck (byte comparison);
+  - for validity: the run's listing (termination), `tl_diag.csv` (time, B) and `tl_energy.bin` velocities;
+  - after the verdict, for comparison: the existing B series of θ0 R/32 and θ5 R/16.
+- **Not read:** no X₁, X₂, X₃, a, works, energies or layer quantities of the θ5 R/32 run; nothing else of the run.
+- **Order of events:**
+  1. Deck and rule committed (`085a2f9b4`).
+  2. Run from 07:45 to 23:21.
+  3. Run row (`049972c5d`).
+  4. Verdict row (`87e7ae0d5`).
+- **Raw files kept until this section is merged:** `~/oc_runs/hvi_sweep/theta5/off/AL32` (16 GB), with the §46 and
+  §45 files.
