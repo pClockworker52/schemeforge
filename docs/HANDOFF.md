@@ -1,25 +1,24 @@
-# Handoff — 2026-11-29: dissipation sweep running on WSL A (task 2026-11-29-a); merge §46 next (current state only)
+# Handoff — 2026-11-30: dissipation sweep MIXED (§46 merged); next step is Peter's (current state only)
 
 Earlier versions: docs/handoff-archive.md (verbatim, 2026-11-21; track state at the pause, 2026-11-27) and git history.
 
-**Start the next session with:** "Read docs/HANDOFF.md." Then read docs/STATUS.md (top), the last five DECISIONS
-entries (2026-11-29), docs/research/dissipation-sweep-2026-11-29.md (frozen), tasks/wsl-a.md task 2026-11-29-a, and the
-result section of docs/research/edge-energy-check-r2-2026-11-28.md. When WSL A pushes: fetch
-`coldspray/opencourant-sph`, read §46 and its rows, merge, record the outcome (spec result section, DECISIONS,
-solver-facts, STATUS, HANDOFF), and put spec §6's consequence to Peter.
+**Start the next session with:** "Read docs/HANDOFF.md." Then read docs/STATUS.md (top), DECISIONS 2026-11-30
+and the result section of docs/research/dissipation-sweep-2026-11-29.md. Peter chooses the next step (options in
+chat 2026-11-30; summary below).
 
 Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep it in step). Two sessions may write:
 `git fetch` and fast-forward before every commit; never force-push.
 
-## Current state: dissipation sweep running (WSL A); edge-energy r2 done (NOTHING CONVERGES)
+## Current state: dissipation sweep MIXED (§46 merged); next step open
 
-- **r2 result** (§45 merged; result section in docs/research/edge-energy-check-r2-2026-11-28.md; DECISIONS
-  2026-11-29): substrate interface-layer energy rises with refinement, reaching 0.5 R deep; particle ΔE(2.5) converged
-  (labelled, not a finding); the global impact (e, a) does not converge.
-- **Dissipation sweep FROZEN** (be13a74): docs/research/dissipation-sweep-2026-11-29.md. WSL A task 2026-11-29-a
-  (tasks/wsl-a.md): preflight on q1 first; 16 runs; §46; plus the reported spike-layer diagnostic (existing r2 files).
-- **After the sweep:** reruns of earlier comparisons only if the outcome is dissipation-driven (spec §6).
-- WSL A keeps the `out.energy` files until Peter decides.
+- **Sweep result** (DECISIONS 2026-11-30; spec result section): θ_min = θ5 (α 2, q1 0.01). e(off) **not
+  dissipation-driven** (drift 0.44 → 0.38); substrate E_int **between** (drift halves to 3.2 %, but R/16 overshoots the
+  R/32 θ0 baseline, which carries θ0's dissipation); ΔE_sub(2.5) between. Only α = 2 is stable on both meshes.
+- **r2 result** (§45): nothing converges at the interface layer; the global impact (e, a) does not converge.
+- **Options put to Peter (2026-11-30):** (A) one R/32 run at θ5 (about 10 h) under a short frozen spec, to give
+  substrate E_int a matching baseline; (B) stop the TLSPH convergence line for rebound and interface quantities and
+  choose what replaces it (e.g. Phase 7); (C) not recommended: adopt α 2, q1 0.01 as the impact default.
+- WSL A keeps `~/oc_runs/hvi_sweep` (19 GB) and the §45 `out.energy` files until Peter decides.
 - **Parked convergence survey:** candidates and rule below; premise weakened by the global drift.
 
 - **Peter's priority** (DECISIONS 2026-11-28): "Finding something that converges has priority now."
@@ -50,8 +49,8 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | merge §46 when WSL A reports |
-| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | task 2026-11-29-a (dissipation sweep, §46) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | Peter's choice after §46 |
+| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | none (task 2026-11-29-a closed; files kept) |
 | WSL B | — | none (b9: only Dai 2025 left, closed access) |
 
 ## Open for Peter
@@ -91,7 +90,7 @@ Index: docs/research/coldspray-hunches.md.
 |---|---|
 | Solver facts (read first) | docs/research/solver-facts.md |
 | Decisions | docs/DECISIONS.md (index: `python scripts/decisions_index.py`) |
-| Solver log §1–§41 (§42 next) | docs/research/opencourant-verification.md; rows in docs/research/opencourant/results/ |
+| Solver log §1–§46 (§47 next) | docs/research/opencourant-verification.md; rows in docs/research/opencourant/results/ |
 | Hunches | coldspray-hunches.md (index); recent: cs22b (supported), cs23 (refuted) |
 | Checks | driver-check-2026-11-17.md, switch-check-2026-11-18.md, softening-check-2026-11-20.md, tlsph-temperature-check-2026-11-21.md, slip-check-2026-11-22.md, band-check-2026-11-24.md (frozen) |
 | Ladders (frozen) | sph-contact-ladder.md, sph-tlsph-ladder.md, sph-tlsph-b-ladder.md |

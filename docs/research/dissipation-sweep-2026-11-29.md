@@ -108,3 +108,31 @@ single near-surface layer.
   - (i) the sidecar key and bounds for q1 (name as the §30 deck writes it);
   - (ii) α < 5 or q1 < 0.1 in a plastic impact (never run);
   - (iii) the 3 V speed guard (new).
+
+## Result (2026-11-30): MIXED
+
+Verification §46 (WSL A, 78c0c8a; rows d4368cb; fork scripts `05d0c0b77`, `e8e9a23e1`, judge `2d43ba43c`). No
+amendment. All 16 runs reached t_end. Valid on both meshes: θ3, θ4, θ5 (α = 2), exactly the minimum of 3. α = 0.5
+breaks the energy balance on both meshes (B up to 1.22); α = 5 with q1 < 0.1 misses on R/8 by 0.001–0.004.
+θ_min = θ5 (α 2, q1 0.01; |numerical work| at t_end on R/16 26.8 nJ against θ0's 49.0 nJ).
+
+| Quantity | D(θ0) | D(θ_min) | ratio | G(θ_min) | Class |
+|---|---|---|---|---|---|
+| X₁ e(off) | 0.442 | 0.382 | 0.86 | 0.24 | not dissipation-driven |
+| X₂ substrate E_int(A019) | 0.071 | 0.032 | 0.45 | 0.97 | between |
+| X₃ ΔE_sub(2.5 µm), reported separately | 0.353 | 0.254 | 0.72 | 0.32 | between |
+
+D and G recomputed in the cloud from `dissipation_sweep_x.csv` / `_g.csv`: agree. **Outcome by §4: mixed.** This was
+the most likely outcome in the prediction (0.40 given determinable; not determinable 0.15 did not happen).
+
+**Modeller's reading (not a verdict):**
+- **e(off) does not move with the dissipation.** Halving the numerical work leaves its R/8 → R/16 drift at 0.38. Its
+  R/16 value at θ5 (0.0590) sits near R/32 θ0 (0.0571), but R/8 stays 0.022 above. The rebound keeps only e² ≈
+  0.3–0.4 % of the impact energy, so it is the most sensitive quantity in the set.
+- **The substrate's E_int drift halves to 3.2 %** at θ5, but R/16 overshoots the R/32 baseline by about as much as
+  θ0 fell short. The baseline itself carries θ0's numerical work (33.5 nJ at t_end). So G for X₂ compares a
+  low-dissipation R/16 with a full-dissipation R/32; a matching R/32 θ5 run was not in the spec.
+- **The dissipation cannot be lowered much further** on this host: α = 0.5 is unstable in both meshes.
+
+**Consequence by §6:** "Mixed: recorded; Peter decides, with the split by quantity." The split: e(off) not
+dissipation-driven; substrate E_int halved but not closed on the baseline; ΔE_sub(2.5) between.

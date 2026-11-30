@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-11-29-a: dissipation sweep (α × q1 on AL08off and AL16off), plus a spike-layer diagnostic
+## Task 2026-11-29-a: dissipation sweep (α × q1 on AL08off and AL16off), plus a spike-layer diagnostic (closed: mixed, §46, merged; keep `~/oc_runs/hvi_sweep` and the §45 `out.energy` files until the modeller says)
 
 **Basis:** DECISIONS 2026-11-29 (edge-energy r2: nothing converges; Peter: "option 1"). Spec, frozen be13a74 (as
 drafted in 0aed1d6): [../dissipation-sweep-2026-11-29.md](../dissipation-sweep-2026-11-29.md). Where this task and the
