@@ -4,7 +4,8 @@ Usage: python scripts/calibration_split.py  (writes docs/research/data/calibrati
 
 Inputs, metadata only: blind-list-2 candidates with N_v in {yes, half} (data/blind_list2_candidates.csv). Blind list 1
 is spent (B06 scored 2026-11-17; B07, B16 report no v_cr), so it holds no unopened source.
-Rule, fixed before any of them is opened: rank by sha256 of the lower-cased DOI; the first ceil(n/3) by rank are HELD OUT (test), the rest CALIBRATION.
+Rule, fixed before any of them is opened: rank by sha256 of the lower-cased DOI; the first ceil(n/3) by rank are
+HELD OUT (test), the rest CALIBRATION.
 No parameter, no seed to choose: the rank depends on the DOIs only.
 """
 
