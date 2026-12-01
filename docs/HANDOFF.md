@@ -19,7 +19,8 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
   2026-12-01-a, §48. When WSL A pushes: merge §48, record, apply spec §7.
 - **Calibration data (DECISIONS 2026-12-01):** B1 waived for calibration; held-out split frozen
   (data/calibration_split_2026-12-01.csv: 8 calibration, 5 held out, never opened until a prediction is frozen).
-  WSL B task 2026-12-01-b14 extracts the calibration set; leak-scan its branch before merging.
+  WSL B task b14 merged (12 v_cr rows `C-…`, 2 ring bounds; leak scan clean). Next: Peter decides on drafting the a_c
+  route R-b hunch on these rows.
 
 - **Sweep result** (DECISIONS 2026-11-30; spec result section): θ_min = θ5 (α 2, q1 0.01). e(off) **not
   dissipation-driven** (drift 0.44 → 0.38); substrate E_int **between** (drift halves to 3.2 %, but R/16 overshoots the
@@ -60,9 +61,9 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | merge §48 (WSL A) and the b14 branch (WSL B, leak-scan first) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | merge §48 (WSL A) |
 | WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | task 2026-12-01-a (softening-off check, §48) |
-| WSL B | branch `coldspray/calibration-set` | task 2026-12-01-b14 (calibration set) |
+| WSL B | — | none (b14 closed; Sugihara 2021 if it arrives) |
 
 ## Open for Peter
 

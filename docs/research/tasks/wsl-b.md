@@ -223,7 +223,7 @@ Use the step-3 prompt (`docs/research/coldspray-extraction-prompt-step3.md`) on 
 Commit only `docs/research/data/vcr_lipit.csv` on a new branch `coldspray/b03-b12-outcomes` from
 `claude/exciting-fermi-qy077p`, push, and stop. **Do not merge.**
 
-## Task 2026-12-01-b14: calibration set, screen and extract (8 sources)
+## Task 2026-12-01-b14: calibration set, screen and extract (8 sources; closed: 7 of 8 screened, merged, leak scan clean; Sugihara 2021 not obtained)
 
 **Basis:** DECISIONS 2026-12-01 ("Unblind the data needed to calibrate free parameters"; "Held-out split").
 Split: [../data/calibration_split_2026-12-01.csv](../data/calibration_split_2026-12-01.csv). Branch
