@@ -4,8 +4,8 @@ WSL B, 2026-12-01. Split: [calibration_split_2026-12-01.csv](calibration_split_2
 `role = calibration` only. B1 is waived for these (DECISIONS 2026-12-01); every value written is labelled
 `extraction = calibration`.
 
-**Status: partial.** 5 of 8 sources obtained and screened; 3 not obtained (closed access). Rows written:
-8 in `vcr_lipit.csv` (ids `C-…`), 2 in `ring_radii_calibration.csv`.
+**Status: partial.** 6 of 8 sources obtained and screened; 2 not obtained (Khan 2026, Sugihara 2021). Rows
+written: 11 in `vcr_lipit.csv` (ids `C-…`), 2 in `ring_radii_calibration.csv`.
 
 ## Hard rule (held-out sources)
 
@@ -32,7 +32,7 @@ WSL B, 2026-12-01. Split: [calibration_split_2026-12-01.csv](calibration_split_2
 | 9 | Li 2026, Mater. Des. 263, 115615, doi:10.1016/j.matdes.2026.115615 | published version (OA, CC BY), Peter's download `1-s2.0-S0264127526001851-main.pdf`, sha256 `fac25baeaec41bddcd8ac7e1583ab7d64a4ddf7cf98e93cf85a32286f8d56328` | **yes** | **partial** (bound only, no radius) | C-Li2026-c1…c3; C-Li2026-r1, r2 |
 | 10 | Nikbakht 2024, Surf. Coat. Technol. 483, 130752, doi:10.1016/j.surfcoat.2024.130752 | published version with corrigendum (486, 130905) appended, Peter's download `1-s2.0-S0257897224003839-mainext.pdf`, sha256 `b0c7ba1c4a4ab8622fb3d19f7c3a98636b4d58010bf1e5208f073ec7c289c621` | **no** | **no** (qualitative only) | none |
 | 11 | Sun 2020, Appl. Phys. Lett. 117, 134105, doi:10.1063/5.0018681 | accepted manuscript, OSTI https://www.osti.gov/servlets/purl/1668721, sha256 `4e39b38aba11e36ccf34eec7d4beba3640e56d57b0166c362bbec7c117668f38`; supplementary not obtained | **yes** | **no** | C-Sun2020-c1 |
-| 12 | Mohanty 2022, J. Therm. Spray Technol. 31, 1695–1701, doi:10.1007/s11666-022-01391-3 | **not obtained** (closed) | not screened | not screened | none |
+| 12 | Mohanty 2022, J. Therm. Spray Technol. 31, 1695–1701, doi:10.1007/s11666-022-01391-3 | published version, Peter's download `s11666-022-01391-3.pdf`, sha256 `9da19da4667d91008dce9a1d7105d6d1cb5c090ec6d8596c50ede8aaebf32c1f` | **yes** (fitted onset of bonding, no window) | **no** | C-Mohanty2022-c1…c3 |
 | 13 | He 2022, Surf. Coat. Technol. 441, 128591, doi:10.1016/j.surfcoat.2022.128591 | accepted manuscript (Elsevier user license), Peter's download `1-s2.0-S0257897222005126-am.pdf`, sha256 `7668f7161a6f7f995f354241411c16b24a92461a4ad7d8a7d33661ff876b63c8` | **yes** | **no** (qualitative only) | C-He2022-c1…c4 |
 
 ### Chen 2023
@@ -62,6 +62,15 @@ LIPIT, Al (Valimet, nominal 31 µm; 30 ± 3 µm used) on Al plate. Fig. 2(a) pri
 does not define the ± 14. Bounds blank, mid 705, `velocity uncertainty +-14 m/s` in notes with that caveat.
 The data pool this study with Ref. 21 (Hassani-Gangaraj 2018, Scripta Mater. 145), the source of row P18-Al30.
 
+### Mohanty 2022
+LIPIT, Al6061 particles (UTRC, annealed 230 °C 1 h, 15–25 µm) on Al6061 with native oxide, +10 nm and +20 nm
+ALD alumina. No rebound/bonding window is printed. Table 1 gives v2, "the onset velocity of bonding", the centre
+of a sigmoid in the fit Eq. 2: 841 ± 22, 873 ± 7, 871 ± 28 m/s; the ± are fit errors. Written as mid only, with that
+definition; not comparable to equal-count windows without care. The native-oxide data are reproduced from Xie et
+al. 2017 (Sci. Rep. 7, 5073; not in `vcr_lipit.csv`). No radius: Fig. 3 (rebound crater, 617 m/s) shows tensile
+oxide fracture at the centre and buckling near the perimeter; Fig. 4c a bonded particle with considerable gaps.
+No held-out paper cited.
+
 ### He 2022
 LIPIT, W-Cu core-shell (15 and 30 wt% Cu), W and Cu particles on Cu. Windows for W-Cu15 (552–558) and W-Cu30
 (583–642) are new. The Cu/Cu window (560–590) and the W/Cu "no window" come from the authors' earlier work (refs
@@ -70,5 +79,8 @@ stated. Fig. 4d shows a central gap in a bonded Cu/Cu particle with no radius pr
 
 ## Not obtained: needed from Peter (or skip)
 
-- Khan 2026 (Acta Mater.), Mohanty 2022 (JTST), Sugihara 2021 (JSME, Japanese). If they arrive later, the screen
+Also received but not on the list: `pnas.202424355.pdf` (PNAS 2025, "Microparticle impact-induced bond strength
+in metals peaks with velocity"; title read from PDF metadata only, not opened). It is not one of the 8 or the 5.
+
+- Khan 2026 (Acta Mater.), Sugihara 2021 (JSME, Japanese). If they arrive later, the screen
   and extraction continue on this branch.
