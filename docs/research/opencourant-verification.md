@@ -4795,3 +4795,141 @@ it.
   4. Verdict row (`87e7ae0d5`).
 - **Raw files kept until this section is merged:** `~/oc_runs/hvi_sweep/theta5/off/AL32` (16 GB), with the §46 and
   §45 files.
+
+## 48. Softening-off check: mixed; e(off) between, substrate E_int not softening-driven (task 2026-12-01-a)
+
+**Verdict by the frozen rule (with S-A1): mixed.**
+- **X₁ = e(off): between.** With thermal softening off, D16,32 falls from 0.137 to 0.079 and the drift shrinks
+  (Δ16,32 / Δ8,16 = 0.34). But 0.079 is above the half-θ0 threshold of 0.068.
+- **X₂ = substrate E_int at A019: not softening-driven.** D16,32 = 0.0470 against 0.8 × 0.0574 = 0.0459, a margin of
+  0.001.
+- **X₃ = ΔE_sub(2.5 µm), reported separately:** not softening-driven (0.230 against 0.249).
+
+All three runs are valid. `kind = check`.
+
+- **Spec:** `docs/research/softening-off-check-2026-12-01.md`, frozen b798d25, with amendment S-A1 (9165dc4: an
+  energy bound replaces the measured T_max; decks byte-identical to §45 except T_m; T_max dropped from the reported
+  items).
+- **Engine:** `f01cf5b79`, unchanged.
+- **Fork scripts on `cs12`**, committed before the runs (`84d89c9f3`; echo-parser fix `55c8c6760`):
+  - `hvi/decks/al_soft.py`: preflight in the docstring, decks, runs, validity;
+  - `hvi/scripts/softening_off.py`: rule; `dissipation_sweep.quantities()` and `.series()` unchanged.
+- **Rows (`opencourant/results/`, 0ff4783):**
+  - `softening_off_decks.csv`, `softening_off_deck_diff.txt`, `softening_off_runs.csv`;
+  - `softening_off_x.csv` (S, θ0 recomputed, and S − θ0 per mesh for every quantity), `softening_off_verdict.csv`;
+  - `softening_off_series_AL{08,16,32}.csv`.
+
+**Preflight** (spec §8 items i–iii; source of `f01cf5b79`):
+- **(i) The T_m field.** T_m is the LAW4 card field `MAT_TMELT`:
+  - read at `hm_read_mat04.F:124`; the only bound is that 0 means 10²⁰ (:221);
+  - stored as PM(46) (:240) and PM(80) (:245); echoed as "MELTING TEMPERATURE DEGREE K" (format 1600);
+  - copied into `therm%tmelt` (`hm_read_mat.F90:1580`).
+- **(i) Its uses in these runs:** only two:
+  - T* = max(0, (T − T_ref)/(T_m − T_ref)) (`mmain.F90:794`), which gives CT = 1 − T*ᵐ (`m4law.F:135`);
+  - the melt cut-off at T ≥ T_m (`m4law.F:127`).
+- **(i) Uses that do not apply here:**
+  - thermal analysis only, which is off because JTHE = PM(71) = 0 without `/HEAT/MAT`: `mdtsph.F:135–142`,
+    `forintp.F:347/361`, `mqviscb.F:287` (the decks have no `/HEAT`);
+  - failure models, which get the same T* but the decks have no `/FAIL`;
+  - shells (`dttherm`), ALE, interface type 9, and the readers of other laws.
+
+  No code change is needed. T_m = 10²⁰ on all four LAW4 cards.
+- **(ii) A TLSPH impact with softening off:** first run here; see the validity table.
+- **(iii) Particle temperature:** no output of the §45 decks holds it.
+  - `out.energy` and `tl_diag.csv` have no temperature column.
+  - The interface file's `T` field is always 0 (`hvi_out.F90` `fill()`).
+  - The time history writes temperature only with thermal analysis.
+  - The animation writes EPSP and P only.
+
+  This led to amendment S-A1 (Peter: option 2).
+
+**Deck diff** (`softening_off_deck_diff.txt`, committed before any run): against §45, on all three meshes, only the
+T_m field of the four LAW4 cards in `AL<nn>_0000.rad` changes (933 → 1e+20). `_0001.rad` and the sidecar are
+identical.
+
+**Deviations and readings, listed before the verdict:**
+- **Energy bound (S-A1):** ΔT_max ≤ 1.02 KE₀ / (m_min c_p), with m_min the smallest particle mass of each run's own
+  deck (S-A1: "per mesh from the deck's mass"), c_p = ρc_p / ρ = 896.9 J/(kg K) and KE₀ from `tl_diag` at t = 0. The
+  bound with the R/32 mass (as in Peter's message) is reported beside it; both pass.
+- **The first R/8 validity decision was wrong.** It marked the run invalid ("starter echo of T_m [] is not 1e+20"):
+  - cause: my echo regex expected contiguous dots, but the listing writes ". . . .=";
+  - fix (`55c8c6760`): checked on both listings, 4 × 10²⁰ here and 4 × 933 in §45;
+  - R/8 was re-decided from its existing output, not rerun (`al_soft.py valid`, `c74510250`); the first row stays in
+    history;
+  - the chain had stopped after R/8; R/16 and R/32 then ran in order.
+- **Threads:** all three runs used 24 threads (the spec's figure). §45's R/8 ran on 8; thread count changes only the
+  round-off of global sums.
+- **θ0 values:** recomputed by `quantities()` on the §45 runs. They equal the committed `dissipation_sweep_x.csv` rows
+  (asserted to 10⁻¹² relative), from which the rule's θ0 D16,32 is taken.
+
+**Validity** (`softening_off_runs.csv`; decided before any quantity was read):
+
+| Run | Engine time | B max | \|v\|max / V | T_m echo | ΔT_max bound (K) | T*ᵐ bound (own mass / R/32 mass) | Valid |
+|---|---|---|---|---|---|---|---|
+| R/8 | 78 s | 1.017 | 1.13 | 4 × 10²⁰ | 1.5·10⁵ | 5.6·10⁻¹⁴ / 2.3·10⁻¹² | yes |
+| R/16 | 1387 s | 1.006 | 1.44 | 4 × 10²⁰ | 1.2·10⁶ | 3.6·10⁻¹³ / 2.3·10⁻¹² | yes |
+| R/32 | 36 713 s | 1.005 | 1.96 | 4 × 10²⁰ | 9.9·10⁶ | 2.3·10⁻¹² / 2.3·10⁻¹² | yes |
+
+All runs: engine rc 0, normal termination, last `tl_diag` record within one interval of t_end. R/32 peak RSS 13.3
+GB. B min is 1.000 in every run.
+
+**Judged quantities** (`softening_off_verdict.csv`; X₂ in nJ, quarter model):
+
+| Quantity | S: R/8 | R/16 | R/32 | Δ16,32 / Δ8,16 | D16,32(S) | D16,32(θ0) | Thresholds (0.5 / 0.8 × θ0) | Class |
+|---|---|---|---|---|---|---|---|---|
+| X₁ e(off) | 0.1035 | 0.0851 | 0.0789 | 0.34 | **0.079** | 0.137 | 0.068 / 0.109 | between |
+| X₂ substrate E_int(A019) | 232.3 | 248.2 | 260.4 | 0.77 | **0.0470** | 0.0574 | 0.029 / 0.046 | not softening-driven |
+| X₃ ΔE_sub(2.5 µm), reported | 53.3 | 82.7 | 107.3 | 0.84 | 0.230 | 0.249 | 0.124 / 0.199 | not softening-driven |
+
+Outcome (spec §4): X₁ and X₂ go different ways, so the result is **mixed**. None of X₁ to X₃ meets the converged bar
+of the R/32 θ5 check (D16,32 ≤ 0.035 and shrink ≤ 0.8), which is reported, not judged.
+
+**Reported** (`softening_off_x.csv`; S / θ0 per mesh, R/8, R/16, R/32):
+
+| Quantity | S | θ0 | S − θ0 |
+|---|---|---|---|
+| X₁ e(off) | 0.1035 / 0.0851 / 0.0789 | 0.0936 / 0.0649 / 0.0571 | +0.010 / +0.020 / +0.022 |
+| X₂ (nJ) | 232.3 / 248.2 / 260.4 | 226.9 / 244.1 / 259.0 | +5.5 / +4.1 / +1.5 |
+| X₃ (nJ) | 53.3 / 82.7 / 107.3 | 48.8 / 75.5 / 100.5 | +4.4 / +7.1 / +6.8 |
+| a(A019) (µm) | 11.04 / 12.21 / 12.27 | 11.50 / 12.23 / 12.58 | −0.46 / −0.02 / −0.31 |
+| particle E_int(A019) (nJ) | 212.3 / 213.5 / 217.5 | 213.8 / 210.6 / 210.8 | −1.5 / +2.8 / +6.7 |
+| ΔE_particle(2.5 µm) (nJ) | −155.0 / −178.2 / −170.9 | −157.4 / −179.3 / −172.4 | +2.3 / +1.1 / +1.6 |
+| \|W_hg\| + \|W_visc\|, both bodies, t_end (nJ) | 61.6 / 43.0 / 27.2 | 66.0 / 49.0 / 33.5 | −4.4 / −6.0 / −6.2 |
+| share of h + q in X₃ | −0.53 / −0.32 / −0.18 | −0.63 / −0.41 / −0.25 | |
+
+W_hg and W_visc per body at A019 and t_end, ΔE(5 µm) on both bodies, and the series are in the rows.
+
+**Observations beyond the rule (labelled; not judged):**
+- **Rebound:** with softening off, e rises on every mesh (+0.010 to +0.022), the stiffer impact the spec's case
+  against expected. Its R/8 → R/16 drift halves (D8,16 0.215 against 0.442), and the R/16 → R/32 step is one third
+  of the R/8 → R/16 step. X₁ misses "softening-driven" only on the half-θ0 bar (0.079 against 0.068).
+- **Substrate E_int:** its drift barely changes (D16,32 0.047 against 0.057; D8,16 0.064 against 0.071). It sits
+  0.001 above the "not softening-driven" line.
+- **Numerical work:** at t_end it is 4–6 nJ lower without softening on every mesh. Its share in X₃ falls.
+- **Contact radius:** a(A019) at R/32 is 0.31 µm smaller without softening (12.27 against 12.58 µm).
+
+**Against the prediction** (spec §6, before any run):
+- Softening-driven 0.20, mixed 0.30, not softening-driven 0.35, not determinable 0.15. Outcome: **mixed**.
+- The case against (§5) foresaw a stiffer impact with higher e (seen). It also foresaw that e's drift might be
+  resolution of the rebound, untouched by softening (partly contradicted: e's drift shrinks without softening, but
+  not to half of θ0's).
+
+**What follows** (spec §7, stated before the run): "Mixed: recorded; Peter decides, with the split by quantity."
+The split:
+- e(off) responds to softening: its drift is reduced and shrinking, but above the half bar.
+- The substrate's internal energy does not, by a margin of 0.001 in D.
+
+**Disclosure of what was read.**
+- **Read:**
+  - the spec, S-A1 and the task; the engine source lines of the preflight; the §45 decks (byte diff);
+  - for validity, before any quantity of the same run: each run's starter and engine listings (T_m echo,
+    termination), `tl_diag.csv` (time, B, e_kin at t = 0), `tl_energy.bin` (velocities, particle masses);
+  - after all three run rows were committed (`d30622c00`): the TH, `tl_diag.csv`, interface file and `tl_energy.bin`
+    (records 0 and A019) of the three S runs and the three §45 θ0 runs.
+- **Order of events:**
+  1. Preflight; question to the modeller; S-A1 (9165dc4).
+  2. Decks and scripts (`84d89c9f3`).
+  3. R/8; echo-parser fix (`55c8c6760`); R/8 re-decided (`c74510250`).
+  4. R/16 and R/32 (13:59 to 00:35); run rows (`d30622c00`).
+  5. Judge, rows (`2661dc1d9`).
+- **Raw files kept until this section is merged:** `~/oc_runs/hvi_softoff` (18 GB). The §45–§47 files are unchanged.
