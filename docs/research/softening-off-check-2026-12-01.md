@@ -1,6 +1,6 @@
-# Softening-off check, 2026-12-01 (is the TLSPH mesh drift carried by thermal softening?), DRAFT
+# Softening-off check, 2026-12-01 (is the TLSPH mesh drift carried by thermal softening?), frozen
 
-Status: **draft, not frozen.** `kind = check`; the hunch budget is unaffected. Drafted 2026-12-01 (cloud, modeller)
+Status: **frozen 2026-12-01, approved by Peter ("Freeze"), as drafted in 4499588, before any run.** `kind = check`; the hunch budget is unaffected. Drafted 2026-12-01 (cloud, modeller)
 at Peter's request ("draft both"), as the gate before any length-scale (ℓ) build. This is the softening-off test
 shelved on 2026-11-24 (length-scale-note §9, §11 (iii); DECISIONS 2026-11-24), now on TLSPH instead of quads.
 

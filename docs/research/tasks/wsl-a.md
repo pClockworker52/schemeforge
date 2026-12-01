@@ -5,6 +5,36 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-01-a: softening-off check (AL08/16/32off at θ0 with JC thermal softening off)
+
+**Basis:** DECISIONS 2026-12-01 ("Softening-off check frozen"). Spec, frozen as drafted in 4499588:
+[../softening-off-check-2026-12-01.md](../softening-off-check-2026-12-01.md). Where this task and the spec differ,
+the spec holds. `kind = check`. **Stop and report at the first failure.** No run alongside a big job.
+
+1. **Set-up.** Pull `claude/exciting-fermi-qy077p`; bring `coldspray/opencourant-sph` up to date (merge, never
+   force-push). Engine `f01cf5b79`, unchanged. Decks AL08off, AL16off, AL32off at θ0 (`tl.hg_alpha = 5`,
+   `tl.visc_q1 = 0.1`) as §45. Check free disk (R/32 wrote 16 GB in §47).
+2. **Preflight (source and deck reading only; spec §8 items i–iii).**
+   - How to make CT ≡ 1 for LAW4 on TLSPH particles without a code change: the card field, its parser bounds, the
+     starter echo, and **every use of T_m in the source** (file:line), so nothing else changes with it. Preferred: T_m
+     in the LAW4 card; not `/HEAT/MAT`.
+   - Which output gives the particle temperature in a TLSPH impact run (for T_max).
+   - If a code change is needed, or T_m feeds anything besides CT and the melt cut-off: **stop and report.**
+   - Commit the three decks (and a byte diff against §45 showing the one changed field) before any run.
+3. **Script, committed before any run is read:** the softening-off check of spec §2 (starter echo, T_max, T*ᵐ <
+   10⁻⁶), the §46 validity unchanged, `quantities()` unchanged, and the spec §4 rule as a separate function with
+   the θ0 values of spec §1 from the committed rows. Definitions in the docstring.
+4. **Runs:** R/8, R/16, then R/32 (about 11 h). Per run, decide validity (including the softening-off check) and
+   commit the run row before reading any quantity.
+5. **Judge** by spec §4; report spec §3's items, including the differences to θ0 per mesh. Rows
+   `softening_off_{runs,x,verdict}.csv` and the series.
+6. **Write-up:** verification **§48** on `coldspray/opencourant-sph`: preflight, deck diff, validity, judged table,
+   class, prediction against it, disclosure of what was read, deviations listed before the verdict. Keep raw files
+   until the modeller has merged §48.
+
+If a definition turns out ambiguous while coding, stop and ask the modeller before step 5. The §46/§47 raw files may
+stay until Peter decides on them.
+
 ## Task 2026-11-30-a: one AL32off run at θ5 (α 2, q1 0.01); does the substrate's E_int converge? (closed: run invalid, not determinable, §47, merged; keep raw files until the modeller says)
 
 **Basis:** DECISIONS 2026-11-30 (dissipation sweep mixed; Peter chose "A"; spec frozen). Spec:

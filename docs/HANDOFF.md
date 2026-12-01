@@ -15,7 +15,8 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
   read. α 2 is not stable at R/32. Spec §6: no rerun at another setting.
 - **Peter (2026-12-01) leans to option 3 (build on what converges) and 5 (length ℓ).** Drafted, nothing frozen:
   docs/research/softening-off-check-2026-12-01.md (the gate for ℓ) and docs/research/ac-hunch-scoping-2026-12-01.md
-  (a_c hunch = CS-20 with k fixed; no unseen test data). Next: Peter freezes the check; WSL A task.
+  (a_c hunch = CS-20 with k fixed; no unseen test data). Softening-off check FROZEN (Peter, 2026-12-01); WSL A task
+  2026-12-01-a, §48. When WSL A pushes: merge §48, record, apply spec §7.
 - **Calibration data (DECISIONS 2026-12-01):** B1 waived for calibration; held-out split frozen
   (data/calibration_split_2026-12-01.csv: 8 calibration, 5 held out, never opened until a prediction is frozen).
   WSL B task 2026-12-01-b14 extracts the calibration set; leak-scan its branch before merging.
@@ -59,8 +60,8 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | Peter's review of the two drafts |
-| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | none (task 2026-11-30-a closed; raw files kept) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | merge §48 (WSL A) and the b14 branch (WSL B, leak-scan first) |
+| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | task 2026-12-01-a (softening-off check, §48) |
 | WSL B | branch `coldspray/calibration-set` | task 2026-12-01-b14 (calibration set) |
 
 ## Open for Peter
