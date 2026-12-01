@@ -109,3 +109,23 @@ B max was 1.011.
     echo, and every use of T_m in the source (file:line), so that nothing else changes with it;
   - (ii) a TLSPH impact with softening off (never run);
   - (iii) T_max in a TLSPH impact run (`out.energy` or animation temperature; which output holds it).
+
+## Amendment S-A1 (2026-12-01, approved by Peter, before any run; no quantity read)
+
+**Trigger:** WSL A's preflight question: the spec asks for decks byte-identical to §45 except T_m **and** a measured
+T_max, but TLSPH temperature output needs a deck change (`/ANIM/ELEM/TEMP`) and is untested (solver-facts line 74:
+it needs its own check against the plastic-work lower bound before a spec relies on it).
+
+**Change:**
+- §2 softening-off check, per run: (1) the starter echo of the changed T_m; (2) **an energy bound instead of a
+  measured T_max**: no particle holds more internal energy than 1.02 KE₀ (validity band of B), so with the smallest
+  particle mass (R/32) and c_p the temperature rise is at most about 7·10⁶ K, and T*ᵐ ≤ about 10⁻¹² at T_m = 10²⁰.
+  The script computes and states the bound per mesh from the deck's mass, c_p, T_m, m and KE₀. A run whose bound
+  gives T*ᵐ ≥ 10⁻⁶ is invalid.
+- §3: T_max per body is dropped from the reported items.
+- §2: decks byte-identical to §45 except the T_m field; no output line is added.
+
+**Unchanged:** judged quantities, rule, prediction, what follows.
+
+**Why:** the bound proves CT ≈ 1 for every particle at every step (margin about six orders), without an untested
+output. Only a reported item is lost.
