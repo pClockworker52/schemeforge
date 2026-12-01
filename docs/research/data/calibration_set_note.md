@@ -4,17 +4,18 @@ WSL B, 2026-12-01. Split: [calibration_split_2026-12-01.csv](calibration_split_2
 `role = calibration` only. B1 is waived for these (DECISIONS 2026-12-01); every value written is labelled
 `extraction = calibration`.
 
-**Status: partial.** 6 of 8 sources obtained and screened; 2 not obtained (Khan 2026, Sugihara 2021). Rows
-written: 11 in `vcr_lipit.csv` (ids `C-…`), 2 in `ring_radii_calibration.csv`.
+**Status:** 7 of 8 sources obtained and screened; Sugihara 2021 not obtained. Rows written: 12 in
+`vcr_lipit.csv` (ids `C-…`), 2 in `ring_radii_calibration.csv`.
 
 ## Hard rule (held-out sources)
 
 - No held-out source was opened, searched for by title, or seen in a snippet. No value from Song 2021, Reddy 2022,
   Tang 2026, Tiamiyu 2022 or Nastic 2021 reached me.
-- Reference lists of the five obtained sources were checked for the held-out papers: none is cited. Similar names
+- Reference lists of the seven obtained sources were checked for the held-out papers: none is cited. Similar names
   that are other papers: Li2026 cites Tiamiyu 2021 (Acta Mater. 202), Tiamiyu 2022 (Nat. Mater. 21), Tiamiyu 2024
   (Mater. Today 72), Tang 2024 (Nat. Commun.), Reddy (co-author of Msolli 2021, Int. J. Solids Struct.), Song
   (Chakrabarty & Song 2017, JTST); Chen2023 cites Meng … Song 2016 (Mater. Des. 109) and Tiamiyu 2021 (Acta Mater.).
+  Khan2026 cites Tang, Ichikawa, Hassani 2025 (PNAS 122) and other Song/Tang/Tiamiyu papers, none held out.
   None is a held-out DOI.
 - Access was by DOI only (Crossref and OpenAlex metadata for the 8 calibration DOIs; publisher links). No general
   web search was run.
@@ -26,14 +27,31 @@ written: 11 in `vcr_lipit.csv` (ids `C-…`), 2 in `ring_radii_calibration.csv`.
 
 | Rank | Source | Access | v_cr, single metallic particles | Ring / unbonded-centre radius | Rows |
 |---|---|---|---|---|---|
-| 6 | Khan 2026, Acta Mater. 306, 121888, doi:10.1016/j.actamat.2025.121888 | **not obtained** (closed; OpenAlex: closed) | not screened | not screened | none |
+| 6 | Khan 2026, Acta Mater. 306, 121888, doi:10.1016/j.actamat.2025.121888 | accepted manuscript (OSTI 3367681), Peter's download `3367681.pdf`, sha256 `31e43a63b3d56b7d9f83dcc055b9d63775ecfc25aadb4cb94fed8f2087836352` | **yes** (point value) | **no** | C-Khan2026-c1 |
 | 7 | Chen 2023, Mater. Des. 226, 111603, doi:10.1016/j.matdes.2023.111603 | published version (OA, CC BY-NC-ND), Peter's download `1-s2.0-S0264127523000187-main.pdf`, sha256 `3c693d2b4081dbc52d0a9fb60498adab28d2aa30e6e98f07fce2856b9046a41b` | **no** | **no** | none |
-| 8 | Sugihara 2021, Proc. JSME Mech. Eng. Congress 2021, J133-04, doi:10.1299/jsmemecj.2021.j133-04 | **not obtained** (J-STAGE requires a subscription; Japanese) | not screened | not screened | none |
+| 8 | Sugihara 2021, Proc. JSME Mech. Eng. Congress 2021, J133-04, doi:10.1299/jsmemecj.2021.j133-04 | **not obtained** (J-STAGE requires a subscription; Japanese). Related document read instead, see below | not screened (probably no) | not screened | none |
 | 9 | Li 2026, Mater. Des. 263, 115615, doi:10.1016/j.matdes.2026.115615 | published version (OA, CC BY), Peter's download `1-s2.0-S0264127526001851-main.pdf`, sha256 `fac25baeaec41bddcd8ac7e1583ab7d64a4ddf7cf98e93cf85a32286f8d56328` | **yes** | **partial** (bound only, no radius) | C-Li2026-c1…c3; C-Li2026-r1, r2 |
 | 10 | Nikbakht 2024, Surf. Coat. Technol. 483, 130752, doi:10.1016/j.surfcoat.2024.130752 | published version with corrigendum (486, 130905) appended, Peter's download `1-s2.0-S0257897224003839-mainext.pdf`, sha256 `b0c7ba1c4a4ab8622fb3d19f7c3a98636b4d58010bf1e5208f073ec7c289c621` | **no** | **no** (qualitative only) | none |
 | 11 | Sun 2020, Appl. Phys. Lett. 117, 134105, doi:10.1063/5.0018681 | accepted manuscript, OSTI https://www.osti.gov/servlets/purl/1668721, sha256 `4e39b38aba11e36ccf34eec7d4beba3640e56d57b0166c362bbec7c117668f38`; supplementary not obtained | **yes** | **no** | C-Sun2020-c1 |
 | 12 | Mohanty 2022, J. Therm. Spray Technol. 31, 1695–1701, doi:10.1007/s11666-022-01391-3 | published version, Peter's download `s11666-022-01391-3.pdf`, sha256 `9da19da4667d91008dce9a1d7105d6d1cb5c090ec6d8596c50ede8aaebf32c1f` | **yes** (fitted onset of bonding, no window) | **no** | C-Mohanty2022-c1…c3 |
 | 13 | He 2022, Surf. Coat. Technol. 441, 128591, doi:10.1016/j.surfcoat.2022.128591 | accepted manuscript (Elsevier user license), Peter's download `1-s2.0-S0257897222005126-am.pdf`, sha256 `7668f7161a6f7f995f354241411c16b24a92461a4ad7d8a7d33661ff876b63c8` | **yes** | **no** (qualitative only) | C-He2022-c1…c4 |
+
+### Khan 2026
+LIPIT, AA7075 (Valimet, 13–15 µm, eutectic-rich cell walls) on mirror-polished IF steel (POSCO, HV 102.9).
+"1180 m/s is identified as a critical bonding velocity beyond which particle adhesion began to occur; most
+particles tested above this value adhered (6 out of 8)" (p. 6). Point value, no window, no velocity uncertainty.
+Bonding attributed to a ~20 nm resolidified interfacial melt layer, not solid-state mechanisms. No ring radius
+(central splat region smooth, periphery fractured; no bonded/unbonded map).
+
+### Sugihara 2021 (not obtained) and the KAKEN report
+Peter supplied `kaken.nii.ac.jp_20K04211seika.pdf`, sha256
+`00e8d32f1b24a70357ad3fa5e5df1b5607a48bc3752ef61bff4cd4c12b53be15`: the KAKEN final report of grant 20K04211
+(PI Y. Harada, Univ. of Hyogo, 2020–2022), "Joining of magnesium alloy with resin laminate containing hard
+particles". Its method is shot peening: cast-steel shot (mean 1.0 mm, 450 HV) at 60 m/s onto Al foil / resin /
+ceramic-particle laminates on Mg alloys AZ31–AZ80, heated to 300 °C. No single-particle v_cr and no ring radius.
+Sugihara is co-author of many of its listed talks, and the J133-04 title ("Joining of dissimilar materials to
+magnesium alloy by particle impact") matches this line of work, so Sugihara 2021 most likely reports no v_cr.
+That is my inference; the abstract itself was not read. This report is not one of the 8 or the 5.
 
 ### Chen 2023
 Drop-weight test: a 130 kg weight falling 0.20–1.00 m (1.98–4.43 m/s) onto two stacked Cu flakes (10 mm diameter,
@@ -82,5 +100,4 @@ stated. Fig. 4d shows a central gap in a bonded Cu/Cu particle with no radius pr
 Also received but not on the list: `pnas.202424355.pdf` (PNAS 2025, "Microparticle impact-induced bond strength
 in metals peaks with velocity"; title read from PDF metadata only, not opened). It is not one of the 8 or the 5.
 
-- Khan 2026 (Acta Mater.), Sugihara 2021 (JSME, Japanese). If they arrive later, the screen
-  and extraction continue on this branch.
+- Sugihara 2021 (JSME, Japanese). If it arrives later, the screen continues on this branch.
