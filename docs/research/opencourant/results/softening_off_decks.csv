@@ -1,0 +1,4 @@
+setting,T_m,n_r,dir,deck_sha256,particles,substrate,task
+softening off,1e+20,8,/home/peter/oc_runs/hvi_softoff/off/AL08,acacdecae5bd680a,534,18816,"schemeforge WSL A task 2026-12-01-a, spec b798d25 + S-A1 9165dc4"
+softening off,1e+20,16,/home/peter/oc_runs/hvi_softoff/off/AL16,be753d131248e305,4269,150528,"schemeforge WSL A task 2026-12-01-a, spec b798d25 + S-A1 9165dc4"
+softening off,1e+20,32,/home/peter/oc_runs/hvi_softoff/off/AL32,02fd760cccf32f2c,34239,1204224,"schemeforge WSL A task 2026-12-01-a, spec b798d25 + S-A1 9165dc4"
