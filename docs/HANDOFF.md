@@ -12,7 +12,10 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 ## Current state: R/32 θ5 check NOT DETERMINABLE (§47 merged); next step open
 
 - **§47** (DECISIONS 2026-12-01): the AL32off θ5 run is invalid (B max 1.0251 > 1.02); not determinable; nothing
-  read. α 2 is not stable at R/32. Spec §6: no rerun at another setting. Options put to Peter 2026-12-01.
+  read. α 2 is not stable at R/32. Spec §6: no rerun at another setting.
+- **Peter (2026-12-01) leans to option 3 (build on what converges) and 5 (length ℓ).** Drafted, nothing frozen:
+  docs/research/softening-off-check-2026-12-01.md (the gate for ℓ) and docs/research/ac-hunch-scoping-2026-12-01.md
+  (a_c hunch = CS-20 with k fixed; no unseen test data). Next: Peter reviews; freeze the check; WSL A task.
 
 - **Sweep result** (DECISIONS 2026-11-30; spec result section): θ_min = θ5 (α 2, q1 0.01). e(off) **not
   dissipation-driven** (drift 0.44 → 0.38); substrate E_int **between** (drift halves to 3.2 %, but R/16 overshoots the
@@ -53,7 +56,7 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | Peter's choice after §47 |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | Peter's review of the two drafts |
 | WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | none (task 2026-11-30-a closed; raw files kept) |
 | WSL B | — | none (b9: only Dai 2025 left, closed access) |
 
