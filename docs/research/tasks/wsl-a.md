@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-11-30-a: one AL32off run at θ5 (α 2, q1 0.01); does the substrate's E_int converge?
+## Task 2026-11-30-a: one AL32off run at θ5 (α 2, q1 0.01); does the substrate's E_int converge? (closed: run invalid, not determinable, §47, merged; keep raw files until the modeller says)
 
 **Basis:** DECISIONS 2026-11-30 (dissipation sweep mixed; Peter chose "A"; spec frozen). Spec:
 [../sweep-r32-check-2026-11-30.md](../sweep-r32-check-2026-11-30.md). Where this task and the spec differ, the spec

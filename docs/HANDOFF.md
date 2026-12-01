@@ -1,15 +1,18 @@
-# Handoff — 2026-11-30: dissipation sweep MIXED (§46 merged); next step is Peter's (current state only)
+# Handoff — 2026-12-01: R/32 θ5 check NOT DETERMINABLE (§47 merged); next step is Peter's (current state only)
 
 Earlier versions: docs/handoff-archive.md (verbatim, 2026-11-21; track state at the pause, 2026-11-27) and git history.
 
-**Start the next session with:** "Read docs/HANDOFF.md." Then read docs/STATUS.md (top), DECISIONS 2026-11-30
-and the result section of docs/research/dissipation-sweep-2026-11-29.md. Peter chooses the next step (options in
-chat 2026-11-30; summary below).
+**Start the next session with:** "Read docs/HANDOFF.md." Then read docs/STATUS.md (top), DECISIONS 2026-12-01
+and the result sections of docs/research/sweep-r32-check-2026-11-30.md and dissipation-sweep-2026-11-29.md. Peter
+chooses the next step.
 
 Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep it in step). Two sessions may write:
 `git fetch` and fast-forward before every commit; never force-push.
 
-## Current state: dissipation sweep MIXED (§46 merged); next step open
+## Current state: R/32 θ5 check NOT DETERMINABLE (§47 merged); next step open
+
+- **§47** (DECISIONS 2026-12-01): the AL32off θ5 run is invalid (B max 1.0251 > 1.02); not determinable; nothing
+  read. α 2 is not stable at R/32. Spec §6: no rerun at another setting. Options put to Peter 2026-12-01.
 
 - **Sweep result** (DECISIONS 2026-11-30; spec result section): θ_min = θ5 (α 2, q1 0.01). e(off) **not
   dissipation-driven** (drift 0.44 → 0.38); substrate E_int **between** (drift halves to 3.2 %, but R/16 overshoots the
@@ -18,8 +21,7 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 - **Options put to Peter (2026-11-30):** (A) one R/32 run at θ5 (about 10 h) under a short frozen spec, to give
   substrate E_int a matching baseline; (B) stop the TLSPH convergence line for rebound and interface quantities and
   choose what replaces it (e.g. Phase 7); (C) not recommended: adopt α 2, q1 0.01 as the impact default.
-- **Peter chose A (2026-11-30).** Spec FROZEN (shrink clause kept): docs/research/sweep-r32-check-2026-11-30.md.
-  WSL A task 2026-11-30-a (one R/32 run, ~10 h). When WSL A pushes: merge §47, record, apply spec §6.
+- **Peter chose A (2026-11-30).** Spec frozen (shrink clause kept); result above.
 - WSL A keeps `~/oc_runs/hvi_sweep` (19 GB) and the §45 `out.energy` files until Peter decides.
 - **Parked convergence survey:** candidates and rule below; premise weakened by the global drift.
 
@@ -51,8 +53,8 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | merge §47 when WSL A reports |
-| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | task 2026-11-30-a (R/32 θ5 run, §47) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | Peter's choice after §47 |
+| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | none (task 2026-11-30-a closed; raw files kept) |
 | WSL B | — | none (b9: only Dai 2025 left, closed access) |
 
 ## Open for Peter
@@ -92,7 +94,7 @@ Index: docs/research/coldspray-hunches.md.
 |---|---|
 | Solver facts (read first) | docs/research/solver-facts.md |
 | Decisions | docs/DECISIONS.md (index: `python scripts/decisions_index.py`) |
-| Solver log §1–§46 (§47 next) | docs/research/opencourant-verification.md; rows in docs/research/opencourant/results/ |
+| Solver log §1–§47 (§48 next) | docs/research/opencourant-verification.md; rows in docs/research/opencourant/results/ |
 | Hunches | coldspray-hunches.md (index); recent: cs22b (supported), cs23 (refuted) |
 | Checks | driver-check-2026-11-17.md, switch-check-2026-11-18.md, softening-check-2026-11-20.md, tlsph-temperature-check-2026-11-21.md, slip-check-2026-11-22.md, band-check-2026-11-24.md (frozen) |
 | Ladders (frozen) | sph-contact-ladder.md, sph-tlsph-ladder.md, sph-tlsph-b-ladder.md |

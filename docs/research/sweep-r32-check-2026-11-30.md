@@ -87,3 +87,19 @@ Reasons:
   bounds (§46 preflight); X₂ and the §46 script (§46); validity rule (§46); cost and memory at R/32 (§39, §45).
 - **Not covered: never read/used before; check the output first:**
   - (i) α = 2 or q1 = 0.01 at R/32 (never run; R/16 only).
+
+## Result (2026-12-01): NOT DETERMINABLE
+
+Verification §47 (WSL A, 2667e3a; rows c73e656; fork scripts `085a2f9b4`, verdict `87e7ae0d5`). No amendment. The
+AL32off θ5 run terminated normally at t_end, |v|max 2.15 V, but the energy balance B left [0.98, 1.02] at 22.67 ns
+(before A019) and stayed above it to the end: max 1.0251, 133 of 201 records above 1.02. The run is invalid, so the
+class is **not determinable**. No quantity of the run was computed or read. Cost 15.6 h (estimate 10 h).
+
+Against the prediction: not determinable had 0.10, the lowest probability; the third reason of §5 (α 2 at R/32
+never run) decided it.
+
+**Modeller's reading (not a verdict):** at θ5 the balance error first falls, then rises with refinement (B max
+1.018 / 1.007 / 1.025 at R/8 / R/16 / R/32); at θ0 it stays at or below 1.018 (1.018 / 1.009 / 1.011). So the
+lower hourglass control that halved the numerical work at R/16 does not hold at R/32 on this host.
+
+**Consequence by §6:** "Not determinable: recorded; no rerun at another setting." Next step: Peter.
