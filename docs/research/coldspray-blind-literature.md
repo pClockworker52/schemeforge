@@ -98,3 +98,20 @@ B06, B07 and B16 (closed access, with Alex).
 
 **Merged 2026-11-11** (d67f72c, leak-scanned clean): rows B-B03-c1 (588–590 m/s as printed, Cu, D = 12 µm), B-B12-c1 and
 B-B12-c2 (no v_cr printed), all labelled exposed, no verdicts.
+
+## Calibration split (2026-12-01, DECISIONS "Unblind the data needed to calibrate free parameters" and "Held-out split")
+
+Correction to the "Remaining: B06, B07 and B16" line above: list 1 is spent (B06 scored 2026-11-17; B07 and B16
+report no v_cr, `blind_inputs.csv`).
+
+The 13 blind-list-2 candidates with N_v yes or half are split by `scripts/calibration_split.py` (rank by sha256 of the
+DOI; first third held out), committed before any of them is opened:
+[data/calibration_split_2026-12-01.csv](data/calibration_split_2026-12-01.csv). 8 calibration, 5 held out.
+
+- **Calibration sources:** B1 is waived. They may be opened and extracted. Every extracted value is labelled
+  `calibration`, with the parameter it calibrates when used.
+- **Held-out sources:** B1–B6 apply in full. Nobody opens them (abstract or full text) until a hunch's prediction
+  for them is frozen and committed; then they are opened once, as the test. Search snippets showing them are
+  suppressed and logged under B4.
+- Known risk: all five held-out titles are "half" (v_cr plausible, not named), so the test set may hold few or no
+  usable windows. That is only known after opening.

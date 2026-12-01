@@ -29,7 +29,7 @@ free constant, a strong form with a simulated k. It adds no new mechanism.
 | Route | Judged against | Constant to fit | Unseen data in hand? | Status |
 |---|---|---|---|---|
 | R-a: inner bonded-ring radius r_in = k_sim a_c,rigid | ring maps | none (k from simulation) | **no**: no unseen ring-map source (scope review 2026-11-24; DECISIONS 2026-11-24, CS-20 parked) | blocked by data |
-| R-b: v_cr from a jetting condition on a_c (e.g. the jet annulus between a_c and the final contact radius must reach a fixed fraction) | v_cr windows | at least one (the fraction) | **no unseen v_cr set**: no blind list 2 (DECISIONS 2026-11-23, stop rule: N_v = 7 met, N_q = 1.5 < 2); B06, B07, B16 closed access | blocked by data and by identifiability (problem-formalism §2(e)) |
+| R-b: v_cr from a jetting condition on a_c (e.g. the jet annulus between a_c and the final contact radius must reach a fixed fraction) | v_cr windows | at least one (the fraction) | **no unseen v_cr set**: no blind list 2 (DECISIONS 2026-11-23, stop rule: N_v = 7 met, N_q = 1.5 < 2); blind list 1 is spent (B06 scored 2026-11-17; B07, B16 report no v_cr) | blocked by data and by identifiability (problem-formalism §2(e)) |
 | R-c: v_cr from a constant-free condition on a_c | v_cr windows | none | as R-b | **no form in hand**: every constant-free condition the modeller can state restates CS-20 or CS-25 (acoustic) |
 | R-d: any of the above on exposed data | exposed rows | — | — | post hoc only, never a finding |
 

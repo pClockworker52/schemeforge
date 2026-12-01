@@ -223,6 +223,32 @@ Use the step-3 prompt (`docs/research/coldspray-extraction-prompt-step3.md`) on 
 Commit only `docs/research/data/vcr_lipit.csv` on a new branch `coldspray/b03-b12-outcomes` from
 `claude/exciting-fermi-qy077p`, push, and stop. **Do not merge.**
 
+## Task 2026-12-01-b14: calibration set, screen and extract (8 sources)
+
+**Basis:** DECISIONS 2026-12-01 ("Unblind the data needed to calibrate free parameters"; "Held-out split").
+Split: [../data/calibration_split_2026-12-01.csv](../data/calibration_split_2026-12-01.csv). Branch
+`coldspray/calibration-set` from `claude/exciting-fermi-qy077p`.
+
+**Hard rule: the five `held_out` rows are not opened**, not even the abstract, and not searched for by title. If a
+value from one of them reaches you (snippet, citation in another paper), log it (paper, what, where) in the note and
+do not pass it on.
+
+For each of the eight `calibration` rows:
+1. **Access:** obtain the full text (or ask Peter); record the file and its sha256. If unobtainable, say so and go on.
+2. **Screen:** does it report a measured critical or bonding velocity for single metallic particles (yes / no)?
+   Does it report the inner radius of a bonded ring or an unbonded centre (yes / no)?
+3. **Extract**, where yes:
+   - v_cr windows into `docs/research/data/vcr_lipit.csv`, ids `C-<author><year>-c<n>`, `extraction = calibration`,
+     all input columns as for the blind rows (materials, temper, oxide state, d_um, substrate, temperature), window
+     exactly as printed (rule B6 for missing bounds), `read_from` with table, figure or page;
+   - ring or unbonded-centre radii, with particle radius, V and materials, into a new
+     `docs/research/data/ring_radii_calibration.csv` (columns: id, particle, substrate, d_um, V_mps, r_in_um,
+     r_in_definition, read_from, notes).
+4. **Note** `docs/research/data/calibration_set_note.md`: per source, access, screen answers, rows written, anything
+   logged under the hard rule.
+
+Commit only those files, push, and stop. **Do not merge;** the modeller leak-scans and merges.
+
 ## Task 2026-11-23-b13: metadata count for a blind list 2 (closed: merged; N_v 7, N_q 1.5, no list 2)
 
 **Basis:** Peter, chat 2026-11-23; stop rule fixed in [../r1-status-2026-11-23.md](../r1-status-2026-11-23.md) §5.
