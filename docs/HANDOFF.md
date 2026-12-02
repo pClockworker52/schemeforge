@@ -24,7 +24,8 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
   In-sample k ≈ 2–3 (up to 5.6) vs simulated 1.13 (ac-hunch-scoping, calibration reading).
 - **Ring-k rule result (2026-12-02): SCATTERS** (σ̂ 0.60 vs 0.25, median 3.77; every variant above the bar).
   Peter chose an ex-post calibration group (C1–C3: Panova + Tang, k̂ 2.60). **CS-20b REGISTERED**
-  (frozen 2026-12-02; count 3 of 5); WSL B task b17 runs the test.
+  (frozen 2026-12-02; count 3 of 5). **Result: NOT TESTABLE** (b17: 6 of 13 screened, none passes
+  C1–C3). Proposal to Peter: park it.
 - **Calibration data (DECISIONS 2026-12-01):** B1 waived for calibration; held-out split frozen
   (data/calibration_split_2026-12-01.csv: 8 calibration, 5 held out, never opened until a prediction is frozen).
   WSL B task b14 merged (12 v_cr rows `C-…`, 2 ring bounds; leak scan clean). Next: Peter decides on drafting the a_c
@@ -69,9 +70,9 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | score CS-20b when WSL B pushes b17 (check the screen was committed before extraction) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | Peter: park CS-20b or not; merge b18 (source index) when WSL B pushes |
 | WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | task 2026-12-02-a (delete §46–§48 raw files) |
-| WSL B | branch `coldspray/cs20b-test` | task 2026-12-02-b17 (CS-20b test) |
+| WSL B | branch `coldspray/sources-index` | task 2026-12-02-b18 (source index) |
 
 ## Open for Peter
 

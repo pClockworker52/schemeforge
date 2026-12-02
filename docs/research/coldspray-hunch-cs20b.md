@@ -78,3 +78,31 @@ all sources k ranges ×9, so a held-out laboratory may sit at its own level, as 
 - **Not covered: never used before:** screening a held-out source by method (C1–C3) without reading its values. The
   WSL B task must screen from the methods section and figure captions only, then extract values only for sources
   that pass; a value seen while screening a failing source is logged (B4).
+
+## Result (2026-12-02): NOT TESTABLE
+
+WSL B task b17 (fc9dbec; closed by Peter with 6 of 13 held-out ring candidates screened; 7 not obtained, never
+opened). The method screen was committed before any extraction (35744b3, e525c37). No held-out v_cr source was
+opened. **No screened source passes C1–C3**, so no particle counts: by the kill criterion, fewer than 2 counting
+particles → **not testable**. This was the most likely outcome in the prediction (0.45).
+
+| Source | C1 | C2 | C3 | Why it fails |
+|---|---|---|---|---|
+| Reiser & Schuh 2024 | no | yes | yes | parallel sections across multi-particle deposits |
+| Evans 2019 | no | no | yes | one section, cold-spray stream velocity |
+| Vidaller 2015 | unclear | no | no | wipe test, calculated V, Ti-6Al-4V on Ti grade II |
+| Kim 2010 | no | no | no | one lamella, warm spray, Ti on steel |
+| Drehmann (thesis 2017) | no | no | no | Al on ceramics, calculated V |
+| Razavipour 2020 | yes | no | no | Cu on steel, stream velocity |
+
+**Reported, not judged** (failing C1–C3; nominal R and V; q = measured / predicted r_in with k = 2.60):
+- Vidaller 2015 (smooth centre of lifted-off Ti-6Al-4V particles, R 18 µm nominal, V 700 m/s calculated): q = 0.83,
+  1.32, 1.19.
+- Evans 2019: q ≤ 1.59 (bound); Kim 2010: q ≤ 2.24 (bound). Neither bound constrains.
+
+**Modeller's reading:** the screen confirms the risk named in the prediction: measurements that map the whole
+interface of a single same-material microparticle with its own speed are rare. The only centred values (Vidaller) sit
+near q = 1, but on a failing source with nominal size and speed; they decide nothing.
+
+**Consequence:** recorded. CS-20b holds a budget slot without a test unless the 7 unscreened sources are obtained or a
+new C1–C3 source appears. Peter decides whether to park it.
