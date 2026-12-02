@@ -16,10 +16,12 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 - **Peter (2026-12-01) leans to option 3 (build on what converges) and 5 (length ℓ).** Drafted, nothing frozen:
   docs/research/softening-off-check-2026-12-01.md (the gate for ℓ) and docs/research/ac-hunch-scoping-2026-12-01.md
   (a_c hunch = CS-20 with k fixed; no unseen test data). Softening-off check MIXED (§48 merged, DECISIONS 2026-12-02):
-  e between, substrate E_int not softening-driven; e's absolute step only 20 % smaller. Next: Peter on the ℓ build.
-- **Ring radii (proposed 2026-12-01, not yet approved):** WSL B task to extract r_in from exposed ring sources (Panova &
+  e between, substrate E_int not softening-driven; e's absolute step only 20 % smaller. **ℓ path CLOSED** (Peter,
+  DECISIONS 2026-12-02).
+- **Ring radii (approved 2026-12-02; WSL B task b15):** extract r_in from exposed ring sources (Panova &
   Schuh 2024, Tang 2024/2025, Bae 2008, King 2010, Li 2026) as calibration for CS-20's k, plus a title-only search
-  split before opening.
+  split before opening. When WSL B pushes: leak-scan, merge, then split ring_candidates.csv by DOI hash before
+  any is opened.
 - **Calibration data (DECISIONS 2026-12-01):** B1 waived for calibration; held-out split frozen
   (data/calibration_split_2026-12-01.csv: 8 calibration, 5 held out, never opened until a prediction is frozen).
   WSL B task b14 merged (12 v_cr rows `C-…`, 2 ring bounds; leak scan clean). Next: Peter decides on drafting the a_c
@@ -64,9 +66,9 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | Peter's decisions (ℓ build; ring-radius task) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | merge b15 (WSL B; leak-scan, then split part B) |
 | WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | none (task 2026-12-01-a closed; raw files kept) |
-| WSL B | — | none (b14 closed; Sugihara 2021 if it arrives) |
+| WSL B | branch `coldspray/ring-radii` | task 2026-12-02-b15 (ring radii) |
 
 ## Open for Peter
 

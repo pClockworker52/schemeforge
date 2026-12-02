@@ -223,6 +223,59 @@ Use the step-3 prompt (`docs/research/coldspray-extraction-prompt-step3.md`) on 
 Commit only `docs/research/data/vcr_lipit.csv` on a new branch `coldspray/b03-b12-outcomes` from
 `claude/exciting-fermi-qy077p`, push, and stop. **Do not merge.**
 
+## Task 2026-12-02-b15: ring radii, part A (extract from exposed sources) and part B (title-only search, stop before opening)
+
+**Basis:** DECISIONS 2026-12-01 ("Unblind the data needed to calibrate free parameters", "Held-out split") and
+2026-12-02 ("Length-scale path closed"). Purpose: calibrate CS-20's k (r_in / R = k sin β_c,
+coldspray-hunch-cs20.md) on measured inner radii of the bonded ring (the radius of the unbonded centre). Branch
+`coldspray/ring-radii` from `claude/exciting-fermi-qy077p`.
+
+**Hard rules:**
+- The five held-out v_cr sources (`calibration_split_2026-12-01.csv`, role `held_out`) stay closed, as in b14. Do
+  not open the zip in `coldspray-papers` that may hold Reddy 2022.
+- Part B opens nothing: titles and venue metadata only, as in b13.
+
+### Part A: extract r_in from sources already exposed (B1 does not apply; label `calibration`)
+
+Sources: Panova & Schuh 2024 (Acta Mater. 276, 120105; released 2026-11-08), Tang et al. 2024 (Scripta Mater. 244)
+and Tang, Ichikawa & Hassani 2025 (PNAS 122, e2424355122), Bae et al. 2008 (Acta Mater. 56, 4858), King et al. 2010
+(J. Therm. Spray Technol. 19, 620), Li 2026 (already in `ring_radii_calibration.csv`, bound only), and any other
+paper already read for this project that shows a sectioned or lifted-off single-particle interface (say which).
+Ask Peter for any full text you lack.
+
+For every particle with a measurable unbonded centre, one row in `docs/research/data/ring_radii_calibration.csv`
+(extend the columns; keep the two Li 2026 rows):
+- id `R-<author><year>-<n>`; particle, substrate, temper/oxide as printed;
+- **R** (initial particle radius, or d/2 as printed), **V** (that particle's impact velocity; if only a nominal or
+  mean velocity is given, say so);
+- **r_in_um**: radius of the unbonded centre, measured from the impact axis, horizontal distance on the final
+  interface. If only an arc length or a diameter is printed, give what is printed and convert in `notes`;
+- **r_out_um** if visible (outer edge of the bonded ring or of the contact), else blank;
+- **method**: TEM, FIB-SEM (serial / 3D), SEM section (etched or not), optical section, lift-off or fracture surface,
+  micro-tensile map;
+- **through_axis**: does the paper say the section passes through the impact axis (yes / no / not stated)? For 3D
+  maps or lift-off surfaces write `n/a`;
+- **r_in_definition**: the paper's criterion for "unbonded" (gap, retained oxide, no dimples, zero strength…), quoted;
+- **read_from** (figure, panel, page) and `extraction`: printed / digitized (with the scale bar used and an estimated
+  reading error in µm);
+- `bonded`: did the particle stay bonded (yes / no / partly).
+
+Do not judge or fit anything. Note per source in `docs/research/data/ring_radii_note.md`: access, sha256, what was
+measurable, what was not and why.
+
+### Part B: search for further ring-radius sources (metadata only), then STOP
+
+1. Crossref (or similar) title and venue search, 2000–2026: single-particle impacts (cold spray splats, LIPIT) whose
+   title points to the bonded interface, bonded area, interfacial microstructure, FIB/TEM of the interface, or
+   adhesion maps. Skip the part A sources, the eight calibration and five held-out sources, and everything listed in
+   coldspray-blind-literature.md.
+2. Write `docs/research/data/ring_candidates.csv`: title, first author, year, venue, DOI, `r_in_likely` (yes / half /
+   no, from the title only), one-line reason, `seen_values`.
+3. **Push and stop.** The modeller splits the yes/half rows by DOI hash (as `calibration_split_2026-12-01.csv`) and
+   commits the split before anyone opens one. A later task extracts the calibration part.
+
+Commit only the files named here, push, and stop. **Do not merge;** the modeller leak-scans and merges.
+
 ## Task 2026-12-01-b14: calibration set, screen and extract (8 sources; closed: 7 of 8 screened, merged, leak scan clean; Sugihara 2021 not obtained)
 
 **Basis:** DECISIONS 2026-12-01 ("Unblind the data needed to calibrate free parameters"; "Held-out split").
