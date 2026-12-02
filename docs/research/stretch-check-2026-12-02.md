@@ -146,3 +146,12 @@ runs is known to the modeller. Also known: e(off) per mesh (§30).
 
 *Why it changes nothing judged:* t_L enters only a reported item. A 10 ps offset at A019 moves material by at most
 V × 10 ps = 6 nm, 2 % of the R/32 spacing.
+
+## Verdict (2026-12-02, cloud, from WSL A's rows; verification §49)
+
+**Fail.** Particle skin, A019, 3 a_c window: λ = 1.317 / 1.475 / 1.662 (R/8 / R/16 / R/32); |λ₃₂ − λ₁₆| / λ₃₂ =
+0.113 > 0.035, and the step grows (0.158, then 0.187). Checked by the modeller against
+`results/stretch_check_verdict.csv` (judged row). Model checks M0–M2 passed (8 / 30 / 117 points). By §5, option E is
+closed. Reported only: k_sim (R/32) 1.90 (0.88 of 2.15, 0.70 of 2.72), not a converged constant; the substrate skin
+meets the rule at 3 a_c (D16,32 0.031) but not at 4 a_c (0.037); spring-back on the particle side +2.2 % (R/32).
+Prediction: pass 0.4, wrong; the four reported predictions right.

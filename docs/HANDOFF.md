@@ -11,9 +11,9 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 ## Current state (2026-12-02)
 
-**The question on the table:** none for Peter until results arrive. The stretch check
-(docs/research/stretch-check-2026-12-02.md, CS-20c option E) is **frozen** (f348ec8; DECISIONS 2026-12-02). WSL A task
-2026-12-02-b is open (minutes, existing §45 files); merge its §49, judge by spec §3, then Peter decides. WSL B task b19 (option B) is **released**.
+**The question on the table:** what next, now that CS-20c option E has **failed** (stretch check, §49, merged;
+DECISIONS 2026-12-02 "Stretch check fails"): particle-skin λ at a_c 1.317 / 1.475 / 1.662, not converging. CS-20c waits
+for its literature test (b19 open; the 7 closed papers if Peter gathers them). Open: delete the §45 files (~11 GB)? WSL B task b19 (option B) is **released**.
 
 **How we got here (convergence priority of 2026-11-28; every line recorded as a negative or open result):**
 - TLSPH convergence: interface energies do not converge (§45); the damping sweep is mixed (§46); R/32 at low damping
@@ -59,7 +59,7 @@ hunch 1's mechanism text; Phase 7 (Arena 2) vs further cold-spray work; the §45
 | Session | Where | Open task |
 |---|---|---|
 | Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | Peter's choice among the CS-20c options (cs20c-options-2026-12-02.md) |
-| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | 2026-12-02-b (stretch check) open. §45 `out.energy` files are needed: keep |
+| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | none (2026-12-02-b done: §49, fail). §45 `out.energy` files kept until Peter decides §45 `out.energy` files are needed: keep |
 | WSL B | — | b19 released (title search for CS-20c) |
 
 ## Open for Peter
