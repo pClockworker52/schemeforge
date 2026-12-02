@@ -4,8 +4,8 @@ WSL B task 2026-12-02-b17, 2026-12-02. CS-20b is registered and frozen ([../cold
 so the 13 `held_out` rows of [ring_split_2026-12-02.csv](ring_split_2026-12-02.csv) may be opened, in two steps.
 Role: extraction only; no q computed, nothing judged.
 
-**Status: partial.** 6 of 13 screened (Reiser from arXiv; Evans, Vidaller, Kim, Razavipour and Drehmann via his 2017
-thesis from Peter); 7 not obtained, asked Peter. Step-1 rows committed before any step-2 look at each source (commits
+**Status: CLOSED (Peter, 2026-12-02: "close b17 as it stands").** 6 of 13 screened (Reiser from arXiv; Evans, Vidaller, Kim, Razavipour and Drehmann via his 2017
+thesis from Peter); 7 not obtained and never screened (Zhang 2025, Kumar 2016, King 2008, Wang 2023, Zhang 2012, Zhou 2024, Sharma 2021). Step-1 rows committed before any step-2 look at each source (commits
 35744b3, e525c37). **No source passes C1-C3 so far**, so there are no `held_out_test` rows. `ring_radii_heldout.csv`:
 5 rows labelled `held_out_failing_C1C3` (Evans 1, Kim 1, Vidaller 3), all with nominal (not per-particle) R and V.
 
@@ -79,4 +79,10 @@ Step 1: cold-gas-sprayed Al splats (wipe tests) on Al2O3 and other ceramics, vel
 metallographic and one FIB section of single splats. C1 no, C2 no, C3 no, C4 no.
 Step 2: the FIB section (Abb. 31) shows a gap with bonding "nur an wenigen Stellen" (only at a few points); no
 unbonded-centre/bonded-rim geometry and no R or V per splat. Not extracted.
+
+### Closure (2026-12-02)
+Closed at Peter's instruction with 6 of 13 sources screened. Result for the scorer: **no source passes C1-C3**, so
+`ring_radii_heldout.csv` has **no `held_out_test` row**; it holds 5 `held_out_failing_C1C3` rows (Evans 1, Kim 1,
+Vidaller 3), all with nominal R and V. The 7 unscreened sources are cold-spray splat or mainly simulation studies by
+title; they were not opened, so their C1-C4 answers are unknown.
 
