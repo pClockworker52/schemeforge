@@ -131,8 +131,9 @@ Stop: the modeller splits the yes/half rows by DOI hash before any is opened.
 WSL B task 2026-12-02-b16, 2026-12-02. Sources: the 23 `calibration` rows of
 [ring_split_2026-12-02.csv](ring_split_2026-12-02.csv). B1 waived; every value labelled `calibration`.
 
-**Status: partial.** 5 of 23 obtained (2 open copies, 3 from Peter), 18 closed: asked Peter for the full texts.
-Rows: 2 new (R-Imbriglio2018-1, R-Ichikawa2015-1). Also added the word "one-sided" to the notes of R-Tiamiyu2021-1 and -2, as the task's
+**Status: partial.** 5 of 23 obtained directly (2 open copies, 3 from Peter); Ito 2014/2015 covered through Ito's
+open PhD thesis (Tohoku 2016); 16 still closed. Rows: 8 new (R-Imbriglio2018-1, R-Ichikawa2015-1,
+R-Ito2016-1…6). Also added the word "one-sided" to the notes of R-Tiamiyu2021-1 and -2, as the task's
 convention requires (no value changed).
 
 **Hard rules:** the 13 held-out ring candidates and the 5 held-out v_cr sources were not opened or searched; only
@@ -194,12 +195,46 @@ the polished substrate; on the oxidized one a gap "caused by particle rebound" r
 deepest point to about 6.1 µm on the right (one-sided). Particle size and velocity not printed (velocity
 distribution not measured). Low-resolution print of the figure.
 
+### Ito, PhD thesis, Tohoku University 2016 (for calibration rows 13 Ito 2015 and 22 Ito 2014)
+Found by searching the Tohoku institutional repository (WEKO API, record 71616, open):
+https://tohoku.repo.nii.ac.jp/record/71616/files/160325-Ito-5170-1.pdf, 167 pp., sha256
+`3bcb67ba43f1f219a6df59e60e077290a5a04ff9815ced846742336d8f184d42` (5-page summary, record 123088, sha256
+`373688a461c1602a2657a13f48e32ac1a4c9a556ddb9ef2798b72c021b1095ef`). The thesis contains the same group's
+single-particle impact testing system (SPITS) work: **1 mm** Al and Cu spheres, velocity measured per particle by laser
+gates, on Al, Cu, Ni, S15C and Ti. The ITSC 2015 and book-chapter 2014 papers themselves were not obtained; the thesis
+is used in their place, and rows are labelled R-Ito2016-….
+- Ch. 3.3.3: cross-sections of one deposited particle per pair near the critical velocity (Figs. 3.9–3.18: adhesion
+  "hardly observed", not measured) and about 100 m/s above it (Figs. 3.19–3.27). Adhesion = "no gap area"; each figure
+  has a schematic (d) with the "Adhesion area" encircled; "non-adhesion areas seem to be frequently formed at the bottom
+  of particle" (p. 72).
+- Unbonded centre with adhesion on both sides: 3.19 Al/Ni 440, 3.23 Al/Ti 595, 3.24 Cu/Cu 313, 3.25 Cu/Ni 399,
+  3.27 Cu/Ti 446; 3.20 Al/Cu 432 nearly one-sided. Not an unbonded centre: 3.21 Al/Al 479 and 3.26 Cu/S15C 380
+  (adhesion at the centre), 3.22 Al/S15C 586 (no adhesion).
+- Measured: inner ends of the schematic ellipses as fractions of the contact half-width from the deepest point; for
+  the three Al pairs converted to µm with the contact half-width in SEM (a) (500 µm = 159 px). For the Cu pairs the
+  interface is not distinguishable in (a), so only the fraction is given (r_in_um blank). Schematic-based and
+  approximate; the high-magnification points A/B in Fig. 3.19 agree.
+- Reference list: no held-out source (checked; name matches King, Kim, Zhang, Zhou are other papers).
+
+### Other access routes tried for the 16 still closed (2026-12-02)
+- OpenAlex (all locations) and Semantic Scholar by DOI: open copies only for Liu 2019 (accepted manuscript on
+  ScienceDirect, which scripts cannot fetch).
+- HAL (French open archive) for the Belfort/Xi'an group papers: records exist for Chen 2016 (hal-05508025) and Chen
+  2018 (hal-05508016) without files; Xie 2017 not found.
+- Tian Liu's PhD thesis (University of Alabama, for Liu 2018/2019): the repository ir.ua.edu returns HTTP 403 to
+  scripts and to the fetch tool; needs a browser.
+- OpenAlex dissertation search found no thesis versions for Manap 2019, Rahimi 2026, Kim 2009 or the King papers.
+  A. Hulton's MS thesis (Northeastern 2013, open) is by a co-author of Cavallaro 2017 but on multi-particle impact
+  modelling; not used.
+- Not tried: shadow libraries (not legitimate), Unpaywall (needs a real e-mail address; Peter's would be needed),
+  CORE (needs an API key).
+
 ### Possible further source (not in the split, not opened)
 Imbriglio 2018 cites Kim, Watanabe, Kuroda, Surf. Coat. Technol. 204 (2010) 2175 for a Ti single splat on zirconia
 that "only showed gaping near the center of the particle and bonding near the edge". Not held out (different from the
 held-out Kim 2010 J. Therm. Spray Technol. paper); not in ring_candidates.csv.
 
-### Requested from Peter (18; Guetta 2009, Ichikawa 2015 and Nautiyal 2021 since received)
+### Requested from Peter (18; Guetta 2009, Ichikawa 2015 and Nautiyal 2021 since received; Ito 2014/2015 covered by the thesis)
 Li 2016 (ITSC), Kim 2009 (J. Phys. D 42, 065304), Guetta 2009 (JTST 18, 331), Ito 2015 (ITSC), Chen 2018 (Mater. Lett.
 210, 199), Zhang 2024 (Mater. Lett. 373, 137157), Liu 2019 (Acta Mater. 168, 13), Cavallaro 2017 (IMECE), Fukumoto
 2007 (ITSC), Liu 2018 (Microsc. Microanal. 24 S1, 2180), Chen 2016 (Mater. Lett. 173, 76), Ito 2014 (Recent Adv.
