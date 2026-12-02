@@ -223,7 +223,7 @@ Use the step-3 prompt (`docs/research/coldspray-extraction-prompt-step3.md`) on 
 Commit only `docs/research/data/vcr_lipit.csv` on a new branch `coldspray/b03-b12-outcomes` from
 `claude/exciting-fermi-qy077p`, push, and stop. **Do not merge.**
 
-## Task 2026-12-02-b15: ring radii, part A (extract from exposed sources) and part B (title-only search, stop before opening)
+## Task 2026-12-02-b15: ring radii, part A (extract from exposed sources) and part B (title-only search, stop before opening) (part A partial: 7 rows, Tang 2024 Scripta, Bae 2008, King 2010 wait for Peter; part B done, merged, split ring_split_2026-12-02.csv)
 
 **Basis:** DECISIONS 2026-12-01 ("Unblind the data needed to calibrate free parameters", "Held-out split") and
 2026-12-02 ("Length-scale path closed"). Purpose: calibrate CS-20's k (r_in / R = k sin β_c,
