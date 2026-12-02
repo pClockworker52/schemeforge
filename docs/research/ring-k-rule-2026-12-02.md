@@ -83,3 +83,5 @@ have no R or V and give no k. One upper bound would not move σ̂ by the margin 
 
 **Consequence by §5:** a single k does not describe the measured rings across sources; recorded as a negative result.
 The contact fraction does not cluster either. Peter decides what follows.
+
+![Ring radii against CS-20](figures/ring-k-scatter-2026-12-02.png) (scripts/ring_k_plot.py)
