@@ -131,8 +131,11 @@ Stop: the modeller splits the yes/half rows by DOI hash before any is opened.
 WSL B task 2026-12-02-b16, 2026-12-02. Sources: the 23 `calibration` rows of
 [ring_split_2026-12-02.csv](ring_split_2026-12-02.csv). B1 waived; every value labelled `calibration`.
 
-**Status: partial.** 7 of 23 obtained directly (2 open copies, 5 from Peter); Ito 2014/2015 covered through Ito's
-open PhD thesis (Tohoku 2016); 14 still closed. Rows: 8 new (R-Imbriglio2018-1, R-Ichikawa2015-1,
+**Status: CLOSED (Peter, 2026-12-02: "close b16 with the 17 rows").** 7 of 23 obtained directly (2 open copies, 5 from
+Peter); Ito 2014/2015 covered through Ito's open PhD thesis (Tohoku 2016); **14 not obtained and not screened**: Li 2016,
+Kim 2009, Chen 2018, Zhang 2024, Cavallaro 2017, Fukumoto 2007, Liu 2018 (abstract), Chen 2016, Ichikawa 2018, King
+2014, King 2010, Rahimi 2026, Kim 2015, Xie 2017. Final table: 17 rows (2 from b14, 7 from b15, 8 from b16), all with
+per-side columns. Rows: 8 new (R-Imbriglio2018-1, R-Ichikawa2015-1,
 R-Ito2016-1…6). Also added the word "one-sided" to the notes of R-Tiamiyu2021-1 and -2, as the task's
 convention requires (no value changed).
 
@@ -277,4 +280,11 @@ taken. Points to check:
   Rows 4-6: `ratio_a`/`ratio_b` only. R-Ito2016-2's note no longer says "close to one-sided" (it has small adhesion
   spots near the left rim; status `observed`), so the word `one-sided` now marks exactly the rows unbonded from one
   rim through the axis: R-Tiamiyu2021-1, -2 and R-Ichikawa2015-1.
+
+### Closure (2026-12-02)
+Closed at Peter's instruction with 17 rows. The 14 sources above remain unread; the most promising by title were Li
+2016, Kim 2009 and King 2014. Also checked and not used: coldspraydata.com (start page only; process- and coating-level
+data, no single-particle interface data described; possible held-out hazard since it aggregates literature values, so
+no records were opened). Not in the split and not opened: Kim, Watanabe, Kuroda, Surf. Coat. Technol. 204 (2010) 2175
+(cited by Imbriglio 2018 for a central gap under a Ti splat on zirconia).
 
