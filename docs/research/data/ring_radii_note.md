@@ -125,3 +125,52 @@ proceedings/journal pairs by the same group may remain. One candidate (King 2008
 King 2010.
 
 Stop: the modeller splits the yes/half rows by DOI hash before any is opened.
+
+## b16
+
+WSL B task 2026-12-02-b16, 2026-12-02. Sources: the 23 `calibration` rows of
+[ring_split_2026-12-02.csv](ring_split_2026-12-02.csv). B1 waived; every value labelled `calibration`.
+
+**Status: partial.** 2 of 23 obtained (open copies), 21 closed: asked Peter for the full texts. Rows: 1 new
+(R-Imbriglio2018-1). Also added the word "one-sided" to the notes of R-Tiamiyu2021-1 and -2, as the task's
+convention requires (no value changed).
+
+**Hard rules:** the 13 held-out ring candidates and the 5 held-out v_cr sources were not opened or searched; only
+the calibration rows of the split were listed (titles joined from ring_candidates.csv, filtered to role =
+calibration). `HELDOUT_*` and the zip were not opened. Reference lists checked by author name:
+- **Logged (hard rule):** Imbriglio 2018 cites the held-out ring candidate Vidaller et al. (2015, single-impact
+  bonding of Ti-6Al-4V) as its Ref. 36, only qualitatively: among works linking adiabatic shear instability to
+  adhesion (p. 27, "Ref 28, 36") and among the references for "While the center of the powder is exposed to the
+  highest hydrostatic pressure, adhesion does not occur. Rather, shear forces within the adiabatically sheared jet are
+  associated with bonding (Ref 8, 23, 36, 37)" (p. 27). No value or figure from it appears. Note: the
+  `r_in_definition` of R-Imbriglio2018-1 quotes the first half of that sentence.
+- Ito 2016 cites no held-out source.
+
+| Rank | Source | Access | Screen (sectioned / lifted-off / mapped interface with unbonded centre) | Rows |
+|---|---|---|---|---|
+| 19 | Ito et al. 2016, Mater. Trans. 57, 525, doi:10.2320/matertrans.t-m2016803 | published (J-STAGE, free), sha256 `6a9194ea345ec7305e793986ad2a7b822e0957e463ad3246d9e7c54365c826a2` | no | – |
+| 32 | Imbriglio et al. 2018, J. Therm. Spray Technol. 27, doi:10.1007/s11666-018-0743-x | submitted/accepted manuscript, McGill eScholarship, sha256 `2ed4defa18a2a3e7649aff21db2eaf3d70e3e211bba9ad98b1b2ea8d544a1801` | yes (lift-off ring) | R-Imbriglio2018-1 |
+| 3, 4, 12–18, 20–31 (21 sources) | see list below | **not obtained** (closed; OpenAlex: no open copy, except Liu 2019 and Nautiyal 2021 accepted manuscripts on ScienceDirect, which curl cannot fetch); asked Peter | not screened | – |
+
+### Ito et al. 2016
+Single-particle shot system with **1 mm** Al spheres (not microparticles) on Al, Cu, Ni, Ti and steel; deposition vs
+measured velocity (laser gates) and critical velocities per substrate. One crater cross-section (Fig. 4) for the
+new-surface estimate; no bonded/unbonded map of a deposited particle's interface. Screen: no.
+
+### Imbriglio et al. 2018
+Cold-sprayed single Ti splats on Al2O3 (three roughnesses) and SiC, sheared off by the splat adhesion (scratch)
+test. On polished Al2O3 (Rpk 0.16 µm), "Case 1" failed interfaces leave "a circular ring of Ti"; the authors state
+that at the centre "adhesion does not occur" (p. 27). Measured on the representative Case 1 image (Fig. 10 inset):
+Ti-free centre 8.0 µm equivalent radius, ring outline 15.9 µm. **Not measurable:** particle size and velocity of the
+imaged splat (not printed; powder mean 29 µm, process N2 4 MPa / 800 °C); Case 2 and 3 (pores, scattered Ti, no
+centred hole); Al2O3 0.33 / 0.78 (Ti in pores); SiC (Fig. 13: little or no Ti; Fig. 14: rings of fine Ti traces from
+rebounded or detached splats, no measurable boundary). Cross-sections (Figs. 8, 9) show continuous contact on rough
+Al2O3 and gaps on SiC, no centre/rim distinction.
+
+### Requested from Peter (21)
+Li 2016 (ITSC), Kim 2009 (J. Phys. D 42, 065304), Guetta 2009 (JTST 18, 331), Ito 2015 (ITSC), Chen 2018 (Mater. Lett.
+210, 199), Zhang 2024 (Mater. Lett. 373, 137157), Liu 2019 (Acta Mater. 168, 13), Cavallaro 2017 (IMECE), Fukumoto
+2007 (ITSC), Liu 2018 (Microsc. Microanal. 24 S1, 2180), Chen 2016 (Mater. Lett. 173, 76), Ito 2014 (Recent Adv.
+Struct. Integrity, 519), Manap 2019 (IJAMT 103, 4519), Ichikawa 2018 (ITSC), King 2014 (Surf. Coat. Technol. 239,
+191), Ichikawa 2015 (JTST 24, 1269), King 2010 (ITSC, TEM of cold sprayed Ti), Rahimi 2026 (Surf. Coat. Technol.
+520, 132999), Kim 2015 (Appl. Surf. Sci. 357, 1720), Xie 2017 (ITSC), Nautiyal 2021 (Mater. Sci. Eng. A 824, 141828).
