@@ -54,3 +54,32 @@ One-sided rows keep the word `one-sided` in `notes`.
 - **Scatters:** a single k does not describe the measured rings across sources; recorded as a negative result. If the
   contact fraction f clusters where k does not, that is reported as the better normalisation, for Peter to decide on.
 - **Not determinable:** recorded; Peter decides.
+
+## Result (2026-12-02): SCATTERS
+
+Run once after merging b16 (WSL B, 82107bf; leak scan against both held-out lists clean), `scripts/ring_k_fit.py`
+unchanged since 5149c28. Rows: [data/ring_k_fit.csv](data/ring_k_fit.csv).
+
+| Analysis | Particles (anchored) | Sides | Median k | σ̂ of ln k | Class |
+|---|---|---|---|---|---|
+| **Judged: k, particle c, all rows** | 10 (10) | 16 | 3.77 | **0.602** | **scatters** (> 0.25) |
+| k without one-sided rows | 8 (8) | 12 | 3.21 | 0.533 | reported |
+| k with substrate c | 10 (10) | 16 | 3.54 | 0.581 | reported |
+| contact fraction f = r / rim | 16 (13) | 24 | 0.416 | 0.661 | reported |
+| k, FIB-SEM serial sectioning | 2 | 2 | 2.43 | 0.204 | reported (2 particles) |
+| k, SEM of FIB lift-out lamella | 3 | 6 | 6.22 | 0.284 | reported |
+| k, SEM of mechanical cross-section | 3 | 6 | 3.55 | 0.74 | reported |
+
+**Deviation, stated with the result:** the two Li 2026 rows carry status `le` with no value in `side_a_um` (WSL B gave
+no conversion of the 0.47 arc fraction), so the script drops them; Imbriglio 2018, Ichikawa 2015 and Ito 2016 rows 4–6
+have no R or V and give no k. One upper bound would not move σ̂ by the margin to 0.25.
+
+**Modeller's reading (not a verdict):**
+- σ̂ is more than twice the bar in every variant: without one-sided rows, with substrate c, and in the contact
+  fraction. No normalisation tried makes the rings cluster.
+- The median k (3.2–3.8) is about three times the simulated switch value 1.13 and about 1.7 times 1.13 × 1.9.
+- Within one method the spread is smaller (0.20–0.28 for FIB-SEM methods, 2–3 particles each), so part of the scatter
+  is how each group defines and measures "unbonded". The data cannot separate that from real spread.
+
+**Consequence by §5:** a single k does not describe the measured rings across sources; recorded as a negative result.
+The contact fraction does not cluster either. Peter decides what follows.

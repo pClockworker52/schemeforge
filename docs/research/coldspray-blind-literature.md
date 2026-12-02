@@ -129,3 +129,7 @@ DOI hash within each stratum, a third held out: [data/ring_split_2026-12-02.csv]
 **Hazard (WSL B, b15):** `coldspray-papers/notlisted_Tiamiyu_oxide-delamination_OSTI1976871.pdf` is the held-out
 Tiamiyu 2022 under a wrong name. Not opened. Renamed 2026-12-02 (Peter's request) to
 `coldspray-papers/HELDOUT_Tiamiyu_oxide-delamination_OSTI1976871.pdf`.
+- **B4 log, 2026-12-02 (b16):** Imbriglio 2018 (calibration) cites three held-out ring candidates, Vidaller 2015,
+  Drehmann 2013/14 and Kumar 2016. Their qualitative conclusions (ASI linked to adhesion; interface gapping of single
+  splats and the role of roughness and porosity; bond strength against roughness) reached WSL B and, through its
+  note, the modeller. No value or figure. They stay held out; their rows are reported separately.

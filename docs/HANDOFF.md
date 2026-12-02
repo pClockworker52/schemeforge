@@ -22,6 +22,8 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
   Schuh 2024, Tang 2024/2025, Bae 2008, King 2010, Li 2026) as calibration for CS-20's k, plus a title-only search
   split before opening. **Merged 2026-12-02;** split data/ring_split_2026-12-02.csv (13 held out, 23 calibration).
   In-sample k ≈ 2–3 (up to 5.6) vs simulated 1.13 (ac-hunch-scoping, calibration reading).
+- **Ring-k rule result (2026-12-02): SCATTERS** (σ̂ 0.60 vs 0.25, median 3.77; every variant above the bar).
+  Option 3's ring route has nothing to freeze. Next: Peter.
 - **Calibration data (DECISIONS 2026-12-01):** B1 waived for calibration; held-out split frozen
   (data/calibration_split_2026-12-01.csv: 8 calibration, 5 held out, never opened until a prediction is frozen).
   WSL B task b14 merged (12 v_cr rows `C-…`, 2 ring bounds; leak scan clean). Next: Peter decides on drafting the a_c
@@ -66,9 +68,9 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | merge b16 (leak-scan against both splits first), then run scripts/ring_k_fit.py once (rule ring-k-rule-2026-12-02.md) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | Peter's next step after the ring-k result (scatters) |
 | WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | task 2026-12-02-a (delete §46–§48 raw files) |
-| WSL B | branch `coldspray/ring-radii-2` | task 2026-12-02-b16 (23 calibration ring candidates) |
+| WSL B | — | none (b16 closed) |
 
 ## Open for Peter
 

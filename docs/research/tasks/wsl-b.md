@@ -247,7 +247,7 @@ Add these columns (keep all existing ones; `r_in_um` stays as written):
 
 Read the values from the figures already used. No new source; nothing fitted. Then continue the task as written.
 
-## Task 2026-12-02-b16: ring radii from the 23 calibration candidates
+## Task 2026-12-02-b16: ring radii from the 23 calibration candidates (closed at Peter's instruction with 17 rows; merged; leak scan clean)
 
 **Basis:** DECISIONS 2026-12-02 ("Ring-radius candidates split before opening"); Peter, chat 2026-12-02: "yes, build
 the task". Split: [../data/ring_split_2026-12-02.csv](../data/ring_split_2026-12-02.csv). Branch `coldspray/ring-radii-2`
