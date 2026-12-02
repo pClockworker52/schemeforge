@@ -1,0 +1,104 @@
+# Ring radii for CS-20's k: part A (exposed sources) and part B (title-only search)
+
+WSL B task 2026-12-02-b15, 2026-12-02. Purpose: measured inner radii of the bonded ring (radius of the unbonded
+centre), labelled `calibration`. Rows: [ring_radii_calibration.csv](ring_radii_calibration.csv); candidates:
+[ring_candidates.csv](ring_candidates.csv). Nothing is fitted or judged here.
+
+**Status: part A partial.** Three named sources are not yet available (Tang 2024 Scripta, Bae 2008, King 2010); asked
+Peter. Rows so far: 7 new (`R-…`) plus the two Li 2026 bound rows (kept, columns extended).
+
+## Hard rules
+
+- No held-out v_cr source was opened. The zip `Fw_ Antw_ [EXTERN] Fw_ Papers, please.zip` was not opened.
+- **Hazard found:** `coldspray-papers/notlisted_Tiamiyu_oxide-delamination_OSTI1976871.pdf` is the held-out Tiamiyu
+  2022 (Appl. Surf. Sci. 574, 151673; OSTI 1976871 is named as its record in coldspray-literature-interface.md,
+  line 109). The "notlisted" file name is wrong. I did not open it. Suggest renaming it (e.g. `HELDOUT_…`) or moving it
+  out of the folder.
+- Part B opened nothing: Crossref titles and venue metadata only (no abstracts requested). The excluded DOIs (blind
+  list 1, blind-list-2 candidates, the 13 split sources, the part A sources) were dropped inside the script before
+  anything was printed, so no held-out title was displayed. No number reached me from a title.
+
+## Conventions used in the CSV
+
+- `R_um`: particle radius as printed (d/2), or nominal when the paper does not print that particle's size (`V_note`
+  or `notes` says so).
+- `r_in_um`: horizontal distance from the impact axis on the final interface. In 2D sections the axis is taken as the
+  deepest point of the interface (south pole) unless the paper marks it; in 3D top-down maps it is the
+  equivalent-area radius of the unbonded patch (patch offset given in `notes`). For asymmetric sections `r_in_um`
+  is one side, the other side is in `notes`.
+- `extraction`: printed, or digitized with the scale bar (pixels in the embedded image) and a reading error.
+- `through_axis`: as stated by the paper; `n/a` for 3D maps.
+
+## Per source
+
+| Source | Access (file, sha256) | Measurable | Rows |
+|---|---|---|---|
+| Panova & Schuh 2024, Acta Mater. 276, 120105 | accepted manuscript, OSTI 3367671, `notlisted_Panova_3D-FIB-SEM_OSTI3367671.pdf`, `0a625d0c2e5c5c55638ec958f0fed6c6259fd09a6f153a81b2d7d653925ef7df` | 2 of 10 particles (700, 779 m/s) | R-Panova2024-1, -2 |
+| Tang, Ichikawa, Hassani 2025, PNAS 122, e2424355122 | published (CC BY-NC-ND), `pnas.202424355.pdf` = `notlisted_PNAS2025_…pdf`, `88f017a6cb8b7e0baec4673c65f00ef28ea7f887a0537eb7e8a570b85e0df664` | 1 particle (1,336 m/s) | R-Tang2025-1 |
+| Tang et al. 2024, Scripta Mater. 244, 116008, doi:10.1016/j.scriptamat.2024.116008 | **not available**; asked Peter | – | – |
+| Bae et al. 2008, Acta Mater. 56, 4858, doi:10.1016/j.actamat.2008.06.003 | **not available**; asked Peter | – | – |
+| King et al. 2010, J. Therm. Spray Technol. 19, 620, doi:10.1007/s11666-009-9454-7 | **not available**; asked Peter | – | – |
+| Li 2026, Mater. Des. 263, 115615 | as in b14 (`fac25bae…56328`) | bound only (already in) | C-Li2026-r1, -r2 (kept) |
+| Tiamiyu 2021 (B03), Acta Mater. 202, 159 | published, `B03_Tiamiyu_2021_published.pdf`, `ab89767c5f445198b3bf338c5435a8ac9e412d49cf20ae6074099270f5eb6b2c` | 3 of 8 sections | R-Tiamiyu2021-1…3 |
+| Wu 2026 (B06), Scripta Mater. 283, 117444 | published, `B06_Wu_2026_published.pdf`, `188dadc36e0ee3a01f1cf45d4aaa61ad1e13da856f226af2405b8f7cccec8b2b` | bound only, 1 of 2 particles | R-Wu2026-1 |
+| Tang et al. 2024, Nat. Commun. 15, 9630 | published, `notlisted_Tang_NatCommun2024_s41467-024-53990-z.pdf`, `8de2577f0b1a77ad0410d4077de71945079d2e9f2db2ba03124be0e2fcfb737d` | none (centre bonded) | – |
+| He 2022, Mohanty 2022 (b14 calibration sources) | as in calibration_set_note.md | none | – |
+| Panova thesis 2026 chs. 2–5; Lucas thesis 2025; Lienhard thesis 2022; Sun thesis 2021 | Peter's copies (keyword screen only) | none new | – |
+
+### Panova & Schuh 2024
+3D FIB-SEM of ten Cu-on-Cu particles (552–875 m/s, Table I gives R, V, contact radius R0 and crater depth h for each).
+Unbonded = dark BSE band (lower bound on unbonded area). Fig. 4 row 3 shows top-down maps. Only 700 and 779 m/s
+have an unbonded patch near the centre with bonded surroundings, and the text says both are off-centre. Measured
+as the equivalent-area radius of the green patch (3.4 and 5.2 µm). The 779 m/s patch probably merges with the
+peeling patch at the upper left that the text describes. **Not measurable:** 552 (bonded only in one corner), 585, 600,
+656, 660, 678 (unbonded on one side or nearly everywhere; no centred patch), 823 (one side), 875 (almost wholly
+unbonded). The 2D sections in Fig. 4 row 2 were not used.
+
+### Tang, Ichikawa, Hassani 2025 (PNAS)
+Al on Al, ~20 µm. The 1,336 m/s particle shows a gap across the impact centre in two perpendicular FIB sections
+(Fig. 2E, oblique 3D rendering). Measured on the near-frontal face: about 7.2 µm from the centre to the end of the
+authors' "Gap" line (±1.5 µm, perspective). **Not measurable:** the four micro-tensile particles (874–1,190 m/s): the
+centre is bonded (35–115 MPa). 1,135 m/s: a ~200 nm gap at the centre in TEM (Fig. 4C), no extent.
+
+### Tiamiyu 2021 (B03)
+Cu on Cu, nominal 10 µm powder (paper uses D = 12 µm). Fig. 5: centreline FIB lamellae at 590, 605, 647, 768, 870,
+918, 990, 1,058 m/s, white lines = no metallurgical bonding. Axis taken as the deepest point of the interface.
+- 590 and 605 m/s: unbonded from the left rim through the axis to 4.2 and 5.0 µm on the right; bonded beyond (one-sided
+  bonding, as the text says for Fig. 5a–b).
+- 768 m/s: unbonded centre, 6.6 µm (right) and 5.9 µm (left), bonded periphery; the text describes exactly this ("leaving
+  a gap at the south pole").
+- **Not measurable:** 647 (unbonded nearly everywhere); 870 (a short central unbonded segment between bonded stretches,
+  but the panel cuts off the right side, so the axis cannot be located); 918, 990, 1,058 (no metallurgical bond; the
+  paper calls it mechanical interlocking).
+
+### Wu 2026 (B06)
+Two single-crystal Al particles, TEM along half the interface. For the native-oxide particle (789 m/s, D 17.0 µm), the
+gap box (Fig. 3c) and the first continuously bonded box (Fig. 3e) bound r_in between about 2.0 and 4.9 µm (positions
+from Fig. 4a). The centre is taken as the montage's left end (box 3a); the paper does not state it. **Not measurable:**
+ZnO-coated particle (bonding "extremely localized" everywhere).
+
+### Tang et al. 2024 (Nat. Commun.)
+Micro-tensile strength profiles from centre to edge: the centre is weakest but bonded (finite strength), weak up to
+~0.16 of the arc length, TEM shows "extremely localized" bonding near the centre. No unbonded centre, so no row.
+
+### He 2022, Mohanty 2022
+He Fig. 4d shows a central gap in a bonded Cu/Cu particle, but that particle's velocity is not given. Mohanty Fig. 4c
+(16.4 µm, 1,000 m/s, +20 nm ALD) is a tilted section with a gap along nearly the whole interface (bonding "by
+mechanical arrest"). Neither gives an r_in row.
+
+### Theses
+Panova ch. 2 is the 2024 paper (used via the manuscript); chs. 4–5 are two-particle stacks, not single impacts.
+Lucas's "south pole" mention is about simulations. Lienhard and Sun theses: no unbonded-centre language. Not
+extracted further.
+
+## Part B
+Crossref, 2000–2026, 25 title queries (single-particle impact, splat interface, bonded area, FIB/TEM, oxide at the
+interface, lift-off/adhesion). 643 unique hits after exclusions, keyword-filtered, then rated by title only:
+**36 candidates, 4 yes, 32 half**, all `seen_values = none`. Left out as already read: Hassani 2020 (and its SSRN
+copy and corrigendum), Dowding 2020, Hassani-Gangaraj 2018 (HG2018b), Chaban 2021, Panova 2026 (Materialia,
+Surf. Coat. Technol., Materialia "decoupling"). These could be part-A sources in a later task. Duplicates
+(proceedings or preprint versions of the same work) were reduced to one row where obvious; a few
+proceedings/journal pairs by the same group may remain. One candidate (King 2008, ITSC) is probably a precursor of
+King 2010.
+
+Stop: the modeller splits the yes/half rows by DOI hash before any is opened.
