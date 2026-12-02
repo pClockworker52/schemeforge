@@ -4933,3 +4933,5 @@ The split:
   4. R/16 and R/32 (13:59 to 00:35); run rows (`d30622c00`).
   5. Judge, rows (`2661dc1d9`).
 - **Raw files kept until this section is merged:** `~/oc_runs/hvi_softoff` (18 GB). The §45–§47 files are unchanged.
+
+**Housekeeping 2026-12-02 (task 2026-12-02-a, Peter approved):** after confirming every §46–§48 row committed here (and identical to the fork's), deleted `~/oc_runs/hvi_sweep` (§46 runs and the §47 θ5 R/32 run; 34 GiB, 36.0 GB) and `~/oc_runs/hvi_softoff` (§48; 18 GiB, 18.9 GB). Free disk after: WSL ext4 199 GB used of 1007 GB (was 251 GB); C: 115 GB free (the WSL image shrinks only when compacted). Kept: `~/oc_runs/ocroot_f01cf5b79`, the fork, and the §45 `out.energy` files under `~/oc_runs/hvi_energy`.
