@@ -129,3 +129,20 @@ runs is known to the modeller. Also known: e(off) per mesh (§30).
 - **λ (R/32, A019) within 1.5–2.2: 0.6.** So k_sim within 1.7–2.5: 0.6.
 - **Particle λ larger than substrate λ: 0.7.**
 - **λ at t_L within 5 % of λ at A019: 0.6** (spring-back after penetration is small).
+
+## Amendment 1 (2026-12-02, before any position after frame 0 was read): records matched by index
+
+*Found by WSL A at task step 2 (record times only; no position read).* §2 item 4 cannot be met as written:
+- AL08off has 50 records and ends at 65.340 ns, so no R/8 record lies near 66.7 ns;
+- records land on the first cycle after each output time, so no record time agrees across the three meshes within
+  1 ps: the closest triple near the end spreads 7 ps, and A019 spreads 10 ps.
+
+*Amended reading (WSL A's proposal, adopted):*
+- **Records are matched by index, not by a time tolerance.** The 1 ps clause is dropped.
+- **Judged record: A019** on each mesh, as named in §2 item 4 (24.0 ns to within 10 ps). Unchanged in substance.
+- **t_L = A050** (record 49 counted from 0; 65.340 / 65.335 / 65.333 ns at R/8 / R/16 / R/32), the last record all
+  three runs have. "t_L ≈ 66.7 ns" is replaced by this.
+- The prediction "λ at t_L within 5 % of λ at A019: 0.6" stands, with t_L = A050.
+
+*Why it changes nothing judged:* t_L enters only a reported item. A 10 ps offset at A019 moves material by at most
+V × 10 ps = 6 nm, 2 % of the R/32 spacing.
