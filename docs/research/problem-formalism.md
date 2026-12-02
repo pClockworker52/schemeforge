@@ -109,6 +109,7 @@ modelling choice in cs12 to question, next to (f).
 - h_eff symbolic form as in (b); adiabat table as above; onset ε_p 0.367 (10⁶ s⁻¹), 0.365 (10⁸ s⁻¹).
 - Parameter list as in (a).
 - HRR: N = 5.464, σ ∼ r^−0.155, ε ∼ r^−0.845.
+- Kinematics (added 2026-12-02): u(r) − V√(R² − r²)/r = 0 and a_c − RV/√(V² + c²) = 0 (sympy).
 
 ## 4. Source check (WSL A task 2026-11-22-a): done, §35 (2026-11-22)
 
@@ -123,8 +124,8 @@ Same status labels; "hunch" marks an equation that is a registered hypothesis, n
 
 | # | Equation | Status |
 |---|---|---|
-| 15 | Rigid contact kinematics: a(t) = √(2RVt − V²t²); edge speed at contact radius r: u(r) = V √(R² − r²) / r | textbook (geometry); a(t) converges on quads and TLSPH during penetration (switch-check; §45 Q1 drifts late) |
-| 16 | Switch radius (u = c): a_c,rigid = R V / √(V² + c²) = R sin β_c. Fitted a(t) = A t′^p on quads gives a_c = 1.14 a_c,rigid (Al, 600 m/s, R/256: 1.285 µm) | rigid form: textbook; fitted value **verified** (switch-check, converged, margins 2.35 % / 2.88 %) |
+| 15 | Rigid contact kinematics: a(t) = √(2RVt − V²t²); edge speed at contact radius r: u(r) = V √(R² − r²) / r | textbook (geometry); u(r) **checked** symbolically (`formalism_check.py`, `kinematics()`); a(t) converges on quads and TLSPH during penetration (switch-check; §45 Q1 drifts late) |
+| 16 | Switch radius (u = c): a_c,rigid = R V / √(V² + c²) = R sin β_c. Fitted a(t) = A t′^p on quads gives a_c = 1.14 a_c,rigid (Al, 600 m/s, R/256: 1.285 µm) | rigid form: textbook, **checked** symbolically (`kinematics()`); fitted value **verified** (switch-check, converged, margins 2.35 % / 2.88 %) |
 | 17 | Ring rule (CS-20c): r_in = k R sin β_c, k = 2.72 (6 particles, 3 laboratories; ex-ex-post) | **hunch**, untested |
 | 18 | Stretch of surface material: r_f = φ_r(r₀) at a late time; λ = φ_r(a_c)/a_c, so k = (a_c / a_c,rigid) λ if the unbonded centre is the material inside a_c | definition (stretch check); **λ does not converge** on the particle side (§49) |
 | 19 | Sticking bond (`bond.stick`): while g ≤ 0, (1 − D) k δ_t,el capped at τ_B s², τ_B = σ_B/√3; plastic slip beyond | **verified** §37 (already in eq. 12) |

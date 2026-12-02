@@ -11,7 +11,11 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 ## Current state (2026-12-02)
 
-**The question on the table:** what next, now that CS-20c option E has **failed** (stretch check, §49, merged;
+**The question on the table (latest):** which literature correlations to search for (docs/research/problem-condensed-2026-12-02.md
+§6, L1–L7; modeller ranks L1, L3, L2), after the condensation and formalism §5. CS-20c's test set is now the 7 closed
+papers + 4 held out from b19 (data/ring_split_2_2026-12-02.csv); Peter to gather the PDFs.
+
+**Earlier on the table:** what next, now that CS-20c option E has **failed** (stretch check, §49, merged;
 DECISIONS 2026-12-02 "Stretch check fails"): particle-skin λ at a_c 1.317 / 1.475 / 1.662, not converging. CS-20c waits
 for its literature test (b19 open; the 7 closed papers if Peter gathers them). Open: delete the §45 files (~11 GB)? WSL B task b19 (option B) is **released**.
 
