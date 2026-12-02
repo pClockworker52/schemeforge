@@ -59,7 +59,7 @@ hunch 1's mechanism text; Phase 7 (Arena 2) vs further cold-spray work; the §45
 | Session | Where | Open task |
 |---|---|---|
 | Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | Peter's choice among the CS-20c options (cs20c-options-2026-12-02.md) |
-| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | none (2026-12-02-b done: §49, fail). §45 `out.energy` files kept until Peter decides §45 `out.energy` files are needed: keep |
+| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | none (2026-12-02-b done: §49, fail). §45 `out.energy` files kept until Peter decides |
 | WSL B | — | b19 released (title search for CS-20c) |
 
 ## Open for Peter
