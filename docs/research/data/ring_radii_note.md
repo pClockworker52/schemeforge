@@ -131,8 +131,8 @@ Stop: the modeller splits the yes/half rows by DOI hash before any is opened.
 WSL B task 2026-12-02-b16, 2026-12-02. Sources: the 23 `calibration` rows of
 [ring_split_2026-12-02.csv](ring_split_2026-12-02.csv). B1 waived; every value labelled `calibration`.
 
-**Status: partial.** 5 of 23 obtained directly (2 open copies, 3 from Peter); Ito 2014/2015 covered through Ito's
-open PhD thesis (Tohoku 2016); 16 still closed. Rows: 8 new (R-Imbriglio2018-1, R-Ichikawa2015-1,
+**Status: partial.** 7 of 23 obtained directly (2 open copies, 5 from Peter); Ito 2014/2015 covered through Ito's
+open PhD thesis (Tohoku 2016); 14 still closed. Rows: 8 new (R-Imbriglio2018-1, R-Ichikawa2015-1,
 R-Ito2016-1…6). Also added the word "one-sided" to the notes of R-Tiamiyu2021-1 and -2, as the task's
 convention requires (no value changed).
 
@@ -195,6 +195,25 @@ the polished substrate; on the oxidized one a gap "caused by particle rebound" r
 deepest point to about 6.1 µm on the right (one-sided). Particle size and velocity not printed (velocity
 distribution not measured). Low-resolution print of the figure.
 
+### Liu, Leazer, Brewer 2019 (rank 16)
+Acta Mater. 168, 13, doi:10.1016/j.actamat.2019.01.054; accepted manuscript, Peter's download
+`1-s2.0-S1359645419300692-am.pdf`, sha256 `3f717c2a49a9320fb8157393647a89efa607273254442c590c71cedba26466b6`.
+Cold-sprayed single Al-2Cu and Al-5Cu particles (14–30 µm) on 4340 steel, low-pressure He; no per-particle velocity
+(gas temperature 225–325 °C). Ten FIB lift-out TEM foils of whole particles (Figs. 6, 7, 9): "The Al-Cu alloy
+particles were well bonded to the steel substrate", with a 10–15 nm amorphous interface layer; no gap or
+bonded/unbonded distinction along the interface. Screen: no.
+Hard rule: cites the held-out ring candidate Vidaller 2015 as ref. [14], only inside "[6,9,11–15]" for "ASI is often
+used to describe the bonding mechanisms"; nothing from it reached me. Its "Song" reference is Song et al. 2018
+(Mater. Lett. 230), not the held-out Song 2021.
+
+### Manap et al. 2019 (rank 23)
+Int. J. Adv. Manuf. Technol. 103, 4519, doi:10.1007/s00170-019-03846-4; published, Peter's download
+`s00170-019-03846-4.pdf`, sha256 `7abb5e2fe4dd89f1b9801b31a3b3386d2923e9d3e4ed3a99df7ce8be95c290c5`.
+Cold-sprayed 20–30 µm Al on Al (PCS-203, mean velocities 680–880 m/s measured by particle imaging) plus SPH with a
+cohesive zone. Experiment: tilted top views of splats (Fig. 5), bond ratio vs velocity (Fig. 6), one local TEM Fresnel
+image of a "diffuse" Al-Al interface at 780 m/s (Fig. 7). No section along the interface, no unbonded centre.
+Screen: no. Reference list: no held-out source (name matches are other Kim, Kumar, King, Song, Wang papers by year).
+
 ### Ito, PhD thesis, Tohoku University 2016 (for calibration rows 13 Ito 2015 and 22 Ito 2014)
 Found by searching the Tohoku institutional repository (WEKO API, record 71616, open):
 https://tohoku.repo.nii.ac.jp/record/71616/files/160325-Ito-5170-1.pdf, 167 pp., sha256
@@ -234,7 +253,7 @@ Imbriglio 2018 cites Kim, Watanabe, Kuroda, Surf. Coat. Technol. 204 (2010) 2175
 that "only showed gaping near the center of the particle and bonding near the edge". Not held out (different from the
 held-out Kim 2010 J. Therm. Spray Technol. paper); not in ring_candidates.csv.
 
-### Requested from Peter (18; Guetta 2009, Ichikawa 2015 and Nautiyal 2021 since received; Ito 2014/2015 covered by the thesis)
+### Requested from Peter (18; since received: Guetta 2009, Ichikawa 2015, Nautiyal 2021, Liu 2019, Manap 2019; Ito 2014/2015 covered by the thesis)
 Li 2016 (ITSC), Kim 2009 (J. Phys. D 42, 065304), Guetta 2009 (JTST 18, 331), Ito 2015 (ITSC), Chen 2018 (Mater. Lett.
 210, 199), Zhang 2024 (Mater. Lett. 373, 137157), Liu 2019 (Acta Mater. 168, 13), Cavallaro 2017 (IMECE), Fukumoto
 2007 (ITSC), Liu 2018 (Microsc. Microanal. 24 S1, 2180), Chen 2016 (Mater. Lett. 173, 76), Ito 2014 (Recent Adv.
