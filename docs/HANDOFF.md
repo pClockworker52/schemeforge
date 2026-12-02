@@ -11,9 +11,11 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 ## Current state (2026-12-02)
 
-**The question on the table (latest):** which literature correlations to search for (docs/research/problem-condensed-2026-12-02.md
-§6, L1–L7; modeller ranks L1, L3, L2), after the condensation and formalism §5. CS-20c's test set is now the 7 closed
-papers + 4 held out from b19 (data/ring_split_2_2026-12-02.csv); Peter to gather the PDFs.
+**The question on the table (latest):** the plan after the scouts (docs/plans/2026-12-02-after-scouts.md, approved).
+Peter to: (1) freeze or amend the Step 1 spec docs/research/cohesive-work-check-2026-12-02.md (WSL A task 2026-12-03-a
+prepared); (2) release WSL B task b20 (title search, six strata); (3) gather the 11 held-out PDFs for CS-20c
+(ring_split_2026-12-02 held_out not screened in b17, and ring_split_2_2026-12-02 held_out). Scout answers and
+synthesis: docs/research/scout/. Fable was skipped (cost).
 
 **Earlier on the table:** what next, now that CS-20c option E has **failed** (stretch check, §49, merged;
 DECISIONS 2026-12-02 "Stretch check fails"): particle-skin λ at a_c 1.317 / 1.475 / 1.662, not converging. CS-20c waits
@@ -64,7 +66,7 @@ hunch 1's mechanism text; Phase 7 (Arena 2) vs further cold-spray work; the §45
 |---|---|---|
 | Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | Peter's choice among the CS-20c options (cs20c-options-2026-12-02.md) |
 | WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | none (2026-12-02-b done: §49, fail). §45 `out.energy` files kept until Peter decides |
-| WSL B | — | b19 released (title search for CS-20c) |
+| WSL B | — | b19 closed (merged, split); b20 prepared, starts on Peter's go |
 
 ## Open for Peter
 

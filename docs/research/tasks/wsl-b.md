@@ -223,7 +223,36 @@ Use the step-3 prompt (`docs/research/coldspray-extraction-prompt-step3.md`) on 
 Commit only `docs/research/data/vcr_lipit.csv` on a new branch `coldspray/b03-b12-outcomes` from
 `claude/exciting-fermi-qy077p`, push, and stop. **Do not merge.**
 
-## Task 2026-12-02-b19 (open; released by Peter 2026-12-02: "B is also okay"): title-only search for whole-interface ring sources (CS-20c option B)
+## Task 2026-12-03-b20 (prepared; start only on Peter's go): title-only search for parameter-fixing observables (plan Step 2)
+
+**Basis:** DECISIONS 2026-12-02 ("Scouts filed; plan after the scouts approved"); synthesis
+[../scout/synthesis-2026-12-02.md](../scout/synthesis-2026-12-02.md) §4. Branch `coldspray/param-search` from
+`claude/exciting-fermi-qy077p`. **Opens nothing**: titles and venue metadata only, as b13, b15 part B and b19.
+
+1. Crossref (or similar) title and venue search, 2000–2026, one `target` per hit:
+   - **T-L2:** single-splat or single-particle adhesion, pull-off or shear strength tests, ideally with a bonded-area
+     or fracture-surface map of the same splat;
+   - **T-Gc:** interfacial fracture toughness of cold-spray or impact-bonded metal interfaces with crack growth
+     (microcantilever, wedge opening, peel, double cantilever);
+   - **T-L7:** single-particle impacts across controlled oxide thickness or oxide state, with interface maps or
+     rebound data;
+   - **T-L8:** single-particle rebound coefficient or crater depth below the critical velocity (LIPIT,
+     micro-ballistic);
+   - **T-mark:** surface markers, grids or registered features across a single-particle interface (material
+     transport);
+   - **T-L1:** rebound coefficient against velocity across the critical velocity.
+2. Drop every DOI and title already in `docs/research/data/sources.csv` (any role) inside the script before anything is
+   printed, as b19.
+3. Write `docs/research/data/param_candidates.csv`: title, first author, year, venue, DOI, `target`, `likely`
+   (yes / half / no, from the title only), one-line reason, `seen_values`.
+4. Add the yes/half rows to `sources.csv` with role `blind_list_param_candidate`, `open_status = closed_held_out`,
+   until the modeller's split is committed.
+5. **Push and stop.** The modeller leak-scans and splits yes/half by DOI hash per target (a third held out) before
+   any is opened.
+
+Commit only those files. **Do not merge.**
+
+## Task 2026-12-02-b19 (closed: merged 2026-12-02, 29 candidates, split 4 held out / 6 calibration): title-only search for whole-interface ring sources (CS-20c option B)
 
 **Basis:** CS-20c registered 2026-12-02 ([../coldspray-hunch-cs20c.md](../coldspray-hunch-cs20c.md)); options note
 [../cs20c-options-2026-12-02.md](../cs20c-options-2026-12-02.md), option B. Branch `coldspray/ring-search-2` from

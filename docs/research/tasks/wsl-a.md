@@ -5,7 +5,27 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-02-b (open; spec frozen 2026-12-02): stretch check on the §45 files (CS-20c option E)
+## Task 2026-12-03-a (prepared; start only after the spec is frozen): cohesive-work check on a prebonded patch (plan Step 1)
+
+**Basis:** DECISIONS 2026-12-02 ("Scouts filed; plan after the scouts approved"). Spec:
+[../cohesive-work-check-2026-12-02.md](../cohesive-work-check-2026-12-02.md) (frozen commit to be named here). Where
+this task and the spec differ, the spec holds. `kind = check`. **Stop and report at the first failure.**
+
+1. **Set-up.** Pull `claude/exciting-fermi-qy077p`; bring `coldspray/opencourant-sph` up to date (merge, never
+   force-push). Engine `38639859c` (binary as §38), unchanged.
+2. **Preflight (spec §7), committed before any run:** the D-3 deck and keys (file:line); whether a key sets the
+   candidate-list range or padding without a code change; how contact-damping work over an interval is obtained;
+   the six item-1 decks and the item-2 decks with a byte diff against D-3.
+3. **Script** with the spec §2 definitions in its docstring, committed before any new run is read.
+4. **M0–M1** (spec §4); commit their rows; stop if either fails.
+5. **Runs:** item 1 (six runs), then item 2. Per run, commit the run row (validity, residual) before reading ρ.
+6. **Judge** by spec §3; rows `cohesive_work_{decks,runs,verdict}.csv`; write-up **§50** on
+   `coldspray/opencourant-sph` (preflight, deck diff, model checks, judged table, class, prediction against it, what
+   was read, deviations before the verdict). Push and stop.
+
+If a definition turns out ambiguous while coding, stop and ask the modeller before step 6.
+
+## Task 2026-12-02-b (closed: fail, §49, merged 2026-12-02): stretch check on the §45 files (CS-20c option E)
 
 **Basis:** DECISIONS 2026-12-02 ("CS-20c test route"). Spec: [../stretch-check-2026-12-02.md](../stretch-check-2026-12-02.md)
 (frozen as drafted in f348ec8; **amendment 1** at the end of the spec: records matched by index, judged A019, t_L = A050). Where this task and the spec differ, the spec holds. `kind = check`. **Stop and

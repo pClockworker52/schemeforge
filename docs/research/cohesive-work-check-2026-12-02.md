@@ -1,0 +1,85 @@
+# Cohesive-work check, 2026-12-02: does a bonded patch cost G_c·A₀ whatever the grid? (plan Step 1; DRAFT, not frozen)
+
+Status: **draft for Peter; not frozen.** Nothing below has been run or computed. `kind = check`; no hunch, no budget
+slot. Plan: docs/plans/2026-12-02-after-scouts.md, Step 1. Source of the idea: ChatGPT scout C1
+(scout/chatgpt-2026-12-02.md).
+
+**Why.** The bond law (formalism eq. 12) gives every bonded cross-body pair the area s² and G_c = ½ σ_B δ_c per s², and
+breaks a bonded pair when it leaves the candidate list (beyond r ≈ 2.51 s at the latest, solver-facts §3). If the
+number of bonded pairs per unit area, or list releases, depend on spacing or on how the two grids are aligned, the
+separation work of a fixed physical patch changes with the mesh. That would be one source of non-convergence in every
+bonded impact run, independent of the edge field. The only test so far is §26 D-3: one spacing (s = 1 µm), aligned
+grids, W_b/(G_c A) 0.9997. §37 also found that the old law books G_c A at reopening without work input, so this check
+judges the **work done on the bodies**, not only the booked W_b.
+
+## 1. Set-up
+
+- **Engine:** `38639859c` (cs12 with the energy-consistent `bond.stick`; the CS-23 engine). No code change.
+- **Deck:** the §26 D-3 blocks and bond keys (centre normals, Y′ = −10⁶, p_E = 0, t_on as D-3, the D-3 material),
+  BCT off, every particle under /IMPVEL as D-3. Physical block size fixed at 6 × 6 × 4 µm per block (D-3 at
+  s = 1 µm); δ_c = 0.02 s₁ with s₁ = 1 µm **fixed in µm** on every mesh (so G_c per physical area is the same).
+- **Meshes:** s = 1, 0.5, 0.25 µm.
+- **Grid alignment:** A (aligned, as D-3) and O (upper block shifted laterally by (s/2, s/2)).
+- **Item 1, pure opening:** press δ_p = 0.02 s₁, hold until bonded, pull normally at a prescribed speed until every
+  pair is broken (D = 1 or released). Six runs (3 meshes × A, O).
+- **Item 2, slide and reopen (reported only):** press, slide tangentially by u = 0.02 s₁, hold, pull; `bond.stick`
+  on; A and O at s = 0.5 µm; plus one run with a larger candidate-list range **if** the preflight finds a key that
+  sets it without a code change.
+
+## 2. Quantities
+
+- **A₀:** the overlap of the two faces' represented squares: (6 µm)² for A, (6 µm − s/2)² for O. Also reported with
+  (6 µm)² for O.
+- **W_sep:** work done on the bodies by the prescribed motion over the pull, W_in (from the prescribed velocity, as
+  §37's correction), minus the change of body energy (kinetic + internal, `tl_diag`) between the start of the pull
+  and the end of separation, minus contact-damping work in that interval.
+- **Judged ratios:** ρ_W = W_sep / (G_c A₀) and ρ_B = W_b / (G_c A₀), with G_c = ½ σ_B δ_c per unit area (σ_B as D-3, 78.1 MPa).
+- **Reported:** number of bonded pairs per µm², pairs broken by list release, D at release, the time and opening at
+  full separation, the energy residual of the run.
+
+## 3. Rule
+
+**Pass** if on all six item-1 runs |ρ_W − 1| ≤ 0.05 and |ρ_B − 1| ≤ 0.05. **Fail** otherwise. **Not determinable** if
+a run fails its own energy residual by more than 0.05 G_c A₀ (the small-W_in caveat of solver-facts §3), or if the
+D-3 reproduction (§4) fails.
+
+## 4. Model checks (before any new run is read)
+
+- **M0:** rerun D-3 as in §26 on `38639859c` with stick off: byte-identical rows to §26 (solver-facts: stick off is
+  byte-identical on D-3/D-4).
+- **M1:** on the M0 run, ρ_B reproduces 0.9997 and ρ_W is computed by the §2 definition (this fixes the W_in
+  bookkeeping before any new deck).
+
+## 5. Outcome rule (fixed before any run)
+
+- **Pass:** the pair representation stays. The next effort goes to the independent G_c observation (plan Step 2,
+  stratum T-Gc).
+- **Fail:** recorded in multi-particle-tried.md. A persistent-area prototype (bond work attached to physical patches,
+  ChatGPT C1) becomes a candidate; Peter decides.
+- Either way, no bonded impact run is made for this check.
+
+## 6. Who computes what
+
+WSL A, task 2026-12-0x-a after this spec is frozen: preflight (§7), decks committed with a byte diff against D-3, script
+with definitions in the docstring committed before any run is read, M0–M1, then the six runs and item 2. Rows
+`results/cohesive_work_{decks,runs,verdict}.csv`; write-up verification §50 on `coldspray/opencourant-sph`. Cost:
+small decks (s = 0.25 µm: 24 × 24 × 16 particles per block), minutes each.
+
+## 7. Facts check (coldspray-procedure.md, before the freeze)
+
+- **Covered:** eq. 12 and `bond.stick` (§35, §37–§38); D-3 deck and its W_b/(G_c A) (§26); list release at
+  r > 2.51 s (§31); stick-off byte identity on D-3 (§38); W_in from the prescribed velocity (§37); small-W_in residual
+  caveat (solver-facts §3).
+- **Never read or used before (WSL A reports in the preflight):**
+  - a D-3 deck at spacings other than 1 µm, and with offset grids;
+  - δ_c held fixed in µm across meshes (earlier ladders scaled δ_c with s);
+  - a key that sets the candidate-list range or padding (whether one exists without a code change);
+  - contact-damping work as a separate quantity over a pull interval.
+
+## 8. Prediction (modeller, judgment, before any run)
+
+- **Pass: 0.45.** For: D-3 gives 0.9997 aligned; pair counting per area is exact on aligned square grids at any s.
+  Against: offset grids change which pairs fall inside the activation and list ranges; the §37 booking finding shows
+  booked and done work can differ.
+- **Aligned runs all within 5 %: 0.8. Offset runs all within 5 %: 0.5.**
+- **ρ_W and ρ_B differ by more than 0.05 on some run: 0.35.**
