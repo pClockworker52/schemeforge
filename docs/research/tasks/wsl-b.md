@@ -251,9 +251,9 @@ reaches you while screening, log it in the note and do not pass it on.
 
 For every particle with a visible unbonded centre: one row in `docs/research/data/ring_radii_heldout.csv` with exactly
 the columns and conventions of `ring_radii_calibration.csv` after the b16 amendment (per-side columns; `one-sided` in
-notes; ids `H-<author><year>-<n>`), `label = held_out_test`. Also rows for particles of passing sources that are fully
-bonded at the centre (side status `le` with value 0 is not allowed; write `observed` 0 only if the paper says the
-centre is bonded, and say so in notes).
+notes; ids `H-<author><year>-<n>`), `label = held_out_test`. Also rows for particles of passing sources whose centre
+is **bonded** (no unbonded centre visible): record each side as `le` with `side_x_um` = the smallest distance you can
+resolve in that figure (the reading error from the scale bar), and write "centre bonded" in notes. Never write 0.
 
 For sources failing C1–C3: if they show an unbonded centre with R and V, extract them too into the same file with
 `label = held_out_failing_C1C3` (reported separately by the hunch), after step 1 is committed.
