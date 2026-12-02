@@ -165,3 +165,19 @@ L3 are routinely reported. A search would follow the blind rules (B1–B6): titl
   (§6), not from local edge fields. That is a change of strategy from "make the edge converge" to "calibrate the
   bond law on integral observables and test it on others".
 - Decisions for Peter are listed in STATUS / HANDOFF.
+
+## 8. After the scouts (added 2026-12-02; sections 1–7 unchanged)
+
+Two outside models (Gemini, ChatGPT) answered the two-pass brief; synthesis in
+[scout/synthesis-2026-12-02.md](scout/synthesis-2026-12-02.md), plan in docs/plans/2026-12-02-after-scouts.md.
+Changes to the reading above:
+- **§7 corrected:** calibrating on integral observables fixes identifiability, not mesh dependence. δ_c tuned inside
+  TLSPH at one mesh would calibrate an artefact (the e_off² step R/16 → R/32 is 22.6 % of the R/16 rebound energy).
+  So the work splits into a **reduced-order model** (converged kinematics, the CS-20c ring, an energy capture rule
+  with an independently measured G_c), mesh-independent by construction, and **R2 in the solver**, which stays
+  blocked until e(off)'s drift is understood.
+- **§6 re-ranked:** L2 first; G_c from interfacial crack growth (new, T-Gc); L7; L8 (rebound / crater below v_cr, new,
+  host validation); registered markers (new); L1 only as an energy-budget check. **L3 cannot fix k** (a family of
+  order-preserving radial maps shares the flattening ratio but not φ(a_c)); L5 and L6 dropped for calibration.
+- **New cheap check:** does the bond law dissipate G_c·A₀ on a prebonded patch independent of spacing, grid offset
+  and candidate-list release (extends §26 D-3).
