@@ -4,16 +4,17 @@ WSL B task 2026-12-02-b15, 2026-12-02. Purpose: measured inner radii of the bond
 centre), labelled `calibration`. Rows: [ring_radii_calibration.csv](ring_radii_calibration.csv); candidates:
 [ring_candidates.csv](ring_candidates.csv). Nothing is fitted or judged here.
 
-**Status: part A partial.** Three named sources are not yet available (Tang 2024 Scripta, Bae 2008, King 2010); asked
-Peter. Rows so far: 7 new (`R-…`) plus the two Li 2026 bound rows (kept, columns extended).
+**Status: part A complete.** All named sources read (Bae 2008 via Bae's PhD thesis ch. 3, which reproduces it). Rows:
+7 new (`R-…`) plus the two Li 2026 bound rows (kept, columns extended). Tang 2024 Scripta, Bae 2008 and King 2010
+give no r_in.
 
 ## Hard rules
 
 - No held-out v_cr source was opened. The zip `Fw_ Antw_ [EXTERN] Fw_ Papers, please.zip` was not opened.
-- **Hazard found:** `coldspray-papers/notlisted_Tiamiyu_oxide-delamination_OSTI1976871.pdf` is the held-out Tiamiyu
-  2022 (Appl. Surf. Sci. 574, 151673; OSTI 1976871 is named as its record in coldspray-literature-interface.md,
-  line 109). The "notlisted" file name is wrong. I did not open it. Suggest renaming it (e.g. `HELDOUT_…`) or moving it
-  out of the folder.
+- **Hazard found and fixed:** `coldspray-papers/notlisted_Tiamiyu_oxide-delamination_OSTI1976871.pdf` was the
+  held-out Tiamiyu 2022 (Appl. Surf. Sci. 574, 151673; OSTI 1976871 is named as its record in
+  coldspray-literature-interface.md, line 109) under a wrong "notlisted" name. Renamed on 2026-12-02 (Peter's
+  request) to `coldspray-papers/HELDOUT_Tiamiyu_oxide-delamination_OSTI1976871.pdf`. The file was not opened.
 - Part B opened nothing: Crossref titles and venue metadata only (no abstracts requested). The excluded DOIs (blind
   list 1, blind-list-2 candidates, the 13 split sources, the part A sources) were dropped inside the script before
   anything was printed, so no held-out title was displayed. No number reached me from a title.
@@ -35,9 +36,9 @@ Peter. Rows so far: 7 new (`R-…`) plus the two Li 2026 bound rows (kept, colum
 |---|---|---|---|
 | Panova & Schuh 2024, Acta Mater. 276, 120105 | accepted manuscript, OSTI 3367671, `notlisted_Panova_3D-FIB-SEM_OSTI3367671.pdf`, `0a625d0c2e5c5c55638ec958f0fed6c6259fd09a6f153a81b2d7d653925ef7df` | 2 of 10 particles (700, 779 m/s) | R-Panova2024-1, -2 |
 | Tang, Ichikawa, Hassani 2025, PNAS 122, e2424355122 | published (CC BY-NC-ND), `pnas.202424355.pdf` = `notlisted_PNAS2025_…pdf`, `88f017a6cb8b7e0baec4673c65f00ef28ea7f887a0537eb7e8a570b85e0df664` | 1 particle (1,336 m/s) | R-Tang2025-1 |
-| Tang et al. 2024, Scripta Mater. 244, 116008, doi:10.1016/j.scriptamat.2024.116008 | **not available**; asked Peter | – | – |
-| Bae et al. 2008, Acta Mater. 56, 4858, doi:10.1016/j.actamat.2008.06.003 | **not available**; asked Peter | – | – |
-| King et al. 2010, J. Therm. Spray Technol. 19, 620, doi:10.1007/s11666-009-9454-7 | **not available**; asked Peter | – | – |
+| Tang et al. 2024, Scripta Mater. 244, 116008, doi:10.1016/j.scriptamat.2024.116008 | published (open access, CC BY-NC-ND), Peter's download `10497724.pdf`, `7bee4d526ddbbb5c571fb96280b8fe71b7b60f02ee5ac24c5397a4b8afd142f7` | none (quasi-static compression, no bonding) | – |
+| Bae et al. 2008, Acta Mater. 56, 4858, doi:10.1016/j.actamat.2008.06.003 | journal version not obtained; read as ch. 3 of G. Bae, PhD thesis, Hanyang Univ., Feb. 2013 ("slightly modified version" of the paper, p. 31), Peter's download `200000421737_20261202160405.pdf`, `561663814cda363fd16a96c04469a90ab00bb86ae58d5c8482af97263b2b9c6c` | none | – |
+| King et al. 2010, J. Therm. Spray Technol. 19, 620, doi:10.1007/s11666-009-9454-7 | published, Peter's download `s11666-009-9454-7.pdf`, `7bb81606b2e7ad5c130c10e8d9ef611dc60fe8574f0171fe44e5727e9f420da6` | none | – |
 | Li 2026, Mater. Des. 263, 115615 | as in b14 (`fac25bae…56328`) | bound only (already in) | C-Li2026-r1, -r2 (kept) |
 | Tiamiyu 2021 (B03), Acta Mater. 202, 159 | published, `B03_Tiamiyu_2021_published.pdf`, `ab89767c5f445198b3bf338c5435a8ac9e412d49cf20ae6074099270f5eb6b2c` | 3 of 8 sections | R-Tiamiyu2021-1…3 |
 | Wu 2026 (B06), Scripta Mater. 283, 117444 | published, `B06_Wu_2026_published.pdf`, `188dadc36e0ee3a01f1cf45d4aaa61ad1e13da856f226af2405b8f7cccec8b2b` | bound only, 1 of 2 particles | R-Wu2026-1 |
@@ -76,6 +77,28 @@ Two single-crystal Al particles, TEM along half the interface. For the native-ox
 gap box (Fig. 3c) and the first continuously bonded box (Fig. 3e) bound r_in between about 2.0 and 4.9 µm (positions
 from Fig. 4a). The centre is taken as the montage's left end (box 3a); the paper does not state it. **Not measurable:**
 ZnO-coated particle (bonding "extremely localized" everywhere).
+
+### Tang, Ichikawa, Hassani 2024 (Scripta)
+Quasi-static in-SEM compression of single 10 µm Al particles (single crystal, 30 nm ZnO coat) against a sapphire
+plate; no impact and no bonding, so no r_in. Relevant to the mechanism only: oxide cracking runs meridian →
+radial → circumferential, and FE shows both stress components stay below 2 GPa "in the central area on the top
+surface", consistent with "no significant cracking activities in this region at 70 % strain" (p. 3, Fig. 1e–f, 3).
+No radius of the uncracked zone is printed.
+
+### Bae et al. 2008 (Bae thesis ch. 3)
+Mostly FE (Al/Al, Ti/Ti, Al/steel, Ti/Al; critical velocities from the ASI criterion). Experiments: cold-sprayed
+single Ni particles (nominal 35 µm, velocity estimated 760 m/s from an empirical equation, not measured per
+particle) on Cu, Al 6061-T6 and SKH 51 steel; bond ratios 63, 33, 52 % (fraction of deposits among impacts).
+Fig. 23d–f shows one SEM section per substrate, too coarse to show bonded and unbonded parts, and the text does not
+describe where bonding sits. The FE result that the interface edge is hotter than the centre (Fig. 16) is model
+output. Chs. 4–5 (particle temperature, deposits, nanostructure) have no single-particle interface maps.
+
+### King et al. 2010
+Cold-sprayed Cu (d50 15.2 µm) on CP Al and Al 7050; velocities are calculated nozzle-exit values (550–660 m/s for a
+15 µm particle), not per particle. FIB sections of embedded particles serve penetration depth only; partial loss of
+contact is mentioned (Fig. 6d) without position. TEM of one Cu/CP Al interface: "No real difference could be
+discerned between the base of the particle and the periphery"; CuAl2 forms intermittently. Rebound craters show
+dimpled floors with sliding grooves at the edges (Fig. 11), no radii.
 
 ### Tang et al. 2024 (Nat. Commun.)
 Micro-tensile strength profiles from centre to edge: the centre is weakest but bonded (finite strength), weak up to
