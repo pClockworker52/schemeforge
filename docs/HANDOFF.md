@@ -70,7 +70,7 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | Peter: park CS-20b or not; merge b18 (source index) when WSL B pushes |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | Peter: freeze/register CS-20c (retiring CS-20b); merge b18 (source index) when WSL B pushes |
 | WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | task 2026-12-02-a (delete §46–§48 raw files) |
 | WSL B | branch `coldspray/sources-index` | task 2026-12-02-b18 (source index) |
 
