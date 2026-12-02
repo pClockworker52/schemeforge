@@ -8,7 +8,7 @@ files or this file. Blind-list papers stay closed.
 ## Task 2026-12-02-b (open; spec frozen 2026-12-02): stretch check on the §45 files (CS-20c option E)
 
 **Basis:** DECISIONS 2026-12-02 ("CS-20c test route"). Spec: [../stretch-check-2026-12-02.md](../stretch-check-2026-12-02.md)
-(frozen as drafted in f348ec8). Where this task and the spec differ, the spec holds. `kind = check`. **Stop and
+(frozen as drafted in f348ec8; **amendment 1** at the end of the spec: records matched by index, judged A019, t_L = A050). Where this task and the spec differ, the spec holds. `kind = check`. **Stop and
 report at the first failure.** No engine run.
 
 1. **Set-up.** Pull `claude/exciting-fermi-qy077p`; bring `coldspray/opencourant-sph` up to date (merge, never
