@@ -223,7 +223,7 @@ Use the step-3 prompt (`docs/research/coldspray-extraction-prompt-step3.md`) on 
 Commit only `docs/research/data/vcr_lipit.csv` on a new branch `coldspray/b03-b12-outcomes` from
 `claude/exciting-fermi-qy077p`, push, and stop. **Do not merge.**
 
-## Task 2026-12-02-b19 (prepared; start only on Peter's go): title-only search for whole-interface ring sources (CS-20c option B)
+## Task 2026-12-02-b19 (open; released by Peter 2026-12-02: "B is also okay"): title-only search for whole-interface ring sources (CS-20c option B)
 
 **Basis:** CS-20c registered 2026-12-02 ([../coldspray-hunch-cs20c.md](../coldspray-hunch-cs20c.md)); options note
 [../cs20c-options-2026-12-02.md](../cs20c-options-2026-12-02.md), option B. Branch `coldspray/ring-search-2` from
