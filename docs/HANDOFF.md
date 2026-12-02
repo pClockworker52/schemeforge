@@ -68,7 +68,7 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 |---|---|---|
 | Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | next WSL B task (open the 23 calibration ring candidates; part A rest) on Peter's go |
 | WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | task 2026-12-02-a (delete §46–§48 raw files) |
-| WSL B | — | b15 merged; waits for Peter's PDFs (Tang 2024 Scripta, Bae 2008, King 2010) |
+| WSL B | — | none (b15 closed) |
 
 ## Open for Peter
 

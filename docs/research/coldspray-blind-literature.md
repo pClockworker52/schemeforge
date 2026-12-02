@@ -127,4 +127,5 @@ DOI hash within each stratum, a third held out: [data/ring_split_2026-12-02.csv]
 13 held out, 23 calibration. Committed before any is opened. Same rules as the v_cr split.
 
 **Hazard (WSL B, b15):** `coldspray-papers/notlisted_Tiamiyu_oxide-delamination_OSTI1976871.pdf` is the held-out
-Tiamiyu 2022 under a wrong name. Not opened. Peter to rename or move it.
+Tiamiyu 2022 under a wrong name. Not opened. Renamed 2026-12-02 (Peter's request) to
+`coldspray-papers/HELDOUT_Tiamiyu_oxide-delamination_OSTI1976871.pdf`.
