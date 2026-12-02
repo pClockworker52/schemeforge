@@ -241,3 +241,21 @@ Li 2016 (ITSC), Kim 2009 (J. Phys. D 42, 065304), Guetta 2009 (JTST 18, 331), It
 Struct. Integrity, 519), Manap 2019 (IJAMT 103, 4519), Ichikawa 2018 (ITSC), King 2014 (Surf. Coat. Technol. 239,
 191), Ichikawa 2015 (JTST 24, 1269), King 2010 (ITSC, TEM of cold sprayed Ti), Rahimi 2026 (Surf. Coat. Technol.
 520, 132999), Kim 2015 (Appl. Surf. Sci. 357, 1720), Xie 2017 (ITSC), Nautiyal 2021 (Mater. Sci. Eng. A 824, 141828).
+
+### b16 amendment (2026-12-02): per-side columns
+Added to all 17 rows (b14, b15, b16): `side_{a,b}_um`, `side_{a,b}_status`, `side_{a,b}_hi_um`, `rim_{a,b}_um`,
+`ratio_{a,b}`, per ring-k-rule-2026-12-02.md §1. Values re-read from the measurements already made for each row; no new
+source, nothing fitted; each row's `notes` ends with a "Per-side:" sentence saying which side is a and how rim was
+taken. Points to check:
+- **Li 2026 (C-Li2026-r1, -r2):** only the arc-length fraction 0.47 is printed and no contact radius, so `ratio_a` =
+  0.47 with status `le` and `side_a_um` blank; the arc fraction is used as r / contact half-width under a
+  shallow-interface approximation (stated in notes). Side b `not_visible` (one side sampled).
+- **3D or top-view maps** (Panova 2024 x2, Imbriglio 2018 lift-off): side a = equivalent-area radius, side b `n/a`.
+- **Tang 2025:** side b (left face) is shown but too foreshortened to measure; status `not_visible`.
+- **Tiamiyu 2021 rows 1-2:** right-rim distances (`rim_b_um` 7.3, 6.9) are the eye readings noted in b15, not
+  pixel measurements.
+- **Ito 2016 rows 1-3:** `rim` is the mean contact half-width from SEM (a) on both sides (row 3: crater half-width).
+  Rows 4-6: `ratio_a`/`ratio_b` only. R-Ito2016-2's note no longer says "close to one-sided" (it has small adhesion
+  spots near the left rim; status `observed`), so the word `one-sided` now marks exactly the rows unbonded from one
+  rim through the axis: R-Tiamiyu2021-1, -2 and R-Ichikawa2015-1.
+
