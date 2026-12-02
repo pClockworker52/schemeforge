@@ -5,6 +5,24 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-02-a: delete the raw files of §46, §47 and §48 (housekeeping)
+
+**Basis:** Peter, chat 2026-12-02: "WSL A can delete the raw files." §46, §47 and §48 are merged; every judged
+number is committed as rows. **Stop and report at the first failure.**
+
+1. **Check before deleting.** On `coldspray/opencourant-sph` (up to date with `claude/exciting-fermi-qy077p`), confirm
+   that these rows exist and are committed: `dissipation_sweep_{decks,runs,x,d,g}.csv` and the sweep series
+   (§46), `sweep_r32_verdict.csv` and the θ5 R/32 rows in `dissipation_sweep_{decks,runs}.csv` (§47),
+   `softening_off_{decks,runs,x,verdict}.csv`, `softening_off_deck_diff.txt` and the three series (§48). If any is
+   missing, stop.
+2. **Delete exactly these directories** (list them with sizes first, `du -sh`):
+   - `~/oc_runs/hvi_sweep` (§46 runs and the §47 θ5 R/32 run; about 35 GB);
+   - `~/oc_runs/hvi_softoff` (§48; about 18 GB).
+   Nothing else. **Keep** the engine binary `~/oc_runs/ocroot_f01cf5b79`, the fork, and the §45 `out.energy` files
+   under `~/oc_runs/hvi_energy` (not part of this approval).
+3. **Report** on `coldspray/opencourant-sph`: one dated line under §48 with the deleted directories, their sizes
+   before deletion and the free disk after. Push and stop.
+
 ## Task 2026-12-01-a: softening-off check (AL08/16/32off at θ0 with JC thermal softening off) (closed: mixed, §48, merged; keep `~/oc_runs/hvi_softoff` until the modeller says)
 
 **Basis:** DECISIONS 2026-12-01 ("Softening-off check frozen"). Spec, frozen as drafted in 4499588:
