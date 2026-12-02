@@ -1,6 +1,6 @@
-# Stretch check, 2026-12-02: where does the material at the switch radius end up? (CS-20c option E; DRAFT, not frozen)
+# Stretch check, 2026-12-02: where does the material at the switch radius end up? (CS-20c option E; frozen)
 
-Status: **draft for Peter; not frozen.** Nothing below has been computed. `kind = check`; no hunch, no budget slot.
+Status: **frozen 2026-12-02 (Peter: "freeze"), as drafted in f348ec8.** Nothing below had been computed at the freeze. `kind = check`; no hunch, no budget slot.
 
 **Why.** Peter, chat 2026-12-02, on the CS-20c options ([cs20c-options-2026-12-02.md](cs20c-options-2026-12-02.md)):
 "E of course B is also okay." CS-20c's constant k = 2.72 is calibrated on six particles after all ring values had been

@@ -5,10 +5,10 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-02-b (prepared; start only after the spec is frozen): stretch check on the §45 files (CS-20c option E)
+## Task 2026-12-02-b (open; spec frozen 2026-12-02): stretch check on the §45 files (CS-20c option E)
 
 **Basis:** DECISIONS 2026-12-02 ("CS-20c test route"). Spec: [../stretch-check-2026-12-02.md](../stretch-check-2026-12-02.md)
-(frozen commit to be named here). Where this task and the spec differ, the spec holds. `kind = check`. **Stop and
+(frozen as drafted in f348ec8). Where this task and the spec differ, the spec holds. `kind = check`. **Stop and
 report at the first failure.** No engine run.
 
 1. **Set-up.** Pull `claude/exciting-fermi-qy077p`; bring `coldspray/opencourant-sph` up to date (merge, never
