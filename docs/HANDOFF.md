@@ -13,7 +13,7 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 **The question on the table:** freeze (or amend) the stretch-check spec, docs/research/stretch-check-2026-12-02.md
 (CS-20c option E; Peter chose "E of course B is also okay", DECISIONS 2026-12-02). After the freeze: WSL A task
-2026-12-02-b (to be written; minutes, existing §45 files). WSL B task b19 (option B) is **released**.
+2026-12-02-b (prepared in wsl-a.md; minutes, existing §45 files; name the frozen commit in it). WSL B task b19 (option B) is **released**.
 
 **How we got here (convergence priority of 2026-11-28; every line recorded as a negative or open result):**
 - TLSPH convergence: interface energies do not converge (§45); the damping sweep is mixed (§46); R/32 at low damping
@@ -59,7 +59,7 @@ hunch 1's mechanism text; Phase 7 (Arena 2) vs further cold-spray work; the §45
 | Session | Where | Open task |
 |---|---|---|
 | Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | Peter's choice among the CS-20c options (cs20c-options-2026-12-02.md) |
-| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | none yet; 2026-12-02-b (stretch check) after the freeze. §45 `out.energy` files are needed: keep |
+| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | 2026-12-02-b (stretch check) prepared, starts after the freeze. §45 `out.energy` files are needed: keep |
 | WSL B | — | b19 released (title search for CS-20c) |
 
 ## Open for Peter
