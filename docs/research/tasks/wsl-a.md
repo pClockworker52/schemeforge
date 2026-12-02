@@ -5,6 +5,27 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-02-b (open; spec frozen 2026-12-02): stretch check on the §45 files (CS-20c option E)
+
+**Basis:** DECISIONS 2026-12-02 ("CS-20c test route"). Spec: [../stretch-check-2026-12-02.md](../stretch-check-2026-12-02.md)
+(frozen as drafted in f348ec8). Where this task and the spec differ, the spec holds. `kind = check`. **Stop and
+report at the first failure.** No engine run.
+
+1. **Set-up.** Pull `claude/exciting-fermi-qy077p`; bring `coldspray/opencourant-sph` up to date (merge, never
+   force-push). Confirm the §45 files under `~/oc_runs/hvi_energy`: `tl_energy.bin` of AL08off, AL16off, AL32off,
+   record counts (50 / 51 / 51), deck hashes as in §45. If any is missing, stop.
+2. **Before computing (spec §2 items 1–2, §7):** state the impact axis and origin from the deck, and the criterion for
+   the particle's outermost layer from the F2 lattice builder (file:line). Print the record times; confirm A019 is at
+   24.0 ns on all three and name t_L. Commit this note.
+3. **Script** `hvi/scripts/stretch_check.py`, definitions in the docstring (spec §2–§3), committed before any record
+   after frame 0 is read. It reads only body id and x (spec §1).
+4. **Model checks** M0–M2 (spec §4); commit `stretch_check_model.csv`. Stop if M0 or M1 fails.
+5. **Compute and judge** by spec §3; rows `stretch_check_{map,verdict}.csv`, including every reported item.
+6. **Write-up:** verification **§49** on `coldspray/opencourant-sph`: set-up note, model checks, judged table, class,
+   prediction against it, what was read, deviations listed before the verdict. Push and stop. Keep the §45 files.
+
+If a definition turns out ambiguous while coding, stop and ask the modeller before step 5.
+
 ## Task 2026-12-02-a: delete the raw files of §46, §47 and §48 (housekeeping)
 
 **Basis:** Peter, chat 2026-12-02: "WSL A can delete the raw files." §46, §47 and §48 are merged; every judged

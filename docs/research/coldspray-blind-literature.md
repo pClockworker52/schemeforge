@@ -119,3 +119,17 @@ DOI; first third held out), committed before any of them is opened:
   (oxide delamination below v_cr) reached the record on 2026-11-05 through the external literature answer
   (coldspray-literature-interface.md exposure header, B4). No value from it was seen. It stays held out; any of its
   rows is reported separately (B4).
+
+## Ring-radius split (2026-12-02)
+
+`scripts/ring_split.py` splits the 36 ring candidates of b15 part B (`data/ring_candidates.csv`; 4 yes, 32 half) by
+DOI hash within each stratum, a third held out: [data/ring_split_2026-12-02.csv](data/ring_split_2026-12-02.csv),
+13 held out, 23 calibration. Committed before any is opened. Same rules as the v_cr split.
+
+**Hazard (WSL B, b15):** `coldspray-papers/notlisted_Tiamiyu_oxide-delamination_OSTI1976871.pdf` is the held-out
+Tiamiyu 2022 under a wrong name. Not opened. Renamed 2026-12-02 (Peter's request) to
+`coldspray-papers/HELDOUT_Tiamiyu_oxide-delamination_OSTI1976871.pdf`.
+- **B4 log, 2026-12-02 (b16):** Imbriglio 2018 (calibration) cites three held-out ring candidates, Vidaller 2015,
+  Drehmann 2013/14 and Kumar 2016. Their qualitative conclusions (ASI linked to adhesion; interface gapping of single
+  splats and the role of roughness and porosity; bond strength against roughness) reached WSL B and, through its
+  note, the modeller. No value or figure. They stay held out; their rows are reported separately.

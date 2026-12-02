@@ -1,0 +1,10 @@
+analysis,n_particles,n_anchored,n_sides,median,sigma_ln,class
+"judged: k, particle c, all rows",10,10,16,3.774,0.6025,scatters
+"reported: k, without one-sided rows",8,8,12,3.207,0.5326,
+"reported: k, substrate c",10,10,16,3.539,0.581,
+reported: contact fraction f = r / rim,16,13,24,0.4156,0.6611,
+"reported: k, method = FIB-SEM sections, two perpendicular face",1,1,1,nan,nan,
+"reported: k, method = FIB-SEM serial sectioning",2,2,2,2.433,0.2044,
+"reported: k, method = SEM of FIB lift-out lamella",3,3,6,6.218,0.2841,
+"reported: k, method = SEM of mechanical cross-section",3,3,6,3.55,0.7399,
+"reported: k, method = TEM",1,1,1,nan,nan,

@@ -1,51 +1,43 @@
-# Handoff — 2026-12-01: R/32 θ5 check NOT DETERMINABLE (§47 merged); next step is Peter's (current state only)
+# Handoff — 2026-12-02: CS-20c registered; options for its test prepared; next step is Peter's (current state only)
 
 Earlier versions: docs/handoff-archive.md (verbatim, 2026-11-21; track state at the pause, 2026-11-27) and git history.
 
-**Start the next session with:** "Read docs/HANDOFF.md." Then read docs/STATUS.md (top), DECISIONS 2026-12-01
-and the result sections of docs/research/sweep-r32-check-2026-11-30.md and dissipation-sweep-2026-11-29.md. Peter
-chooses the next step.
+**Start the next session with:** "Read docs/HANDOFF.md." Then read docs/STATUS.md (top),
+**docs/research/cs20c-options-2026-12-02.md** (the options to put to Peter), docs/research/coldspray-hunch-cs20c.md
+and the DECISIONS entries of 2026-12-02. Peter chooses an option.
 
 Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep it in step). Two sessions may write:
 `git fetch` and fast-forward before every commit; never force-push.
 
-## Current state: R/32 θ5 check NOT DETERMINABLE (§47 merged); next step open
+## Current state (2026-12-02)
 
-- **§47** (DECISIONS 2026-12-01): the AL32off θ5 run is invalid (B max 1.0251 > 1.02); not determinable; nothing
-  read. α 2 is not stable at R/32. Spec §6: no rerun at another setting.
-- **Peter (2026-12-01) leans to option 3 (build on what converges) and 5 (length ℓ).** Drafted, nothing frozen:
-  docs/research/softening-off-check-2026-12-01.md (the gate for ℓ) and docs/research/ac-hunch-scoping-2026-12-01.md
-  (a_c hunch = CS-20 with k fixed; no unseen test data). Softening-off check MIXED (§48 merged, DECISIONS 2026-12-02):
-  e between, substrate E_int not softening-driven; e's absolute step only 20 % smaller. **ℓ path CLOSED** (Peter,
-  DECISIONS 2026-12-02).
-- **Ring radii (approved 2026-12-02; WSL B task b15):** extract r_in from exposed ring sources (Panova &
-  Schuh 2024, Tang 2024/2025, Bae 2008, King 2010, Li 2026) as calibration for CS-20's k, plus a title-only search
-  split before opening. When WSL B pushes: leak-scan, merge, then split ring_candidates.csv by DOI hash before
-  any is opened.
-- **Calibration data (DECISIONS 2026-12-01):** B1 waived for calibration; held-out split frozen
-  (data/calibration_split_2026-12-01.csv: 8 calibration, 5 held out, never opened until a prediction is frozen).
-  WSL B task b14 merged (12 v_cr rows `C-…`, 2 ring bounds; leak scan clean). Next: Peter decides on drafting the a_c
-  route R-b hunch on these rows.
+**The question on the table:** none for Peter until results arrive. The stretch check
+(docs/research/stretch-check-2026-12-02.md, CS-20c option E) is **frozen** (f348ec8; DECISIONS 2026-12-02). WSL A task
+2026-12-02-b is open (minutes, existing §45 files); merge its §49, judge by spec §3, then Peter decides. WSL B task b19 (option B) is **released**.
 
-- **Sweep result** (DECISIONS 2026-11-30; spec result section): θ_min = θ5 (α 2, q1 0.01). e(off) **not
-  dissipation-driven** (drift 0.44 → 0.38); substrate E_int **between** (drift halves to 3.2 %, but R/16 overshoots the
-  R/32 θ0 baseline, which carries θ0's dissipation); ΔE_sub(2.5) between. Only α = 2 is stable on both meshes.
-- **r2 result** (§45): nothing converges at the interface layer; the global impact (e, a) does not converge.
-- **Options put to Peter (2026-11-30):** (A) one R/32 run at θ5 (about 10 h) under a short frozen spec, to give
-  substrate E_int a matching baseline; (B) stop the TLSPH convergence line for rebound and interface quantities and
-  choose what replaces it (e.g. Phase 7); (C) not recommended: adopt α 2, q1 0.01 as the impact default.
-- **Peter chose A (2026-11-30).** Spec frozen (shrink clause kept); result above.
-- WSL A keeps `~/oc_runs/hvi_sweep` (19 GB) and the §45 `out.energy` files until Peter decides.
-- **Parked convergence survey:** candidates and rule below; premise weakened by the global drift.
+**How we got here (convergence priority of 2026-11-28; every line recorded as a negative or open result):**
+- TLSPH convergence: interface energies do not converge (§45); the damping sweep is mixed (§46); R/32 at low damping
+  is invalid (§47); softening off shows thermal localisation carries at most about a fifth of the drift (§48), so the
+  **ℓ path is closed** (DECISIONS 2026-12-02). Only a(t) and the switch radius a_c (2D quads) converge.
+- **Calibration data unblinded** (DECISIONS 2026-12-01): B1 waived for calibration; held-out splits frozen before
+  opening: v_cr (data/calibration_split_2026-12-01.csv: 8 calibration, 5 held out, still closed) and ring radii
+  (data/ring_split_2026-12-02.csv: 23 calibration, 13 held out).
+- **Ring constant k scatters** across sources (σ̂ of ln k 0.60 vs 0.25; ring-k-rule-2026-12-02.md; figure
+  docs/research/figures/ring-k-scatter-2026-12-02.png). Whole-interface methods sit at k ≈ 2–3.4, single sections
+  scatter (figure ring-k-all-2026-12-02.png).
+- **CS-20b** (k 2.60, criteria C1–C3) was **not testable** (b17: 6 of 13 held-out ring papers screened, none passes) and
+  is **retired**. The 6 opened held-out ring papers are now calibration (ex-ex-post).
+- **CS-20c registered** (W1–W3, k 2.72; ex-ex-post). Its test sources are not yet gathered: the 7 never-opened held-out
+  ring papers (Peter to obtain) and/or new candidates from b19.
+- **Source index:** docs/research/data/sources.csv (170 sources; may-open / held-out status, files, tasks, rows). Every
+  WSL B task updates it in the same commit as its data.
 
-- **Peter's priority** (DECISIONS 2026-11-28): "Finding something that converges has priority now."
-- **CS-25 done:** undetermined, because the judged rows H20-04/05/07 have no v_cr window (drafting error); parked.
-  Reported: reversal symmetry fails (0.711, 0.764). Count 2 of 5.
-- **Procedure:** Peter declined changes (2026-11-29: "no change of procedure"); the proposed presence check and
-  the pre-freeze rule for open facts are not adopted.
-- **Known about convergence (record):** a(t) converges; annulus plastic work, pressure-slip history, ring stretch,
-  v_edge and ring Y do not (driver check); e(off) drifts 14 % R/16 -> R/32 (§30); the edge field is singular
-  (problem-formalism §2(c)); lesson of 2026-11-24: build criteria from finite (energy-type) quantities.
+**Hazards:** do not open `coldspray-papers/HELDOUT_*` or the zip `Fw_ Antw_ [EXTERN] Fw_ Papers, please.zip` (may hold
+Reddy 2022, held-out v_cr). Leak-scan every WSL B branch against both held-out lists before merging.
+
+**Still open for Peter (older):** CS-25 parked; the B4 exposure log entry for the Tang 2024 snippet; hunch-preview
+hunch 1's mechanism text; Phase 7 (Arena 2) vs further cold-spray work; the §45 `out.energy` files on WSL A
+(~11 GB, kept).
 
 ## State in brief (2026-11-28)
 
@@ -66,9 +58,9 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | merge b15 (WSL B; leak-scan, then split part B) |
-| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | task 2026-12-02-a (delete §46–§48 raw files) |
-| WSL B | branch `coldspray/ring-radii` | task 2026-12-02-b15 (ring radii) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | Peter's choice among the CS-20c options (cs20c-options-2026-12-02.md) |
+| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | 2026-12-02-b (stretch check) open. §45 `out.energy` files are needed: keep |
+| WSL B | — | b19 released (title search for CS-20c) |
 
 ## Open for Peter
 
@@ -81,10 +73,10 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 ## Hunch budget
 
-**2 of 5:** CS-10, CS-17.
+**3 of 5:** CS-10, CS-17, CS-20c.
 - Parked: CS-25 (2026-11-28, not scorable), CS-20 (2026-11-24), CS-14/14b.
 - Supported: CS-22b (§31; caveat DECISIONS 2026-11-23).
-- Retired: CS-12.
+- Retired: CS-20b (2026-12-02, superseded by CS-20c), CS-12.
 - Refuted: CS-24 (2026-11-28, post hoc), CS-23 (§39), CS-22 part 1 (§30), CS-21 part 1 (§28), CS-18b (§20).
 
 Index: docs/research/coldspray-hunches.md.
@@ -108,7 +100,7 @@ Index: docs/research/coldspray-hunches.md.
 | Solver facts (read first) | docs/research/solver-facts.md |
 | Decisions | docs/DECISIONS.md (index: `python scripts/decisions_index.py`) |
 | Solver log §1–§48 (§49 next) | docs/research/opencourant-verification.md; rows in docs/research/opencourant/results/ |
-| Hunches | coldspray-hunches.md (index); recent: cs22b (supported), cs23 (refuted) |
+| Hunches | coldspray-hunches.md (index); recent: cs20c (open), cs20b (retired, not testable) |
 | Checks | driver-check-2026-11-17.md, switch-check-2026-11-18.md, softening-check-2026-11-20.md, tlsph-temperature-check-2026-11-21.md, slip-check-2026-11-22.md, band-check-2026-11-24.md (frozen) |
 | Ladders (frozen) | sph-contact-ladder.md, sph-tlsph-ladder.md, sph-tlsph-b-ladder.md |
 | Multi-particle brainstorm | multi-particle-spec.md, multi-particle-tried.md, multi-particle-brainstorm-2026-11-18.md |

@@ -60,3 +60,27 @@ free constant, a strong form with a simulated k. It adds no new mechanism.
 Modeller's recommendation: **2 now, 1 later if wanted.** The softening-off result decides whether a larger host
 (ℓ) is coming. Opening list 2 is a one-way step (the titles are spent once read), so it is worth doing only with a
 concrete hunch ready to freeze.
+
+## Calibration reading, 2026-12-02 (ring radii from b15 part A; in-sample, not a test)
+
+Rows: `data/ring_radii_calibration.csv` (WSL B, 28481b1), all exposed sources, labelled calibration. k = (r_in / R) /
+sin β_c with c by rule P1 (Al 5367, Cu 3858 m/s), R the initial radius as printed or nominal.
+
+| Row | Pair, V | r_in / R | sin β_c | k | Note |
+|---|---|---|---|---|---|
+| R-Panova2024-1 | Cu/Cu, 700 | 0.354 | 0.179 | 1.98 | 3D map, equivalent-area radius, patch off-centre |
+| R-Panova2024-2 | Cu/Cu, 779 | 0.591 | 0.198 | 2.99 | as above; may merge with a peeling patch |
+| R-Tang2025-1 | Al/Al, 1336 | 0.72 | 0.242 | 2.98 | ±1.5 µm (perspective) |
+| R-Wu2026-1 | Al/Al, 789 | 0.24–0.58 | 0.145 | 1.6–4.0 | bound; centre position not stated |
+| R-Tiamiyu2021-3 | Cu/Cu, 768 | 1.10 | 0.195 | 5.63 | nominal R (D 12 µm); r_in > R |
+| R-Tiamiyu2021-1, -2 | Cu/Cu, 590, 605 | 0.70, 0.83 | 0.15 | 4.6, 5.4 | **one-sided** bonding, not a centred ring; not CS-20's geometry |
+
+**Modeller's reading (not a verdict):**
+- The measured k (about 2–3 for the centred cases, up to 5.6) is **well above the simulated switch radius
+  k_sim ≈ 1.13**. So the switch radius at the moment of the switch does not by itself give the final unbonded radius.
+- CS-20 already names the likely reason: k includes the outward stretch of the interface after the switch. §26 gives a
+  linear stretch of about 1.9 at the pole in TLSPH; 1.13 × 1.9 ≈ 2.1, in the range of the lower centred values. That
+  is an in-sample coincidence check, not a fit.
+- Direction: r_in rises with V within each source (Tiamiyu 590 → 768, Panova 700 → 779), as CS-20 predicts and
+  against CS-12 T1. Two sources, in-sample.
+- Scatter between sources is large (definitions differ: 3D equivalent area, centreline sections, a TEM bound).
