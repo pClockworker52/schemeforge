@@ -11,10 +11,10 @@ give no r_in.
 ## Hard rules
 
 - No held-out v_cr source was opened. The zip `Fw_ Antw_ [EXTERN] Fw_ Papers, please.zip` was not opened.
-- **Hazard found:** `coldspray-papers/notlisted_Tiamiyu_oxide-delamination_OSTI1976871.pdf` is the held-out Tiamiyu
-  2022 (Appl. Surf. Sci. 574, 151673; OSTI 1976871 is named as its record in coldspray-literature-interface.md,
-  line 109). The "notlisted" file name is wrong. I did not open it. Suggest renaming it (e.g. `HELDOUT_…`) or moving it
-  out of the folder.
+- **Hazard found and fixed:** `coldspray-papers/notlisted_Tiamiyu_oxide-delamination_OSTI1976871.pdf` was the
+  held-out Tiamiyu 2022 (Appl. Surf. Sci. 574, 151673; OSTI 1976871 is named as its record in
+  coldspray-literature-interface.md, line 109) under a wrong "notlisted" name. Renamed on 2026-12-02 (Peter's
+  request) to `coldspray-papers/HELDOUT_Tiamiyu_oxide-delamination_OSTI1976871.pdf`. The file was not opened.
 - Part B opened nothing: Crossref titles and venue metadata only (no abstracts requested). The excluded DOIs (blind
   list 1, blind-list-2 candidates, the 13 split sources, the part A sources) were dropped inside the script before
   anything was printed, so no held-out title was displayed. No number reached me from a title.
