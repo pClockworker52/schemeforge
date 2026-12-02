@@ -223,6 +223,46 @@ Use the step-3 prompt (`docs/research/coldspray-extraction-prompt-step3.md`) on 
 Commit only `docs/research/data/vcr_lipit.csv` on a new branch `coldspray/b03-b12-outcomes` from
 `claude/exciting-fermi-qy077p`, push, and stop. **Do not merge.**
 
+## Task 2026-12-02-b17: CS-20b test — screen the 13 held-out ring candidates by method, then extract
+
+**Basis:** CS-20b registered and frozen 2026-12-02 ([../coldspray-hunch-cs20b.md](../coldspray-hunch-cs20b.md)); DECISIONS
+2026-12-02. The prediction is frozen, so the 13 `held_out` rows of
+[../data/ring_split_2026-12-02.csv](../data/ring_split_2026-12-02.csv) may now be opened, **in two steps**. Branch
+`coldspray/cs20b-test` from `claude/exciting-fermi-qy077p`. Role: extraction only (B2); you do not compute q or judge.
+
+**Still closed:** the 5 held-out v_cr sources (`calibration_split_2026-12-01.csv`), `coldspray-papers/HELDOUT_*`, and the
+zip that may hold Reddy 2022.
+
+### Step 1: method screen (methods section, figure captions and figure layout only; no values read)
+
+For each of the 13 sources: access (file, sha256, or ask Peter). Then answer from the methods section and the figure
+captions only:
+- **C1:** is the whole particle–substrate interface mapped in 3D (serial sectioning, tomography, full lift-off map), or
+  are at least two sections through the impact axis shown for the same particle? (yes / no / unclear)
+- **C2:** microparticles with R about 5–15 µm (d about 10–30 µm), each with its own measured impact speed? (yes / no)
+- **C3:** particle and substrate of the same material? (yes / no)
+- **C4 (reported):** is each particle's own size printed? (yes / no)
+
+Write `docs/research/data/cs20b_screen.csv` (rank, first_author, year, doi, access, sha256, C1, C2, C3, C4, reason per
+criterion with page/figure) and **commit it before step 2**. If a value (a radius, a ratio, a bonded fraction)
+reaches you while screening, log it in the note and do not pass it on.
+
+### Step 2: extract (only sources with C1, C2, C3 all "yes")
+
+For every particle with a visible unbonded centre: one row in `docs/research/data/ring_radii_heldout.csv` with exactly
+the columns and conventions of `ring_radii_calibration.csv` after the b16 amendment (per-side columns; `one-sided` in
+notes; ids `H-<author><year>-<n>`), `label = held_out_test`. Also rows for particles of passing sources that are fully
+bonded at the centre (side status `le` with value 0 is not allowed; write `observed` 0 only if the paper says the
+centre is bonded, and say so in notes).
+
+For sources failing C1–C3: if they show an unbonded centre with R and V, extract them too into the same file with
+`label = held_out_failing_C1C3` (reported separately by the hunch), after step 1 is committed.
+
+### Note and commit
+
+`docs/research/data/cs20b_note.md`: per source, access, screen answers, rows, anything logged. Commit only these
+files, push, and stop. **Do not merge;** the modeller leak-checks and scores.
+
 ## Task 2026-12-02-b16 amendment (2026-12-02): per-side columns for every row
 
 **Basis:** Peter, chat 2026-12-02 ("fix the rule and add the columns"); rule

@@ -1,9 +1,10 @@
-# Cold spray: hunch CS-20b (CS-20 strong form with a calibrated k), DRAFT
+# Cold spray: hunch CS-20b (CS-20 strong form with a calibrated k), registration (frozen)
 
-Status: **draft, not registered, not frozen.** Drafted 2026-12-02 (cloud, modeller) after Peter's decisions of
+Status: **registered and frozen 2026-12-02 (Peter: "Freeze and register CS-20b"), as drafted in 755b645, before any
+held-out ring source was opened.** Drafted 2026-12-02 (cloud, modeller) after Peter's decisions of
 2026-12-02: the ring constant k scatters across sources (ring-k-rule-2026-12-02.md, result), so the sources are
 reviewed after the fact and k is calibrated on the group whose measurement best matches the model, by criteria
-C1–C3 (C4 reported). **Registration would make the hunch count 3 of 5.**
+C1–C3 (C4 reported). **Registration makes the hunch count 3 of 5.**
 
 **Labels (permanent):** calibrated on exposed and calibration data; the calibration group was chosen **after** all
 k values were seen ("group chosen after seeing the data"). Never "novel". Variant of CS-20 / the Hassani-Gangaraj
@@ -28,7 +29,7 @@ Li 2026 (bound only), Imbriglio 2018 and Ichikawa 2015 (no R, V; unlike pairs).
 
 ```yaml
 - id: CS-20b
-  status: draft
+  status: open (registered 2026-12-02)
   parent: CS-20 (frozen 2026-11-18, parked 2026-11-24)
   statement: >-
     In a single normal impact of a microparticle on a substrate of the same material, near and above v_cr, the
