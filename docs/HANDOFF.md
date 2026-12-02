@@ -66,7 +66,7 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | merge b16 (leak-scan against both splits first), then the k reading |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | merge b16 (leak-scan against both splits first), then run scripts/ring_k_fit.py once (rule ring-k-rule-2026-12-02.md) |
 | WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | task 2026-12-02-a (delete §46–§48 raw files) |
 | WSL B | branch `coldspray/ring-radii-2` | task 2026-12-02-b16 (23 calibration ring candidates) |
 

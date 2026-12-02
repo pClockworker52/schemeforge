@@ -223,6 +223,30 @@ Use the step-3 prompt (`docs/research/coldspray-extraction-prompt-step3.md`) on 
 Commit only `docs/research/data/vcr_lipit.csv` on a new branch `coldspray/b03-b12-outcomes` from
 `claude/exciting-fermi-qy077p`, push, and stop. **Do not merge.**
 
+## Task 2026-12-02-b16 amendment (2026-12-02): per-side columns for every row
+
+**Basis:** Peter, chat 2026-12-02 ("fix the rule and add the columns"); rule
+[../ring-k-rule-2026-12-02.md](../ring-k-rule-2026-12-02.md) §1. Applies to **all rows** of
+`ring_radii_calibration.csv`, the b14, b15 and b16 rows included, on the same branch `coldspray/ring-radii-2`.
+
+Add these columns (keep all existing ones; `r_in_um` stays as written):
+- `side_a_um`, `side_a_status`, `side_a_hi_um`, `rim_a_um`, `ratio_a`, and the same for side b.
+- **Sides:** a and b are the two sides of the impact axis in a section (left/right as printed). For a 3D top-down map,
+  side a = the equivalent-area radius, side b = `n/a`.
+- **`side_x_status`:**
+  - `observed`: bonding starts at `side_x_um` from the axis;
+  - `ge`: unbonded out to the rim on that side; `side_x_um` = the rim distance (at least);
+  - `le`: bonding starts no farther than `side_x_um` (at most; e.g. Li 2026's "before 0.47 of the arc", converted
+    to a horizontal distance with the conversion stated in notes);
+  - `interval`: between `side_x_um` and `side_x_hi_um` (e.g. Wu 2026);
+  - `not_visible`: that side is not shown or cut off;
+  - `n/a`.
+- **`rim_x_um`:** contact half-width on that side, where visible.
+- **`ratio_x`:** r / contact half-width when only that ratio is printed (Ito 2016 rows 4–6), with `side_x_um` blank.
+- One-sided rows keep `one-sided` in `notes`.
+
+Read the values from the figures already used. No new source; nothing fitted. Then continue the task as written.
+
 ## Task 2026-12-02-b16: ring radii from the 23 calibration candidates
 
 **Basis:** DECISIONS 2026-12-02 ("Ring-radius candidates split before opening"); Peter, chat 2026-12-02: "yes, build
