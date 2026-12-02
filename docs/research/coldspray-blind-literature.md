@@ -115,3 +115,7 @@ DOI; first third held out), committed before any of them is opened:
   suppressed and logged under B4.
 - Known risk: all five held-out titles are "half" (v_cr plausible, not named), so the test set may hold few or no
   usable windows. That is only known after opening.
+- **Held-out source already partly exposed (noted 2026-12-02):** Tiamiyu 2022 (held out, rank 4). Its conclusion
+  (oxide delamination below v_cr) reached the record on 2026-11-05 through the external literature answer
+  (coldspray-literature-interface.md exposure header, B4). No value from it was seen. It stays held out; any of its
+  rows is reported separately (B4).

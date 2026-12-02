@@ -129,3 +129,28 @@ it needs its own check against the plastic-work lower bound before a spec relies
 
 **Why:** the bound proves CT ≈ 1 for every particle at every step (margin about six orders), without an untested
 output. Only a reported item is lost.
+
+## Result (2026-12-02): MIXED
+
+Verification §48 (WSL A, 4ddf550; rows 0ff4783; fork scripts `84d89c9f3`, `55c8c6760`, judge `2661dc1d9`). All three
+runs valid; T_m = 10²⁰ is the only deck change (deck diff committed before the runs); S-A1 bound T*ᵐ ≤ 2.3·10⁻¹².
+
+| Quantity | S: R/8 / R/16 / R/32 | D16,32(S) | D16,32(θ0) | Class |
+|---|---|---|---|---|
+| X₁ e(off) | 0.1035 / 0.0851 / 0.0789 | 0.079 | 0.137 | between (above the half bar 0.068) |
+| X₂ substrate E_int(A019) | 232.3 / 248.2 / 260.4 nJ | 0.0470 | 0.0574 | not softening-driven (≥ 0.0459) |
+| X₃ ΔE_sub(2.5 µm), reported | 53.3 / 82.7 / 107.3 nJ | 0.230 | 0.249 | not softening-driven |
+
+Recomputed in the cloud from `softening_off_verdict.csv`: agree. **Outcome by §4: mixed**, as the second most likely
+outcome in the prediction (0.30).
+
+**Modeller's reading (not a verdict):**
+- **e's drift is barely smaller in absolute terms.** The R/16 → R/32 step of e is 0.0063 without softening against
+  0.0078 with it (0.80 of θ0's). D16,32 falls from 0.137 to 0.079 mostly because e itself is larger (+0.022 at R/32),
+  i.e. the denominator. With softening, e's steps already shrink (0.0287 → 0.0078, ratio 0.27), so the shrink clause
+  does not separate the two settings either.
+- **The substrate energy does not respond** (D16,32 0.047 against 0.057; step ratio 0.77 against 0.86).
+- So thermal softening carries at most a small part of the drift. An ℓ aimed at thermal localisation would be
+  expected to remove at most that part.
+
+**Consequence by §7:** "Mixed: recorded; Peter decides, with the split by quantity."

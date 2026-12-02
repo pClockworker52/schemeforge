@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-01-a: softening-off check (AL08/16/32off at θ0 with JC thermal softening off)
+## Task 2026-12-01-a: softening-off check (AL08/16/32off at θ0 with JC thermal softening off) (closed: mixed, §48, merged; keep `~/oc_runs/hvi_softoff` until the modeller says)
 
 **Basis:** DECISIONS 2026-12-01 ("Softening-off check frozen"). Spec, frozen as drafted in 4499588:
 [../softening-off-check-2026-12-01.md](../softening-off-check-2026-12-01.md). Where this task and the spec differ,

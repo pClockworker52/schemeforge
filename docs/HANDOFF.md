@@ -15,8 +15,11 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
   read. α 2 is not stable at R/32. Spec §6: no rerun at another setting.
 - **Peter (2026-12-01) leans to option 3 (build on what converges) and 5 (length ℓ).** Drafted, nothing frozen:
   docs/research/softening-off-check-2026-12-01.md (the gate for ℓ) and docs/research/ac-hunch-scoping-2026-12-01.md
-  (a_c hunch = CS-20 with k fixed; no unseen test data). Softening-off check FROZEN (Peter, 2026-12-01); WSL A task
-  2026-12-01-a, §48. When WSL A pushes: merge §48, record, apply spec §7.
+  (a_c hunch = CS-20 with k fixed; no unseen test data). Softening-off check MIXED (§48 merged, DECISIONS 2026-12-02):
+  e between, substrate E_int not softening-driven; e's absolute step only 20 % smaller. Next: Peter on the ℓ build.
+- **Ring radii (proposed 2026-12-01, not yet approved):** WSL B task to extract r_in from exposed ring sources (Panova &
+  Schuh 2024, Tang 2024/2025, Bae 2008, King 2010, Li 2026) as calibration for CS-20's k, plus a title-only search
+  split before opening.
 - **Calibration data (DECISIONS 2026-12-01):** B1 waived for calibration; held-out split frozen
   (data/calibration_split_2026-12-01.csv: 8 calibration, 5 held out, never opened until a prediction is frozen).
   WSL B task b14 merged (12 v_cr rows `C-…`, 2 ring bounds; leak scan clean). Next: Peter decides on drafting the a_c
@@ -61,8 +64,8 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | merge §48 (WSL A) |
-| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | task 2026-12-01-a (softening-off check, §48) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | Peter's decisions (ℓ build; ring-radius task) |
+| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | none (task 2026-12-01-a closed; raw files kept) |
 | WSL B | — | none (b14 closed; Sugihara 2021 if it arrives) |
 
 ## Open for Peter
@@ -102,7 +105,7 @@ Index: docs/research/coldspray-hunches.md.
 |---|---|
 | Solver facts (read first) | docs/research/solver-facts.md |
 | Decisions | docs/DECISIONS.md (index: `python scripts/decisions_index.py`) |
-| Solver log §1–§47 (§48 next) | docs/research/opencourant-verification.md; rows in docs/research/opencourant/results/ |
+| Solver log §1–§48 (§49 next) | docs/research/opencourant-verification.md; rows in docs/research/opencourant/results/ |
 | Hunches | coldspray-hunches.md (index); recent: cs22b (supported), cs23 (refuted) |
 | Checks | driver-check-2026-11-17.md, switch-check-2026-11-18.md, softening-check-2026-11-20.md, tlsph-temperature-check-2026-11-21.md, slip-check-2026-11-22.md, band-check-2026-11-24.md (frozen) |
 | Ladders (frozen) | sph-contact-ladder.md, sph-tlsph-ladder.md, sph-tlsph-b-ladder.md |
