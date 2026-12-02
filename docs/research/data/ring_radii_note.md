@@ -131,26 +131,37 @@ Stop: the modeller splits the yes/half rows by DOI hash before any is opened.
 WSL B task 2026-12-02-b16, 2026-12-02. Sources: the 23 `calibration` rows of
 [ring_split_2026-12-02.csv](ring_split_2026-12-02.csv). B1 waived; every value labelled `calibration`.
 
-**Status: partial.** 2 of 23 obtained (open copies), 21 closed: asked Peter for the full texts. Rows: 1 new
-(R-Imbriglio2018-1). Also added the word "one-sided" to the notes of R-Tiamiyu2021-1 and -2, as the task's
+**Status: partial.** 5 of 23 obtained (2 open copies, 3 from Peter), 18 closed: asked Peter for the full texts.
+Rows: 2 new (R-Imbriglio2018-1, R-Ichikawa2015-1). Also added the word "one-sided" to the notes of R-Tiamiyu2021-1 and -2, as the task's
 convention requires (no value changed).
 
 **Hard rules:** the 13 held-out ring candidates and the 5 held-out v_cr sources were not opened or searched; only
 the calibration rows of the split were listed (titles joined from ring_candidates.csv, filtered to role =
-calibration). `HELDOUT_*` and the zip were not opened. Reference lists checked by author name:
+calibration). `HELDOUT_*` and the zip were not opened. Reference lists of all five sources were matched by script
+against the DOIs and first authors of the 13 held-out ring candidates and the 5 held-out v_cr sources; name-only
+matches were checked by year and venue (Nautiyal's King 2008 is the Acta Mater. FIB paper, the Kim citations in
+Ichikawa and Imbriglio are other Kim/Kuroda papers: none held out).
 - **Logged (hard rule):** Imbriglio 2018 cites the held-out ring candidate Vidaller et al. (2015, single-impact
   bonding of Ti-6Al-4V) as its Ref. 36, only qualitatively: among works linking adiabatic shear instability to
   adhesion (p. 27, "Ref 28, 36") and among the references for "While the center of the powder is exposed to the
   highest hydrostatic pressure, adhesion does not occur. Rather, shear forces within the adiabatically sheared jet are
   associated with bonding (Ref 8, 23, 36, 37)" (p. 27). No value or figure from it appears. Note: the
   `r_in_definition` of R-Imbriglio2018-1 quotes the first half of that sentence.
-- Ito 2016 cites no held-out source.
+- **Logged (hard rule):** Imbriglio 2018 also cites the held-out ring candidate Drehmann et al. (Al splats on
+  Al2O3, J. Therm. Spray Technol., online 2013, issue 2014) as its Ref. 19, and the held-out ring candidate Kumar et
+  al. 2016 (substrate roughness and bonding) as its Ref. 41. Through Imbriglio's text (pp. 3, 25, 27-28) their
+  qualitative conclusions reached me (Drehmann: interface gapping of single splats and the role of roughness and
+  porosity; Kumar: how bond strength depends on roughness). No value or figure. Not passed on.
+- Ito 2016, Guetta 2009, Nautiyal 2021 and Ichikawa 2015 cite no held-out source.
 
 | Rank | Source | Access | Screen (sectioned / lifted-off / mapped interface with unbonded centre) | Rows |
 |---|---|---|---|---|
 | 19 | Ito et al. 2016, Mater. Trans. 57, 525, doi:10.2320/matertrans.t-m2016803 | published (J-STAGE, free), sha256 `6a9194ea345ec7305e793986ad2a7b822e0957e463ad3246d9e7c54365c826a2` | no | – |
 | 32 | Imbriglio et al. 2018, J. Therm. Spray Technol. 27, doi:10.1007/s11666-018-0743-x | submitted/accepted manuscript, McGill eScholarship, sha256 `2ed4defa18a2a3e7649aff21db2eaf3d70e3e211bba9ad98b1b2ea8d544a1801` | yes (lift-off ring) | R-Imbriglio2018-1 |
-| 3, 4, 12–18, 20–31 (21 sources) | see list below | **not obtained** (closed; OpenAlex: no open copy, except Liu 2019 and Nautiyal 2021 accepted manuscripts on ScienceDirect, which curl cannot fetch); asked Peter | not screened | – |
+| 12 | Guetta et al. 2009, J. Therm. Spray Technol. 18, 331, doi:10.1007/s11666-009-9327-0 | published, Peter's download `s11666-009-9327-0.pdf`, sha256 `fbf90b6d6046866c16aeab24b4c81083e4cf2c58f3e77f4c02b77f2322fa5a3a` | no | – |
+| 26 | Ichikawa & Ogawa 2015, J. Therm. Spray Technol. 24, 1269, doi:10.1007/s11666-015-0299-y | Springer HTML print, Peter's download `article.pdf`, sha256 `a5582339b01ee88d670e7bec774ebecf682e41fd620df13a2dfb4e142c01b93a` | yes (one-sided gap) | R-Ichikawa2015-1 |
+| 31 | Nautiyal et al. 2021, Mater. Sci. Eng. A 824, 141828, doi:10.1016/j.msea.2021.141828 | accepted manuscript, Peter's download `1-s2.0-S0921509321010947-am.pdf`, sha256 `2a50206f80db2ee8135156d231ec78b620fe4fd85fcf7860cceb436e5b9e228b` | no | – |
+| 3, 4, 13–18, 20–25, 27–30 (18 sources) | see list below | **not obtained** (closed; OpenAlex and Semantic Scholar by DOI: no open copy except the Liu 2019 accepted manuscript on ScienceDirect, which curl cannot fetch); asked Peter | not screened | – |
 
 ### Ito et al. 2016
 Single-particle shot system with **1 mm** Al spheres (not microparticles) on Al, Cu, Ni, Ti and steel; deposition vs
@@ -167,7 +178,28 @@ centred hole); Al2O3 0.33 / 0.78 (Ti in pores); SiC (Fig. 13: little or no Ti; F
 rebounded or detached splats, no measurable boundary). Cross-sections (Figs. 8, 9) show continuous contact on rough
 Al2O3 and gaps on SiC, no centre/rim distinction.
 
-### Requested from Peter (21)
+### Guetta et al. 2009
+Cold-sprayed Cu on Al; velocity classes from the radial position in the jet (no per-particle measurement); LASAT
+removes whole splats (empty craters, no fracture-surface map). STEM of two FIB sections (Fig. 6): a 20 µm splat with
+no gap and a 10 µm splat with "Decohesion" marked at one side near the rim, not at the centre. Screen: no.
+
+### Nautiyal et al. 2021
+Cold-sprayed 6061 Al splats (powder 38.7 µm) on 6061-T6, in-situ indentation. FIB trenches (Fig. 3, tilted views)
+show "intimate interface", or local "incomplete bonding", "microcrack" or "interface separation" at one side or edge;
+He-sprayed splats fully bonded. No unbonded centre, no axis reference. Screen: no.
+
+### Ichikawa & Ogawa 2015
+Cold-sprayed CoNiCrAlY on Inconel 625, mirror-polished vs oxidized (0.35 µm film). FIB sections (Fig. 11): no gap on
+the polished substrate; on the oxidized one a gap "caused by particle rebound" runs from the left rim through the
+deepest point to about 6.1 µm on the right (one-sided). Particle size and velocity not printed (velocity
+distribution not measured). Low-resolution print of the figure.
+
+### Possible further source (not in the split, not opened)
+Imbriglio 2018 cites Kim, Watanabe, Kuroda, Surf. Coat. Technol. 204 (2010) 2175 for a Ti single splat on zirconia
+that "only showed gaping near the center of the particle and bonding near the edge". Not held out (different from the
+held-out Kim 2010 J. Therm. Spray Technol. paper); not in ring_candidates.csv.
+
+### Requested from Peter (18; Guetta 2009, Ichikawa 2015 and Nautiyal 2021 since received)
 Li 2016 (ITSC), Kim 2009 (J. Phys. D 42, 065304), Guetta 2009 (JTST 18, 331), Ito 2015 (ITSC), Chen 2018 (Mater. Lett.
 210, 199), Zhang 2024 (Mater. Lett. 373, 137157), Liu 2019 (Acta Mater. 168, 13), Cavallaro 2017 (IMECE), Fukumoto
 2007 (ITSC), Liu 2018 (Microsc. Microanal. 24 S1, 2180), Chen 2016 (Mater. Lett. 173, 76), Ito 2014 (Recent Adv.
