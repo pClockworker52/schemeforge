@@ -223,6 +223,36 @@ Use the step-3 prompt (`docs/research/coldspray-extraction-prompt-step3.md`) on 
 Commit only `docs/research/data/vcr_lipit.csv` on a new branch `coldspray/b03-b12-outcomes` from
 `claude/exciting-fermi-qy077p`, push, and stop. **Do not merge.**
 
+## Task 2026-12-02-b16: ring radii from the 23 calibration candidates
+
+**Basis:** DECISIONS 2026-12-02 ("Ring-radius candidates split before opening"); Peter, chat 2026-12-02: "yes, build
+the task". Split: [../data/ring_split_2026-12-02.csv](../data/ring_split_2026-12-02.csv). Branch `coldspray/ring-radii-2`
+from `claude/exciting-fermi-qy077p`.
+
+**Hard rules:**
+- Work only on the 23 rows with `role = calibration`. B1 is waived for these; label every value `calibration`.
+- **The 13 `held_out` ring candidates and the 5 held-out v_cr sources stay closed:** no abstract, no full text, no
+  title search. Do not open `coldspray-papers/HELDOUT_*` or the zip that may hold Reddy 2022. If a value from a
+  held-out paper reaches you (snippet, citation, figure reproduced in another paper), log it in the note (paper, what,
+  where) and do not pass it on.
+
+For each of the 23 calibration rows:
+1. **Access:** full text (or ask Peter); file and sha256. If unobtainable, say so and go on.
+2. **Screen:** single-particle impact (LIPIT or cold-spray splat) with a sectioned, lifted-off or mapped interface
+   showing an unbonded centre (yes / no)?
+3. **Extract** every measurable particle into `docs/research/data/ring_radii_calibration.csv` with the b15 columns and
+   conventions unchanged (ids `R-<author><year>-<n>`): R, V (per particle or nominal, say which), r_in (horizontal
+   distance from the impact axis on the final interface; axis = deepest interface point unless marked; 3D maps:
+   equivalent-area radius), r_out if visible, method, through_axis, the paper's "unbonded" criterion quoted,
+   read_from, printed / digitized (scale bar, reading error), bonded. **Mark one-sided bonding** (unbonded from one
+   rim through the axis) in `notes` with the words `one-sided`, as for R-Tiamiyu2021-1, -2.
+4. Do not fit or judge anything.
+
+**Note:** extend `docs/research/data/ring_radii_note.md` with a section "b16": per source, access, sha256, screen,
+rows, what was not measurable and why, and anything logged under the hard rules.
+
+Commit only those two files, push, and stop. **Do not merge;** the modeller leak-scans and merges.
+
 ## Task 2026-12-02-b15: ring radii, part A (extract from exposed sources) and part B (title-only search, stop before opening) (closed: part A 7 rows, Tang 2024 Scripta, Bae 2008, King 2010 give none; part B 36 candidates, split ring_split_2026-12-02.csv; merged)
 
 **Basis:** DECISIONS 2026-12-01 ("Unblind the data needed to calibrate free parameters", "Held-out split") and

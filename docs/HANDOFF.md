@@ -66,9 +66,9 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | next WSL B task (open the 23 calibration ring candidates; part A rest) on Peter's go |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | merge b16 (leak-scan against both splits first), then the k reading |
 | WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | task 2026-12-02-a (delete §46–§48 raw files) |
-| WSL B | — | none (b15 closed) |
+| WSL B | branch `coldspray/ring-radii-2` | task 2026-12-02-b16 (23 calibration ring candidates) |
 
 ## Open for Peter
 
