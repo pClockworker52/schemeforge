@@ -115,3 +115,35 @@ modelling choice in cs12 to question, next to (f).
 All "source, WSL A" statuses are now set from §35. Corrections taken over: eq. 5 (two branches, Γ = γ₀ exactly, no
 tension cut-off), eq. 7 (ε̇ = max |d_ij|), eq. 12 (activation conditions, melt freeze, no traction while g ≤ 0),
 eq. 14 (hourglass and viscosity terms).
+
+## 5. Update 2026-12-02: kinematics, the ring rule, and what §36–§49 add
+
+Added at Peter's request (chat 2026-12-02, with [problem-condensed-2026-12-02.md](problem-condensed-2026-12-02.md)).
+Same status labels; "hunch" marks an equation that is a registered hypothesis, not physics.
+
+| # | Equation | Status |
+|---|---|---|
+| 15 | Rigid contact kinematics: a(t) = √(2RVt − V²t²); edge speed at contact radius r: u(r) = V √(R² − r²) / r | textbook (geometry); a(t) converges on quads and TLSPH during penetration (switch-check; §45 Q1 drifts late) |
+| 16 | Switch radius (u = c): a_c,rigid = R V / √(V² + c²) = R sin β_c. Fitted a(t) = A t′^p on quads gives a_c = 1.14 a_c,rigid (Al, 600 m/s, R/256: 1.285 µm) | rigid form: textbook; fitted value **verified** (switch-check, converged, margins 2.35 % / 2.88 %) |
+| 17 | Ring rule (CS-20c): r_in = k R sin β_c, k = 2.72 (6 particles, 3 laboratories; ex-ex-post) | **hunch**, untested |
+| 18 | Stretch of surface material: r_f = φ_r(r₀) at a late time; λ = φ_r(a_c)/a_c, so k = (a_c / a_c,rigid) λ if the unbonded centre is the material inside a_c | definition (stretch check); **λ does not converge** on the particle side (§49) |
+| 19 | Sticking bond (`bond.stick`): while g ≤ 0, (1 − D) k δ_t,el capped at τ_B s², τ_B = σ_B/√3; plastic slip beyond | **verified** §37 (already in eq. 12) |
+| 20 | Rebound energy balance (reasoning, not solver output): ½ m V² (e_off² − e_on²) ≈ W_bond + ΔW_plastic; with ΔW_plastic small, the bond work per bonded area ≈ G_c | reasoning; basis of CS-22's dR; §6 L1 of the condensed note |
+
+**(h) Pole and edge are both singular places.** The particle's pole carries the largest surface stretch (§26,
+A/A₀ ≈ 3.6 in Ti-6Al-4V) and the stretch at a_c grows with refinement (§49: 1.317 / 1.475 / 1.662). The substrate
+side, which is not compressed into a point, nearly converges. So (a)–(c) apply not only at the moving edge but also
+at the particle's pole late in the impact. (Reading, not a theorem.)
+
+**(i) Thermal localisation is not the main driver of the drift** (§48: softening off removes at most about a fifth).
+So (b)'s band, and a length ℓ that would set its width, do not explain the non-convergence; the ℓ path is closed
+(DECISIONS 2026-12-02). The remaining suspects are the surface-layer deficit (§17, §22) and numerical work (§46).
+
+**(j) Identifiability, recounted.** Unknown: Y′, p_E, δ_c (G_c) in eq. 12; k in eq. 17. If eq. 17 holds, it replaces
+Y′ and p_E by one geometric condition (bond only for r > r_in), leaving δ_c and k. Each needs its own observable: k
+from whole-interface ring maps (or a measured stretch), G_c from an energy observable such as eq. 20 measured as a
+rebound drop near v_cr. One v_cr per material fixes neither alone.
+
+**(k) Partner-aware forms tried in closed form.** CS-24 (substrate effusivity) refuted post hoc; CS-25 (per-face
+compression, μ_i = p/B_i with acoustic pressure p = V Z_p Z_s/(Z_p + Z_s)) is symmetric under swapping particle and
+substrate, and the measured pairs are not (0.71, 0.76). Any partner-aware law must break that symmetry.
