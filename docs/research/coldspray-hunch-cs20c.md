@@ -1,8 +1,9 @@
-# Cold spray: hunch CS-20c (CS-20b scoped to whole-interface measurements, recalibrated), DRAFT
+# Cold spray: hunch CS-20c (CS-20b scoped to whole-interface measurements, recalibrated), registration (frozen)
 
-Status: **draft, not registered, not frozen.** Drafted 2026-12-02 (cloud, modeller) at Peter's request ("Draft the
+Status: **registered and frozen 2026-12-02 (Peter: "freeze and register CS-20c, retire CS-20b"), as drafted in
+14105c3, before any test source was opened.** Drafted 2026-12-02 (cloud, modeller) at Peter's request ("Draft the
 scoped CS-20b") after the ex-ex-post figure (docs/research/figures/ring-k-all-2026-12-02.png; DECISIONS 2026-12-02
-"Ex-ex-post"). Proposed with registration: **CS-20b retired as superseded**, so the hunch count stays 3 of 5.
+"Ex-ex-post"). With registration **CS-20b is retired as superseded**; the hunch count stays 3 of 5.
 
 **Labels (permanent):** "ex-ex-post, all data seen". The scope and the calibration set were chosen after every
 available ring value had been seen, including the six held-out sources opened for CS-20b. Never "novel". Variant of
@@ -29,7 +30,7 @@ three values carry the nominal flag). c of the particle by rule P1 (Ti 4882 m/s 
 
 ```yaml
 - id: CS-20c
-  status: draft
+  status: open (registered 2026-12-02; test sources to be gathered)
   parent: CS-20b (frozen 2026-12-02, not testable; retired as superseded if CS-20c is registered)
   statement: >-
     In a single normal impact of a microparticle (R 5-25 um) on a substrate of the same base metal, near and above

@@ -106,3 +106,8 @@ near q = 1, but on a failing source with nominal size and speed; they decide not
 
 **Consequence:** recorded. CS-20b holds a budget slot without a test unless the 7 unscreened sources are obtained or a
 new C1–C3 source appears. Peter decides whether to park it.
+
+## Retired (2026-12-02, Peter)
+
+Retired as superseded by CS-20c (coldspray-hunch-cs20c.md), registered the same day: the scope widened to
+whole-interface measurements and k recalibrated to 2.72 (ex-ex-post). The result above (not testable) stands.

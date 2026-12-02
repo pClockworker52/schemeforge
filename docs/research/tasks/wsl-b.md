@@ -223,7 +223,27 @@ Use the step-3 prompt (`docs/research/coldspray-extraction-prompt-step3.md`) on 
 Commit only `docs/research/data/vcr_lipit.csv` on a new branch `coldspray/b03-b12-outcomes` from
 `claude/exciting-fermi-qy077p`, push, and stop. **Do not merge.**
 
-## Task 2026-12-02-b18: one source index, `sources.csv` (proposed by WSL B at Peter's request; approved by the modeller 2026-12-02)
+## Task 2026-12-02-b19 (prepared; start only on Peter's go): title-only search for whole-interface ring sources (CS-20c option B)
+
+**Basis:** CS-20c registered 2026-12-02 ([../coldspray-hunch-cs20c.md](../coldspray-hunch-cs20c.md)); options note
+[../cs20c-options-2026-12-02.md](../cs20c-options-2026-12-02.md), option B. Branch `coldspray/ring-search-2` from
+`claude/exciting-fermi-qy077p`. **Opens nothing**: titles and venue metadata only, as b13 and b15 part B.
+
+1. Crossref (or similar) title and venue search, 2000–2026, for single-particle impacts (LIPIT, cold-spray splats, wipe
+   tests) whose title points to a **whole-interface** view: 3D / serial FIB, tomography, lift-off, pull-off or adhesion
+   tests of single splats, fracture surfaces of detached particles, bonded-area or interface maps.
+2. Drop every DOI already in `docs/research/data/sources.csv` (any role) inside the script before anything is printed,
+   so no held-out title is displayed again.
+3. Write `docs/research/data/ring_candidates_2.csv`: title, first author, year, venue, DOI, `whole_interface_likely`
+   (yes / half / no, from the title only), one-line reason, `seen_values`.
+4. Add the yes/half rows to `sources.csv` with role `blind_list_ring2_candidate`, `open_status = closed_held_out`
+   until the modeller's split is committed.
+5. **Push and stop.** The modeller splits yes/half by DOI hash (a third held out, per stratum) and commits the split
+   before any is opened.
+
+Commit only those files. **Do not merge.**
+
+## Task 2026-12-02-b18: one source index, `sources.csv` (closed: merged 2026-12-02, 170 sources; conflict 1 fixed)
 
 **Why:** extracted data are spread over several tables (`vcr_lipit.csv`, `blind_inputs.csv`, `ring_radii_calibration.csv`,
 `ring_radii_heldout.csv`, the two split files, `cs20b_screen.csv`) and many task notes. There is no single place that says,
