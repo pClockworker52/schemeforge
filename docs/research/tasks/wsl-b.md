@@ -223,6 +223,57 @@ Use the step-3 prompt (`docs/research/coldspray-extraction-prompt-step3.md`) on 
 Commit only `docs/research/data/vcr_lipit.csv` on a new branch `coldspray/b03-b12-outcomes` from
 `claude/exciting-fermi-qy077p`, push, and stop. **Do not merge.**
 
+## Task 2026-12-02-b18 (DRAFT, proposed by WSL B at Peter's request 2026-12-02; not yet approved by the modeller): one source index, `sources.csv`
+
+**Why:** extracted data are spread over several tables (`vcr_lipit.csv`, `blind_inputs.csv`, `ring_radii_calibration.csv`,
+`ring_radii_heldout.csv`, the two split files, `cs20b_screen.csv`) and many task notes. There is no single place that says,
+for one paper: may it be opened, which local file is it, which tasks read it, and which rows came from it. Peter asked
+for such an index (chat 2026-12-02). The source register in [../coldspray-data-and-zoo.md](../coldspray-data-and-zoo.md)
+covers the early v_cr sources only.
+
+**Branch:** `coldspray/sources-index` from `claude/exciting-fermi-qy077p`. Files: `docs/research/data/sources.csv` and
+`docs/research/data/sources_note.md` only.
+
+**Hard rules:**
+- **No new reading.** Build the index only from what the repository already records (data tables, split files, task
+  notes, reading notes, DECISIONS, coldspray-blind-literature.md, the register in coldspray-data-and-zoo.md). Do not open
+  any PDF's content for this task.
+- **Held-out sources stay closed:** the 5 held-out v_cr sources and every `held_out` row of a split are listed from
+  repository metadata only (author, year, DOI, role). Do not hash, open or rename `coldspray-papers/HELDOUT_*` or the zip
+  that may hold Reddy 2022; list them by file name only.
+- Values are not copied into the index: it points to rows, it does not repeat them.
+
+**`sources.csv`, one row per source (paper, thesis, report, preprint), columns:**
+- `source_key`: the key already used in the tables where one exists (e.g. `Hassani2020`, `B03`, `C-Sun2020`), else
+  `<FirstAuthor><Year>[a|b]`;
+- `first_author`, `year`, `title`, `venue`, `doi`, `kind` (journal / proceedings / thesis / report / preprint / review);
+- `role`: one or more of `blind_list1`, `blind_list2_candidate`, `calibration_vcr`, `held_out_vcr`, `calibration_ring`,
+  `held_out_ring` (opened for CS-20b in b17 or not), `exposed`, `methods_reading`, `not_listed`;
+- `open_status`: `may_open` / `closed_held_out` / `opened_as_test` (with the DECISIONS date that changed it);
+- `local_file` (file name in `coldspray-papers/`, or "none"), `sha256` (as recorded in a note; leave blank if no note
+  records it, do not compute it for held-out files), `version` (published / accepted manuscript / preprint / thesis
+  stand-in for …);
+- `read_in_tasks` (e.g. `b14;b16`), `notes_files` (paths of the notes that describe it);
+- `rows_derived`: row ids or id prefixes in each table (`vcr_lipit.csv: C-He2022-c1..c4; ring_radii_calibration.csv:
+  none`), `none` if read but nothing extracted, and why in one phrase (e.g. "no per-particle V");
+- `stand_in_for` / `covered_by`: when one document is read in place of another (Ito 2016 thesis for Ito 2014/2015; Bae
+  2013 thesis for Bae 2008; Drehmann 2017 thesis for Drehmann 2013);
+- `logged_exposures`: dates of hard-rule log entries that mention this source (e.g. citations of a held-out paper).
+
+**Also list:**
+- files in `coldspray-papers/` that no note mentions, by file name only (e.g. the reviews Peter added on 2026-12-02),
+  with `role = not_listed`, `read_in_tasks = none`; no hashing or opening;
+- sources requested but never obtained (b14, b16, b17), with `local_file = none`.
+
+**`sources_note.md`:** how the index was built (which repo files were used), counts by role and open status, any
+conflict found between notes (e.g. two sha256 values for the same file, a source key used for two papers), and a short
+"how to keep it current": each future WSL B task adds or updates its rows in the same commit as its data.
+
+**Check before committing:** every `primary_source` value in `vcr_lipit.csv` and every source named in the ring tables'
+`notes` resolves to exactly one `source_key`; print the unresolved ones in the note.
+
+Commit only the two files, push, and stop. **Do not merge;** the modeller checks and merges.
+
 ## Task 2026-12-02-b17: CS-20b test — screen the 13 held-out ring candidates by method, then extract
 
 **Basis:** CS-20b registered and frozen 2026-12-02 ([../coldspray-hunch-cs20b.md](../coldspray-hunch-cs20b.md)); DECISIONS
