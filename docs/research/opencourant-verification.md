@@ -4935,3 +4935,123 @@ The split:
 - **Raw files kept until this section is merged:** `~/oc_runs/hvi_softoff` (18 GB). The §45–§47 files are unchanged.
 
 **Housekeeping 2026-12-02 (task 2026-12-02-a, Peter approved):** after confirming every §46–§48 row committed here (and identical to the fork's), deleted `~/oc_runs/hvi_sweep` (§46 runs and the §47 θ5 R/32 run; 34 GiB, 36.0 GB) and `~/oc_runs/hvi_softoff` (§48; 18 GiB, 18.9 GB). Free disk after: WSL ext4 199 GB used of 1007 GB (was 251 GB); C: 115 GB free (the WSL image shrinks only when compacted). Kept: `~/oc_runs/ocroot_f01cf5b79`, the fork, and the §45 `out.energy` files under `~/oc_runs/hvi_energy`.
+
+## 49. Stretch check (CS-20c option E): fail; the particle skin's stretch at a_c does not converge (task 2026-12-02-b)
+
+**Verdict by the frozen rule (with amendment 1): fail.**
+- The particle skin's linear stretch at the switch radius, λ = r_f(a_c)/a_c at A019, is 1.317 / 1.475 / 1.662 at
+  R/8 / R/16 / R/32.
+- D16,32 = 0.113, against the bar of 0.035. The step does not shrink: Δ8,16 = 0.158, Δ16,32 = 0.187.
+- k_sim (R/32) = 1.90 is therefore not a converged constant.
+
+Spec §5: option E is closed. `kind = check`; no engine run.
+
+- **Spec:** `docs/research/stretch-check-2026-12-02.md`, frozen 4aa9ef9 (as drafted in f348ec8). **Amendment 1**
+  (eb75061, pre-data): records matched by index; judged record A019; t_L = A050; the 1 ps clause dropped.
+- **Data:** the §45 runs AL08off, AL16off, AL32off (`~/oc_runs/hvi_energy/runs/off`, engine `f01cf5b79`). Their
+  `tl_energy.bin` files hold 50 / 51 / 51 records; deck hashes c5bd7cc37b7d19ac / c4c59690bad5a129 /
+  87515797ccf616f8, as §45.
+- **Fork on `cs12`:**
+  - set-up note `hvi/results/stretch_check_setup.md` (`e096a9829`);
+  - script `hvi/scripts/stretch_check.py` (`5c09c9b05`, before any record after frame 0 was read; amendment
+    reference `41a2854b8`).
+- **Rows (`opencourant/results/`):** `stretch_check_setup.md` and `stretch_check_model.csv` (4e681f9);
+  `stretch_check_map.csv` and `stretch_check_verdict.csv` (4320b8a).
+
+**Set-up note** (spec §2 items 1–2, §7; committed before computing):
+- **Axis:** the z-axis through x = y = 0.
+  - `/SPHBCS/SLIDE/1` and `/2` on `/FRAME/FIX/101` and `/102`: both frames have origin (0, 0, 0) and local X normals
+    (1, 0, 0) and (0, 1, 0), so the symmetry planes are x = 0 and y = 0.
+  - `/INIVEL/TRA/1`: the particle moves with (0, 0, −600) m/s.
+  - So r = √(x² + y²).
+- **Particle skin:** the conformed outer layer of `sph_rung1.sphere(…, conform=True)`. Every centre within s of the
+  surface is moved onto radius R − s/2 (`sph_rung1.py:62–63`; merged pairs stay on that sphere, :64–76). Selection:
+  body 1 with d = s/2 within 10⁻³ s, on the hemisphere facing the substrate (z₀ < z_c, z_c from
+  `edge_energy.depth`).
+- **Substrate skin (reported):** body 2 with d = −z₀ = s/2 within 10⁻³ s (the top F2 layer).
+- **Records:** A019 is record index 18: 24.012 / 24.004 / 24.002 ns. The spec's t_L could not be met as written
+  (R/8 ends at 65.340 ns; no record time agrees across meshes to 1 ps), which led to amendment 1: t_L = A050 =
+  record 49, at 65.340 / 65.335 / 65.333 ns.
+
+**Deviations and readings, listed before the verdict:**
+- **t_L:** amendment 1, as above; it touches only reported items.
+- **Units:** the fit is done in µm (b₃ in µm⁻²). The model checks confirm the fit to about 10⁻¹⁵.
+- **Reported windows:** the 2 a_c window has 3 points on R/8, so its reported rows are "not determinable (fewer
+  than 4 points)". The judged 3 a_c window has 8 / 30 / 117 points.
+- **Data read:** body id and x, y, z only, at records 0, 18 and 49. No other field was read.
+
+**Model checks** (`stretch_check_model.csv`; frame 0 only):
+
+| Check | R/8 | R/16 | R/32 | Limit | Pass |
+|---|---|---|---|---|---|
+| M0: \|λ − 1\|, frame 0 against itself | 6.7·10⁻¹⁶ | 2.2·10⁻¹⁶ | 6.7·10⁻¹⁶ | 10⁻¹² | yes |
+| M1: synthetic 1.9 r + 0.02 r³, largest relative error of b₁, b₃ | 4.4·10⁻¹⁶ | 1.0·10⁻¹⁵ | 2.2·10⁻¹⁵ | 10⁻⁹ | yes |
+| M2: points with r₀ ≤ 3 a_c (expected about 7 / 30 / 120) | 8 | 30 | 117 | ≥ 4 | yes |
+
+Skin sizes: particle 81 / 358 / 1495; substrate 784 / 3136 / 12544.
+
+**Judged** (`stretch_check_verdict.csv`, particle skin, A019, window 3 a_c = 3.855 µm, a_c = 1.285 µm):
+
+| Mesh | Points | b₁ | b₃ (µm⁻²) | Largest residual (µm) | λ | k_sim = 1.1434 λ |
+|---|---|---|---|---|---|---|
+| R/8 | 8 | 1.3172 | −0.0003 | 0.003 | 1.317 | 1.506 |
+| R/16 | 30 | 1.4774 | −0.0013 | 0.012 | 1.475 | 1.687 |
+| R/32 | 117 | 1.6680 | −0.0035 | 0.021 | 1.662 | 1.901 |
+
+Rule: |λ₃₂ − λ₁₆| / |λ₃₂| = 0.113 > 0.035, so the result is **fail**. The second branch needs no evaluation, but it
+does not hold either: Δ16,32 > 0.8 Δ8,16 and Δ8,16 / λ₁₆ = 0.107 > 0.035. The map is very nearly linear on every mesh
+(|b₃ a_c²| ≤ 0.006 against b₁ ≥ 1.3, residuals ≤ 0.02 µm), so λ is set by b₁, and b₁ grows with refinement.
+
+**Reported** (`stretch_check_map.csv`, `stretch_check_verdict.csv`; R/8 / R/16 / R/32):
+
+| Item | λ | D16,32 | Rule |
+|---|---|---|---|
+| Particle, t_L = A050, 3 a_c | 1.308 / 1.477 / 1.699 (k_sim R/32 1.94) | 0.131 | fail |
+| Particle, A019, 4 a_c | 1.311 / 1.474 / 1.658 | 0.111 | fail |
+| Particle, A019, 2 a_c | 1.317 / 1.480 / 1.670 | 0.114 | not determinable (3 points on R/8) |
+| Particle, A019, a_c = 1.315 µm (R/128 quads) | 1.317 / 1.475 / 1.662 | 0.113 | fail |
+| Substrate skin, A019, 3 a_c | 1.296 / 1.432 / 1.477 | 0.031 | meets the rule (reported only) |
+| Substrate skin, A019, 4 a_c | 1.294 / 1.434 / 1.489 | 0.037 | fail |
+| Substrate skin, t_L, 3 a_c | 1.283 / 1.424 / 1.464 | 0.027 | meets the rule |
+
+k_sim (R/32, A019) = 1.90, against 2.15 (CS-20c mechanism text; ratio 0.88) and 2.72 (CS-20c calibration; ratio
+0.70). This comparison is post hoc and not a CS-20c verdict.
+
+**Observations beyond the rule (labelled; not judged):**
+- **The particle skin stretches more with every refinement, by a growing step.** Near the pole the conformed outer
+  layer carries the largest strain. At R/8 a_c is about one spacing, and the coarser lattice spreads less.
+- **The substrate skin's map nearly converges at 3 a_c.** D16,32 = 0.031 with a shrinking step (0.136 to 0.045), but
+  it misses at 4 a_c (0.037). The two skins slide against each other (frictionless contact), so their stretches
+  differ by 0.19 at R/32.
+- **Spring-back is small on the particle side:** λ at t_L is 2.2 % above A019 on R/32, and 0.7 % below on R/8.
+
+**Against the prediction** (spec §8, before computing):
+
+| Prediction | Probability | Outcome |
+|---|---|---|
+| Pass | 0.4 | fail |
+| λ (R/32, A019) within 1.5–2.2 | 0.6 | 1.662: yes |
+| k_sim within 1.7–2.5 | 0.6 | 1.90: yes |
+| Particle λ larger than substrate λ | 0.7 | yes, on every mesh |
+| λ at t_L within 5 % of λ at A019 | 0.6 | yes (R/32 +2.2 %) |
+
+The prediction's case against foresaw the pole seeing the largest strain and the non-converging a(A019) (§45); both
+fit.
+
+**What follows** (spec §5, stated before computing): "Fail: option E is closed; recorded as a negative result in
+DECISIONS and multi-particle-tried.md. CS-20c waits for its literature test (option B)."
+
+**Disclosure of what was read.**
+- **Read:** the spec, amendment 1 and the task; the AL08 deck (symmetry and velocity cards); the lattice builder
+  source; the §45 `tl_energy.bin` files:
+  - record headers (times) for the set-up note;
+  - body id and x, y, z at frame 0 for the model checks;
+  - body id and x, y, z at records 18 and 49 for the computation, after the model checks were committed.
+- **Not read:** any other field (w, h, q, σ, J, v) or other file of these runs.
+- **Order of events:**
+  1. Set-up note (`e096a9829`).
+  2. Script (`5c09c9b05`).
+  3. Model checks (`a7b906deb`).
+  4. Stop on t_L; amendment 1 (eb75061).
+  5. Compute (`ce03994ef`).
+- **Kept:** the §45 files under `~/oc_runs/hvi_energy`.
