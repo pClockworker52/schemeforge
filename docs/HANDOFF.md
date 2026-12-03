@@ -11,6 +11,11 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 ## Current state (2026-12-02)
 
+**The question on the table (newest, 2026-12-03):** cohesive-work check §50 is **not determinable** (O1 invalid by its
+pre-pull residual; deck approach too fast). Reported: offset grids bond (2n − 1)² pairs against n² aligned, so the bonded
+area is overcounted ×3.4–3.7 (→ 4). Peter: rerun the offset decks under an amendment 4 (post hoc for the offset arm), or
+record the counting finding directly (DECISIONS 2026-12-03). WSL A run directories (3.6 GB) kept.
+
 **The question on the table (latest):** the plan after the scouts (docs/plans/2026-12-02-after-scouts.md, approved).
 Step 1 (docs/research/cohesive-work-check-2026-12-02.md) is **frozen** (db912c8; DECISIONS 2026-12-03) and WSL A
 task 2026-12-03-a is open: merge §50, recompute the verdict from the rows. WSL B task b20 is released (title search, six strata): leak-scan and split per target before opening. Peter to: (3) gather the 11 held-out PDFs for CS-20c
