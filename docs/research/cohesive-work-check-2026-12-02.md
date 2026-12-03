@@ -124,3 +124,19 @@ judged deck, so aligned and offset differ only in the grid. Decks: fork `hvi/dec
 - **M0 deviation accepted, reported:** the T01 time history differs from §26 in its hourglass-energy columns only, at
   about 10⁻²¹ J (cause not traced; thread-order round-off likely); deck files, interface file and all 39 shared D-3
   row columns are byte-identical.
+
+## Amendment 4 (2026-12-03, Peter: option 1; after §50; **post hoc for the offset arm**)
+
+§50 was not determinable: O1 failed its pre-pull residual because the deck's approach (606 m/s at s = 1 µm) drove the
+first contact through g = −δ_p within one engine step. Already seen before this amendment (disclosed in §50): the
+bonded pair counts of every valid run (aligned n², offset (2n − 1)²) and R_pull of O05 (0.58 G_c A₀). So the offset
+arm's verdict is labelled **post hoc**; the aligned arm stays pre-data (no ρ of any item-1 run was computed).
+
+- **Offset decks O1, O05, O025 are rerun** with the approach stopping at g = +δ_p = +0.01 µm on the nearest cross
+  pairs, then the press from +δ_p to −δ_p at the aligned decks' press speed (5 m/s), then hold and pull as before.
+  Added validity condition: press speed × engine step ≤ 0.1 δ_p on every run (reported per run).
+- The §50 offset runs are superseded and not evaluated further (O025's §50 run is never read).
+- **Aligned runs A1, A05, A025 stand** as run and validated in §50.
+- **Item 2:** SO05 rerun with the same approach change; SA05 and SAL05 evaluated as run. Reported only, as before.
+- Rule §3, quantities §2 and amendments 1–3 unchanged. Judged over the three §50 aligned runs and the three rerun
+  offset runs.

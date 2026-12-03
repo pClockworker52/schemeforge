@@ -5,7 +5,24 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-03-a (open; spec frozen 2026-12-03): cohesive-work check on a prebonded patch (plan Step 1)
+## Task 2026-12-03-b (open): cohesive-work check, offset reruns under amendment 4
+
+**Basis:** DECISIONS 2026-12-03 ("Cohesive-work check not determinable"; Peter chose option 1). Spec
+[../cohesive-work-check-2026-12-02.md](../cohesive-work-check-2026-12-02.md), frozen db912c8, **amendments 1–4** (4 at
+the end of the file). `kind = check`. **Stop and report at the first failure.**
+
+1. Pull `claude/exciting-fermi-qy077p`; merge into `coldspray/opencourant-sph` (never force-push). Engine `38639859c`.
+2. Decks: change only the offset approach in `hvi/decks/cw_cs12.py` (stop at g = +0.01 µm on the nearest cross pairs,
+   then press to −0.01 µm at 5 m/s); new decks O1, O05, O025 and SO05 with a card-level diff against their §50
+   versions, committed before any run.
+3. Script: add the amendment-4 validity condition (press speed × engine step ≤ 0.1 δ_p) and the judging over
+   A1, A05, A025 (§50 runs) + the new O runs; commit before any new run is read.
+4. Runs; commit each run row (validity, residuals) before any ρ.
+5. Judge by spec §3; report everything spec §3 and amendments 1–3 list, the offset label "post hoc", the bonded pair
+   counts, and item 2 (SA05, SAL05 as run; SO05 rerun). Rows `cohesive_work_{runs,verdict}_r2.csv` (and a judged table
+   with ρ_W, ρ_B per run); write-up **§51** on `coldspray/opencourant-sph`. Push and stop. Keep the run directories.
+
+## Task 2026-12-03-a (closed: not determinable, §50, merged): cohesive-work check on a prebonded patch (plan Step 1)
 
 **Basis:** DECISIONS 2026-12-02 ("Scouts filed; plan after the scouts approved"). Spec:
 [../cohesive-work-check-2026-12-02.md](../cohesive-work-check-2026-12-02.md) (frozen as drafted in db912c8). Where

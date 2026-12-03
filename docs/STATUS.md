@@ -1,6 +1,7 @@
 # STATUS
 Phase: 6 — Gate 6 PASSED 2026-11-27; cold-spray track UNPAUSED 2026-11-27 (resumes with the kernel-completion probe, Stage A FAILS, §43; next for the track: Peter); Phase 7 not started  Judges: euler1d-v1.6 (2590e3e), contact-v1.0 (6eef4c9, tag)  Plan: v1.2 + docs/plans/2026-10-30-phase6.md
 Last session: 2026-12-03 (cloud) — cohesive-work check NOT DETERMINABLE (§50 merged); offset grids bond every diagonal pair
+2026-12-03 (cloud, later+): Peter chose option 1: amendment 4 (offset reruns, slow press; offset arm post hoc); WSL A task 2026-12-03-b open (§51). Numbers: none.
 2026-12-03 (cloud, late): §50 merged (4312f7e). Cohesive-work check not determinable: O1 pre-pull residual 0.344 G_c A0 (deck approach 606 m/s, damping burst). Reported: bonded pairs n^2 aligned (36/144/576) but (2n-1)^2 offset (121/529): every diagonal pair bonds, booked area x3.36/3.67 -> 4; R_pull O05 0.58 G_c A0. Next: Peter (amendment 4 rerun of offset decks, post hoc; or record the counting finding). Numbers: those.
 2026-12-03 (cloud, later): Peter released b20 (WSL B, title-only search, six strata). Open for Peter: the 11 held-out PDFs for CS-20c. Numbers: none.
 2026-12-03 (cloud): Peter: 'Freeze' -> cohesive-work check frozen as drafted in db912c8; WSL A task 2026-12-03-a open (results §50). Still open for Peter: release b20; gather the 11 held-out PDFs for CS-20c. Numbers: none new.
