@@ -83,3 +83,24 @@ small decks (s = 0.25 µm: 24 × 24 × 16 particles per block), minutes each.
   booked and done work can differ.
 - **Aligned runs all within 5 %: 0.8. Offset runs all within 5 %: 0.5.**
 - **ρ_W and ρ_B differ by more than 0.05 on some run: 0.35.**
+
+## Amendment 1 (2026-12-03, pre-data; relayed by Peter to WSL A; WSL A preflight Q1–Q3)
+
+Nothing had been run; no deck written. WSL A's preflight (`results/cohesive_work_preflight.md`, 92b7218) found that
+the spec mixed two decks and double-counted energies. Corrections, by section:
+- **§1 bond keys:** D-3 exactly, including the λ = 1.3 lateral stretch, Y′ 0.2, p_E 175 MPa (the keys quoted in §1
+  came from the §37 shear deck, which has no stretch and σ_B ≈ σ_y). Lengths fixed in µm on every mesh:
+  δ_p = 0.01 µm, δ_c = 0.02 µm.
+- **§2 G_c:** G_c = ½ σ̄_B δ_c, σ̄_B the mean booked σ_B over the bonded pairs, reported per run.
+- **§2 A₀: in unstretched (reference) coordinates**, (6 µm)² aligned and (6 µm − s/2)² offset, as D-3 (the bond law
+  books s² per pair in reference coordinates; D-3's 0.9997 uses 36 µm²). This replaces the "λ² × overlap" in the
+  answers as first relayed (WSL A Q4, 2026-12-03); with λ², M1 would fail by construction (0.592).
+- **§2 W_sep:** W_in is §37's −∫F_c·v dt over the pull; **ρ_W = (W_in − ΔE_c − W_damp) / (G_c A₀)**, ΔE_c the change
+  of the contact (penalty) energy sum from the interface file over the pull. The body-energy change is reported
+  separately and flagged if it exceeds 0.01 G_c A₀. Reported variant: the interval from the first record with no
+  compressed pair.
+- **§4 M1:** rerun of the D-3 deck with only the output key `tl.out_interval` added (D-3 writes no `tl_diag.csv`); its
+  interface file must be byte-identical to M0's before ρ_W is read.
+
+**Open (amendment 2, for Peter):** how the offset decks make contact (WSL A Q5: under the radial gap g = r − s the
+half-shifted faces never touch with D-3's press-then-stretch order).
