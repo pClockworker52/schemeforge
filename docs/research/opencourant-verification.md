@@ -5078,13 +5078,13 @@ All of these were pre-data, from WSL A's questions Q1–Q7 (`results/cohesive_wo
 
 **Engine and code.** Engine `38639859c` (binary `~/oc_runs/ocroot_38639859c`, engine sha256 4e1419ce…), unchanged,
 2 threads. Fork `cs12`:
-- preflight parts 1–4: `2d93537b2`, `74920c9be`/`ab04db998`, `95a3847f8`, `dc682761f`;
+- preflight parts 1–4: `2d93537b2`, `74920c9be`/`ab04db998`, `95a3847f8`, `0ee4c07a4`;
 - decks `hvi/decks/cw_cs12.py` and diff tool `hvi/scripts/cw_deck_diff.py` (`95a3847f8`, before any run);
 - script `hvi/scripts/cohesive_work.py` (`52d098258`, before any new run; amendment 3 applied in `f8302050b`, before
   any item-1 run row);
 - runner `cw_run.py` (`dc682761f`);
 - model checks `cw_model_check.py` (`b77029c55`);
-- run rows, one commit each, before any ρ: A1, O1, A05, O05, A025;
+- run rows, one commit each, before any ρ: A1, O1, A05, O05, A025 (`42856beb0` … `002b5cf75`);
 - diagnostic `cw_onset_diag.py` and the verdict (`d7a1afa23`).
 
 **Rows** (`opencourant/results/`): `cohesive_work_{preflight.md, decks.csv, deck_diff.txt, model.csv, m1.csv, runs.csv,
@@ -5183,5 +5183,5 @@ that stops at g = +δ_p and then presses at the press speed, so no pair touches 
 validity would be decided on the new runs before any ρ is read. The R_pull disclosure above applies to how
 pre-data such a rerun is.
 
-**Files:** run directories `~/oc_runs/hvi_cw/{m0,m1,runs}` (about 2.5 GB, mostly A025 and O025), decks in
+**Files:** run directories `~/oc_runs/hvi_cw/{m0,m1,runs}` (3.6 GB in all), decks in
 `~/oc_runs/hvi_cw/decks`. Kept until the modeller decides.
