@@ -5185,3 +5185,166 @@ pre-data such a rerun is.
 
 **Files:** run directories `~/oc_runs/hvi_cw/{m0,m1,runs}` (3.6 GB in all), decks in
 `~/oc_runs/hvi_cw/decks`. Kept until the modeller decides.
+
+## 51. Cohesive-work check, offset reruns under amendment 4: fail; offset grids book four times the patch (task 2026-12-03-b)
+
+**Verdict by the frozen rule (spec §3, amendments 1–4): fail.**
+- The aligned arm (A1, A05, A025; §50 runs, **pre-data**) is within 5 % on all three: ρ_W 1.0007 / 1.0004 / 0.9995,
+  ρ_B 1.0000 on each.
+- The offset arm (O1, O05, O025; rerun under amendment 4; **post hoc**) is outside on all three:
+  - ρ_B = 4.0000 on every mesh;
+  - ρ_W 2.8126 / 3.4781 / 3.7485.
+- All six runs are valid (pre-pull residual ≤ 0.0092 G_c A₀, press ≤ 0.012 δ_p per engine step), so the check is
+  determinable.
+
+What the rows show (reading, no claim beyond the rows):
+- On the half-shifted grid every facing particle bonds its four equidistant nearest cross partners:
+  - (2n − 1)² pairs = 121 / 529 / 2209;
+  - per µm² of the reference overlap A₀ = (6 µm − s/2)² that is 4.000 / 16.000 / 64.000, against 1 / 4 / 16 aligned.
+- The bond law books s² per pair, so the booked area is 4 A₀ exactly, on every mesh.
+- The work done falls short of that booking by ρ_W − ρ_B = −1.19 / −0.52 / −0.25, about halving with each halving
+  of s.
+
+`kind = check`. Spec `docs/research/cohesive-work-check-2026-12-02.md`, frozen db912c8, with:
+- amendments 1–3 as in §50;
+- **amendment 4** (cf3dc73): offset approach to g = +δ_p, press to −δ_p at 5 m/s, validity press speed × engine
+  step ≤ 0.1 δ_p, §50 aligned runs stand, offset arm post hoc.
+
+**Engine and code.** Engine `38639859c` (binary `~/oc_runs/ocroot_38639859c`, sha256 4e1419ce…), unchanged,
+2 threads. Fork `cs12`:
+- decks `hvi/decks/cw_cs12.py` and diff tool `hvi/scripts/cw_deck_diff_r2.py`: `55ec0a1c0`, before any run;
+- script `hvi/scripts/cohesive_work.py`, modes `run2` and `verdict2`: `07e7d4af4`, before any new run. The refactored
+  run-row code reproduces the §50 A1 row in every column.
+
+Schemeforge commits on `coldspray/opencourant-sph`:
+- deck rows `1786ad3`;
+- run rows, one commit per run and all before any ρ: A1/A05/A025 `72383fc`, O1 `49c87ac`, SA05/SAL05 `49b1b21`,
+  O05 `a742c9d`, O025 `715f099`, SO05 `c6c6e6d`;
+- judged rows and verdict `064631a`.
+
+**Rows** (`opencourant/results/`): `cohesive_work_{decks_r2.csv, deck_diff_r2.txt, runs_r2.csv, judged_r2.csv,
+verdict_r2.csv}`.
+
+**Deck diff** (`cohesive_work_deck_diff_r2.txt`, card level, every r2 deck against its §50 version).
+- **A1, A05, A025, SA05, SAL05:** `.rad`, `_hvi.inp` and `skin.txt` byte-identical to §50. `cw_meta.json` gains only
+  `dz_app`, `t_press_end`, `v_press`.
+- **O1, O05, O025:** only `/FUNCT/2` (upper-block z velocity) and, following from it, t_end (`/RUN`) and the TH
+  interval (t_end/200). The sidecar and skin are identical.
+  - Approach 10–11 ns at 581.6 / 279.0 / 128.4 m/s (§50: 606.3 / 303.1 / 151.6) to g = +0.01 µm on the nearest
+    cross pairs.
+  - Press at 5 m/s from 11 ns to 21.18 / 21.23 / 21.48 ns, over 0.0509 / 0.0512 / 0.0524 µm of block travel (§50:
+    13.1 / 13.5 / 14.6 m/s over 2 ns from g = 0).
+  - Hold 2 ns, then pull at 1 m/s to the nearest pair at +1.5 δ_c, as before.
+- **SO05:** the same `/FUNCT/2` change. Its slide functions `/FUNCT/10–21` shift with the press end (slide
+  21.73–25.73 ns, §50 13.5–17.5 ns).
+
+**Validity** (`cohesive_work_runs_r2.csv`; valid = normal termination, t_end reached, separated, R_pre ≤ 0.05 G_c A₀
+(amendment 3), and press per step ≤ 0.1 δ_p (amendment 4)):
+- v_press is the upper block's prescribed z speed, 5.0 m/s on every run (meta and `/FUNCT/2` at mid-press agree).
+- The engine step is constant within each run (press max = run max).
+
+| Run | Arm | Run | Bonded pairs | G_c A₀ (J) | R_pre / G_c A₀ | R_pull / G_c A₀ (reported) | engine dt (s) | press per step / δ_p | Valid | Engine (s) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A1 | aligned, pre-data | §50 | 36 | 2.812·10⁻¹¹ | 0.0022 | 0.0007 | 2.361·10⁻¹¹ | 0.0118 | yes | 1.6 |
+| A05 | aligned, pre-data | §50 | 144 | 2.812·10⁻¹¹ | 0.0039 | 0.0005 | 1.181·10⁻¹¹ | 0.0059 | yes | 26.6 |
+| A025 | aligned, pre-data | §50 | 576 | 2.812·10⁻¹¹ | 0.0029 | 0.0005 | 5.903·10⁻¹² | 0.0030 | yes | 403.4 |
+| O1 | offset, post hoc | r2 | 121 | 2.363·10⁻¹¹ | 0.0092 | 1.1920 | 2.361·10⁻¹¹ | 0.0118 | yes | 4.1 |
+| O05 | offset, post hoc | r2 | 529 | 2.582·10⁻¹¹ | 0.0035 | 0.5314 | 1.181·10⁻¹¹ | 0.0059 | yes | 57.9 |
+| O025 | offset, post hoc | r2 | 2209 | 2.696·10⁻¹¹ | 0.0016 | 0.2704 | 5.903·10⁻¹² | 0.0030 | yes | 858.8 |
+| SA05 (item 2) | aligned | §50 | 144 | 2.812·10⁻¹¹ | 0.0049 | 0.0002 | 1.181·10⁻¹¹ | 0.0059 | yes | |
+| SAL05 (item 2) | aligned, Asort 0.6 | §50 | 144 | 2.812·10⁻¹¹ | 0.0049 | 0.0002 | 1.181·10⁻¹¹ | 0.0059 | yes | |
+| SO05 (item 2) | offset | r2 | 529 | 2.582·10⁻¹¹ | 0.0172 | 0.0076 | 1.181·10⁻¹¹ | 0.0059 | yes | 70.3 |
+
+Further notes on the validity rows:
+- σ̄_B = 78.1075 MPa on every run.
+- O1's pre-pull residual fell from 0.344 (§50) to 0.0092 G_c A₀ with the slow press.
+
+**Judged table** (`cohesive_work_judged_r2.csv`):
+- A₀ in reference coordinates: (6 µm)² aligned, (6 µm − s/2)² offset.
+- "full A₀" uses (6 µm)² for offset.
+- Torn / swept / vanished: pairs leaving bonded by the law, by list release, or still bonded when they leave the
+  file.
+
+| Run | ρ_W | ρ_B | ρ_W − ρ_B | ρ_W variant (b) | ρ_W / ρ_B, full A₀ | pairs per µm² | torn / swept / vanished | t_b (ns) | opening at t_b / δ_c | ΔE_body / G_c A₀ | Within 5 % |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| A1 | 1.0007 | 1.0000 | 0.0007 | 1.0000 | 1.0007 / 1.0000 | 1.000 | 36 / 0 / 0 | 45.004 | 1.500 | 0.0069 | yes |
+| A05 | 1.0004 | 1.0000 | 0.0004 | 1.0000 | 1.0004 / 1.0000 | 4.000 | 144 / 0 / 0 | 45.051 | 1.503 | 0.0069 | yes |
+| A025 | 0.9995 | 1.0000 | −0.0005 | 0.9999 | 0.9995 / 1.0000 | 16.000 | 576 / 0 / 0 | 45.004 | 1.500 | 0.0069 | yes |
+| O1 | 2.8126 | 4.0000 | −1.1874 | 2.8021 | 2.3634 / 3.3611 | 4.000 | 121 / 0 / 0 | 67.718 | 2.227 | 0.0082 | **no** |
+| O05 | 3.4781 | 4.0000 | −0.5219 | 3.4698 | 3.1943 / 3.6736 | 16.000 | 529 / 0 / 0 | 68.851 | 2.281 | 0.0075 | **no** |
+| O025 | 3.7485 | 4.0000 | −0.2515 | 3.7394 | 3.5940 / 3.8351 | 64.000 | 2209 / 0 / 0 | 72.104 | 2.431 | 0.0072 | **no** |
+
+Notes on the judged table:
+- **List releases:** no pair was released by the list on any run, so there is no D at release.
+- **W_b before the pull:** zero on every item-1 run.
+- **ΔE_body:** below the 0.01 G_c A₀ flag on every run.
+- **The offset openings at t_b (2.2–2.4 δ_c):** they are the block travel to the last broken pair, which sits
+  further from the centre line than the nearest pair.
+- **M0 and M1:** pass (§50) and stand. On M1, D-3's own formula gives 0.9997331; the amendment-1 ρ_B is 1.0000000.
+
+**Item 2 (reported only; `bond.stick` on, s = 0.5 µm)**:
+
+| Run | ρ_W | ρ_B | ρ_W variant (b) | W_b(t_a) / G_c A₀ | E_b(t_a) / G_c A₀ | t_b (ns) |
+|---|---|---|---|---|---|---|
+| SA05 (§50 run) | 0.9887 | 1.0000 | 1.0000 | 0 | 0.011 | 48.108 |
+| SAL05 (§50 run) | 0.9887 | 1.0000 | 1.0000 | 0 | 0.011 | 48.108 |
+| SO05 (r2) | 8.7217 | 4.0000 | 1.8903 | 0.522 | 0.452 | 103.005 |
+
+- **SAL05 against SA05:** SAL05's interface file, per-pair file and `tl_diag.csv` are byte-identical to SA05's.
+  - The starter echoes ALPHA SORT 0.6, so the larger candidate-list range was read.
+  - It changed nothing at this opening: no pair was list-released on either run.
+- **SO05:** bonds were damaged during the slide, before the pull. This means:
+  - ρ_W over the pull (8.72) does not include the slide work and counts the release of the stored bond energy
+    E_b(t_a) against the pull;
+  - variant (b), from the first record without a compressed pair, gives 1.89;
+  - both are reported, not judged.
+
+**Class: fail** (`cohesive_work_verdict_r2.csv`): outside 5 % on O1, O05 and O025. Aligned arm pre-data; offset arm
+post hoc. Per spec §5, the outcome is recorded in multi-particle-tried.md by the modeller (not done here), and a
+persistent-area prototype becomes a candidate; Peter decides. No bonded impact run was made.
+
+**Spec §8 prediction against the outcome.**
+
+| Prediction | P | Outcome |
+|---|---|---|
+| Pass | 0.45 | no (fail) |
+| Aligned runs all within 5 % | 0.8 | yes |
+| Offset runs all within 5 % | 0.5 | no |
+| ρ_W and ρ_B differ by more than 0.05 on some run | 0.35 | yes (O1, O05, O025) |
+
+The offset predictions were made before §50. Amendment 4 marks the offset arm post hoc, because §50 had already shown
+the pair counts and O05's R_pull.
+
+**What was read (disclosure).**
+- **Before any ρ, the r2 run rows:**
+  - validity, R_pre, the press condition, σ̄_B and the bonded pair counts;
+  - R_pull (reported, as amendment 3 asks): 1.19 / 0.53 / 0.27 G_c A₀ on O1 / O05 / O025. As disclosed in §50,
+    R_pull approximately shows ρ_W − ρ_B, so the size of that difference on the offset reruns was visible before ρ
+    was computed.
+- **ρ_W and ρ_B:** computed for all nine runs in one step, after the last run row (SO05, `c6c6e6d`) was committed.
+- **§50 runs:**
+  - the O025 run was not read; its interface file's last access is from its own run;
+  - the §50 O1 and O05 runs were not read again;
+  - A1, A05, A025, SA05 and SAL05 were read from their §50 directories for the r2 run rows and the judged rows.
+
+**Deviations, listed before the verdict.**
+1. **"Press speed" read as the upper block's prescribed z speed (5 m/s).** That is how §50 and amendment 4 quote the
+   606 m/s approach.
+   - On the offset grid the nearest-pair gap then closes at about 0.37–0.41 of that speed, about 2 m/s.
+   - Under the other reading (gap rate 5 m/s, block about 12–14 m/s), the press condition would still hold (≤ 0.035
+     δ_p per step).
+   - The effect on ρ of that other reading was not tested.
+2. **Engine step for the press condition:** taken from the `tl_diag.csv` records (every 0.05 ns), not from every
+   cycle. The step is constant within each run.
+3. **Timing after the press:** the hold (2 ns) and the SO05 slide start (press end + 0.5 ns) shift with the longer
+   press. Their durations are unchanged.
+4. **§50 deviations that carry over:**
+   - interface interval 0.05 ns;
+   - R_pull in the run rows (disclosed above);
+   - hold and pull end as in §50;
+   - the M0 T01 HE columns (amendment 3).
+
+**Files:**
+- new runs `~/oc_runs/hvi_cw/runs_r2` (4.9 GB), decks `~/oc_runs/hvi_cw/decks_r2`;
+- the §50 directories `~/oc_runs/hvi_cw/{m0,m1,runs,decks}` are untouched;
+- all are kept until the modeller decides.
