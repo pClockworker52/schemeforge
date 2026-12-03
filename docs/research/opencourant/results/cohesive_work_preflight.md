@@ -124,3 +124,80 @@ stretch (deep overlap, with 4 partners per particle at 45° tilted normals). Opt
 - (b) contact.gap = normal (diagnostic option, not frozen, windowed and non-conservative per its comment at
   `hvi_contact.F90:74-78`).
 - (c) Drop the O arm / redefine "offset" (e.g. a smaller shift).
+
+# Part 3 (2026-12-03): answers to Q4/Q5 and the decks (before any run)
+
+Answers relayed by Peter, verbatim:
+> Q4: (a) A0 in unstretched (reference) coordinates, as D-3. Amendment 1 is now in the spec file (0450fc2, pull
+>     first); it already carries this correction. M1's target stays 0.9997.
+> Q5: (a) on ALL six item-1 decks, aligned and offset alike: stretch to lambda = 1.3 first, then press until the
+>     nearest cross pairs reach g = -delta_p = -0.01 um. M0/M1 stay on D-3 unchanged (press, then stretch).
+>     Recorded as amendment 2 in the spec (pull first).
+Amendment 1 is in the spec at 0450fc2. **Amendment 2 was not yet on `claude/exciting-fermi-qy077p` when the decks were
+written** (tip 0450fc2, whose text lists Q5 as open); the decks follow the relayed text above.
+
+**Decks** (`hvi/decks/cw_cs12.py`; directory `~/oc_runs/hvi_cw/decks`; rows `cohesive_work_decks.csv`; card-level byte
+diff against `D3n06tlb` in `cohesive_work_deck_diff.txt`). Choices of mine inside the answers, listed as deviations:
+- Placement as D-3: upper block = lower + (shift, shift, 4 µm), facing layers s apart in z (A: g = 0 during the
+  stretch; O: nearest cross pairs at r = s√(1 + λ²/2) > s, no contact).
+- Schedule (every item-1 deck): stretch λ 1 → 1.3 over 0–10 ns at D-3's rate (3·10⁷ s⁻¹); **approach** 10–11 ns in z
+  until the nearest cross pairs touch (g = 0; zero motion for A; O: 0.606 / 0.303 / 0.152 µm at s = 1 / 0.5 / 0.25);
+  **press** 11–13 ns until g = −δ_p (A: δ_p in z at 5 m/s as D-3; O: 0.0261 / 0.0270 / 0.0292 µm in z, nearest
+  pairs tilted); hold 13–15 ns (D-3: 2 ns); pull at 1 m/s (D-3) until the nearest pairs reach g = +1.5 δ_c (D-3's end
+  opening; A: 0.040 µm, O: 0.097 / 0.094 / 0.091 µm in z). Facing-layer distance for a gap g: dz = √((s + g)² − l²),
+  l = 0 (A) or λs/√2 (O).
+- Output-only additions: `out.pairs` (pair states: torn vs list-released), `tl.out_interval` = 0.05 ns
+  (`tl_diag.csv`, body energies), and the interface interval 0.05 ns instead of D-3's 0.02 ns (the s = 0.25 µm files
+  stay at a few GB). W_in uses the §37 quadrature (F linear between records, prescribed v) as before.
+- Item 2 (reported only; s = 0.5 µm, `bond.stick = on`): after the press, hold 0.5 ns, slide +x by u = 0.02 µm at
+  5 m/s (§37's shear speed), hold 1 ns, pull until the nearest pair after the slide reaches +1.5 δ_c. The slide decks
+  give the upper and lower x planes separate groups, with one function per upper x plane (stretch, then slide).
+  SAL05 = SA05 with `/SPHGLO` Asort 0.6 (α = 1.265; g_L ≈ 2αh − s = 1.84 s instead of 1.51 s), list lengths restated
+  at the defaults 120 / 240 (a /SPHGLO card with zeros would set KVOISPH to 120, `hm_read_sphglo.F:97`); my choice of
+  value and of the A deck.
+- M0: `d3_cs12.py D3` unchanged. M1: the same with `HVI_TL_OUT=2e-11`, which adds exactly the line
+  `tl.out_interval = 2.000000e-11` to the sidecar (`b1_column.write_sidecar`); checked by diff after writing.
+
+# Part 4 (2026-12-03): model checks done; two questions before any item-1 run is read
+
+Amendment 2 is still not on `claude/exciting-fermi-qy077p` (tip 0450fc2); the decks follow the relayed text (part 3).
+
+**Done.**
+- Decks committed in 95a3847f8.
+- Script `cohesive_work.py` committed in 52d098258.
+- M0/M1 rows in `cohesive_work_model.csv` and `cohesive_work_m1.csv` (b77029c55).
+- The nine runs were made on `38639859c` (2 threads), engine only. **None of them has been evaluated.**
+
+**M0: pass** (spec §4 as written: "byte-identical rows"). Byte-identical to §26:
+- the deck files;
+- `hvi_interface.bin`;
+- all 39 shared D-3 row columns (W_b/(G_c A) = 0.9997330825587595).
+
+Two columns of the §26 file are empty in its D-3 row and absent from the M0 file.
+
+**Deviation found:** T01 is not byte-identical. Only its time-history HE columns differ (global and per-body hourglass
+energy, about 10⁻²¹ J of either sign, against KE 1.9·10⁻¹³ J). §38's rerun on the same binary (2026-11-22, engine
+sha256 4e1419ce…, unchanged) matched §26 in T01; today's M0 and M1 match each other. Cause not traced. Thread-order
+round-off is likely; solver-facts calls this diagnostic unreliable.
+
+**M1:** the output key changes nothing else (interface file and T01 identical to M0; `tl_diag.csv` written). On the
+D-3 rerun:
+- D-3's own formula (G_c from the exact σ_B = 78.1066 MPa) gives 0.9997330825587595.
+- **The amendment-1 ρ_B (G_c from the mean booked σ_B, 78.0857 MPa) is 1.0000000**, because booked/exact σ_B =
+  0.99973. So the 0.9997 is the booked-to-exact σ_B ratio, not a work difference.
+- ρ_W = 0.99879; variant (b) ρ_W = 0.99999.
+- ΔE_body = 0.0069 G_c A₀ (under the 0.01 flag).
+- Residuals: R_pre 0.0044 and R_pull 0.0025 of G_c A₀.
+
+**Q6. Which energy residual decides "not determinable" (spec §3)?**
+- Over the pull, the residual R_pull = W_in − Δ(E_c + W_d + E_b + W_b) equals (ρ_W − ρ_B)·G_c A₀ − ΔE_b. Used as the
+  validity test, it would turn any ρ_W ≠ ρ_B larger than 0.05 (the §37 effect the check is looking for) into "not
+  determinable" instead of "fail".
+- Proposed: R_pre, the residual over the run before the pull (stretch, approach, press, hold; no bond work booked),
+  > 0.05 G_c A₀ ⇒ not determinable. R_pull is reported.
+- Both are in the committed script (`R_pre`, `R_pull` in the run row). No item-1 run row has been computed.
+
+**Q7. M1 target under amendment 1.** My committed M1 criterion says "ρ_B (amendment-1 G_c) rounds to 0.9997". The
+result is 1.0000, so M1 reads as failed by that wording. D-3's own number is reproduced exactly with D-3's formula.
+Proposed: M1 passes when D-3's formula reproduces 0.9997 (it does, to every digit) and the amendment-1 ρ_B is reported
+(1.0000). Otherwise M1 fails and the check is not determinable.
