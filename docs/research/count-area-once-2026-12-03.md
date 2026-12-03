@@ -1,0 +1,128 @@
+# Count-area-once bond: design and check, 2026-12-03 (DRAFT, not frozen)
+
+Status: **draft for Peter (chat 2026-12-03: "Count-area-once prototype").** Nothing below has been built, run or
+computed. `kind = check` (engine change plus its check); no hunch, no budget slot. Basis: cohesive-work check FAIL
+(cohesive-work-check-2026-12-02.md verdict, §50–§51; DECISIONS 2026-12-03), outcome rule §5 there.
+
+**Why.** The cs12 law (formalism eq. 12) gives every bonded cross pair the area s²: cap σ_B s², d₀ = σ_B s²/k,
+G_c s². A face particle bonds every partner that meets the activation conditions, so the area a particle carries is
+s² × (number of its bonded partners). Aligned faces: 1 partner, booked 1.0000 G_c A₀. Half-shifted faces: 4 diagonal
+partners, booked 4.0000 G_c A₀ on every mesh, work done 2.81 / 3.48 / 3.75 G_c A₀. In an impact the local registration
+of the two lattices varies, so the bond's strength and energy per physical area vary by up to 4×. **Goal:** each face
+particle's area is counted once, however many partners it bonds.
+
+## 1. Design (engine change in the `sph-hvi-contact` fork, branch `cs12`)
+
+**D1. Area weight per pair.** Each bonded pair gets a weight α_ij ∈ [0, 1], frozen at activation. The whole pair law
+is scaled by it, with the opening scales unchanged:
+
+  stiffness α_ij k, cap α_ij σ_B s² (stick cap α_ij τ_B s²), d₀ = σ_B s²/k and δ_c unchanged, G = α_ij · ½ σ_B δ_c s².
+
+So a pair with α_ij = ¼ is a quarter of a bond with the same traction-separation curve per area. The repulsive contact
+penalty is **not** scaled; it stays as now.
+
+**D2. Shares.** For particle i, C_i is its set of cross-body pairs that pass every activation condition this cycle,
+plus its intact bonded pairs (D < 1). Shares w_ij = φ(r_ij) / Σ_{k ∈ C_i} φ(r_ik), with φ the SPH kernel at the pair
+distance, so Σ_j w_ij = 1. Pair quota q_ij = ½ (w_ij + w_ji).
+
+**D3. Budget.** Each face particle has the budget 1 (its represented area s²). Its free budget is
+B_i = 1 − Σ α over its intact bonds (D < 1); a torn bond (D = 1, or released by the list sweep) returns its α. New
+activations in one cycle are set in two passes, independent of thread order:
+  pass 1: q_ij for every newly activating pair; Q_i = Σ of the new q_ij of particle i;
+  pass 2: α_ij = q_ij · min(1, B_i / Q_i, B_j / Q_j).
+A pair with α_ij < 10⁻⁶ is not bonded (stays in contact state).
+
+**D4. Key and neutrality.** New key `bond.area` = `pair` (default; the current law, byte-identical) or `share`. With
+`pair`, α ≡ 1 and no new code path runs. Per-pair record grows by one slot (α); `out.pairs` writes α (file v3 with
+`share`). Symmetry-ghost pairs carry the α of their original pair; shares count ghost partners like real ones.
+
+**D5. Booking.** W_b, E_b, W_s and the list-release booking use α_ij G_c (and α-scaled forces), so the global sums stay
+per physical area.
+
+**What it does in the check geometry (worked out from D1–D3, before any run; all pairs of a face activate in the
+same cycle there):**
+- aligned: every face particle has one partner, w = 1, α = 1: identical to `pair`;
+- half-shifted interior: 4 equidistant partners, w = ¼ on both sides, α = ¼, so 4 × ¼ = 1 per particle;
+- Σ α over all pairs = ½ (N_lower + N_upper), with N the number of face particles that have at least one bond. Both
+  blocks have n × n face particles and all of them bond, so Σ α s² = n² s² = (6 µm)² on every registration.
+
+**Known limits, stated now.**
+- **Edges are resolution-limited.** Each bonded particle brings its full s², also where half of its square hangs over
+  the other face's edge. Against the geometric overlap (6 µm − s/2)², the half-shifted patch then books
+  n²/(n − ½)² = 1.19 / 1.09 / 1.04 at s = 1 / 0.5 / 0.25 µm (first order in s). This is why the judged reference
+  below is the represented area n² s², and the overlap is reported.
+- **Progressive activation in impacts.** A particle that bonds its first partner alone takes the whole budget; later
+  partners get none until that bond tears. The area then stays with the first partner, which is the intended
+  "persistent" behaviour, but whether the result converges in an impact is not tested here.
+- **ρ_W is not fixed by construction.** D1 makes the booked energy count once; whether the work done follows
+  (diagonal pairs open partly tangentially, δ = √(g² + |δ_t|²)) is what the runs test.
+
+## 2. Check
+
+**Engine:** `38639859c` plus D1–D5 (new commit on `cs12`, hash named in the preflight). Deck as the cohesive-work check
+with all four amendments (D-3 keys and stretch, blocks 6 × 6 × 4 µm, δ_p = 0.01 µm and δ_c = 0.02 µm fixed in µm, approach
+to g = +δ_p, press at 5 m/s, validity on the pre-pull residual 0.05 G_c A, press per step ≤ 0.1 δ_p), `bond.area =
+share`.
+
+- **Meshes:** s = 1, 0.5, 0.25 µm.
+- **Registrations:** A (aligned), O (upper block shifted by (s/2, s/2)), **G** (generic: shifted by (0.3 s, 0.15 s),
+  new). Nine runs.
+- **Judged:** ρ_W = W_sep / (G_c A_rep) and ρ_B = W_b / (G_c A_rep), A_rep = n² s² = (6 µm)², W_sep, W_b and G_c as
+  the cohesive-work check §2 with its amendments.
+- **Reported:** ρ with the geometric overlap; Σ α per face particle (min, max); pairs with α < 1 by type (interior,
+  edge, corner); pairs released by the sweep; the time and opening at full separation; item 2 (slide and reopen,
+  stick on, O and G at s = 0.5 µm).
+
+**Rule.** **Pass** if on all nine runs |ρ_W − 1| ≤ 0.05 and |ρ_B − 1| ≤ 0.05. **Fail** otherwise. **Not determinable**
+if a run fails its validity test, or a model check fails.
+
+**Model checks (before any new run is read).**
+- **M0 neutrality:** `bond.area = pair` gives byte-identical rows to `38639859c` on D-3 and on the §51 O1 deck;
+  T-A0 55/55.
+- **M1 aligned:** A1 with `share` reproduces A1 with `pair` (α = 1 on every pair; ρ_B, ρ_W equal to the §50 values to
+  round-off).
+- **M2 budgets:** on O1, every face particle has Σ α ≤ 1 + 10⁻¹², and Σ α over pairs = n² to round-off.
+
+## 3. Outcome rule (fixed before any run)
+
+- **Pass:** `share` becomes the bond-area mode for later bonded runs. The bonded impact rerun (one deck of CS-23,
+  R/16 and R/32, the bonded/torn switch of §31) is the next candidate check; Peter decides.
+- **Fail:** recorded in multi-particle-tried.md with the failing registration. The next candidate is a facet-based
+  bond (bond state on substrate skin facets with reference area, the particle side interpolated); Peter decides.
+- No bonded impact run is made for this check.
+
+## 4. Facts check (coldspray-procedure.md, before the freeze)
+
+- **Covered:** bond law and keys (solver-facts §4); the stick law and its booking (§37–§38); list release at
+  r > 2.51 s (§3); cohesive-work decks and validity tests (§50–§51).
+- **Never used before:** a per-particle accumulator across pairs inside the bond update (two-pass activation);
+  α in the stick cap; ghost pairs with a shared α (**no deck with bonded ghost pairs has run with stick on**,
+  solver-facts §4; the check decks have none, so this is code-read only until an impact run).
+- **To be answered by the preflight:** where activation is decided per pair (file:line), whether all activations of
+  one cycle can be collected before any is applied, whether the SPH kernel value at r_ij is available there.
+
+## 5. Exposure disclosure
+
+The modeller has seen the §50 and §51 rows (all ratios above) and the D-3 values. The worked numbers in §1 follow from
+D1–D3 and the deck geometry; no run with `share` exists.
+
+## 6. Prediction (modeller, judgment, before any run)
+
+- **Pass: 0.45.**
+- ρ_B within 5 % on all nine: 0.8 (by construction, unless activation is not simultaneous in G).
+- ρ_W within 5 % on A and O: 0.6; on G: 0.5.
+- M0 byte-identical on the first try: 0.7.
+
+## 7. Who does what
+
+WSL A, task to be written after the freeze: preflight (§4) committed first; code on `cs12` with M0 before any `share`
+run; script and model checks; runs; rows `count_area_{decks,runs,verdict}.csv`; write-up §52. Cost: a code change of
+the order of the stick law (§37), nine runs of minutes each.
+
+## Open questions for Peter (before the freeze)
+
+1. **Torn bonds return their budget** (D3), so a particle can bond again after tearing, as with `pair` now. The
+   alternative, no return, means a particle bonds once per run. Return is proposed.
+2. **Judged reference A_rep = n² s²** (each face's represented area), the overlap reported. The alternative, judging
+   on the overlap, would fail O at s = 1 and 0.5 µm by construction (1.19, 1.09).
+3. **Registration G** added as judged (pre-data for the new law); A and O as before.

@@ -11,6 +11,10 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 ## Current state (2026-12-02)
 
+**The question on the table (newest, 2026-12-03, late):** count-area-once bond spec drafted
+(docs/research/count-area-once-2026-12-03.md, not frozen); Peter answers its three open questions (budget return on
+tear, judged reference area, registration G) and freezes. b20 merged and split (10 held out / 20 calibration).
+
 **The question on the table (newest, 2026-12-03, night):** the cohesive-work check **fails** (§50–§51; DECISIONS
 2026-12-03): the pair bond books 1× G_c A₀ on aligned grids and exactly 4× on half-shifted grids, and the work done
 follows (2.81 / 3.48 / 3.75 → 4). Peter decides whether to design a count-area-once prototype. WSL A run directories

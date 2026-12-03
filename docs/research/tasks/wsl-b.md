@@ -223,7 +223,7 @@ Use the step-3 prompt (`docs/research/coldspray-extraction-prompt-step3.md`) on 
 Commit only `docs/research/data/vcr_lipit.csv` on a new branch `coldspray/b03-b12-outcomes` from
 `claude/exciting-fermi-qy077p`, push, and stop. **Do not merge.**
 
-## Task 2026-12-03-b20 (open; released by Peter 2026-12-03): title-only search for parameter-fixing observables (plan Step 2)
+## Task 2026-12-03-b20 (closed: merged 2026-12-03, 30 yes/half, split 10 held out / 20 calibration, param_split_2026-12-03.csv): title-only search for parameter-fixing observables (plan Step 2)
 
 **Basis:** DECISIONS 2026-12-02 ("Scouts filed; plan after the scouts approved"); synthesis
 [../scout/synthesis-2026-12-02.md](../scout/synthesis-2026-12-02.md) §4. Branch `coldspray/param-search` from
