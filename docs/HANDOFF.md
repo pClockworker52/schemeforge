@@ -11,6 +11,11 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 ## Current state (2026-12-02)
 
+**The question on the table (newest, 2026-12-03, night):** the cohesive-work check **fails** (§50–§51; DECISIONS
+2026-12-03): the pair bond books 1× G_c A₀ on aligned grids and exactly 4× on half-shifted grids, and the work done
+follows (2.81 / 3.48 / 3.75 → 4). Peter decides whether to design a count-area-once prototype. WSL A run directories
+(8.5 GB) kept. Older items below.
+
 **The question on the table (newest, 2026-12-03):** cohesive-work check §50 is **not determinable** (O1 invalid by its
 pre-pull residual; deck approach too fast). Reported: offset grids bond (2n − 1)² pairs against n² aligned, so the bonded
 area is overcounted ×3.4–3.7 (→ 4). Peter chose the rerun: amendment 4 in the spec; WSL A task 2026-12-03-b open (§51; merge and recompute ρ from the rows).

@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-03-b (open): cohesive-work check, offset reruns under amendment 4
+## Task 2026-12-03-b (closed: fail, §51, merged): cohesive-work check, offset reruns under amendment 4
 
 **Basis:** DECISIONS 2026-12-03 ("Cohesive-work check not determinable"; Peter chose option 1). Spec
 [../cohesive-work-check-2026-12-02.md](../cohesive-work-check-2026-12-02.md), frozen db912c8, **amendments 1–4** (4 at

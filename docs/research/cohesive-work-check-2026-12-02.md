@@ -140,3 +140,15 @@ arm's verdict is labelled **post hoc**; the aligned arm stays pre-data (no ρ of
 - **Item 2:** SO05 rerun with the same approach change; SA05 and SAL05 evaluated as run. Reported only, as before.
 - Rule §3, quantities §2 and amendments 1–3 unchanged. Judged over the three §50 aligned runs and the three rerun
   offset runs.
+
+## Verdict (2026-12-03, cloud, from WSL A's rows; verification §50–§51)
+
+**Fail.** Checked by the modeller against `results/cohesive_work_judged_r2.csv`. Aligned arm (§50 runs, pre-data):
+ρ_W 1.0007 / 1.0004 / 0.9995, ρ_B 1.0000 (s = 1 / 0.5 / 0.25 µm), within 5 %. Offset arm (amendment-4 reruns, **post
+hoc**): ρ_B **4.0000** on every mesh, ρ_W 2.81 / 3.48 / 3.75. All six runs valid.
+- ρ_B = 4 is an identity of the half-shifted grid: every facing particle bonds its four equidistant cross partners,
+  (2n − 1)² pairs, and (2n − 1)² s² = (12 µm − s)² = 4 (6 µm − s/2)². It does not shrink with refinement.
+- The work actually done approaches the booking: 4 − ρ_W = 1.19 / 0.52 / 0.25, about halving with each halving of s.
+- Item 2 (reported): the larger candidate-list range (Asort 0.6) changes nothing on the aligned slide (byte-identical).
+By §5: recorded in multi-particle-tried.md; a persistent-area (count-area-once) prototype is a candidate; Peter decides.
+Prediction: pass 0.45 wrong; aligned within 5 % 0.8 right; offset within 5 % 0.5 wrong; ρ_W ≠ ρ_B 0.35 right.
