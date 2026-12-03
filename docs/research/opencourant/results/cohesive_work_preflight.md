@@ -87,3 +87,40 @@ it is. My reading: W_in = §37's −∫F_c·v_presc dt, and ΔE_body is reported
 The D-3 deck writes no `tl_diag.csv`. M0 reruns it unchanged, for byte identity. M1 needs ΔE_body, so it reruns the
 same deck plus the output-only key `tl.out_interval`. Its interface file is checked byte-identical to M0's before ρ_W
 is read.
+
+# Part 2 (2026-12-03, after the modeller's answers; still before any deck or run)
+
+Modeller's answers (amendment 1, approved by Peter, pre-data; received via Peter in the session. **Not yet in the spec
+file**: `claude/exciting-fermi-qy077p` 0aa1269 has no "Amendment 1" section), verbatim:
+> 1. Use D-3 exactly, including the lambda = 1.3 lateral stretch, Y' 0.2, p_E 175 MPa; lengths fixed in um:
+>    delta_p = 0.01 um, delta_c = 0.02 um. A0 = lambda^2 x overlap area ((6 um)^2 aligned, (6 um - s/2)^2 offset).
+>    G_c = 1/2 * mean booked sigma_B over bonded pairs * delta_c; report sigma_B per run.
+> 2. Subtract the change in contact (penalty) energy Delta E_c from the interface file over the pull interval.
+>    Report your option (b) (interval from the first record with no compressed pair) as a variant.
+> 3. Your reading: W_in as §37 (-integral F_c . v dt); rho_W = (W_in - Delta E_c - W_damp)/(G_c A0); body-energy
+>    change reported separately, flagged if > 0.01 G_c A0.
+> M1 deviation accepted as you describe (output-only key; interface file byte-identical to M0 before rho_W is read).
+
+Two further points block the decks and M1 (stopped again; no deck written, nothing run).
+
+**Q4. A₀ = λ² × overlap against M1.** cs12 gives every bonded pair the reference area s² (eq. 12); D-3's committed
+W_b/(G_c A) = 0.9997 (fork `hvi/results/cs12_d3.csv`, column 30; §26) uses A = 36 s² = 36 µm², unstretched
+(`d3_cs12.py:181`). With A₀ = λ²·36 µm² = 60.84 µm² the same run gives ρ_B = 0.9997/1.69 = 0.592, so M1 ("ρ_B
+reproduces 0.9997") fails by definition and every item-1 run would fail by the factor 1/λ². Options: (a) A₀ in
+reference coordinates (36 µm² aligned, (6 µm − s/2)² offset), as D-3; (b) λ²·overlap as answered, with M1's target
+restated as 0.9997/λ².
+
+**Q5. The offset grid does not touch.** The gap is radial: g = r − s₀ (`hvi_contact.F90:54-55`; contact.dc = 1,
+contact.gap = radial default), normal along the centre line (`surface.normal = centre`). With the D-3 z-spacing kept
+(facing layers s apart) and the upper block shifted by (s/2, s/2), the nearest cross pairs sit at r = s√(1 + λ²/2):
+g/s = +0.225 at λ = 1, +0.358 at λ = 1.3, against a press of δ_p/s = 0.01 / 0.02 / 0.04. No pair comes into contact
+and none bonds: ρ = 0 by construction. Placing the upper block lower does not rescue the D-3 order (press, then
+stretch): touching at λ = 1 (facing layers s/√2 apart) opens to g/s = +0.061 by λ = 1.118, where Y first exceeds
+Y′ = 0.2, so nothing bonds; touching at λ = 1.3 (layers 0.394 s apart) means g/s = −0.19 at λ = 1 before the
+stretch (deep overlap, with 4 partners per particle at 45° tilted normals). Options (modeller's choice):
+- (a) O decks: stretch first with the blocks apart, then press the offset block in z until the nearest cross
+  pairs reach g = r − s = −δ_p at λ = 1.3 (facing layers about 0.394 s apart, 4 partners per particle); a
+  deviation from the D-3 order on O only.
+- (b) contact.gap = normal (diagnostic option, not frozen, windowed and non-conservative per its comment at
+  `hvi_contact.F90:74-78`).
+- (c) Drop the O arm / redefine "offset" (e.g. a smaller shift).
