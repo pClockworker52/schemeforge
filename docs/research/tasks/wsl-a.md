@@ -5,10 +5,10 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-03-a (prepared; start only after the spec is frozen): cohesive-work check on a prebonded patch (plan Step 1)
+## Task 2026-12-03-a (open; spec frozen 2026-12-03): cohesive-work check on a prebonded patch (plan Step 1)
 
 **Basis:** DECISIONS 2026-12-02 ("Scouts filed; plan after the scouts approved"). Spec:
-[../cohesive-work-check-2026-12-02.md](../cohesive-work-check-2026-12-02.md) (frozen commit to be named here). Where
+[../cohesive-work-check-2026-12-02.md](../cohesive-work-check-2026-12-02.md) (frozen as drafted in db912c8). Where
 this task and the spec differ, the spec holds. `kind = check`. **Stop and report at the first failure.**
 
 1. **Set-up.** Pull `claude/exciting-fermi-qy077p`; bring `coldspray/opencourant-sph` up to date (merge, never

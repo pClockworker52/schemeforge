@@ -12,8 +12,8 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 ## Current state (2026-12-02)
 
 **The question on the table (latest):** the plan after the scouts (docs/plans/2026-12-02-after-scouts.md, approved).
-Peter to: (1) freeze or amend the Step 1 spec docs/research/cohesive-work-check-2026-12-02.md (WSL A task 2026-12-03-a
-prepared); (2) release WSL B task b20 (title search, six strata); (3) gather the 11 held-out PDFs for CS-20c
+Step 1 (docs/research/cohesive-work-check-2026-12-02.md) is **frozen** (db912c8; DECISIONS 2026-12-03) and WSL A
+task 2026-12-03-a is open: merge §50, recompute the verdict from the rows. Peter to: (2) release WSL B task b20 (title search, six strata); (3) gather the 11 held-out PDFs for CS-20c
 (ring_split_2026-12-02 held_out not screened in b17, and ring_split_2_2026-12-02 held_out). Scout answers and
 synthesis: docs/research/scout/. Fable was skipped (cost).
 
@@ -65,7 +65,7 @@ hunch 1's mechanism text; Phase 7 (Arena 2) vs further cold-spray work; the §45
 | Session | Where | Open task |
 |---|---|---|
 | Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | Peter's choice among the CS-20c options (cs20c-options-2026-12-02.md) |
-| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | 2026-12-03-a (cohesive-work check) prepared, starts after the freeze. §45 `out.energy` files kept until Peter decides |
+| WSL A | fork `sph-hvi-contact` `energy-out` (new, from `27e53d5f0`); results to `coldspray/opencourant-sph` | 2026-12-03-a (cohesive-work check) open. §45 `out.energy` files kept until Peter decides |
 | WSL B | — | b19 closed (merged, split); b20 prepared, starts on Peter's go |
 
 ## Open for Peter

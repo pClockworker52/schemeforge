@@ -1,6 +1,6 @@
-# Cohesive-work check, 2026-12-02: does a bonded patch cost G_c·A₀ whatever the grid? (plan Step 1; DRAFT, not frozen)
+# Cohesive-work check, 2026-12-02: does a bonded patch cost G_c·A₀ whatever the grid? (plan Step 1; frozen)
 
-Status: **draft for Peter; not frozen.** Nothing below has been run or computed. `kind = check`; no hunch, no budget
+Status: **frozen 2026-12-03 (Peter: "Freeze"), as drafted in db912c8.** Nothing below had been run or computed at the freeze. `kind = check`; no hunch, no budget
 slot. Plan: docs/plans/2026-12-02-after-scouts.md, Step 1. Source of the idea: ChatGPT scout C1
 (scout/chatgpt-2026-12-02.md).
 
