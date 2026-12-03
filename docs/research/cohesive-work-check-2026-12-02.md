@@ -104,3 +104,23 @@ the spec mixed two decks and double-counted energies. Corrections, by section:
 
 **Open (amendment 2, for Peter):** how the offset decks make contact (WSL A Q5: under the radial gap g = r − s the
 half-shifted faces never touch with D-3's press-then-stretch order).
+
+## Amendment 2 (2026-12-03, pre-data; relayed by Peter; WSL A Q5)
+
+Under the radial gap g = r − s (`hvi_contact.F90:54–55`) the half-shifted faces never touch with D-3's
+press-then-stretch order (nearest cross pairs at g/s = +0.225 before, +0.358 after the stretch). **On all six item-1
+decks, aligned and offset alike: stretch to λ = 1.3 first, then press until the nearest cross pairs reach
+g = −δ_p = −0.01 µm, then hold and pull.** M0 and M1 stay on D-3 unchanged (press, then stretch). Same history on every
+judged deck, so aligned and offset differ only in the grid. Decks: fork `hvi/decks/cw_cs12.py` (WSL A, 308b653).
+
+## Amendment 3 (2026-12-03, pre-data; before any item-1 run was evaluated; WSL A Q6–Q7)
+
+- **§3 validity (Q6):** "not determinable" is decided on the energy residual **before the pull** (stretch, press,
+  hold; no bond work booked), against 0.05 G_c A₀. The residual over the pull equals (ρ_W − ρ_B) G_c A₀ minus the
+  stored bond-energy change, so it contains the difference under test; it is **reported, not used for validity**.
+- **§4 M1 (Q7):** M1 passes if **D-3's own formula** (exact σ_B 78.1066 MPa) reproduces 0.9997; the amendment-1 value
+  (G_c from the mean booked σ_B, 1.0000000 on the D-3 rerun) is reported beside it. 0.9997 is the booked-to-exact σ_B
+  ratio, not a work difference.
+- **M0 deviation accepted, reported:** the T01 time history differs from §26 in its hourglass-energy columns only, at
+  about 10⁻²¹ J (cause not traced; thread-order round-off likely); deck files, interface file and all 39 shared D-3
+  row columns are byte-identical.
