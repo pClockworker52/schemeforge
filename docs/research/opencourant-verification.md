@@ -5055,3 +5055,133 @@ DECISIONS and multi-particle-tried.md. CS-20c waits for its literature test (opt
   4. Stop on t_L; amendment 1 (eb75061).
   5. Compute (`ce03994ef`).
 - **Kept:** the §45 files under `~/oc_runs/hvi_energy`.
+
+## 50. Cohesive-work check: not determinable; offset run O1 fails its own pre-pull energy residual (task 2026-12-03-a)
+
+**Verdict by the frozen rule (spec, with amendments 1–3): not determinable.**
+- Run O1 (offset grid, s = 1 µm) fails its own energy residual before the pull: R_pre = 0.344 G_c A₀, against the
+  limit of 0.05 (amendment 3).
+- The task stops at this first failure:
+  - no judged row was computed and **no ρ_W or ρ_B of any item-1 run was read**;
+  - O025 and the three item-2 runs were made but not evaluated.
+- Cause (diagnostic below): my deck's approach speed. It is not a property of the bond law. A rerun with a slower
+  approach would still be pre-data for ρ (see "What was read" for what the run rows already show).
+
+`kind = check`. Spec `docs/research/cohesive-work-check-2026-12-02.md`, frozen db912c8 (freeze 75aa69c), with:
+- **amendment 1** (0450fc2): D-3 keys and stretch, lengths in µm, A₀ in reference coordinates, G_c from the mean
+  booked σ_B, ρ_W = (W_in − ΔE_c − W_damp)/(G_c A₀);
+- **amendment 2** (0d13caa): stretch first, then press, on all six item-1 decks;
+- **amendment 3** (0d13caa): validity on the pre-pull residual; M1 on D-3's own formula; the M0 T01 deviation
+  accepted.
+
+All of these were pre-data, from WSL A's questions Q1–Q7 (`results/cohesive_work_preflight.md`).
+
+**Engine and code.** Engine `38639859c` (binary `~/oc_runs/ocroot_38639859c`, engine sha256 4e1419ce…), unchanged,
+2 threads. Fork `cs12`:
+- preflight parts 1–4: `2d93537b2`, `74920c9be`/`ab04db998`, `95a3847f8`, `dc682761f`;
+- decks `hvi/decks/cw_cs12.py` and diff tool `hvi/scripts/cw_deck_diff.py` (`95a3847f8`, before any run);
+- script `hvi/scripts/cohesive_work.py` (`52d098258`, before any new run; amendment 3 applied in `f8302050b`, before
+  any item-1 run row);
+- runner `cw_run.py` (`dc682761f`);
+- model checks `cw_model_check.py` (`b77029c55`);
+- run rows, one commit each, before any ρ: A1, O1, A05, O05, A025;
+- diagnostic `cw_onset_diag.py` and the verdict (`d7a1afa23`).
+
+**Rows** (`opencourant/results/`): `cohesive_work_{preflight.md, decks.csv, deck_diff.txt, model.csv, m1.csv, runs.csv,
+onset_diag.csv, verdict.csv}`.
+
+**Preflight (spec §7).**
+- **D-3 deck and keys:** `hvi/decks/d3_cs12.py:43–49, 84–131`.
+  - LAW2, σ_y 300 MPa, B 58.3 GPa, h = 2^(1/6) s, stfac 1, centre normals.
+  - Y′ 0.2, p_E 175 MPa, t_on 0, δ_c 0.02 s, λ 1 → 1.3 stretch after a δ_p = 0.01 s press.
+  - D-3 writes no `tl_diag.csv`.
+- **Candidate-list range:** settable without a code change. Starter `/SPHGLO`, field ALPHA2 = SPASORT
+  (`hm_read_sphglo.F:90`; default 0.25; no upper bound). The engine keeps a pair if r ≤ (h_i + h_j)√(1 + SPASORT)
+  (`sptrivox.F:141`). A `/SPHGLO` card with zero list fields resets KVOISPH to 120 (default 240,
+  `hm_read_sphglo.F:79–80, 97–100`), so the list lengths must be restated.
+- **Contact-damping work over an interval:** W_d in the interface file is cumulative (`hvi_contact.F90:235`,
+  `hvi_out.F90:175`), so take the difference of two records.
+- **Body energies:** `tl_diag.csv` e_kin and e_int, with the output-only key `tl.out_interval`.
+
+**Decks and deck diff** (`cohesive_work_decks.csv`, card-level byte diff against `D3n06tlb` in
+`cohesive_work_deck_diff.txt`).
+- **Geometry:** the D-3 blocks at 6 × 6 × 4 µm, s = 1 / 0.5 / 0.25 µm. Grid A aligned; grid O with the upper block
+  shifted (s/2, s/2). The upper block sits 4 µm above, as in D-3.
+- **Schedule (amendment 2):**
+  - stretch λ 1 → 1.3 over 0–10 ns (D-3's rate);
+  - **approach** 10–11 ns until the nearest cross pairs touch (g = r − s = 0; none for A; O: 0.606 / 0.303 / 0.152 µm);
+  - press 11–13 ns to g = −0.01 µm;
+  - hold to 15 ns;
+  - pull at 1 m/s until the nearest pairs reach +1.5 δ_c.
+- **Output-only additions:** `out.pairs`, `tl.out_interval`, and an interface interval of 0.05 ns (D-3: 0.02 ns).
+- **Item 2:** a +x slide of 0.02 µm at 5 m/s with stick on; SAL05 adds `/SPHGLO` Asort 0.6.
+- On A1 the diff against D-3 is only the `/FUNCT` tables, t_end, the TH interval and the three sidecar lines.
+
+**Model checks.**
+- **M0: pass.**
+  - Byte-identical to the §26 run: deck files, `hvi_interface.bin`, and all 39 D-3 row columns both files have
+    (W_b/(G_c A) = 0.9997330825587595).
+  - Deviation, accepted (amendment 3): the T01 time history differs only in its hourglass-energy columns (global and
+    per body), at about 10⁻²¹ J of either sign, against KE 1.9·10⁻¹³ J.
+  - §38's rerun on the same binary had matched T01; cause not traced, thread-order round-off is likely.
+- **M1: pass.**
+  - `tl.out_interval` alone changes nothing (interface file and T01 identical to M0).
+  - D-3's formula gives 0.9997330825587595.
+  - Amendment-1 ρ_B = 1.0000000 (booked σ̄_B 78.0857 MPa against exact 78.1066 MPa).
+  - ρ_W = 0.99879; variant (b) 0.99999.
+  - ΔE_body = 0.0069 G_c A₀ (below the 0.01 flag).
+  - R_pre 0.0044, R_pull 0.0025 (in G_c A₀).
+
+**Run rows** (`cohesive_work_runs.csv`; validity = normal termination, t_end reached, separated (A_b = E_b = E_c = 0
+after the pull start), and R_pre ≤ 0.05 G_c A₀):
+
+| Run | Records | t_end (ns) | t_b (ns) | G_c A₀ (J) | R_pre / G_c A₀ | R_pull / G_c A₀ (reported) | σ̄_B (MPa) | Bonded pair records | Valid | Engine (s) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A1 | 1100 | 55.000 | 45.004 | 2.812·10⁻¹¹ | 0.0022 | 0.0007 | 78.1075 | 36 | yes | 1.9 |
+| O1 | 2242 | 112.091 | 61.012 | 2.363·10⁻¹¹ | **0.3442** | 0.2372 | 78.1075 | 121 | **no** | 3.8 |
+| A05 | 1100 | 55.000 | 45.051 | 2.812·10⁻¹¹ | 0.0039 | 0.0005 | 78.1075 | 144 | yes | 26.6 |
+| O05 | 2181 | 109.060 | 60.504 | 2.582·10⁻¹¹ | 0.0184 | 0.5838 | 78.1075 | 529 | yes | 52.7 |
+| A025 | 1100 | 55.000 | 45.004 | 2.812·10⁻¹¹ | 0.0029 | 0.0005 | 78.1075 | 576 | yes | 403.4 |
+| O025, SA05, SO05, SAL05 | run, not evaluated | | | | | | | | | |
+
+**Cause of O1's residual (diagnostic, no verdict;** `cohesive_work_onset_diag.csv`; reads only the energy globals,
+contact forces and the time step):
+- O1's approach moves the upper block 0.606 µm in 1 ns (606 m/s). At the engine step of 2.36·10⁻¹¹ s that is
+  1.43 δ_p per step, so the nearest pairs are pressed past g = −δ_p within one step at about the approach speed.
+- The contact damping books W_d = 1.28·10⁻¹⁰ J (5.4 G_c A₀) by the record at 11.003 ns. The record-level W_in
+  quadrature (forces linear between 0.05 ns records) does not resolve that burst: the largest residual step is
+  +0.436 G_c A₀ (11.003 → 11.050 ns), and R stays near 0.34 to the pull.
+- O05 approaches at 303 m/s with half the step: 0.36 δ_p per step, R_pre 0.018. A1 has no approach (0.002).
+- This is a deck choice of mine (the approach length and duration were not in the spec). The engine's own balance
+  (W_d per cycle) is not shown to be wrong.
+
+**Spec §8 prediction against the outcome.** Pass 0.45; aligned all within 5 % 0.8; offset all within 5 % 0.5;
+ρ_W and ρ_B differ by more than 0.05 on some run 0.35. None of these can be scored: the check is not determinable
+and no ρ was judged.
+
+**What was read (disclosure).**
+- **M1:** ρ_W and ρ_B on the D-3 rerun.
+- **Item-1 runs A1, O1, A05, O05, A025:** the run-row quantities above, including σ̄_B and the bonded pair-record
+  counts.
+  - R_pull was in the run rows, as amendment 3 asks (reported). It equals (ρ_W − ρ_B) G_c A₀ minus the change of
+    stored bond energy, so the R_pull column reveals the approximate size of ρ_W − ρ_B on those runs: small on A1,
+    A05, A025; 0.58 on O05 and 0.24 on O1.
+  - No ρ_W or ρ_B of an item-1 run was computed.
+- **O1, O05, A1:** the residual series before the pull, for the diagnostic.
+- **Not evaluated:** O025, SA05, SO05, SAL05.
+
+**Deviations, listed before the verdict.**
+1. T01 HE columns in M0 (accepted, amendment 3).
+2. Interface interval 0.05 ns instead of 0.02 ns on the item-1 and item-2 decks (file size).
+3. Approach phase (10–11 ns, my choice inside amendment 2). This is what made O1 invalid.
+4. Run rows carry R_pull, which shows ρ_W − ρ_B approximately (disclosed above).
+5. Hold 13–15 ns after the press (D-3: 2 ns after its stretch), pull to +1.5 δ_c of the nearest pair (D-3's end
+   opening).
+
+**For the modeller (not acted on).** A rerun of the six item-1 decks needs an amendment. One option: an approach
+that stops at g = +δ_p and then presses at the press speed, so no pair touches above that speed. With such a rerun,
+validity would be decided on the new runs before any ρ is read. The R_pull disclosure above applies to how
+pre-data such a rerun is.
+
+**Files:** run directories `~/oc_runs/hvi_cw/{m0,m1,runs}` (about 2.5 GB, mostly A025 and O025), decks in
+`~/oc_runs/hvi_cw/decks`. Kept until the modeller decides.
