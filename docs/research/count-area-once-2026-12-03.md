@@ -65,15 +65,20 @@ to g = +δ_p, press at 5 m/s, validity on the pre-pull residual 0.05 G_c A, pres
 share`.
 
 - **Meshes:** s = 1, 0.5, 0.25 µm.
-- **Registrations:** A (aligned), O (upper block shifted by (s/2, s/2)), **G** (generic: shifted by (0.3 s, 0.15 s),
-  new). Nine runs.
+- **Registrations:** A (aligned), O (upper block shifted by (s/2, s/2)) and three **random** offsets R1–R3 (Peter,
+  chat 2026-12-03: "why not randomized?"). The fractional offsets (Δx, Δy)/s were drawn uniformly in [0, 1)² with
+  Python `random.Random(20261203)` before the freeze and are fixed here: **R1 (0.881, 0.045), R2 (0.175, 0.271),
+  R3 (0.086, 0.896)**. The same fractions on every mesh, so each registration is followed across meshes. 15 runs.
+- **Rotation arm (reported only):** upper block rotated in plane by 9.6° (drawn from the same generator, uniform in
+  [5°, 40°)) about the face centre, s = 0.5 µm, one run. Within one patch the registration then varies from place to
+  place, as in an impact; its edges overhang more, so it is not judged.
 - **Judged:** ρ_W = W_sep / (G_c A_rep) and ρ_B = W_b / (G_c A_rep), A_rep = n² s² = (6 µm)², W_sep, W_b and G_c as
   the cohesive-work check §2 with its amendments.
 - **Reported:** ρ with the geometric overlap; Σ α per face particle (min, max); pairs with α < 1 by type (interior,
   edge, corner); pairs released by the sweep; the time and opening at full separation; item 2 (slide and reopen,
-  stick on, O and G at s = 0.5 µm).
+  stick on, O and R1 at s = 0.5 µm).
 
-**Rule.** **Pass** if on all nine runs |ρ_W − 1| ≤ 0.05 and |ρ_B − 1| ≤ 0.05. **Fail** otherwise. **Not determinable**
+**Rule.** **Pass** if on all 15 runs |ρ_W − 1| ≤ 0.05 and |ρ_B − 1| ≤ 0.05. **Fail** otherwise. **Not determinable**
 if a run fails its validity test, or a model check fails.
 
 **Model checks (before any new run is read).**
@@ -108,21 +113,20 @@ D1–D3 and the deck geometry; no run with `share` exists.
 
 ## 6. Prediction (modeller, judgment, before any run)
 
-- **Pass: 0.45.**
-- ρ_B within 5 % on all nine: 0.8 (by construction, unless activation is not simultaneous in G).
-- ρ_W within 5 % on A and O: 0.6; on G: 0.5.
+- **Pass: 0.4.**
+- ρ_B within 5 % on all 15: 0.75 (by construction, unless activation is not simultaneous on a random offset).
+- ρ_W within 5 % on A and O: 0.6; on all three random offsets: 0.45.
 - M0 byte-identical on the first try: 0.7.
 
 ## 7. Who does what
 
 WSL A, task to be written after the freeze: preflight (§4) committed first; code on `cs12` with M0 before any `share`
 run; script and model checks; runs; rows `count_area_{decks,runs,verdict}.csv`; write-up §52. Cost: a code change of
-the order of the stick law (§37), nine runs of minutes each.
+the order of the stick law (§37), 15 runs of minutes each plus the rotation run.
 
-## Open questions for Peter (before the freeze)
+## Decisions taken in drafting (Peter, chat 2026-12-03)
 
-1. **Torn bonds return their budget** (D3), so a particle can bond again after tearing, as with `pair` now. The
-   alternative, no return, means a particle bonds once per run. Return is proposed.
-2. **Judged reference A_rep = n² s²** (each face's represented area), the overlap reported. The alternative, judging
-   on the overlap, would fail O at s = 1 and 0.5 µm by construction (1.19, 1.09).
-3. **Registration G** added as judged (pre-data for the new law); A and O as before.
+1. **Torn bonds return their budget** (D3): "yes. I imagine strong shear between particles and this could break bonds
+   but a new particle could be right around the corner."
+2. **Judged reference A_rep = n² s² = (6 µm)²**, overlap reported: "I have no better idea."
+3. **Random registrations** instead of one hand-picked offset: R1–R3 judged, rotation reported (§2).
