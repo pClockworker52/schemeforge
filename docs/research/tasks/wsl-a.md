@@ -5,6 +5,30 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-03-c (open; spec frozen 2026-12-03): count-area-once bond, engine change and check
+
+**Basis:** DECISIONS 2026-12-03 ("Count-area-once bond frozen"). Spec
+[../count-area-once-2026-12-03.md](../count-area-once-2026-12-03.md), frozen as drafted in 36c702b. Where this task and
+the spec differ, the spec holds. `kind = check`. **Stop and report at the first failure.** Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p`; merge into `coldspray/opencourant-sph` (never force-push or rebase). Fork work
+   on `cs12` in `~/sph-hvi-contact`, starting from `38639859c`.
+2. Preflight (spec §4), committed before any code: where activation is decided per pair (file:line); whether all
+   activations of one cycle can be collected before any is applied; whether the kernel value at r_ij is available
+   there; the per-pair record layout and where α goes; how ghost pairs map to their original. If D1–D5 cannot be
+   built as written, stop and ask the modeller (via Peter).
+3. Code D1–D5 on `cs12` (key `bond.area`, default `pair`); one commit, hash named in §52. Run **M0** (byte-identical
+   to `38639859c` on D-3 and the §51 O1 deck with `pair`; T-A0 55/55) before any `share` run; commit its rows.
+4. Decks: the §51 decks (amendments 1–4) with `bond.area = share`; registrations A, O, R1–R3 (fractions fixed in spec
+   §2) at s = 1, 0.5, 0.25 µm; the rotation run (9.6°, s = 0.5 µm); item 2 (O and R1, s = 0.5 µm, stick on).
+   Card-level diff against the §51 decks, committed before any run.
+5. Script: spec §2 definitions (A_rep = (6 µm)², overlap reported) and M1, M2 in its docstring; commit before any new
+   run is read. Run M1 (A1 share = A1 pair) and M2 (budgets on O1); commit rows.
+6. Runs; commit each run row (validity, residuals, press condition) before any ρ.
+7. Judge by spec §2 rule on the 15 runs. Rows `count_area_{decks,runs,verdict}.csv`; write-up **§52** of
+   opencourant-verification.md: preflight, code diff summary, model checks, judged table, class, the spec §6
+   prediction against it, what was read, deviations listed before the verdict. Push and stop. Keep the run directories.
+
 ## Task 2026-12-03-b (closed: fail, §51, merged): cohesive-work check, offset reruns under amendment 4
 
 **Basis:** DECISIONS 2026-12-03 ("Cohesive-work check not determinable"; Peter chose option 1). Spec

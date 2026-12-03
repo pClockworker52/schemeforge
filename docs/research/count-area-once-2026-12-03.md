@@ -1,7 +1,7 @@
-# Count-area-once bond: design and check, 2026-12-03 (DRAFT, not frozen)
+# Count-area-once bond: design and check, 2026-12-03 (frozen)
 
-Status: **draft for Peter (chat 2026-12-03: "Count-area-once prototype").** Nothing below has been built, run or
-computed. `kind = check` (engine change plus its check); no hunch, no budget slot. Basis: cohesive-work check FAIL
+Status: **frozen 2026-12-03 (Peter: "freeze"), as drafted in 36c702b.** Nothing below had been built, run or
+computed at the freeze. `kind = check` (engine change plus its check); no hunch, no budget slot. Basis: cohesive-work check FAIL
 (cohesive-work-check-2026-12-02.md verdict, §50–§51; DECISIONS 2026-12-03), outcome rule §5 there.
 
 **Why.** The cs12 law (formalism eq. 12) gives every bonded cross pair the area s²: cap σ_B s², d₀ = σ_B s²/k,
