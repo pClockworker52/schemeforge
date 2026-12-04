@@ -11,6 +11,8 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 ## Current state (2026-12-02)
 
+**Also (2026-12-04, late night):** switch-radius check 2 drafted (switch-check-2-2026-12-04.md) for Peter to freeze.
+
 **The question on the table (newest, 2026-12-04, night):** in-solver bonding is parked (Peter, option 3). Reduced-
 order model skeleton drafted (docs/research/rom-draft-2026-12-04.md, two open questions). Peter's to-dos: the 20 b20
 calibration PDFs (WSL B b21, prepared) and the 11 held-out CS-20c PDFs; decide on the kept run directories (~12 GB on

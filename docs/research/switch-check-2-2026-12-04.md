@@ -1,0 +1,79 @@
+# Switch-radius check 2, 2026-12-04: κ across speeds and materials for the reduced-order model (DRAFT, not frozen)
+
+Status: **draft for Peter (chat 2026-12-04: "Draft").** Nothing below has been run or computed. `kind = calibration`;
+no hunch, no budget slot. Method: [switch-check-2026-11-18.md](switch-check-2026-11-18.md) (frozen, passed), applied
+to new cases.
+
+**Why.** The reduced-order model ([rom-draft-2026-12-04.md](rom-draft-2026-12-04.md), M1) uses the switch radius
+a_c = κ R sin β_c, sin β_c = V / √(V² + C₀²). κ = 1.14 is converged for one material at two speeds (Al–Al, 500 and
+600 m/s, quads, R/256; 1.125 and 1.143). The model's test is v_cr of matched LIPIT pairs, which lie at other speeds
+and materials. This check asks whether a_c converges there too, and what κ is.
+
+## 1. Cases
+
+Quads, the §8.3 / §25 deck (`option1_alal.write`: O-grid sphere R = 10 µm on a 5R × 5R block, `Isolid = 17`, LAW4
+Johnson–Cook + Grüneisen, TYPE5 both ways, `/DT` minimum with stop, output step (D/V)/400), meshes R/64, R/128, R/256,
+fork binary as §25 unless the preflight names a reason.
+
+| Case | Pair | V (m/s) |
+|---|---|---|
+| Al800, Al1000 | Al–Al (P-HG-Al, as §25) | 800, 1000 |
+| Cu500, Cu700, Cu900 | Cu–Cu | 500, 700, 900 |
+| Ni…, Zn… | Ni–Ni, Zn–Zn, at 600 and 800 | only if a card exists (below) |
+
+- **Speeds** are a round grid over the LIPIT range, chosen before and independently of any v_cr value. With 500 and
+  600 m/s from the first check, Al then spans 500–1000 m/s.
+- **Material cards:** only cards that already exist in the repo or the fork with a named source (the preflight lists
+  them with file:line and source). **No card is made up for this check.** If Cu has no sourced card, the Cu cases
+  are dropped and reported as such; Ni and Zn the same.
+
+## 2. Quantity (as switch-check §1, per case and mesh)
+
+t′ = t − t₀ with t₀ = 0.001 R / V; fit a(t′) = A t′^p (least squares in ln–ln) over the judged outputs, the third
+onwards up to t*, the last output before the earliest stop of the three meshes; t_c = (p A / C₀)^(1/(1−p)); a_c =
+A t_c^p; **κ = a_c / (R V / √(V² + C₀²))**, with C₀ = √(B/ρ₀) of the case's EOS card (stated per case before any fit).
+
+## 3. Rule (switch-check §3, per case)
+
+|a_c,256 − a_c,128| ≤ 3.5 % |a_c,256| and ( |a_c,256 − a_c,128| ≤ 0.8 |a_c,128 − a_c,64| or |a_c,128 − a_c,64| ≤
+3.5 % |a_c,128| ).
+
+- **Converged** if the rule holds; **not converged** if not, or if p ≥ 1 on any mesh.
+- **Not determinable** for a case with fewer than 5 judged outputs in the window (the finest mesh stops early).
+- Each case has its own verdict; there is no overall pass.
+
+**Reported only:** p, A, t_c, t_c / t(output 3), κ per mesh; the outputs 3–6 sensitivity; the stop times and the
+stopping cell; κ(V) per material against the first check's 1.125 / 1.143.
+
+## 4. Outcome rule (fixed before any run)
+
+- Converged cases give κ (R/256) as a **simulated input** for the model, labelled: quads, frictionless, no bonding,
+  that material and speed.
+- If every converged κ lies within ±5 % of their mean, the model uses one κ; otherwise a table κ(material, V) with
+  linear interpolation in V, no extrapolation beyond the simulated speeds.
+- Cases that do not converge or are not determinable: the model uses the rigid a_c (κ = 1) there, with κ = 1.14 as
+  the stated uncertainty, and says so.
+- Nothing here is a test of CS-20, CS-20c or the model.
+
+## 5. Model checks (before any new case is read)
+
+- **M0:** rerun Al–Al 600 m/s at R/64 with the build used here; a_c matches switch-check §6 (1.440 µm) to 0.1 %.
+- **M1:** the script, fed the §25 series file, reproduces switch-check §6 (all six rows) to round-off.
+
+## 6. Prediction (modeller, before any run)
+
+- Al800 converges: 0.55; Al1000: 0.45 (higher speed, earlier stop, fewer outputs).
+- At least one Cu case converges, if Cu has a card: 0.5.
+- κ within 1.05–1.25 on every converged case: 0.6.
+- At least one case not determinable (< 5 outputs): 0.4.
+
+**Exposure disclosure:** the modeller knows the matched LIPIT v_cr values listed in the zoo register (for example Al
+about 800 m/s). The speed grid is round and spans the range rather than sitting on those values; κ is an input to the
+model, not its test.
+
+## 7. Who does what
+
+WSL A, task written after the freeze: preflight (material cards with sources, C₀ per case, the deck change per case,
+binary); M0 and M1 rows; decks and a card-level diff against the §25 deck, committed before any run; runs; series and
+rows `switch2_{runs,series,fit,verdict}.csv`; write-up **§54**. Cost: §25 ran six runs in 8 minutes; this is about
+15–27 runs, under an hour.
