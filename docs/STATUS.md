@@ -1,6 +1,7 @@
 # STATUS
 Phase: 6 — Gate 6 PASSED 2026-11-27; cold-spray track UNPAUSED 2026-11-27 (resumes with the kernel-completion probe, Stage A FAILS, §43; next for the track: Peter); Phase 7 not started  Judges: euler1d-v1.6 (2590e3e), contact-v1.0 (6eef4c9, tag)  Plan: v1.2 + docs/plans/2026-10-30-phase6.md
-Last session: 2026-12-04 (cloud) — pre-check F not determinable (§53 merged; rigid rotated block never settles; f_F 0.28 / 0.57 reported); Peter decides the next route
+Last session: 2026-12-04 (cloud) — in-solver bonding PARKED (Peter); reduced-order model skeleton drafted (rom-draft-2026-12-04.md); WSL B b21 prepared
+2026-12-04 (cloud, night): Peter chose option 3. R2 parked. ROM skeleton: kinematics (eq. 15-16) + CS-20c ring + capture rule G_c A_el >= 1/2 m (e0 V)^2. Next: Peter supplies b20 calibration PDFs (b21) and the 11 CS-20c PDFs; answers 2 ROM questions.
 2026-12-04 (cloud, evening): §53 merged. FA05 valid, M-F pass; 8 rotated runs unsettled; f_F (end) FU05 0.28/0.14, FU025 0.57/0.38, ever <= 0.66, one pair per particle. Next: Peter decides (facet bond+contact, deformable-face check, or park in-solver bonding and go to the reduced-order model).
 2026-12-04 (cloud, later): §52 merged. f = 8/144 (s 0.5), 72/576 (s 0.25); equals model; press force 0.045/0.062 of aligned. Predictions right (0.75, 0.7). Next: facet-type bond spec draft for Peter.
 2026-12-04 (cloud): WSL A preflight (no code) found R1/R3 overhang and O edge budget loss; modeller model reproduces, adds under-count (rotation 9.6 deg: 8/144 bonded). Amendment 1: pre-check U (rotated A05/A025, pair law), rule on f at s=0.5. Next: WSL A §52.

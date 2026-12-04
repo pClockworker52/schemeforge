@@ -11,6 +11,11 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 ## Current state (2026-12-02)
 
+**The question on the table (newest, 2026-12-04, night):** in-solver bonding is parked (Peter, option 3). Reduced-
+order model skeleton drafted (docs/research/rom-draft-2026-12-04.md, two open questions). Peter's to-dos: the 20 b20
+calibration PDFs (WSL B b21, prepared) and the 11 held-out CS-20c PDFs; decide on the kept run directories (~12 GB on
+WSL A plus §45's ~11 GB).
+
 **The question on the table (newest, 2026-12-04, evening):** pre-check F not determinable (§53): a rigid
 misregistered block never settles; reported f_F 0.28 (s = 0.5 µm) / 0.57 (0.25 µm), never ≥ 0.66. Peter chooses:
 facet bond + facet contact spec; a deformable-face check; or park in-solver bonding (R2) and start the reduced-order
