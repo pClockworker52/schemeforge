@@ -1,6 +1,7 @@
-# Alignment check, 2026-12-05: does lattice registration drive the rebound drift? (DRAFT, not frozen)
+# Alignment check, 2026-12-05: does lattice registration drive the rebound drift? (frozen)
 
-Status: **draft for Peter (chat 2026-12-05: "draft the alignment check").** Nothing below has been run or computed.
+Status: **frozen 2026-12-05 (Peter: "add the jitter variant and freeze both"), as drafted in 2deaf70 plus variant J
+(this commit).** Nothing below had been run or computed at the freeze.
 `kind = check`; no hunch, no budget slot.
 
 **Why.** The no-bond rebound e(off) does not converge: 0.0936 / 0.0649 / 0.0571 at R/8 / R/16 / R/32 (§30). §51–§53
@@ -17,9 +18,16 @@ e₀(V) for the reduced-order model. If it is not, the facet contact would not g
 - **Variants** (particle lattice only; substrate lattice, particle radius, speed and all keys unchanged):
   - **H:** particle lattice shifted laterally by (s/2, s/2) before the sphere is cut;
   - **D:** particle lattice rotated by 45° about the impact axis before the sphere is cut.
-  Both keep the mirror symmetry of the quarter model's planes x = 0 and y = 0 (to be confirmed in the preflight; if a
-  variant breaks it, stop and ask).
-- **Meshes:** R/16 judged; R/8 reported. Runs: B16 (base rerun, M0), H16, D16, H8, D8.
+  - **J (jitter, Peter 2026-12-05):** particles of the particle body within 2 s of its surface (reference
+    configuration) displaced by independent uniform offsets in [−0.2 s, 0.2 s] per component, drawn with Python
+    `random.Random(20261205)` in a fixed particle order stated in the preflight; clipped so that no particle comes
+    within 0.25 s of a symmetry plane. Interior particles unchanged. Question: does an irregular surface turn the
+    coherent (moiré) registration into local noise that averages out?
+  H and D keep the mirror symmetry of the quarter model's planes x = 0 and y = 0; J keeps it through the clip (to be
+  confirmed in the preflight; if a variant breaks it, stop and ask). The smallest particle distance per variant is
+  reported.
+- **Meshes:** R/16 judged; R/8 reported; J also at R/32 (reported). Runs: B16 (base rerun, M0), H16, D16, J16, H8,
+  D8, J8, J32.
 
 ## 2. Quantity
 
@@ -28,13 +36,14 @@ e = particle centre-of-mass z-velocity at the last time-history output / V, as �
 
 ## 3. Rule (on R/16)
 
-E = max(|e_H16 − e_B16|, |e_D16 − e_B16|); mesh step D = |e(R/16) − e(R/32)| = 0.0078 (§30).
+E = max(|e_H16 − e_B16|, |e_D16 − e_B16|, |e_J16 − e_B16|); mesh step D = |e(R/16) − e(R/32)| = 0.0078 (§30).
 - **E ≥ 0.5 D (0.0039): registration is a driver** of the drift.
 - **E ≤ 0.2 D (0.0016): not a driver.**
 - Between: Peter decides.
 **Not determinable** if M0 fails or a variant breaks the symmetry or the particle mass changes by more than 1 %.
 
-**Reported only:** the R/8 variants (against D₈,₁₆ = 0.029); particle mass and particle count per variant; a(t) at
+**Reported only:** **the jitter mesh step |e_J16 − e_J32| against the base step 0.0078** (does irregularity shrink the
+drift); the R/8 variants (against D₈,₁₆ = 0.029); particle mass and particle count per variant; a(t) at
 A019; the peak contact force; e at the record nearest 1.0 D/V.
 
 ## 4. Model check
@@ -53,9 +62,10 @@ A019; the peak contact force; e at the record nearest 1.0 D/V.
 
 - Driver (E ≥ 0.0039): 0.4; not a driver (E ≤ 0.0016): 0.35.
 - |e_H16 − e_B16| > |e_D16 − e_B16|: 0.5.
+- Jitter mesh step |e_J16 − e_J32| smaller than 0.0078: 0.35.
 
 ## 7. Who does what
 
 WSL A after the freeze: preflight (lattice builder options for shift and rotation, symmetry, particle mass and count
 per variant, deck diff), M0, runs, rows `align_{decks,runs,verdict}.csv`, write-up §55. Cost: R/16 runs of §30 size,
-a few hours in total.
+a few hours for R/8–R/16; J32 is a full R/32 run (§30 size, 11–13 GB).

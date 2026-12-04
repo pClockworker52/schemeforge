@@ -5,6 +5,24 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-05-a (open; spec frozen 2026-12-05): alignment check (registration vs the e(off) drift)
+
+**Basis:** DECISIONS 2026-12-05 ("Alignment check and rebound-law check frozen"). Spec
+[../alignment-check-2026-12-05.md](../alignment-check-2026-12-05.md), frozen. Where this task and the spec differ, the
+spec holds. `kind = check`. **Stop and report at the first failure.** Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p`; merge into `coldspray/opencourant-sph` (never force-push or rebase). Engine
+   `38639859c`, bond `none`.
+2. Preflight, committed before any deck: the §30 off deck and its builder (file:line); how the particle lattice can be
+   shifted, rotated and jittered without touching anything else; the jitter's particle order; symmetry of each
+   variant; particle count, mass and smallest particle distance per variant and mesh.
+3. Decks B16, H16, D16, J16, H8, D8, J8, J32 with a card-level diff against the §30 off decks, committed before any
+   run.
+4. M0: B16 reproduces §30's R/16 e(off) = 0.0649 to round-off; commit its row; stop if it fails.
+5. Runs; commit each run row (termination, t_end, mass) before any e.
+6. Judge by spec §3 on R/16; report the rest. Rows `align_{decks,runs,verdict}.csv`; write-up **§55**: preflight, deck
+   diff, M0, rows, E and the branch, the spec §6 predictions against them, what was read, deviations. Push and stop.
+
 ## Task 2026-12-04-c (closed: 5 of 7 converged, §54, merged): switch-radius check 2, κ across speeds and materials
 
 **Basis:** DECISIONS 2026-12-04 ("Switch-radius check 2 frozen"). Spec
