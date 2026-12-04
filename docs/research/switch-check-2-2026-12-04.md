@@ -1,6 +1,7 @@
-# Switch-radius check 2, 2026-12-04: κ across speeds and materials for the reduced-order model (DRAFT, not frozen)
+# Switch-radius check 2, 2026-12-04: κ across speeds and materials for the reduced-order model (frozen)
 
-Status: **draft for Peter (chat 2026-12-04: "Draft").** Nothing below has been run or computed. `kind = calibration`;
+Status: **frozen 2026-12-04 (Peter: "Freeze"), as drafted in f286a12.** Nothing below had been run or computed at the
+freeze. `kind = calibration`;
 no hunch, no budget slot. Method: [switch-check-2026-11-18.md](switch-check-2026-11-18.md) (frozen, passed), applied
 to new cases.
 

@@ -5,6 +5,28 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-04-c (open; spec frozen 2026-12-04): switch-radius check 2, κ across speeds and materials
+
+**Basis:** DECISIONS 2026-12-04 ("Switch-radius check 2 frozen"). Spec
+[../switch-check-2-2026-12-04.md](../switch-check-2-2026-12-04.md), frozen as drafted in f286a12; method
+[../switch-check-2026-11-18.md](../switch-check-2026-11-18.md). Where this task and the spec differ, the spec holds.
+`kind = calibration`. **Stop and report at the first failure.** Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p`; merge into `coldspray/opencourant-sph` (never force-push or rebase). Quads
+   host and fork binary as §25 (`d0500106d`) unless the preflight names a reason.
+2. Preflight, committed before any deck: material cards that exist for Cu, Ni, Zn (file:line and named source; none
+   is made up); C₀ = √(B/ρ₀) per case from its EOS card; the per-case deck change against `option1_alal.write`
+   (materials, V, output step (D/V)/400); the binary. Drop and list cases without a sourced card.
+3. Script with the spec §2 definitions in its docstring (reuse `scripts/switch_check.py` logic), committed before any
+   new run is read. **M1:** fed `tl_cal6_p3_series.csv`, it reproduces switch-check §6 (six rows) to round-off;
+   **M0:** Al–Al 600 m/s R/64 rerun gives a_c = 1.440 µm within 0.1 %. Commit both rows; stop if either fails.
+4. Decks with a card-level diff against the §25 deck, committed before any run.
+5. Runs (R/64, R/128, R/256 per case); commit each run row (stop time, stopping cell, number of judged outputs)
+   before any fit.
+6. Fit and judge per case by spec §3. Rows `switch2_{runs,series,fit,verdict}.csv`; write-up **§54**: preflight,
+   deck diff, M0/M1, per-case table, verdicts, κ summary and which spec §4 branch applies, the spec §6 predictions
+   against them, what was read, deviations. Push and stop.
+
 ## Task 2026-12-04-b (closed: not determinable, §53, merged): count-area-once amendment 2, pre-check F (load-driven press)
 
 **Basis:** DECISIONS 2026-12-04 ("Pre-check F"). Spec
