@@ -78,3 +78,23 @@ WSL A, task written after the freeze: preflight (material cards with sources, C�
 binary); M0 and M1 rows; decks and a card-level diff against the §25 deck, committed before any run; runs; series and
 rows `switch2_{runs,series,fit,verdict}.csv`; write-up **§54**. Cost: §25 ran six runs in 8 minutes; this is about
 15–27 runs, under an hour.
+
+## Amendment 1 (2026-12-04, before any new case was run or read; WSL A preflight and M0)
+
+*Found by WSL A* (fork `cs12` c7568a8d7 to 5323e739f): the M0 rerun reproduces §25's R/64 run exactly (stop time,
+output times, radii), but the first check's series file (§25, the basis of switch-check §6) carries the **R/256 output
+times for all three meshes**, up to 0.0049 ns off each mesh's own output times. On its own times M0 gives
+a_c = 1.4266 µm (−0.93 %); on the R/256 time base 1.43946 µm (−0.04 %).
+
+*Amended reading (modeller, adopted):*
+- **Judged:** the first check's convention (a): every mesh of a case is fitted on that case's R/256 output times.
+  This is what the frozen method and the M0 target were computed with, and the new cases are compared with it. M0
+  passes on it (−0.04 %).
+- **Reported for every case (sensitivity, not judged):** the same fits on each mesh's own output times (b), and the
+  verdict the rule would give under (b). Also reported: the first check's six rows recomputed under (b) from the §25
+  runs, so the reader sees whether its PASS depends on the convention. κ used by the model is the R/256 value, where
+  (a) and (b) coincide.
+- **Preflight readings accepted:** Cu and Ni from `properties.csv:14–15` (P-HG-Cu, P-HG-Ni; HG2018a, as the Al card);
+  **Zn dropped** (no sourced Johnson–Cook / Hugoniot set); the unsourced "nominal" Cu card unused; the `/DT` stop at
+  1/50 of each material's own initial step (equals §25 for Al); M1's "to round-off" made explicit (≤ 10⁻¹⁵ against
+  `switch_check.py`).
