@@ -5,6 +5,27 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-04-b (open): count-area-once amendment 2, pre-check F (load-driven press)
+
+**Basis:** DECISIONS 2026-12-04 ("Pre-check F"). Spec
+[../count-area-once-2026-12-03.md](../count-area-once-2026-12-03.md), **amendment 2** (end of file) governs. `kind =
+check`, fixed decision rule. **No engine code change.** Stop and report at the first failure.
+
+1. Pull `claude/exciting-fermi-qy077p`; merge into `coldspray/opencourant-sph` (never force-push or rebase). Engine
+   `38639859c`, `pair` law.
+2. Preflight, committed before any deck: the deck key that applies a prescribed force to the upper block's top layer
+   (file:line or manual reference), and how the force on it is ramped and held; how the rigid-body kinetic energy of
+   the upper block and the largest equivalent plastic strain per block are read from existing output. If no key
+   exists without a code change, stop and ask.
+3. Decks FA05, FU05-1, FU05-4, FU025-1, FU025-4 (geometry as A05 / U05 / U025 of §52; load as amendment 2). Card-level
+   diff against A05 / U05 / U025, committed before any run.
+4. Script with the amendment-2 quantities and validity in its docstring, committed before any new run is read.
+5. Run FA05 first; commit its run row and the M-F check. Stop if M-F fails.
+6. U runs; commit each run row (termination, settling, yield) before any count.
+7. Apply the amendment-2 rule. Rows `count_area_f_{decks,runs,judged,verdict}.csv`; write-up **§53**: preflight,
+   deck diff, M-F, rows, f_F and the branch it selects, the amendment-2 predictions against them, what was read,
+   deviations. Push and stop. Keep the run directories.
+
 ## Task 2026-12-04-a (closed: f = 0.056, under-count confirmed, §52, merged): count-area-once amendment 1, under-count pre-check U
 
 **Basis:** DECISIONS 2026-12-04 ("Count-area-once amendment 1"). Spec

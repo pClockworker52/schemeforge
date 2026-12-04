@@ -180,3 +180,46 @@ particle. ρ_B = f (each bonded pair books s² G_c) and the work done follows it
 at the end of the press is 0.045 / 0.062 of the aligned decks': the repulsive contact also carries the press on the
 few near-aligned pairs. By the amendment-1 rule the `share` build is not made; the modeller drafts a facet-type bond
 spec. Prediction: f < 0.5 (0.75) right; f rises with refinement (0.7) right.
+
+## Amendment 2 (2026-12-04, Peter: "3"; before any run): pre-check F, load-driven press
+
+**Why.** §52 pressed kinematically: the block stopped at g = −δ_p on the nearest pair, so only near-aligned pairs
+engaged (press force 0.045 / 0.062 of A). In an impact the penetration is load-driven: the faces approach until the
+engaged pairs carry the load, so more pairs may engage. The scope of the facet-type work depends on how many:
+facet bond only (contact stays), or facet bond and facet contact.
+
+**Pre-check F (engine `38639859c`, `pair` law, no code change):**
+- Decks: the U05 / U025 geometry (rotated 9.6°, §52) and, as control, the A05 geometry, with the press replaced by a
+  **prescribed normal force** on the upper block's top layer: linear ramp from 0 to F over 2 ns from the U/A press
+  start, then hold F for 4 ns. **No pull.** Bond keys as §52 (bonds may form during the hold).
+- Loads: **F₁ = F_A** (the end-of-press force of the §50 aligned run of the same mesh: 4.114·10⁻² N at s = 0.5 µm,
+  8.210·10⁻² N at s = 0.25 µm; about 1.1 and 2.3 GPa on (6 µm)²) and **F₄ = F_A / 4**.
+- Runs: FA05 (A geometry, F₁; control), FU05-1, FU05-4, FU025-1, FU025-4. Five runs.
+- If no deck key applies a prescribed force to a node group without a code change, stop and ask.
+
+**Quantities, at the end of the hold:**
+- **f_F** = lower face particles with at least one bonded pair / n² (judged by the rule below);
+- load-carrying fraction: lower face particles with at least one pair at g < 0;
+- β = bonded pairs / n² (the pair law's booked area per A_rep; > 1 means over-count);
+- the mean normal approach of the faces beyond first contact, and its ratio to δ_p;
+- the upper block's rigid-body kinetic energy against the work of the load (settling), and the largest equivalent
+  plastic strain in either block (yield).
+
+**Validity:** normal termination; settled (rigid-body kinetic energy at the end ≤ 0.01 of the load's work); and
+**not yielded** (largest equivalent plastic strain ≤ 0.02). A run that fails is reported, not used.
+
+**Model check M-F (before any U run is read):** FA05 gives f_F = 1 and β = 1, and an approach within 25 % of δ_p
+(the force F_A was produced by an approach of δ_p in §50).
+
+**Rule (fixed now), on f_F of FU05 at the largest valid load (F₁; F₄ if F₁ is invalid; not determinable if both are
+invalid):**
+- **f_F ≥ 0.9:** under load the faces engage everywhere. Next: facet-type **bond only** (contact unchanged).
+- **f_F < 0.5:** the contact itself leaves most of the face unloaded. Next: facet-type **bond and contact**.
+- **0.5 ≤ f_F < 0.9:** Peter decides.
+In each branch, the modeller drafts the spec and Peter freezes it. FU025 is reported (mesh trend), not judged.
+
+**Prediction (modeller; rigid-face estimate: the engaged fraction ≈ 2π Δ/s with approach Δ ≈ √(δ_p s/π) at F₁):**
+- f_F (FU05-1) ≈ 0.5; within [0.3, 0.8]: 0.6; ≥ 0.9: 0.15; < 0.5: 0.45;
+- f_F rises with refinement (FU025-1 > FU05-1): 0.7;
+- β (FU05-1) > f_F (some particles bond more than one partner): 0.6;
+- F₁ yields (plastic strain > 0.02) on at least one U run: 0.4.

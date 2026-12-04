@@ -1,6 +1,6 @@
 # STATUS
 Phase: 6 — Gate 6 PASSED 2026-11-27; cold-spray track UNPAUSED 2026-11-27 (resumes with the kernel-completion probe, Stage A FAILS, §43; next for the track: Peter); Phase 7 not started  Judges: euler1d-v1.6 (2590e3e), contact-v1.0 (6eef4c9, tag)  Plan: v1.2 + docs/plans/2026-10-30-phase6.md
-Last session: 2026-12-04 (cloud) — pre-check U: under-count confirmed (f 0.056 / 0.125, §52 merged); count-area-once not built; facet-type bond spec next (modeller drafts)
+Last session: 2026-12-04 (cloud) — pre-check F (load-driven press) written as count-area-once amendment 2; WSL A task 2026-12-04-b open (§53)
 2026-12-04 (cloud, later): §52 merged. f = 8/144 (s 0.5), 72/576 (s 0.25); equals model; press force 0.045/0.062 of aligned. Predictions right (0.75, 0.7). Next: facet-type bond spec draft for Peter.
 2026-12-04 (cloud): WSL A preflight (no code) found R1/R3 overhang and O edge budget loss; modeller model reproduces, adds under-count (rotation 9.6 deg: 8/144 bonded). Amendment 1: pre-check U (rotated A05/A025, pair law), rule on f at s=0.5. Next: WSL A §52.
 2026-12-03 (cloud, late): b20 merged, leak scan clean, Li2010 exposed -> calibration, split 10 held out / 20 calibration. Count-area-once spec drafted (count-area-once-2026-12-03.md): alpha per pair, budget 1 per particle, 9 runs A/O/G. Next: Peter answers 3 questions and freezes; then WSL A task.

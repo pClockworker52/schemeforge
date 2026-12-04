@@ -12,8 +12,9 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 ## Current state (2026-12-02)
 
 **The question on the table (newest, 2026-12-04, later):** pre-check U confirms the under-count (f 0.056, §52):
-the pair law's bonded area runs from a few % to 4× with registration. Count-area-once not built. Next: the modeller
-drafts a facet-type bond spec; Peter freezes. WSL A run directories kept (§50/§51 8.5 GB, §52 1.5 GB).
+the pair law's bonded area runs from a few % to 4× with registration. Count-area-once not built. Peter chose pre-check F
+first (amendment 2, load-driven press; WSL A task 2026-12-04-b, §53); its f_F scopes the facet work (bond only, or bond
+and contact). WSL A run directories kept (§50/§51 8.5 GB, §52 1.5 GB).
 
 **The question on the table (newest, 2026-12-04):** count-area-once suspended at preflight (spec errors; the r < s
 activation also under-counts where registration varies, model 8/144 bonded at 9.6°). Amendment 1: WSL A task
