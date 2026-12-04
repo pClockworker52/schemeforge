@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-04-b (open): count-area-once amendment 2, pre-check F (load-driven press)
+## Task 2026-12-04-b (closed: not determinable, §53, merged): count-area-once amendment 2, pre-check F (load-driven press)
 
 **Basis:** DECISIONS 2026-12-04 ("Pre-check F"). Spec
 [../count-area-once-2026-12-03.md](../count-area-once-2026-12-03.md), **amendments 2 and 3** (end of file) govern; amendment 3

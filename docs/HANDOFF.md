@@ -11,6 +11,11 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 ## Current state (2026-12-02)
 
+**The question on the table (newest, 2026-12-04, evening):** pre-check F not determinable (§53): a rigid
+misregistered block never settles; reported f_F 0.28 (s = 0.5 µm) / 0.57 (0.25 µm), never ≥ 0.66. Peter chooses:
+facet bond + facet contact spec; a deformable-face check; or park in-solver bonding (R2) and start the reduced-order
+model (plan Step 4). WSL A run directories kept (§50–§53, about 12 GB).
+
 **The question on the table (newest, 2026-12-04, later):** pre-check U confirms the under-count (f 0.056, §52):
 the pair law's bonded area runs from a few % to 4× with registration. Count-area-once not built. Peter chose pre-check F
 first (amendment 2, load-driven press; WSL A task 2026-12-04-b, §53); its f_F scopes the facet work (bond only, or bond

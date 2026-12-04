@@ -258,3 +258,15 @@ velocity, so the block translates rigidly in z under the load and the contact; n
 the top layer as F/n² per particle. Added check (with M-F, on FA05): after the press start, the spread of the upper
 particles' z velocities is at round-off, and x, y follow the prescription; the starter's kinematic-condition warnings
 are listed and explained. The invalid FA05 row stays as the record of the /RBODY attempt.
+
+## Outcome of pre-check F (2026-12-04, cloud, from WSL A's rows; verification §53)
+
+**Not determinable.** Checked by the modeller against `count_area_f_{runs,judged,verdict,mf}.csv`. The control FA05 is
+valid and M-F passes (f_F 1, β 1, approach 0.965 δ_p; /RLINK-note checks pass on every run). No rotated run settles,
+with the 4 ns hold or the 12 ns rerun: the rigid block rattles on the few engaged pairs (mean F_c / F 0.12–2.34 over
+the last ns, approach 0.75–8.0 δ_p, varying by 0.18–1.58 of its mean). So the rule on FU05 is not applied.
+
+**Reported, post hoc (not a verdict):** f_F at the end of the hold is the same after 4 and 12 ns (bonds form during
+the first approaches and then stay): FU05 0.278 (F₁) / 0.139 (F₄), FU025 0.569 / 0.375; bonded at any time FU05-1
+80 / 144 (0.56), FU025-1 380 / 576 (0.66). No run bonds more than one pair per particle (β = f_F). Even the
+overshooting, unsettled approaches (up to 8 δ_p) never bond 0.9 of the face on a rigid lattice.
