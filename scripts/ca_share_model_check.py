@@ -75,8 +75,8 @@ def main() -> None:
             res = [run(n, s, fx, fy, os_, st) for os_ in (False, True) for st in (False, True)]
             npair, nl, nu = res[0][:3]
             ratios = " ".join(f"{x[3]:.4f}" for x in res)
-            print(f"{name:4s} s={s:<5} pairs={npair:5d} bonded={nl}/{nu} of {n * n}  sym sim/staged, one-sided sim/staged:"
-                  f" {ratios}")
+            print(f"{name:4s} s={s:<5} pairs={npair:5d} bonded={nl}/{nu} of {n * n}"
+                  f"  sym sim/staged, one-sided sim/staged: {ratios}")
     for n, s in meshes[1:]:
         npair, nl, nu, _ = run(n, s, 0.0, 0.0, True, False, rot_deg=9.6)
         print(f"ROT 9.6 s={s}: pairs={npair}, bonded lower {nl} / upper {nu} of {n * n}")
