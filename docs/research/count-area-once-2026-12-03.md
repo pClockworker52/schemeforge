@@ -249,3 +249,12 @@ of about 4·10⁻¹⁰ J.
   - **f_F < 0.9:** Peter decides between facet bond and contact, and a check with deformable faces.
   Judged on FU05 at F₁ (F₄ if F₁ is not settled after the rerun). FU025 reported.
 - Predictions of amendment 2 stand (the rigid-face estimate is now the set-up); the yield prediction is void.
+
+*Amendment 3, implementation note (2026-12-04, WSL A step 5; FA05 attempt invalid by set-up, no count read):* in this
+engine a sensor can only switch an /RBODY off (`rbyonf.F:326–363`), and /RBODY/ON needs a restart, which the hvi
+contact lacks. **Adopted (WSL A's proposal):** the upper block gets an **/RLINK on z only** instead of the /RBODY. With
+x, y prescribed throughout and z prescribed to 0 until the press start, every upper particle then shares one z
+velocity, so the block translates rigidly in z under the load and the contact; nothing else changes. The load goes on
+the top layer as F/n² per particle. Added check (with M-F, on FA05): after the press start, the spread of the upper
+particles' z velocities is at round-off, and x, y follow the prescription; the starter's kinematic-condition warnings
+are listed and explained. The invalid FA05 row stays as the record of the /RBODY attempt.
