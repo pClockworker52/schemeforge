@@ -1,0 +1,23 @@
+Pre-check F (task 2026-12-04-b), /RLINK decks: starter kinematic-condition warnings, before any run.
+Starter-only runs on scratch copies of the FA05 deck (no engine), engine 38639859c starter.
+
+FA05 deck as built: 0 errors, 1 warning: ID 312 "3456 INCOMPATIBLE KINEMATIC CONDITIONS IN MODEL",
+  "POSSIBLE INCOMPATIBLE KINEMATIC CONDITIONS BETWEEN: IMPOSED ACCELERATION, IMPOSED DISPLACEMENT, IMPOSED VELOCITY /
+  RIGID LINK". (Warning 100217, units, of the earlier decks does not appear.) Base deck A05 (§50 run): no ID 312.
+Isolation (one deck change each, starter only):
+  without /RLINK/1                                  -> 0
+  without the upper z /IMPVEL (group 3002)          -> 3456
+  without the 24 upper x, y /IMPVEL (groups 15xx, 25xx) -> 3456
+  without both (upper x, y and z /IMPVEL)           -> 0
+Explanation: 3456 = 1152 upper particles x 3. Every upper particle is a node of the /RLINK and carries /IMPVEL; the
+starter (kinset.F:354 via kinchk.F) flags each such node, three counts per node, whichever /IMPVEL directions it
+carries. Physically: the upper z /IMPVEL is 0 until it stops at t_ps (11 ns), the same zero z velocity for every linked
+node, so consistent with one shared z velocity; x and y are not linked by the /RLINK (code 001 000), so their /IMPVEL
+does not compete with it. Whether the engine honours both is the amendment-3-note check of the FA05 run row (z
+displacement spread at round-off after t_ps; x, y unchanged after t_ps).
+The superseded /RBODY build (3a518de38) gave the same count 3456 (rigid-body secondaries with /IMPVEL).
+
+FU025-1, FU025-4 (rebuilt with upper plane groups at 5000+k / 6000+k, starter-only on scratch copies): 0 errors,
+1 warning, ID 312, 27648 = 9216 upper particles x 3, the same /IMPVEL + /RLINK node pattern as FA05.
+First FU025 build (fabd2d2b9): starter error 79, duplicate node-group ids 2000+ (upper x planes 1500+k with k > 500
+collided with the y groups); no engine step; kept as ~/oc_runs/hvi_cf/runs_fail_ids.

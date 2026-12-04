@@ -5468,3 +5468,174 @@ press per engine step ≤ 0.1 δ_p.
    - the M0 T01 HE note (no M0/M1 here; this task has no model check).
 
 **Files:** runs `~/oc_runs/hvi_cu/runs` (1.5 GB with the decks); decks `~/oc_runs/hvi_cu/decks`. Kept.
+
+## 53. Count-area-once, amendments 2 and 3, pre-check F (load-driven press): not determinable; no FU05 run settles (task 2026-12-04-b)
+
+**Result: not determinable under amendment 3.** No U run settles: not with the 4 ns hold, and not with the 12 ns rerun
+amendment 3 allows (8 of 8 U rows `settled = 0`).
+- FU05 is not valid at F₁ or at F₄, so the rule on f_F is not applied.
+- The control passes. FA05 is valid, and **M-F passes**: f_F = 1, β = 1, approach 0.965 δ_p. The three checks of the
+  /RLINK note pass on FA05 and on every U run.
+- The U runs' end-of-hold counts are reported below, **not used**.
+
+`kind = check`, fixed rule. Spec `docs/research/count-area-once-2026-12-03.md`:
+- amendment 2 (a6eee57);
+- amendment 3 (e0a49a3), with its /RLINK implementation note (76d4142).
+
+Engine `38639859c`, `pair` law, no code change, 2 threads. All fork commits are on `cs12`, from `1dc62c450` (preflight)
+to `5ab010cff` (verdict).
+
+**Rows** (`opencourant/results/`):
+- `count_area_f_{decks, runs, judged, verdict, mf}.csv`;
+- `count_area_f_deck_diff.txt`;
+- `count_area_f_kinematic_warnings.txt`;
+- `count_area_f_preflight.md`.
+
+### Preflight and set-up history (in order; each failure is committed as a row)
+
+**Preflight** (`1dc62c450`; stopped, answered by amendment 3).
+- Load key: /CLOAD, force per node of a group (`force.F90:298-309`).
+- /IMPVEL has Tstart/Tstop.
+- Settling, load work and plastic strain can be read from `tl_diag.csv` and T01.
+- Two blocking findings:
+  - the D-3 stretch alone gives ε_p = 0.1712 in both blocks, above amendment 2's yield limit;
+  - every particle is kinematic, so a load could not move anything.
+
+**/RBODY build** (`3a518de38`).
+- The FA05 row (`40dddd146`) is invalid by set-up.
+- A sensor-linked /RBODY is on from cycle 0 and is switched *off* by its sensor (`rbyonf.F:326-363`, `:429`). So the
+  upper block was rigid through the stretch: upper stretch 1.0, contact force 0.
+- /RBODY/ON needs a restart, which the hvi contact lacks. The /RLINK note (76d4142) replaced the /RBODY.
+
+**First /RLINK build** (`7fcff61f8`).
+- The FA05 row (`9a1bef1d0`) is invalid.
+- The RLINK check passed, but the x, y check failed (2.74 µm). My builder kept Tstop = t_ps on the upper x, y /IMPVEL,
+  a leftover of the /RBODY build. This released the stretched upper block laterally (upper ε_p → 32.2).
+- Stopped and reported. Peter approved the fix.
+
+**Final build** (`fabd2d2b9`; FU025 rebuilt in `9d3d83835`).
+- x, y are prescribed throughout on both blocks; only the upper z /IMPVEL stops at t_ps.
+- The first FU025 decks failed in the starter (error 79, duplicate node-group ids: the rotated upper block at
+  s = 0.25 µm has more than 500 x planes, so 1500+k ran into the 2000+ y groups). No engine step ran.
+- Upper groups move to 5000+/6000+ when a block has more than 500 planes. The 0.5 µm decks regenerate byte-identical.
+- A first launch of the U runs used case names for deck directories and stopped in the copy step, before any starter
+  call.
+- All invalid run directories are kept: `~/oc_runs/hvi_cf/{runs_rbody, runs_rlink1, runs_fail_ids}`.
+
+### Decks (`count_area_f_decks.csv`, card-level diff in `count_area_f_deck_diff.txt`)
+
+Builder `hvi/decks/cf_cs12.py` (new; `cw_cs12.py` unchanged). Geometry, particles, material, bond keys, skin, sidecar
+keys and the stretch 0-10 ns are as A05 / U05 / U025 of §52. Against the base deck:
+- **Removed:** /FUNCT/2, the press/pull velocity table.
+- **Stretch plane groups:** split per block, upper at 1500+k / 2500+k (5000+k / 6000+k on FU025).
+- **Upper z /IMPVEL** (group 3002): the zero function, Tstop = t_ps = 11 ns.
+- **New /RLINK/1** on group 3002, `001 000`.
+- **New /CLOAD/1** on the top layer (group 3004, n² particles): −F/n² per particle, /FUNCT/4 = 0 to t_ps, ramp to 1 at
+  t_ps + 2 ns, then held.
+- **t_end** = 17 ns (hold 4 ns) or 25 ns (h12 reruns). No pull.
+- **Loads:** F₁ = F_A = 4.114·10⁻² N (s = 0.5 µm) and 8.210·10⁻² N (0.25 µm), read from the committed §52 row; F₄ =
+  F_A/4.
+- **dz_touch** (the nearest pair at g = 0): 0.5 µm on A05, 0.497551 µm on U05, 0.249975 µm on U025.
+
+**Starter kinematic warnings** (`count_area_f_kinematic_warnings.txt`). One warning, ID 312: 3456 on the 0.5 µm decks,
+27648 on FU025, i.e. 3 × the upper particles. "Possible incompatible kinematic conditions between imposed velocity and
+rigid link".
+- Isolated with starter-only variants. The count drops to 0 only without the /RLINK, or without all upper /IMPVEL.
+  Removing only the x, y or only the z /IMPVEL leaves it unchanged.
+- Base A05 has none.
+- These are the upper nodes that carry both /IMPVEL and the /RLINK. The z /IMPVEL is 0, the same for every linked
+  node, until it stops. x, y are not linked.
+- That the engine honours both is shown by the run checks below.
+
+### Model check M-F and the /RLINK-note checks on FA05 (`count_area_f_mf.csv`): pass
+
+| | Value | Limit | |
+|---|---|---|---|
+| f_F | 1 (144/144) | = 1 | pass |
+| β | 1 (144 pairs) | = 1 | pass |
+| Approach / δ_p | 0.965 | within 25 % of 1 | pass |
+| Upper z-displacement spread after t_ps | 1.2·10⁻²⁰ m | ≤ 10⁻⁹ δ_p | pass |
+| x, y deviation after t_ps (all particles in the file) | 0 | ≤ 10⁻⁹ δ_p | pass |
+| Settled: mean F_c / F; approach variation / mean (last 1 ns) | 0.985; 0.069 | ±0.05; ≤ 0.10 | pass |
+
+### Run rows (`count_area_f_runs.csv`; each committed before any count of that run)
+
+**Columns:**
+- **Checks:** normal termination, t_end reached, stretch applied, RLINK, x/y.
+- **F_c:** the contact force on the lower body, −fz_1.
+- **Approach:** dz_touch − dz, its mean over the last 1 ns.
+- **ε_p:** body 2 at t_ps / at the end. Body 1 stays at 0.1712 in every run.
+- **KE_rb:** the upper block's |p|²/2M at the end.
+- **W_load:** the T01 external-work increment from t_ps.
+
+| Run | F (N) | Checks | Mean F_c / F, last ns (min-max) | Approach / δ_p | Approach variation / mean | Settled | ε_p upper | KE_rb (J) | W_load (J) | Valid |
+|---|---|---|---|---|---|---|---|---|---|---|
+| FA05 | 4.114·10⁻² | all 1 | 0.985 (0.962-1.029) | 0.96 | 0.069 | yes | 0.1712 / 0.1712 | 1.5·10⁻¹³ | 1.93·10⁻¹⁰ | **yes** |
+| FU05-1 | 4.114·10⁻² | all 1 | 0.994 (0.237-1.968) | 5.36 | 1.046 | no | 0.1712 / 0.1712 | 3.4·10⁻¹⁰ | 2.74·10⁻⁹ | no |
+| FU05-4 | 1.028·10⁻² | all 1 | 0.118 (0.026-0.344) | 0.75 | 1.580 | no | 0.1712 / 0.1712 | 6.4·10⁻¹⁵ | 1.60·10⁻¹¹ | no |
+| FU025-1 | 8.210·10⁻² | all 1 | 0.876 (0.465-1.544) | 3.87 | 0.662 | no | 0.1712 / 0.1712 | 6.2·10⁻¹¹ | 2.48·10⁻⁹ | no |
+| FU025-4 | 2.052·10⁻² | all 1 | 1.759 (0.944-2.154) | 2.74 | 0.381 | no | 0.1712 / 0.1712 | 1.1·10⁻¹⁰ | 2.72·10⁻¹⁰ | no |
+| FU05-1h12 | 4.114·10⁻² | all 1 | 1.889 (1.275-2.159) | 8.03 | 0.272 | no | 0.1712 / 0.1712 | 6.2·10⁻¹⁰ | 2.25·10⁻⁹ | no |
+| FU05-4h12 | 1.028·10⁻² | all 1 | 2.344 (1.755-2.572) | 4.20 | 0.185 | no | 0.1712 / 0.1712 | 9.2·10⁻¹¹ | 3.70·10⁻¹⁰ | no |
+| FU025-1h12 | 8.210·10⁻² | all 1 | 0.683 (0.533-0.955) | 3.45 | 0.317 | no | 0.1712 / 0.1712 | 2.4·10⁻¹⁰ | 1.30·10⁻⁹ | no |
+| FU025-4h12 | 2.052·10⁻² | all 1 | 1.369 (0.481-2.060) | 2.36 | 0.662 | no | 0.1712 / 0.1712 | 7.8·10⁻¹³ | 4.54·10⁻¹⁰ | no |
+
+**Yield (reported):** ε_p does not change after the press start in any run. The upper value at the end of FU05/FU025
+differs from 0.1711967 only in the 7th digit.
+
+### Judged rows: end of the hold, reported, not used (`count_area_f_judged.csv`)
+
+| Run | n² | f_F (bonded lower / n²) | Load-carrying (n_c > 0) / n² | β | Bonded pairs at end / ever | Max pairs per bonded particle |
+|---|---|---|---|---|---|---|
+| FA05 (used for M-F) | 144 | 1.000 | 1.000 | 1.000 | 144 / 144 | 1 |
+| FU05-1 | 144 | 0.278 | 0.556 | 0.278 | 40 / 80 | 1 |
+| FU05-4 | 144 | 0.139 | 0.028 | 0.139 | 20 / 40 | 1 |
+| FU025-1 | 576 | 0.569 | 0.646 | 0.569 | 328 / 380 | 1 |
+| FU025-4 | 576 | 0.375 | 0.250 | 0.375 | 216 / 216 | 1 |
+| FU05-1h12 | 144 | 0.278 | 0.417 | 0.278 | 40 / 80 | 1 |
+| FU05-4h12 | 144 | 0.139 | 0.278 | 0.139 | 20 / 40 | 1 |
+| FU025-1h12 | 576 | 0.569 | 0.507 | 0.569 | 328 / 380 | 1 |
+| FU025-4h12 | 576 | 0.375 | 0.389 | 0.375 | 216 / 216 | 1 |
+
+- **Bond-owner cross-check:** in every run, the distinct lower owners with a bonded record equal the bonded lower count.
+- **β = f_F everywhere:** no particle holds more than one bonded pair.
+- **Lost bonds:** on FU05-1 and FU025-1, pairs that bonded during the run are no longer bonded at the end (80 → 40,
+  380 → 328).
+- **4 ns vs 12 ns:** the f_F of each 4 ns run equals that of its 12 ns rerun. The load-carrying fraction differs
+  between the two.
+
+### Rule and predictions
+
+- **Rule** (amendment 3: f_F ≥ 0.9 bond only; f_F < 0.9 Peter decides; FU05 at F₁, else F₄): **not determinable**.
+  FU05-1 and FU05-4 are unsettled after their reruns (`count_area_f_verdict.csv`).
+- **Amendment-2 predictions:** not compared. They refer to valid FU05-1 / FU025-1 runs, and there are none. The yield
+  prediction is void (amendment 3).
+
+### What was read
+
+- **FA05:** run row (including the three /RLINK-note checks), committed before its judged row and M-F (`fe3e1ae0e`,
+  then `ad45e30ad`). M-F was committed before any U run.
+- **Every U run:** run row committed before any count. FU05-1 and FU05-4 were committed before the FU025 and h12
+  decks were built.
+- **U counts:** computed for all eight U runs together, after all eight run rows were committed and after the rule's
+  outcome was fixed by those rows.
+- **§50 / §52:** read only for F_A (the committed §52 row) and as base decks for the diff. The preflight read §50 A05
+  and §52 U05 `tl_diag.csv`.
+
+### Deviations
+
+1. **Load-carrying fraction** from the interface field `n_c`, the engine's count of pairs with g < 0 *and* positive
+   normal force (`hvi_contact.F90:308-312`). The per-pair file holds only bond records. A pair at g < 0 whose damped
+   normal force is ≤ 0 is not counted.
+2. **"Approach at the end of the hold"** is the mean over the last 1 ns (the settling window); the value at the last
+   record is in the row as `approach_end`.
+3. **Load on the top layer** (/RLINK note) rather than on a rigid-body main node (amendment 3 text). With one shared z
+   velocity only the total load acts.
+4. **Builder and launch errors:** /RBODY sensor semantics, the Tstop leftover, duplicate group ids and the wrong deck
+   names at launch. Each is recorded above, with its row or log, and each failed attempt was rebuilt and
+   re-committed before its rerun.
+5. **`count_area_f_runs.csv` holds three FA05 rows** (/RBODY, first /RLINK, final), told apart by `run_dir`. M-F uses
+   the last.
+
+**Files:** runs `~/oc_runs/hvi_cf/runs`, decks `~/oc_runs/hvi_cf/decks`, invalid attempts in `runs_rbody`,
+`runs_rlink1`, `runs_fail_ids` (with their decks). All kept.

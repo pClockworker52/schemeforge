@@ -1,0 +1,2 @@
+check,valid,f_F,beta,approach_over_delta_p,f_ok,beta_ok,approach_ok,rlink_ok,xy_ok,upper_z_disp_spread_max,xy_dev_after_t_ps_max,starter_w312_count,starter_w312_between,pass
+M-F (amendment 2/3) on FA05,1,1.0,1.0,0.9649972082084217,1,1,1,1,1,1.1858461261560205e-20,0.0,3456,"IMPOSED ACCELERATION, IMPOSED DISPLACEMENT, IMPOSED VELOCITY / RIGID LINK",1
