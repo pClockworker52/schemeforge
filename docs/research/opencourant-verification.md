@@ -5348,3 +5348,123 @@ the pair counts and O05's R_pull.
 - new runs `~/oc_runs/hvi_cw/runs_r2` (4.9 GB), decks `~/oc_runs/hvi_cw/decks_r2`;
 - the §50 directories `~/oc_runs/hvi_cw/{m0,m1,runs,decks}` are untouched;
 - all are kept until the modeller decides.
+
+## 52. Count-area-once, amendment 1, pre-check U: under-count confirmed; a 9.6° rotation bonds 8 of 144 face particles (task 2026-12-04-a)
+
+**Rule (amendment 1, fixed before the runs): f < 0.5, under-count confirmed.**
+- At s = 0.5 µm (U05), f = bonded lower face particles / n² = 8 / 144 = **0.0556**.
+- At s = 0.25 µm (U025), f = 72 / 576 = 0.125 (reported).
+- Both runs are valid.
+- By amendment 1, the `share` build (D1–D5) is not made. The modeller drafts a facet-type bond spec; Peter freezes it.
+
+The engine counts equal the modeller's static model to the particle (8 of 144, 72 of 576).
+
+`kind = check`, reported rows with a fixed rule. Spec `docs/research/count-area-once-2026-12-03.md`, frozen 36c702b;
+**amendment 1** (f4052a3) governs this task. Engine `38639859c` (binary `~/oc_runs/ocroot_38639859c`, sha256 4e1419ce…),
+`pair` law (no `bond.area` key), no code change, 2 threads.
+
+**Fork commits on `cs12`:**
+- decks `hvi/decks/cw_cs12.py` (cases U05, U025) and diff tool `hvi/scripts/cu_deck_diff.py`: `6bbcb712f`, before any
+  run;
+- script `hvi/scripts/count_area_u.py`: `dbf73930a`, before any run;
+- run rows, one commit per run, each before any count or ρ: U05 `65946668f`, U025 `dc43c1620`;
+- judged rows and verdict: `b53bf2ce4`.
+
+**Rows** (`opencourant/results/`): `count_area_u_{decks.csv, deck_diff.txt, runs.csv, judged.csv, verdict.csv}`.
+
+**Decks** (`count_area_u_decks.csv`; card-level diff in `count_area_u_deck_diff.txt`). U05 and U025 are the §51 A05 and
+A025 decks with the upper block rotated in plane by 9.6°.
+- **Rotation centre:** the mean (x, y) of the upper block's particles, (3, 3) µm in reference coordinates. That is the
+  face centre, a lattice vertex on the A grid, and the same centre as the model in `scripts/ca_share_model_check.py`.
+  - The rotation is applied to the reference coordinates.
+  - The stretch x = λX, y = λY about the origin then keeps the rotated registration.
+- **Nearest cross pairs:** the smallest lateral distance l_min over all (lower face particle, upper face particle)
+  pairs of the facing layers, after the stretch (λ = 1.3). This is the model's definition.
+  - l_min = 0.0988 s at s = 0.5 µm (0.0494 µm) and 0.0140 s at s = 0.25 µm (0.0035 µm).
+  - Four pairs share the minimum on each mesh.
+- **Press:** to g = −δ_p on those pairs, i.e. dz_press = √((s − δ_p)² − l_min²).
+- **Approach:** the amendment-4 rule, generalised. Approach to g = +δ_p only if the nearest pair is further away than
+  that at the start height dz₀ = s (facing layers s apart, as A).
+  - On U05 and U025 the nearest pair starts at g = +0.0024 µm and +2.5·10⁻⁵ µm, already within +δ_p. So there is no
+    approach, and the press starts at dz₀, as on A.
+  - Press at 5 m/s over 0.012499 µm (U05) and 0.010026 µm (U025), ending at 13.4998 / 13.0051 ns (A: 0.01 µm, 13 ns).
+  - Then hold 2 ns, and pull at 1 m/s until the nearest pair reaches +1.5 δ_c, as A.
+- **Diff against A05 / A025:**
+  - `/NODE`: the rotated upper-block lines (1152 / 9216 lines);
+  - `/FUNCT/2`: the press end and later switch times;
+  - the stretch plane groups (`/GRNOD/NODE/1000+`, `2000+`) and their `/IMPVEL` scales: one group per distinct rotated
+    x and y coordinate;
+  - t_end (`/RUN`) and the TH interval;
+  - `skin.txt` (Delaunay triangulation of the rotated face).
+  - The sidecar is identical after masking the case name.
+- **Overlap of the two face squares** ([0, 6 µm]² and the same square rotated by 9.6° about its centre; reference
+  coordinates): 33.445 µm².
+- **Builder change (stated, checked):** the stretch plane groups are now matched by equality of the coordinate rounded
+  to 10⁻¹² m.
+  - The earlier `np.isclose` (absolute tolerance 10⁻⁸ m) merges distinct rotated planes, which lie down to 0.0073 µm
+    apart at s = 0.5 µm.
+  - Check: the nine §50/§51 decks regenerate byte-identical (all `.rad`, sidecar, skin and meta files; first block of
+    the diff file).
+
+**Run rows** (`count_area_u_runs.csv`; committed per run before any count, R_pull or ρ was computed). Validity as the
+cohesive-work check: normal termination, t_end reached, separated, R_pre ≤ 0.05 G_c A_rep with A_rep = (6 µm)², and
+press per engine step ≤ 0.1 δ_p.
+
+| Run | Records | t_end (ns) | t_b (ns) | G_c A_rep (J) | R_pre / G_c A_rep | Engine dt in the press (s) | Press per step / δ_p | Valid | Engine (s) |
+|---|---|---|---|---|---|---|---|---|---|
+| U05 | 1114 | 55.689 | 45.558 | 2.812·10⁻¹¹ | 0.00011 | 1.181·10⁻¹¹ | 0.0059 | yes | 27.6 |
+| U025 | 1101 | 55.009 | 45.051 | 2.812·10⁻¹¹ | 0.00016 | 5.903·10⁻¹² | 0.0030 | yes | 414.7 |
+
+**Press force at the end of the press:** fz on the lower body at the last record ≤ the press end; the reference is the
+§50 A05 / A025 runs.
+
+| Run | F (N), t (ns) | Reference | F_ref (N), t (ns) | F / F_ref |
+|---|---|---|---|---|
+| U05 | −1.868·10⁻³, 13.459 | A05 | −4.114·10⁻², 12.951 | 0.0454 |
+| U025 | −5.057·10⁻³, 13.004 | A025 | −8.210·10⁻², 12.951 | 0.0616 |
+
+**Judged and reported rows** (`count_area_u_judged.csv`):
+
+| Run | n² | Bonded pairs | Bonded face particles, lower / upper | f (lower) | ρ_B / ρ_W, A_rep = (6 µm)² | ρ_B / ρ_W, overlap 33.445 µm² | ρ_W variant (b) | σ̄_B (MPa) | Torn / swept / vanished | ΔE_body / G_c A_rep |
+|---|---|---|---|---|---|---|---|---|---|---|
+| U05 | 144 | 8 | 8 / 8 | **0.0556** | 0.0556 / 0.0551 | 0.0598 / 0.0593 | 0.0470 | 78.1075 | 8 / 0 / 0 | 0.0069 |
+| U025 | 576 | 72 | 72 / 72 | 0.125 | 0.1250 / 0.1238 | 0.1345 / 0.1332 | 0.0722 | 78.1075 | 72 / 0 / 0 | 0.0069 |
+
+- Every bonded particle is a face particle.
+- All n² face particles of each body are in the interface file's surface set.
+- The per-pair owners (lower body) agree with the lower count.
+- ρ_B = f, because each bonded pair books s² G_c.
+- The work done follows the booking (ρ_W − ρ_B = −0.0004 / −0.0012).
+- The press force is 0.045 / 0.062 of the aligned decks'.
+
+**Amendment-1 prediction against the outcome.**
+
+| Prediction | P | Outcome |
+|---|---|---|
+| f < 0.5 | 0.75 | yes (0.0556) |
+| f at s = 0.25 µm larger than at 0.5 µm (model 0.056 → 0.125) | 0.7 | yes (0.125 > 0.0556) |
+
+**What was read.**
+- **Before any count or ρ** (the committed run rows):
+  - validity, R_pre, the press condition, σ̄_B (no count);
+  - the press force at the end of the press, for U and for the §50 A05 / A025 runs. Its ratio to A (0.045 / 0.062)
+    already shows that few pairs carry load.
+- **Not in the run rows:** the bonded-pair count, the particle counts and R_pull.
+- **Counts, f and ρ:** computed for both runs in one step, after both run rows were committed.
+- **§50 A05 / A025:** read only for the reference press force, and as a smoke test of the script (scratch rows, not
+  committed), which reproduces §51's A05 values: R_pre 0.0039, ρ_W 1.0004, ρ_B 1.0000.
+
+**Deviations.**
+1. **Plane-group matching in the builder** (rounded equality instead of `np.isclose`). It is needed to rotate at all.
+   The nine earlier decks are byte-identical under it.
+2. **Stretch `/IMPVEL` scales:** the plane coordinate rounded to 10⁻¹² m, as on every earlier deck (there the grid
+   values are exact). On rotated coordinates this differs from the node coordinate by ≤ 5·10⁻¹³ m, about 10⁻⁵ δ_p of
+   position after the stretch.
+3. **Press start:** where the nearest pair already starts within +δ_p (both U decks), the press starts at the A
+   decks' start height rather than at g = +δ_p. The press is therefore 0.0125 µm long on U05 (A: 0.01 µm).
+4. **Carried over from §50/§51:**
+   - the interface interval 0.05 ns;
+   - the press-condition reading (prescribed block speed, steps from `tl_diag.csv`);
+   - the M0 T01 HE note (no M0/M1 here; this task has no model check).
+
+**Files:** runs `~/oc_runs/hvi_cu/runs` (1.5 GB with the decks); decks `~/oc_runs/hvi_cu/decks`. Kept.
