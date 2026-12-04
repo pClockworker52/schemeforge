@@ -130,3 +130,44 @@ the order of the stick law (§37), 15 runs of minutes each plus the rotation run
    but a new particle could be right around the corner."
 2. **Judged reference A_rep = n² s² = (6 µm)²**, overlap reported: "I have no better idea."
 3. **Random registrations** instead of one hand-picked offset: R1–R3 judged, rotation reported (§2).
+
+## Amendment 1 (2026-12-04, Peter: "Write b"; before any code or run): under-count pre-check first
+
+*Found by WSL A at the preflight (task 2026-12-03-c, `count_area_preflight.md` §6; fork `44a0b82e8`, geometry model,
+no engine run). Reproduced by the modeller with an independent model (`scripts/ca_share_model_check.py`).* Three errors
+in this spec:
+1. **R1, R3 framed wrongly.** Offsets drawn in [0, 1)² shift the whole block: at 0.881 s the upper block overhangs one
+   column, so one column (R1) or row (R3) per block has no partner. Bonded n(n − 1), Σα/n² = 0.83 / 0.92 / 0.96. The
+   §1 sentence "both blocks have n × n face particles and all of them bond" holds for A, O and R2 only.
+2. **D2–D3 lose budget at edges on O.** Where Q > 1 (edge and corner partners) the cap cuts α: Σα/n² = 0.857 / 0.923 /
+   0.960 with simultaneous activation, 0.804 / 0.893 / 0.944 staged by p_E (which acts on min p_n, ∝ partner count).
+   M2 fails by construction. The §1 worked numbers assumed no cut.
+3. **Under-count (new, model only).** A pair activates only when r < s. After a press to g = −δ_p on the nearest
+   pair, the lateral window is about 0.2–0.3 s. With uniform registration (every judged deck) every particle has the
+   same nearest partner, so this never showed. With the rotation arm (9.6°), the model bonds **8 of 144** face
+   particles at s = 0.5 µm and **72 of 576** at s = 0.25 µm. This affects `pair` and `share` alike: count-area-once
+   removes the over-count, not this.
+
+The model is static (rigid faces pressed to g = −δ_p); the engine press is a moving, deforming boundary, so the bonded
+fraction in a run may differ. **Before any code, the under-count is checked in the engine.**
+
+**Pre-check U (reported rows, fixed rule below; engine `38639859c`, `pair` law, no code change):**
+- Decks: the §51 decks (cohesive-work amendments 1–4, D-3 keys and stretch, approach to g = +δ_p on the nearest cross
+  pairs, press at 5 m/s to g = −δ_p on them, hold, pull) with the upper block rotated in plane by **9.6°** about the
+  face centre (the angle drawn in §2). **s = 0.5 and 0.25 µm** (U05, U025). Card-level diff against A05 / A025.
+- Reported: number of bonded pairs; bonded face particles lower / upper (count and fraction of n²); ρ_B, ρ_W against
+  A_rep = (6 µm)² and against the overlap of the two rotated squares; the press force at end of press against A05 /
+  A025; validity as the cohesive-work check (pre-pull residual 0.05 G_c A, press per step ≤ 0.1 δ_p).
+- **Rule (fixed now), on f = bonded lower face particles / n² at s = 0.5 µm:**
+  - **f < 0.5: under-count confirmed.** The `share` build (D1–D5) is not made. The modeller drafts a facet-type bond
+    spec (activation on the face-normal gap within a lateral range, opening measured from the gap at bonding,
+    one-sided shares); Peter freezes.
+  - **f ≥ 0.9: no under-count in the engine.** The modeller drafts amendment 2 (option A: R1, R3 mapped to [−½, ½)²
+    as R1 (−0.119, 0.045), R3 (0.086, −0.104); shares and budget on the lower body only, which the model gives
+    Σα/n² = 1.0000 on every registration and order); Peter freezes; then task 2026-12-03-c resumes at step 3.
+  - **0.5 ≤ f < 0.9:** Peter decides.
+- **Prediction (modeller, before the runs):** f < 0.5: 0.75; f at s = 0.25 µm larger than at 0.5 µm: 0.7 (model
+  0.056 → 0.125).
+
+WSL A's minor defaults (preflight Q2: A_b scaled by α; Q3: the ghost reading of §5) are accepted for any later build.
+Nothing in §1–§6 above is changed by this amendment; the 15-run check is suspended until the rule above sends it on.

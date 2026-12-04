@@ -5,7 +5,28 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-03-c (open; spec frozen 2026-12-03): count-area-once bond, engine change and check
+## Task 2026-12-04-a (open): count-area-once amendment 1, under-count pre-check U
+
+**Basis:** DECISIONS 2026-12-04 ("Count-area-once amendment 1"). Spec
+[../count-area-once-2026-12-03.md](../count-area-once-2026-12-03.md), frozen as drafted in 36c702b, **amendment 1**
+(end of file). `kind = check`, reported rows with a fixed decision rule. **No engine code change.** Stop and report at
+the first failure.
+
+1. Pull `claude/exciting-fermi-qy077p`; merge into `coldspray/opencourant-sph` (never force-push or rebase). Engine
+   `38639859c`, `pair` law (no `bond.area` key).
+2. Decks U05, U025: the §51 A05 / A025 decks with the upper block rotated in plane by 9.6° about the face centre
+   (deck builder `hvi/decks/cw_cs12.py`; state the rotation centre and how the approach finds the nearest cross
+   pairs). Card-level diff against A05 / A025, committed before any run. If the builder cannot rotate without
+   changing anything else, stop and ask.
+3. Script (or extension of the cohesive-work script) with the amendment-1 quantities in its docstring, committed
+   before any new run is read: bonded pairs, bonded lower / upper face particles, f, ρ_B and ρ_W on both areas, press
+   force at end of press, validity.
+4. Runs; commit each run row (validity, residuals, press condition) before any count or ρ.
+5. Apply the amendment-1 rule on f at s = 0.5 µm. Rows `count_area_u_{decks,runs,verdict}.csv`; write-up **§52** of
+   opencourant-verification.md: deck diff, rows, f and the branch it selects, the amendment-1 prediction against it,
+   what was read, deviations. Push and stop. Keep the run directories.
+
+## Task 2026-12-03-c (stopped at preflight, Q1, merged; suspended by amendment 1): count-area-once bond, engine change and check
 
 **Basis:** DECISIONS 2026-12-03 ("Count-area-once bond frozen"). Spec
 [../count-area-once-2026-12-03.md](../count-area-once-2026-12-03.md), frozen as drafted in 36c702b. Where this task and

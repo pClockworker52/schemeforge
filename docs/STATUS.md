@@ -1,6 +1,7 @@
 # STATUS
 Phase: 6 — Gate 6 PASSED 2026-11-27; cold-spray track UNPAUSED 2026-11-27 (resumes with the kernel-completion probe, Stage A FAILS, §43; next for the track: Peter); Phase 7 not started  Judges: euler1d-v1.6 (2590e3e), contact-v1.0 (6eef4c9, tag)  Plan: v1.2 + docs/plans/2026-10-30-phase6.md
-Last session: 2026-12-03 (cloud) — count-area-once bond spec FROZEN (36c702b); WSL A task 2026-12-03-c open (§52)
+Last session: 2026-12-04 (cloud) — count-area-once preflight stopped (spec errors + under-count found); amendment 1: engine pre-check U first; WSL A task 2026-12-04-a open
+2026-12-04 (cloud): WSL A preflight (no code) found R1/R3 overhang and O edge budget loss; modeller model reproduces, adds under-count (rotation 9.6 deg: 8/144 bonded). Amendment 1: pre-check U (rotated A05/A025, pair law), rule on f at s=0.5. Next: WSL A §52.
 2026-12-03 (cloud, late): b20 merged, leak scan clean, Li2010 exposed -> calibration, split 10 held out / 20 calibration. Count-area-once spec drafted (count-area-once-2026-12-03.md): alpha per pair, budget 1 per particle, 9 runs A/O/G. Next: Peter answers 3 questions and freezes; then WSL A task.
 2026-12-03 (cloud, night): §51 merged. Fail: aligned rho_W 1.0007/1.0004/0.9995, rho_B 1.0000 (pre-data); half-shifted rho_B 4.0000 every mesh (4 diagonal partners, identity), rho_W 2.81/3.48/3.75 -> 4 (post hoc). Recorded: DECISIONS, multi-particle-tried, solver-facts, spec verdict. Prediction pass 0.45 wrong. Next: Peter decides on a count-area-once prototype. Numbers: those.
 2026-12-03 (cloud, later+): Peter chose option 1: amendment 4 (offset reruns, slow press; offset arm post hoc); WSL A task 2026-12-03-b open (§51). Numbers: none.
