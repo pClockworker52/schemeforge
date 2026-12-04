@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-04-a (open): count-area-once amendment 1, under-count pre-check U
+## Task 2026-12-04-a (closed: f = 0.056, under-count confirmed, §52, merged): count-area-once amendment 1, under-count pre-check U
 
 **Basis:** DECISIONS 2026-12-04 ("Count-area-once amendment 1"). Spec
 [../count-area-once-2026-12-03.md](../count-area-once-2026-12-03.md), frozen as drafted in 36c702b, **amendment 1**
@@ -26,7 +26,7 @@ the first failure.
    opencourant-verification.md: deck diff, rows, f and the branch it selects, the amendment-1 prediction against it,
    what was read, deviations. Push and stop. Keep the run directories.
 
-## Task 2026-12-03-c (stopped at preflight, Q1, merged; suspended by amendment 1): count-area-once bond, engine change and check
+## Task 2026-12-03-c (closed: not built; amendment-1 rule chose the facet-type route, §52): count-area-once bond, engine change and check
 
 **Basis:** DECISIONS 2026-12-03 ("Count-area-once bond frozen"). Spec
 [../count-area-once-2026-12-03.md](../count-area-once-2026-12-03.md), frozen as drafted in 36c702b. Where this task and

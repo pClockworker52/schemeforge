@@ -171,3 +171,12 @@ fraction in a run may differ. **Before any code, the under-count is checked in t
 
 WSL A's minor defaults (preflight Q2: A_b scaled by α; Q3: the ghost reading of §5) are accepted for any later build.
 Nothing in §1–§6 above is changed by this amendment; the 15-run check is suspended until the rule above sends it on.
+
+## Outcome of pre-check U (2026-12-04, cloud, from WSL A's rows; verification §52)
+
+**f = 8 / 144 = 0.0556 < 0.5: under-count confirmed.** Checked by the modeller against `count_area_u_judged.csv`.
+U025: 72 / 576 = 0.125. Both runs valid (R_pre ≤ 0.00016 G_c A_rep). The engine counts equal the static model to the
+particle. ρ_B = f (each bonded pair books s² G_c) and the work done follows it (ρ_W 0.0551 / 0.1238). The press force
+at the end of the press is 0.045 / 0.062 of the aligned decks': the repulsive contact also carries the press on the
+few near-aligned pairs. By the amendment-1 rule the `share` build is not made; the modeller drafts a facet-type bond
+spec. Prediction: f < 0.5 (0.75) right; f rises with refinement (0.7) right.
