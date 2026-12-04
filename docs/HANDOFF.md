@@ -11,6 +11,8 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 ## Current state (2026-12-02)
 
+**Newest (2026-12-04, b21):** screening merged; the model lacks a metal-on-metal e₀(V) and has G_c for one alloy only (White2019). Peter decides the route (see DECISIONS).
+
 **Also (2026-12-04, end):** switch-radius check 2 done (§54): κ table for the model (5 of 7 converged). WSL A has no open task.
 
 **The question on the table (newest, 2026-12-04, night):** in-solver bonding is parked (Peter, option 3). Reduced-

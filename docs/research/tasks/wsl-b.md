@@ -1,6 +1,6 @@
 
 
-## Task 2026-12-04-b21 (open; released by Peter 2026-12-04): method screening of the b20 calibration papers
+## Task 2026-12-04-b21 (closed: merged 2026-12-04, 12 of 20 screened, 8 not obtained): method screening of the b20 calibration papers
 
 **Basis:** DECISIONS 2026-12-04 ("In-solver bonding parked; reduced-order model next"); draft
 [../rom-draft-2026-12-04.md](../rom-draft-2026-12-04.md) §4. Branch `coldspray/param-screen` from
