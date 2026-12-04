@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-04-c (open; spec frozen 2026-12-04): switch-radius check 2, κ across speeds and materials
+## Task 2026-12-04-c (closed: 5 of 7 converged, §54, merged): switch-radius check 2, κ across speeds and materials
 
 **Basis:** DECISIONS 2026-12-04 ("Switch-radius check 2 frozen"). Spec
 [../switch-check-2-2026-12-04.md](../switch-check-2-2026-12-04.md), frozen as drafted in f286a12; method

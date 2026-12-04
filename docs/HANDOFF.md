@@ -11,7 +11,7 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 ## Current state (2026-12-02)
 
-**Also (2026-12-04, late night):** switch-radius check 2 frozen (f286a12); WSL A task 2026-12-04-c open, results §54.
+**Also (2026-12-04, end):** switch-radius check 2 done (§54): κ table for the model (5 of 7 converged). WSL A has no open task.
 
 **The question on the table (newest, 2026-12-04, night):** in-solver bonding is parked (Peter, option 3). Reduced-
 order model skeleton drafted (docs/research/rom-draft-2026-12-04.md, two open questions). Peter's to-dos: the 20 b20
