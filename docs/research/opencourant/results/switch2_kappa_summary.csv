@@ -1,0 +1,10 @@
+case,pair,V,verdict,kappa_256,kappa_over_mean_conv_minus_1,model_input
+Al0800,Al-Al,800.0,converged,1.1566808652609395,0.03186413868616489,"kappa(R/256) simulated input: quads, frictionless, no bonding, Al-Al, 800 m/s"
+Al1000,Al-Al,1000.0,converged,1.0179355408065653,-0.09190926244340936,"kappa(R/256) simulated input: quads, frictionless, no bonding, Al-Al, 1000 m/s"
+Cu0500,Cu-Cu,500.0,converged,1.16553058076575,0.03975888678933215,"kappa(R/256) simulated input: quads, frictionless, no bonding, Cu-Cu, 500 m/s"
+Cu0700,Cu-Cu,700.0,converged,1.1030862470259881,-0.01594711698870621,"kappa(R/256) simulated input: quads, frictionless, no bonding, Cu-Cu, 700 m/s"
+Cu0900,Cu-Cu,900.0,not converged,1.0870724830210041,,"rigid a_c (kappa = 1), uncertainty kappa = 1.14 (spec §4)"
+Ni0600,Ni-Ni,600.0,converged,1.1615785911437035,0.0362333539566182,"kappa(R/256) simulated input: quads, frictionless, no bonding, Ni-Ni, 600 m/s"
+Ni0800,Ni-Ni,800.0,not converged,1.1409686567461805,,"rigid a_c (kappa = 1), uncertainty kappa = 1.14 (spec §4)"
+SUMMARY,,,5 converged of 7,1.1209623650005893,"max +0.0398, min -0.0919","table kappa(material, V), linear in V, no extrapolation (not all converged within 5 % of mean 1.1210)"
+"SUMMARY incl. first check (Al500, Al600 R/256 from the M1 rows)",,,7 converged,1.1247576478021304,"max +0.0363, min -0.0950","table kappa(material, V) (not all within 5 % of mean 1.1248)"

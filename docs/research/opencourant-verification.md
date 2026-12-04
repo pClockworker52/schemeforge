@@ -5639,3 +5639,171 @@ differs from 0.1711967 only in the 7th digit.
 
 **Files:** runs `~/oc_runs/hvi_cf/runs`, decks `~/oc_runs/hvi_cf/decks`, invalid attempts in `runs_rbody`,
 `runs_rlink1`, `runs_fail_ids` (with their decks). All kept.
+
+## 54. Switch-radius check 2: κ across speeds and materials; 5 of 7 cases converge, κ 1.02–1.17, table branch (task 2026-12-04-c)
+
+**Result:**
+- **Converged** (5 cases): Al800, Al1000, Cu500, Cu700, Ni600.
+- **Not converged** (2 cases): Cu900 (|a_c,256 − a_c,128| = 4.18 %) and Ni800 (5.07 %), both above the 3.5 % line.
+- **Not determinable:** none. Al1000 has exactly 5 judged outputs.
+- **Zn:** dropped, because no sourced card exists.
+- **κ:** the converged κ (R/256) run from 1.018 (Al1000) to 1.166 (Cu500). Al1000 lies 9.2 % below their mean, 1.121,
+  so the spec §4 branch is the **table κ(material, V)**. The branch is the same with the first check's 1.125 and 1.143
+  included: mean 1.125, Al1000 −9.5 %.
+
+`kind = calibration`. Spec `docs/research/switch-check-2-2026-12-04.md`: frozen as drafted in f286a12 (freeze
+aecb7a7), with **amendment 1** (8a58db4). Method `switch-check-2026-11-18.md`. Fork `cs12`, binary `d0500106d` (as
+§25). Commits run from `c7568a8d7` (preflight) to `9b5a6bd79` and the κ summary.
+
+**Rows** (`opencourant/results/`):
+- **Required:** `switch2_{runs, series, fit, verdict}.csv`.
+- **Also:**
+  - `switch2_preflight.md`;
+  - `switch2_{decks.csv, deck_diff.txt}`;
+  - `switch2_mchecks.csv` (M0, M1);
+  - `switch2_m0_run.csv`;
+  - `switch2_first_check_b.csv`;
+  - `switch2_kappa_summary.csv`.
+
+### Preflight (`c7568a8d7`; readings accepted in amendment 1)
+
+- **Binary:** `d0500106d`. No hvi code is used: the deck has no sidecar.
+- **Cards:**
+  - **Cu:** `properties.csv:14` (P-HG-Cu).
+  - **Ni:** `properties.csv:15` (P-HG-Ni).
+  - Both are from HG2018a Extended Data Table 1, the same source as the §25 Al card. E comes from the P-H20 rows (`:4`,
+    `:3`; 128 and 200 GPa), as for Al. That agrees with 9BG/(3B+G) of the source: 129.2 and 199.9 GPa.
+  - **Zn dropped:** no sourced Johnson–Cook set, s or γ₀ exists.
+  - **Not used:** the Cu card in `opt1_jc_gruneisen.py:31` / `heat3d.py:22` ("nominal copper-like … not for results").
+- **C₀** = the EOS card's c₀ (the source's printed √(B/ρ)): Al 5305.5, Cu 3952.8, Ni 4495.2 m/s.
+- **Deck change per case:** material, V, the D/V-dependent times, and the /DT minimum at 1/50 of each material's own
+  initial step. For Al that equals §25.
+
+### Decks (`switch2_deck_diff.txt`, `switch2_decks.csv`; `14a6bc077`, before any run)
+
+21 decks: seven cases × R/64, R/128, R/256. Each is diffed card by card against the §25 deck of the same mesh
+(P3V0600n0xx).
+- Differences are confined to `/MAT/LAW4` and `/EOS/GRUNEISEN` (Cu and Ni only), `/INIVEL` (all but Ni600, which runs
+  at 600 m/s), and `/RUN`, `/TFILE`, `/ANIM/DT`, `/DT`.
+- The node and element lists are unchanged.
+- The M0 deck is byte-identical to §25's R/64 deck once the case name is masked.
+
+### Model checks (`switch2_mchecks.csv`)
+
+**M1** (`73f584419`, criterion as amendment 1): **pass**.
+- The script, fed `tl_cal6_p3_series.csv`, equals `scripts/switch_check.py` to ≤ 8.9·10⁻¹⁶ (relative; A, p, t_c,
+  a_c) on all six rows.
+- Every printed §6 value is within 0.55 of its last digit.
+- Two printed §6 entries are double-rounded from `switch_check.py`'s 4-digit output: a_c 1.439455 printed 1.440, and
+  t_c 0.111484 printed 0.112.
+
+**M0** (`5323e739f`, then amendment 1): **pass on the R/256 time base**.
+- The Al–Al 600 m/s R/64 rerun is identical to §25: stop at 3.687642 ns, and the same output times and radii at every
+  output.
+- a_c on the series' R/256 times is 1.43946 µm (−0.04 %).
+- On its own output times it is 1.4266 µm (−0.93 %), reported. That difference is what led to amendment 1.
+
+**First check under own times** (`switch2_first_check_b.csv`, reported).
+- Recomputed from the §25 runs, the (a) values equal §6.
+- On each mesh's own times both speeds still converge: |256 − 128| is 1.96 % at 600 m/s and 2.27 % at 500 m/s, against
+  2.35 % and 2.88 % under (a).
+
+### Runs (`switch2_runs.csv`, committed `5edfa21c9`, `193335126` before any fit)
+
+- Every run stopped on the /DT minimum. There was no negative volume.
+- R/256 stops first in every case.
+- Engine time: 6–12 s at R/64, 22–34 s at R/128, 38–128 s at R/256, single-threaded, three meshes in parallel. 21
+  runs plus M0 took about 13 minutes in total.
+
+| Case | C₀ (m/s) | t_stop R/64 / R/128 / R/256 (ns) | R/256 stop / (D/V) | Cell stopping R/256 (part, r/R, z/R) | Judged outputs |
+|---|---|---|---|---|---|
+| Al800 | 5305.5 | 1.703 / 1.047 / 0.578 | 0.023 | block, 0.30, 0.000 | 7 |
+| Al1000 | 5305.5 | 1.438 / 0.901 / 0.363 | 0.018 | **particle, 0.50, 1.465** | 5 |
+| Cu500 | 3952.8 | 2.925 / 1.525 / 0.850 | 0.021 | block, 0.29, −0.000 | 6 |
+| Cu700 | 3952.8 | 2.036 / 1.161 / 0.714 | 0.025 | block, 0.31, −0.000 | 7 |
+| Cu900 | 3952.8 | 1.653 / 1.014 / 0.709 | 0.032 | block, 0.35, 0.000 | 10 |
+| Ni600 | 4495.2 | 2.792 / 1.396 / 0.729 | 0.022 | block, 0.29, −0.000 | 6 |
+| Ni800 | 4495.2 | 1.859 / 1.126 / 0.641 | 0.026 | block, 0.31, −0.000 | 8 |
+
+- **Al1000's stop is an exception.** R/256 is stopped by a particle cell at z = 1.46 R, far from the contact. Every
+  other R/256 stop is a block cell near the contact edge, as in §25.
+- The R/128 stops are block cells at 0.39–0.42 R (Cu) or particle cells at 0.40–0.43 R (Al, Ni).
+- The largest output-time offset between the meshes is 0.133 output steps (§25 allowed 0.2).
+
+### Fits and verdicts (`switch2_fit.csv`, `switch2_verdict.csv`; judged on the R/256 time base)
+
+| Case | Mesh | A (µm ns^−p) | p | t_c (ns) | t_c / t(out 3) | a_c (µm) | κ | Max fit residual |
+|---|---|---|---|---|---|---|---|---|
+| Al800 | R/64 / R/128 / R/256 | 3.929 / 4.157 / 4.416 | 0.404 / 0.480 / 0.541 | 0.132 / 0.153 / 0.176 | 0.70 / 0.81 / 0.94 | 1.735 / 1.684 / 1.725 | 1.164 / 1.130 / 1.157 | 3.9 / 2.4 / 3.0 % |
+| Al1000 | " | 4.145 / 4.326 / 4.339 | 0.382 / 0.440 / 0.461 | 0.141 / 0.160 / 0.164 | 0.94 / 1.06 / 1.09 | 1.964 / 1.933 / 1.885 | 1.060 / 1.044 / 1.018 | 3.0 / 1.4 / 1.1 % |
+| Cu500 | " | 3.243 / 3.440 / 3.526 | 0.400 / 0.513 / 0.557 | 0.156 / 0.191 / 0.206 | 0.52 / 0.64 / 0.69 | 1.544 / 1.471 / 1.463 | 1.231 / 1.172 / 1.166 | 2.8 / 2.2 / 2.1 % |
+| Cu700 | " | 3.704 / 3.781 / 3.912 | 0.401 / 0.458 / 0.508 | 0.195 / 0.218 / 0.247 | 0.90 / 1.01 / 1.14 | 1.924 / 1.883 / 1.924 | 1.103 / 1.080 / 1.103 | 3.9 / 1.8 / 2.6 % |
+| Cu900 | " | 4.148 / 4.225 / 4.369 | 0.411 / 0.457 / 0.502 | 0.240 / 0.267 / 0.306 | 1.43 / 1.59 / 1.82 | 2.307 / 2.313 / 2.413 | 1.039 / 1.042 / 1.087 | 4.4 / 1.7 / 3.0 % |
+| Ni600 | " | 3.474 / 3.737 / 3.845 | 0.397 / 0.505 / 0.547 | 0.141 / 0.173 / 0.187 | 0.56 / 0.69 / 0.74 | 1.597 / 1.541 / 1.537 | 1.207 / 1.165 / 1.162 | 2.9 / 2.0 / 2.0 % |
+| Ni800 | " | 3.889 / 4.056 / 4.294 | 0.397 / 0.469 / 0.527 | 0.170 / 0.198 / 0.234 | 0.90 / 1.05 / 1.24 | 1.925 / 1.898 / 1.999 | 1.098 / 1.083 / 1.141 | 3.8 / 3.6 / 3.6 % |
+
+| Case | Rigid a_c (µm) | \|256−128\|/256 | \|128−64\|/128 | Verdict | κ (R/256) | Own times (b), reported: \|256−128\|, \|128−64\|, verdict | Outputs 3–6 sensitivity R/64 / R/128 / R/256 |
+|---|---|---|---|---|---|---|---|
+| Al800 | 1.4910 | 2.34 % | 3.02 % | **converged** (\|256−128\| ≤ 0.8 \|128−64\|) | **1.157** | 2.59 %, 2.32 %, converged | +2.6 / −2.2 / −7.6 % |
+| Al1000 | 1.8522 | 2.52 % | 1.61 % | **converged** | **1.018** | 2.35 %, 1.23 %, converged | +7.1 / +2.4 / −2.9 % |
+| Cu500 | 1.2549 | 0.58 % | 4.97 % | **converged** | **1.166** | 0.30 %, 5.10 %, converged | +1.1 / −2.8 / −2.4 % |
+| Cu700 | 1.7438 | 2.12 % | 2.18 % | **converged** | **1.103** | 2.41 %, 2.12 %, converged | +4.5 / +0.1 / −8.7 % |
+| Cu900 | 2.2200 | 4.18 % | 0.25 % | **not converged** | (1.087) | 4.27 %, 0.80 %, not converged | +5.7 / +0.9 / −11.7 % |
+| Ni600 | 1.3230 | 0.26 % | 3.63 % | **converged** | **1.162** | 0.09 %, 3.03 %, converged | +1.8 / −3.1 / −2.0 % |
+| Ni800 | 1.7521 | 5.07 % | 1.41 % | **not converged** | (1.141) | 5.26 %, 1.12 %, not converged | +4.9 / −7.6 / −12.0 % |
+
+p < 1 on every mesh (largest 0.557). Under own times (b) every verdict is the same.
+
+**Reported observations** (not judged):
+- **Non-monotone a_c.** In Al800 and Cu700, a_c dips at R/128 and returns at R/256. Al800 passes the rule only
+  narrowly: |256 − 128| = 0.0402 µm against 0.8 × 0.0508 µm.
+- **Less extrapolation.** At the higher speeds t_c lies after output 3 (t_c / t(out 3) up to 1.82). There a_c is
+  less of an extrapolation than in the first check, where the ratio was 0.37–0.54.
+- **Sensitivity at R/256.** The outputs 3–6 sensitivity reaches 7.6–12.0 % at R/256 in Al800, Cu700, Cu900 and
+  Ni800, against ≤ 0.8 % in the first check. Here a_c depends on the fit window more than it did at 500–600 m/s.
+
+### κ summary and the spec §4 branch (`switch2_kappa_summary.csv`)
+
+- **Converged κ (R/256):**
+  - Al: 1.157 (800 m/s), 1.018 (1000 m/s);
+  - Cu: 1.166 (500 m/s), 1.103 (700 m/s);
+  - Ni: 1.162 (600 m/s).
+- **Spread:** mean 1.121. The spread runs from +4.0 % to −9.2 %, with Al1000 outside ±5 %. So the branch is a
+  **table κ(material, V)**, linear in V, with no extrapolation beyond the simulated speeds.
+- **Al κ(V)** with the first check: 1.125 (500), 1.143 (600), 1.157 (800), 1.018 (1000).
+- **Cu κ(V):** 1.166 (500), 1.103 (700), and not converged at 900.
+- **Ni κ(V):** 1.162 (600), and not converged at 800.
+- **Cu900 and Ni800:** rigid a_c (κ = 1) with κ = 1.14 as the stated uncertainty (spec §4).
+- **Labels:** each κ is a simulated input: quads, frictionless, no bonding, that material and speed.
+- Nothing here tests CS-20, CS-20c or the model.
+
+### Against the prediction (spec §6)
+
+| Prediction | P | Outcome |
+|---|---|---|
+| Al800 converges | 0.55 | yes |
+| Al1000 converges | 0.45 | yes. It has the earliest stop and only 5 outputs, as the spec said; it was still determinable |
+| At least one Cu case converges | 0.5 | yes (Cu500, Cu700) |
+| κ within 1.05–1.25 on every converged case | 0.6 | **no** (Al1000 1.018) |
+| At least one case not determinable | 0.4 | no |
+
+### What was read
+
+- **Before any new case:** the preflight, script, M1, M0 (judged and own-time values), the first check under (b), and
+  the decks with their diff.
+- **Run rows:** all 21 (stop time and reason, stopping cell, outputs before the stop) were committed before the series
+  or any fit was computed.
+- **Series, fits and verdicts:** computed in one step and committed. The κ summary was computed from those rows.
+- **Not opened:** the zoo's v_cr values.
+
+### Deviations
+
+1. **/DT minimum** from each material's own c_P (accepted in amendment 1).
+2. **M1 round-off criterion** made explicit after its first output (accepted in amendment 1).
+3. **Time base (a)** judged and (b) reported (amendment 1). M0 fails on own times and passes on (a).
+4. **Al1000** is stopped by a particle cell far from the contact, unlike every other R/256 stop. It is reported, not
+   examined.
+5. **Runs in parallel:** the three meshes of a case ran in parallel (one thread each, capped at 3 GB of virtual
+   memory, as §25); the cases ran one after another.
+
+**Files:** `~/oc_runs/hvi_sw2/{runs, decks, m0}` (kept).
