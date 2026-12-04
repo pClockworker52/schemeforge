@@ -223,3 +223,29 @@ In each branch, the modeller drafts the spec and Peter freezes it. FU025 is repo
 - f_F rises with refinement (FU025-1 > FU05-1): 0.7;
 - β (FU05-1) > f_F (some particles bond more than one partner): 0.6;
 - F₁ yields (plastic strain > 0.02) on at least one U run: 0.4.
+
+## Amendment 3 (2026-12-04, before any F run; questions from WSL A, task 2026-12-04-b)
+
+*Found by WSL A (preflight, no run):* (1) the stretch to λ = 1.3 already takes both blocks to an equivalent plastic
+strain of 0.1712 (§50 A05, §52 U05), so amendment 2's yield limit 0.02 fails every run before the load; (2) every
+particle of both blocks has prescribed x, y, z velocity for the whole run (decks since §50), so a load cannot move
+anything; freeing the upper block's z after the stretch releases about 1.4·10⁻⁶ J of stored energy against a load work
+of about 4·10⁻¹⁰ J.
+
+*Amended reading (modeller, adopted):*
+- **Upper block rigid from the press start** (WSL A's option (c)): an /RBODY over the whole upper block, the force on
+  its main node, its rotation locked (translation in z only; x, y held). The lower block stays fully prescribed as in
+  §52. The test is then the engagement of two rigid, stretched lattices under the penalty contact, which is exactly
+  the question (and the modeller's estimate).
+- **Yield:** dropped as a validity condition (neither block can deform after the press start). The largest plastic
+  strain per block at press start and end of hold is reported.
+- **Settling (replaces the kinetic-energy test):** over the last 1 ns of the hold, the mean contact force on the
+  lower body is within 5 % of F, and the approach varies by ≤ 10 % of its mean. If a run fails this with the 4 ns
+  hold, it is rerun once with a 12 ns hold; that rerun is the one used.
+- **M-F:** unchanged in intent (FA05 bonds every face particle, β = 1, approach within 25 % of δ_p).
+- **Rule, revised before any run.** A rigid lattice is a lower bound on engagement: in an impact the face particles
+  also move individually, which can only add engaged pairs. So only the upper branch is conclusive:
+  - **f_F ≥ 0.9:** facet-type **bond only** (contact unchanged);
+  - **f_F < 0.9:** Peter decides between facet bond and contact, and a check with deformable faces.
+  Judged on FU05 at F₁ (F₄ if F₁ is not settled after the rerun). FU025 reported.
+- Predictions of amendment 2 stand (the rigid-face estimate is now the set-up); the yield prediction is void.

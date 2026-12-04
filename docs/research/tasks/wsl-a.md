@@ -8,7 +8,8 @@ files or this file. Blind-list papers stay closed.
 ## Task 2026-12-04-b (open): count-area-once amendment 2, pre-check F (load-driven press)
 
 **Basis:** DECISIONS 2026-12-04 ("Pre-check F"). Spec
-[../count-area-once-2026-12-03.md](../count-area-once-2026-12-03.md), **amendment 2** (end of file) governs. `kind =
+[../count-area-once-2026-12-03.md](../count-area-once-2026-12-03.md), **amendments 2 and 3** (end of file) govern; amendment 3
+(upper block rigid from the press start, settling by force balance, rule revised) answers your preflight Q1–Q2. `kind =
 check`, fixed decision rule. **No engine code change.** Stop and report at the first failure.
 
 1. Pull `claude/exciting-fermi-qy077p`; merge into `coldspray/opencourant-sph` (never force-push or rebase). Engine
