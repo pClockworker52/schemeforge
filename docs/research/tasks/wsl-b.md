@@ -4,7 +4,8 @@
 
 **Basis:** DECISIONS 2026-12-05 ("Thornton judged; predictions committed"). Spec
 [../e0-law-check-2026-12-05.md](../e0-law-check-2026-12-05.md), frozen, amendment 1. The predictions are already
-committed (`data/e0_law_predictions_2026-12-05.csv`); **do not open that file** until your rows are pushed. Branch
+committed (`data/e0_law_predictions_2026-12-05.csv`); **do not open that file or `scripts/e0_law_predict.py`**
+until your rows are pushed. Branch
 `coldspray/e0-extract` from `claude/exciting-fermi-qy077p`.
 
 1. Sources: HG2018b (Scripta Mater. 145 (2018) 9; may_open) and HG2018a (Acta Mater. 158 (2018) 430, read as arXiv
