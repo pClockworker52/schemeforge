@@ -8,7 +8,8 @@ files or this file. Blind-list papers stay closed.
 ## Task 2026-12-05-a (open; spec frozen 2026-12-05): alignment check (registration vs the e(off) drift)
 
 **Basis:** DECISIONS 2026-12-05 ("Alignment check and rebound-law check frozen"). Spec
-[../alignment-check-2026-12-05.md](../alignment-check-2026-12-05.md), frozen. Where this task and the spec differ, the
+[../alignment-check-2026-12-05.md](../alignment-check-2026-12-05.md), frozen, with **amendment 1** (H, D and B16f
+as full models, M0f, J re-lifted; answers preflight Q1–Q3). Where this task and the spec differ, the
 spec holds. `kind = check`. **Stop and report at the first failure.** Never edit the spec.
 
 1. Pull `claude/exciting-fermi-qy077p`; merge into `coldspray/opencourant-sph` (never force-push or rebase). Engine

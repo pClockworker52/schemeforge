@@ -69,3 +69,24 @@ A019; the peak contact force; e at the record nearest 1.0 D/V.
 WSL A after the freeze: preflight (lattice builder options for shift and rotation, symmetry, particle mass and count
 per variant, deck diff), M0, runs, rows `align_{decks,runs,verdict}.csv`, write-up §55. Cost: R/16 runs of §30 size,
 a few hours for R/8–R/16; J32 is a full R/32 run (§30 size, 11–13 GB).
+
+## Amendment 1 (2026-12-05, before any deck or run; WSL A preflight Q1–Q3, coldspray/opencourant-sph cd7fbe9)
+
+*Found by WSL A (lattice arithmetic, no run):* in the quarter model every lattice must have its lateral coordinates at
+(k + ½) s; H and D put rows of points on the symmetry planes (796 / 562 at R/16), which the TL engine rejects
+(`tl_mod.F90:266`), and dropping them removes one row along each plane (−9.5 % / −6.6 % particles). The spec's
+symmetry claim for H and D was wrong. J keeps the symmetry (the clip never acts).
+
+*Amended reading (modeller, adopted):*
+- **H and D as full models** (WSL A's option (a)): no symmetry planes, substrate 7R × 7R, everything else as the §30
+  off deck. Plus a **full-model base B16f**. Runs: B16f, H16f, D16f (judged), B8f, H8f, D8f (reported; measured first
+  for time and memory).
+- **New model check M0f:** |e_B16f − e_B16| ≤ 0.0016 (full and quarter agree within the not-a-driver band). If it
+  fails, H and D are reported, not judged (the difference is itself a symmetry-plane effect and is recorded), and E
+  uses J alone.
+- **E** = max(|e_H16f − e_B16f|, |e_D16f − e_B16f|, |e_J16 − e_B16|); thresholds unchanged (0.0039 / 0.0016).
+- **J (quarter model, as frozen), readings confirmed:** the surface is the sphere of radius R about the conform centre
+  (1392 particles at R/16); **the body is re-lifted** after the jitter so its lowest particle is again at the base
+  z_low (the unlifted body would start 0.81 s from the substrate, i.e. inside the contact range).
+- **Mass clause:** the **total particle-body mass** within 1 % of the base; per-particle mass is also unchanged in
+  every variant now run (reported).
