@@ -11,6 +11,8 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 ## Current state (2026-12-02)
 
+**Newest (2026-12-05):** facet contact parked; jitter default for TLSPH decks; rebound-law check: Thornton predictions committed, WSL B b22 extracts measured e(V) (HG2018a/b), then the modeller judges.
+
 **Newest (2026-12-04, b21):** screening merged; the model lacks a metal-on-metal e₀(V) and has G_c for one alloy only (White2019). Peter decides the route (see DECISIONS).
 
 **Also (2026-12-04, end):** switch-radius check 2 done (§54): κ table for the model (5 of 7 converged). WSL A has no open task.

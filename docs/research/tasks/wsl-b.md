@@ -1,18 +1,18 @@
 
 
-## Task 2026-12-04-b21 (closed: merged 2026-12-04, 12 of 20 screened, 8 not obtained): method screening of the b20 calibration papers
+## Task 2026-12-05-b22 (open): extract measured rebound e(V) for the rebound-law check
 
-**Basis:** DECISIONS 2026-12-04 ("In-solver bonding parked; reduced-order model next"); draft
-[../rom-draft-2026-12-04.md](../rom-draft-2026-12-04.md) §4. Branch `coldspray/param-screen` from
-`claude/exciting-fermi-qy077p`. Only the 20 rows with role `calibration_param` in `docs/research/data/sources.csv`
-(list: `docs/research/data/param_split_2026-12-03.csv`, role calibration / calibration_exposed). **Held-out rows
-(`held_out_param`) stay closed.**
+**Basis:** DECISIONS 2026-12-05 ("Thornton judged; predictions committed"). Spec
+[../e0-law-check-2026-12-05.md](../e0-law-check-2026-12-05.md), frozen, amendment 1. The predictions are already
+committed (`data/e0_law_predictions_2026-12-05.csv`); **do not open that file** until your rows are pushed. Branch
+`coldspray/e0-extract` from `claude/exciting-fermi-qy077p`.
 
-1. For each calibration paper Peter has supplied: read abstract, methods, figure and table captions only. Papers not
-   supplied are listed with `local_file = none` and `usable = not obtained`.
-2. Write `docs/research/data/param_screen.csv`: source_key, target, material pair, particle size, speed range, oxide
-   state, what is measured (G_c with crack growth / e(V) below v_cr / single-splat map / other), method, whether
-   numbers are in tables or only in figures, `usable` (yes / half / no) with a one-line reason.
-3. **Extract no measured value** (not even in the reason column). Note in `sources.csv` `read_in_tasks` = b21 for each
-   paper screened; `local_file` and sha256 as usual.
-4. Push and stop. **Do not merge.**
+1. Sources: HG2018b (Scripta Mater. 145 (2018) 9; may_open) and HG2018a (Acta Mater. 158 (2018) 430, read as arXiv
+   1612.08081; may_open). Matched pairs Al–Al (all sizes), Cu–Cu, Ni–Ni; Zn–Zn as reported.
+2. Every rebound point (impact speed V, rebound speed or e = V_r / V) for those pairs, from tables if printed, else
+   digitised from figures. For digitised points: tool, axis calibration points, and an estimated read-off uncertainty
+   per axis. One row per point: source_key, figure/table, pair, particle size, V_mps, e, how obtained, uncertainty.
+   Bonded impacts (e = 0 or marked as adhered) are rows with `bonded = 1`.
+3. If both papers show the same shots, take each shot once (state which source) and say how duplicates were matched.
+4. Write `docs/research/data/e0_law_observed_2026-12-05.csv`; set `read_in_tasks` = b22 and `rows_derived` in
+   `sources.csv`. Push and stop. **Do not merge. Do not compare with any prediction.**
