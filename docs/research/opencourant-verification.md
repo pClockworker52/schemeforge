@@ -5807,3 +5807,147 @@ p < 1 on every mesh (largest 0.557). Under own times (b) every verdict is the sa
    memory, as §25); the cases ran one after another.
 
 **Files:** `~/oc_runs/hvi_sw2/{runs, decks, m0}` (kept).
+
+## 55. Alignment check: registration vs the e(off) drift; E = 0.0030, between the bands, Peter decides (task 2026-12-05-a)
+
+**Result:**
+- **E = 0.00299** (from |e_J16 − e_B16|). The other two: |e_H16f − e_B16f| = 0.00159, |e_D16f − e_B16f| = 0.00174.
+- E lies between 0.2 D = 0.0016 and 0.5 D = 0.0039 (D = 0.0078, §30), so the spec §3 branch is **between: Peter
+  decides**.
+- **M0 passes** (e_B16 = §30's R/16 e(off), difference 0); **M0f passes** (|e_B16f − e_B16| = 5.2·10⁻⁶); the mass clause
+  holds; every run reaches t_end with normal termination.
+- All three R/16 variants lower e, by 0.0016, 0.0017 and 0.0030 (§30's R/32 base is 0.0078 below R/16). At R/8 the
+  signs are mixed (reported).
+- **Reported, jitter mesh step** |e_J16 − e_J32| = 0.00456 against the base step 0.0078: smaller (0.58 of it).
+  e_J32 = 0.057374 lies 0.00025 above §30's R/32 base, against 0.0030 below at R/16.
+
+`kind = check`. Spec `docs/research/alignment-check-2026-12-05.md`, frozen d67f79c, with **amendment 1** (1001122:
+H, D and a base as full models, M0f, J re-lifted, mass clause on the total body mass). Engine `38639859c`, bond `none`.
+Fork `cs12`, commits `60cbd21b9` (preflight) to `6954b9b01` (R/16 verdict) and `ff1c81c7f` (J32). Script
+`hvi/decks/al_align.py` (lattice builder, jitter, decks, card diff, runs, quantities, judge).
+
+**Rows** (`opencourant/results/`):
+- **Required:** `align_{decks,runs,verdict}.csv`.
+- **Also:** `align_preflight.{md,csv}`, `align_deck_diff.md`, `align_quantities.csv` (e, e at 1.0 D/V, a(A019), peak
+  contact force per run).
+
+### Preflight (`60cbd21b9`; amendment 1 answers Q1–Q3)
+
+- **Builder:** the §30 off deck is `hvi/decks/al_cs22.py:72-103` (`build(work, "off", n_r)`). The particle body comes
+  from `sph_interface.sphere_body` (SF `scripts/sph_interface.py:67-77`) → `sph_rung1.sphere(n_r, "quarter",
+  conform=True)` (SF `scripts/sph_rung1.py:37-78`). `al_align.lattice` replicates it with one transform of the raw
+  lattice before the cut; for B it is asserted array-equal to `sph_rung1.sphere` (quarter and full).
+- **Symmetry:** in the quarter model every lattice must sit laterally at (k + ½) s. H and D put rows on the planes (796
+  and 562 points at R/16); the TL engine rejects coinciding reference points (`tl_mod.F90:266`), and dropping them
+  removes one row per plane. **Stopped and asked.** Amendment 1: H and D (and a base) as full models. J keeps the
+  symmetry (its clip never acts).
+- **J:** the surface is the sphere of radius R about the conform centre; jittered particles |p − c| ≥ R − 2 s (309 /
+  1392 / 5965 at R/8 / R/16 / R/32). Order: the builder's array order (meshgrid "ij": x, then y, then z, after the cut
+  and the merge deletions), three draws dx, dy, dz = `uniform(−0.2 s, 0.2 s)` per particle from
+  `random.Random(20261205)`; clip x, y ≥ 0.25 s (never acts). **Re-lifted** (amendment 1): the jitter lowers the lowest
+  centre by 0.191 s, so the whole body moves up by that amount.
+
+### Decks (`23d6e7f06`, before any run; `align_decks.csv`, `align_deck_diff.md`)
+
+Ten decks; run name AL⟨nn⟩ in every case, diffed card by card against the §30 off deck of the same mesh
+(`~/oc_runs/hvi_cs22/runs/off/AL⟨nn⟩`).
+- **B16:** identical to §30's AL16 (deck hash a01d5d92a828d398, as the §30 row).
+- **J8, J16, J32:** only `/NODE` changes (every particle line: jitter plus the re-lift); the sidecar's comment line.
+- **Full models (B8f, H8f, D8f, B16f, H16f, D16f):** `/FRAME/FIX/101–102` and `/SPHBCS/SLIDE/1–2` removed; `/NODE`,
+  `/SPHCEL/1–4`, `/GRNOD/NODE/11–14, 60` grow with the full particle and the 7R × 7R substrate (4× §30's: 75264 and
+  602112 substrate particles); `/PROP/TYPE34/1` (particle mass) changes for H only. Engine deck unchanged.
+
+| case | model | particles | m_p (kg) | body mass (full equiv., kg) | d_min / s |
+|---|---|---|---|---|---|
+| B16 | quarter | 4269 | 6.623e-16 | 1.1310e-11 | 0.523 |
+| J8 | quarter | 534 | 5.295e-15 | 1.1310e-11 | 0.286 |
+| J16 | quarter | 4269 | 6.623e-16 | 1.1310e-11 | 0.281 |
+| J32 | quarter | 34239 | 8.258e-17 | 1.1310e-11 | 0.202 |
+| B8f | full | 2136 | 5.295e-15 | 1.1310e-11 | 0.513 |
+| H8f | full | 2088 | 5.417e-15 | 1.1310e-11 | 0.520 |
+| D8f | full | 2136 | 5.295e-15 | 1.1310e-11 | 0.513 |
+| B16f | full | 17076 | 6.623e-16 | 1.1310e-11 | 0.523 |
+| H16f | full | 17012 | 6.648e-16 | 1.1310e-11 | 0.500 |
+| D16f | full | 17076 | 6.623e-16 | 1.1310e-11 | 0.523 |
+
+The total body mass is equal in every case (builder normalisation). Per-particle mass differs for H only: +2.3 % (R/8),
++0.38 % (R/16), because the shifted lattice holds 48 / 64 fewer points inside R. D holds the same count as B on both
+meshes and shares no point with it.
+
+### M0 and M0f (`align_verdict.csv`)
+
+- **M0** (`330025b6a`): e_B16 = 0.06492715005684191, §30 0.06492715005684191, difference 0 (limit 10⁻⁶, set in the
+  script before the run). **Pass.**
+- **M0f** (`6954b9b01`): |e_B16f − e_B16| = 5.2·10⁻⁶ ≤ 0.0016. **Pass**, so H and D are judged.
+
+### Runs (`align_runs.csv`; each row committed before any e)
+
+| case | threads | engine (h) | peak RSS (MB) | t_last / (D/V) | body mass / deck |
+|---|---|---|---|---|---|
+| B8f | 8 | 0.20 | 668 | 1.990 | 0.9999997 |
+| H8f | 8 | 0.22 | 668 | 1.990 | 0.9999997 |
+| D8f | 8 | 0.19 | 669 | 1.990 | 0.9999997 |
+| J8 | 8 | 0.05 | 215 | 1.990 | 0.9999999 |
+| B16 | 8 | 0.81 | 1322 | 1.990 | 0.9999999 |
+| B16f | 12 | 3.79 | 5353 | 1.990 | 0.9999997 |
+| H16f | 12 | 4.54 | 5353 | 1.990 | 0.9999997 |
+| D16f | 12 | 3.18 | 5353 | 1.990 | 0.9999997 |
+| J16 | 12 | 1.02 | 1431 | 1.990 | 0.9999999 |
+| J32 | 24 | 12.35 | 12981 | 1.990 | 0.9999999 |
+
+All normal termination, t_end reached (last time-history record 1.990 D/V, as §30). Two streams ran in parallel for
+the R/16 runs (12 threads each), so the engine times are not comparable with §30's.
+
+### Quantities and verdict (`align_quantities.csv`, `align_verdict.csv`)
+
+| case | e | e − base | a(A019) (µm) | peak \|fz₁\| (N, as written) |
+|---|---|---|---|---|
+| B16 | 0.064927 | — | 12.230 | 0.0951 (quarter) |
+| J16 | 0.061932 | −0.002995 (vs B16) | 12.257 | 0.0943 (quarter) |
+| B16f | 0.064932 | — | 12.230 | 0.3805 |
+| H16f | 0.063345 | −0.001587 (vs B16f) | 12.412 | 0.3719 |
+| D16f | 0.063192 | −0.001741 (vs B16f) | 12.332 | 0.3817 |
+| B8f | 0.093570 | — | 11.500 | 0.4184 |
+| H8f | 0.087128 | −0.006442 (vs B8f) | 11.922 | 0.4168 |
+| D8f | 0.093696 | +0.000126 (vs B8f) | 11.745 | 0.4092 |
+| J8 | 0.096632 | +0.003002 (vs §30 R/8 0.0936299) | 11.552 | 0.0996 (quarter) |
+| J32 | 0.057374 | +0.000253 (vs §30 R/32 0.0571209) | 12.692 | 0.0925 (quarter) |
+
+- **E** = max(0.001587, 0.001741, 0.002995) = **0.00299** → between 0.0016 and 0.0039: **Peter decides.**
+- Reported: R/8 differences 0.0064 (H), 0.00013 (D), 0.0030 (J) against D₈,₁₆ = 0.029; B8f against §30's exact quarter R/8
+  row (0.0936299) differs by 6.0·10⁻⁵, B16f against B16 by 5.2·10⁻⁶ (full and quarter models agree on both meshes).
+- Reported: **jitter mesh step** |e_J16 − e_J32| = 0.00456 against 0.0078.
+- e at the record nearest 1.0 D/V equals e at the last record in every run: the particle's velocity is constant from
+  separation on (in §30's AL16 from before 0.9 D/V).
+- a(A019) is §45's definition (outermost particle carrying contact force, interface record nearest A019); quantised by
+  the spacing. Peak |fz₁| is over the interface records (every T_end/100); the quarter models carry a quarter of the
+  full force.
+
+### Spec §6 predictions against the result
+
+- Driver (E ≥ 0.0039) 0.4, not a driver (E ≤ 0.0016) 0.35: **neither; E = 0.0030 is in the band between** (implied 0.25).
+- |e_H16f − e_B16f| > |e_D16f − e_B16f| 0.5: **wrong** (0.00159 < 0.00174).
+- Jitter mesh step smaller than 0.0078 0.35: **right** (0.00456 < 0.0078).
+
+### What was read
+
+From each run: the time history (particle ZMOM and MASS, time), the interface file (contact lists at the record
+nearest A019, global fz_1), the starter/engine listings for termination. From §30: the committed rows
+(`tl_cs22_runs.csv` AL08off, AL16off, AL32off) and the AL⟨nn⟩ deck files for the diff; the script was tested on
+§30's AL16off run (e and a(A019) reproduce §30 and §45) before any new run. No animation file was read. No
+blind-list paper was opened.
+
+### Deviations and readings
+
+- **Amendment 1** (before any deck): H and D as full models with a full base; spec §1's symmetry claim for H and D
+  did not hold (preflight).
+- **M0 tolerance** 10⁻⁶ ("round-off") was set by me in the script before the run; the difference was 0.
+- **H per-particle mass** differs (+2.3 % / +0.38 %), from the point count; amendment 1 said per-particle mass is
+  unchanged in every variant now run, which holds for B, D and J only. The total body mass is equal.
+- **Threads:** M0 ran on 8 threads as §30 and reproduced it bit for bit; the full R/16 runs and J16 ran on 12, J32 on
+  24. Thread count can change contact sums at round-off (§45's W_d), far below the differences judged here.
+- **R/8 references:** the script's reported rows use §30's rounded 0.0936 (J8 0.003032, B8f 3.0·10⁻⁵); against
+  §30's exact row (0.0936299) they are 0.003002 and 6.0·10⁻⁵ (table and text).
+- **J re-lift** moves every particle of J by +0.191 s (rigid); interior particles keep their relative positions.
+
+**Task 2026-12-05-a done** (step 6). Run directories `~/oc_runs/hvi_align/runs` (24G) kept.
