@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-05-a (open; spec frozen 2026-12-05): alignment check (registration vs the e(off) drift)
+## Task 2026-12-05-a (closed: E between the bands, §55, merged): alignment check (registration vs the e(off) drift)
 
 **Basis:** DECISIONS 2026-12-05 ("Alignment check and rebound-law check frozen"). Spec
 [../alignment-check-2026-12-05.md](../alignment-check-2026-12-05.md), frozen, with **amendment 1** (H, D and B16f

@@ -90,3 +90,28 @@ symmetry claim for H and D was wrong. J keeps the symmetry (the clip never acts)
   z_low (the unlifted body would start 0.81 s from the substrate, i.e. inside the contact range).
 - **Mass clause:** the **total particle-body mass** within 1 % of the base; per-particle mass is also unchanged in
   every variant now run (reported).
+
+## Results (2026-12-05, cloud, from WSL A's rows; verification §55)
+
+Checked by the modeller against `align_{runs,quantities,verdict}.csv`. All ten runs valid (normal termination, t_end,
+body mass unchanged). M0: B16 = §30 to the last digit (0.064927). M0f: |e_B16f − e_B16| = 5·10⁻⁶.
+
+| Run | e | Δ to its base |
+|---|---|---|
+| B16 (quarter) / B16f (full) | 0.06493 / 0.06493 | — |
+| H16f | 0.06334 | −0.00159 |
+| D16f | 0.06319 | −0.00174 |
+| J16 | 0.06193 | −0.00299 |
+
+**E = 0.00299: between the bands (0.0016 < E < 0.0039). Peter decides.**
+
+Reported: every misregistered R/16 run lies **below** the aligned base, towards the R/32 value (0.0571). Jitter mesh
+steps: J8 0.0966 → J16 0.0619 → J32 0.0574; |e_J16 − e_J32| = 0.0046 against the base 0.0078 (smaller), but
+|e_J8 − e_J16| = 0.035 against the base 0.029 (larger); J still fails the §25 rule at R/16–R/32 (8 %). R/8: H8f −0.0064,
+D8f +0.0001, J8 +0.0030 against D₈,₁₆ = 0.029.
+
+**Reading (not a verdict):** registration moves e by about 20–40 % of the R/16→R/32 step; the aligned base is the
+outlier at R/16. That is a real share of the drift but not most of it.
+
+**Against the prediction (§6):** driver (0.4): no; not a driver (0.35): no (between); |H| > |D| (0.5): no; jitter step
+smaller than 0.0078 (0.35): yes.
