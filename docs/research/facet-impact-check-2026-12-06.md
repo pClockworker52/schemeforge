@@ -109,3 +109,43 @@ overlap. A coupon test of that fix (slide then press) is part of the bonded-impa
   - the sphere skin is a new construction (days);
   - I0 is two small runs;
   - I1 is five impact runs at 1.7–2.6 times the pair law's step count, and the R/32 runs are about 11–13 GB each.
+
+## Amendment 1 (2026-12-06, modeller; answers WSL A's preflight 2c83e3d, before any engine code or run)
+
+*Found by WSL A:*
+- **I0 as written tests plastic collapse, not the interface.** The §53 blocks are perfectly plastic (300 MPa), and
+  F₁/A_∩ is 1.14 GPa (A05) and 1.23 GPa (U05). Freed laterally, the upper block would flow. §53's stretch also makes
+  the actual overlap 1.69 A_∩.
+- **Stiffness-slot bug in `cs13-facet`** (`hvi_facet.F90`, `stiff`, lines 270–295; confirmed by the modeller in the
+  source). The second facet's terms are dropped silently once mp slots are full, so its particles can lose their
+  time-step bound. The first loop has no bound check, so 16 weights per vertex would also write past the array.
+  §56 never reached the limit.
+- **The sphere is not a staircase:** its outer particles sit on radius R − s/2. The spec's wording in §1 is wrong.
+  The embedded skin is unchanged.
+- **The B decks start with the skin overlapping the substrate** at one point by 0.030 / 0.015 / 0.0077 s (R/8 / R/16
+  / R/32). The J decks start with a gap.
+
+*Amended (adopted; spec text above unchanged):*
+1. **I0 = WSL A's option 1, judged on force.**
+   - Deck: the §53 A05 and U05 decks, with their lateral (x, y) prescribed motion and stretch kept. The z motion is
+     free for every particle of both blocks; the lower block's bottom layer is fixed in z. The §53 force ramp to F₁
+     goes on the upper block's top layer, with no /RLINK.
+   - **Judged:**
+     - reaches t_end with dt ≥ 0.2 of the initial dt;
+     - energy residual ≤ 0.02 of the work input;
+     - the **total facet normal force**, averaged over the last 20 % of the hold, within 5 % of F₁.
+
+     A force balance needs no area, so the stretch question does not arise. Traction per reference area is reported.
+2. **I0-M (added):** the same two decks with the upper block's skin built by the sphere's construction (MLS,
+   N = 16), so that the interpolation used in I1 is tested on free particles before any impact. Same rule. I0 is
+   therefore four runs, and all four must pass before I1.
+3. **Engine changes allowed:**
+   - mw = 16 and mp ≥ 6 mw (96);
+   - **a slot overflow anywhere in the facet code is a hard stop with a message, never a silent drop;**
+   - an output-only contact-force and contact-area record.
+
+   New check **M3:** the corrected build reproduces §56's FU05 and FO025 rows to round-off (neither reached the old
+   limit), and pair mode stays byte-identical to cs12 (M1 of §56 repeated).
+4. **The B-deck initial overlap is accepted and reported:** the initial penalty energy, and its share of the energy
+   residual. Decks are not moved.
+5. Prediction (§7) unchanged; I0-M passes: 0.6.
