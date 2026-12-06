@@ -11,7 +11,7 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 ## Current state (2026-12-02)
 
-**Newest (2026-12-06):** rebound-law check fails (Thornton too low; Cu 0.59). Peter: e₀(V) = measured HG2018b e(V) (calibration); v_cr tests now the non-HG2018b rows (Al, Cu; Ni none). Model spec drafted: docs/research/rom-spec-2026-12-06.md (Γ per material on HG2018b, v_cr test on other labs, baseline condition); waits on Peter's freeze and slot-4 decision.
+**Newest (2026-12-06):** rebound-law check fails (Thornton too low; Cu 0.59). Peter: e₀(V) = measured HG2018b e(V) (calibration); v_cr tests now the non-HG2018b rows (Al, Cu; Ni none). Model spec 1 (rom-spec-2026-12-06.md) ill-posed in preflight, closed (Peter). No open spec; slot 4 free; next direction is Peter's. DECISIONS and wsl-b.md were truncated 2026-12-03 to 2026-12-06 and are restored (DECISIONS 2026-12-06, Repair).
 
 **Newest (2026-12-05):** facet contact parked; jitter default for TLSPH decks; rebound-law check: Thornton predictions committed, WSL B b22 extracts measured e(V) (HG2018a/b), then the modeller judges.
 
