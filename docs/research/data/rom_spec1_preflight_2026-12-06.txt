@@ -1,0 +1,18 @@
+Al 14 um: 15 points, n = -0.379
+  V   300.0  e0 0.116  A_el/(pi R^2) 0.976  Gamma_needed    15.50
+  V   500.0  e0 0.095  A_el/(pi R^2) 0.935  Gamma_needed    30.53
+  V   810.5  e0 0.079  A_el/(pi R^2) 0.831  Gamma_needed    62.52
+  V  1000.0  e0 0.073  A_el/(pi R^2) 0.746  Gamma_needed    90.40
+  V  1300.0  e0 0.066  A_el/(pi R^2) 0.581  Gamma_needed   160.79
+Cu 14 um: 10 points, n = -0.334
+  V   300.0  e0 0.103  A_el/(pi R^2) 0.958  Gamma_needed    41.82
+  V   500.0  e0 0.087  A_el/(pi R^2) 0.883  Gamma_needed    89.53
+  V   553.5  e0 0.084  A_el/(pi R^2) 0.858  Gamma_needed   105.60
+  V  1000.0  e0 0.069  A_el/(pi R^2) 0.555  Gamma_needed   358.94
+  V  1300.0  e0 0.063  A_el/(pi R^2) 0.278  Gamma_needed  1016.88
+Ni 10 um: 10 points, n = -0.716
+  V   300.0  e0 0.109  A_el/(pi R^2) 0.967  Gamma_needed    32.71
+  V   500.0  e0 0.075  A_el/(pi R^2) 0.910  Gamma_needed    46.49
+  V   655.0  e0 0.062  A_el/(pi R^2) 0.846  Gamma_needed    58.25
+  V  1000.0  e0 0.046  A_el/(pi R^2) 0.651  Gamma_needed    96.27
+  V  1300.0  e0 0.038  A_el/(pi R^2) 0.429  Gamma_needed   169.59
