@@ -6200,3 +6200,36 @@ stability under the larger stiffness bound and the negative vertex weights is un
 - dev runs `~/oc_runs/hvi_fc/dev`.
 
 All are kept. **Task 2026-12-06-a done.**
+
+## 57. Facet-impact check: stopped at the preflight; the I0 deck cannot be built as written, question to the modeller (task 2026-12-06-b)
+
+**Status: stopped at item 2 (preflight), before any engine code.** Spec `docs/research/facet-impact-check-2026-12-06.md`,
+frozen as drafted in 536aa0d. Preflight `opencourant/results/facet_impact_preflight.md`, numbers in
+`facet_impact_preflight.csv`. Fork `cs13-facet` `2e39a0735`: the analysis script `hvi/decks/fi_cs13.py preflight`,
+with no deck, no engine code and no run.
+
+**The question (preflight §4).** I0 asks for the §53 blocks "both deformable" under F₁ with no /RLINK and no /IMPVEL
+on the upper block.
+- F₁/A_∩ = 1.14 GPa (A05) and 1.23 GPa (U05), against the blocks' σ_y = 300 MPa, perfectly plastic.
+- §53 carried F₁ only because every particle was laterally prescribed.
+- A free upper block flows, so the judged traction against F₁/A_∩ does not test the interface.
+- With §53's stretch kept, the current overlap is 1.69 A_∩, so the traction must be per reference area.
+
+Three options are listed in the preflight; I recommend option 1: keep §53's lateral kinematics, free z on both blocks
+with the lower bottom fixed, and judge F_c / A_c,ref.
+
+**Ready to build once answered** (preflight §1–§3, §5, §6):
+- **Sphere skin:** the octahedral subdivision of the quarter of the lower hemisphere, with mean edge ≤ 1.05 s; area
+  0.995–0.9997 of πR²/2.
+- **Interpolation:** linear MLS on the 16 nearest particles. Weights −0.81 to +1.03, Σ|w| ≤ 3.1, cond ≤ 302. N = 8 is
+  ill-conditioned: weights up to 40, cond 4·10⁵.
+- **Engine parameters:** `mw` 8 → 16 and `mp` 24 → 96. `stiff` drops the second facet's coefficients once `mp` is
+  full (`hvi_facet.F90:285`). This would hit the substrate particles with a 16-weight master sphere.
+- **Output:** facet force and contact-area globals, output only.
+
+**Readings for the record:**
+- The §30/§55 sphere is the conforming sphere (outer shell at R − s/2), not a staircase.
+- On B the skin pole starts s/(4 n_r) inside the substrate skin: 0.030 / 0.015 / 0.0077 s. Accepted unless the answer
+  says otherwise.
+
+`check_untouched.sh` green. No blind-list paper opened.
