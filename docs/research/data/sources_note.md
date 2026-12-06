@@ -79,3 +79,32 @@ Each future WSL B task adds or updates its rows in `sources.csv` in the same com
 and `sha256` when a file is read, `read_in_tasks`, `rows_derived`, roles and open status changes (with the DECISIONS
 date), and hard-rule log entries in `logged_exposures`. A new table that names sources should be added to the resolution
 check above.
+
+## Gaps filled (2026-12-06, modeller; metadata only, nothing opened)
+
+Five of the ten file-only rows of b18 are identified from their file names (Elsevier PII, MDPI number, DOI or author in
+the name) and Crossref, and re-keyed with the old `file:` key as alias. The IN718 file has its title from the name. Six
+sources that WSL B b21 found in the folder (folder check, no held-out match, not screened) are added. Every identified
+DOI and author-year was checked against the four split files (calibration_split, ring_split, ring_split_2,
+param_split): no match. Rows: 209 → 215 (6 added).
+
+Still open: `522167_Fulltext.pdf`, `74408912.pdf` and `egstar2005.pdf` (not identifiable from the name), the IN718 file's
+authors and venue, the exact local file names of the four b21 files without a recorded name, and every sha256. These
+need the first page of each file (a WSL B folder pass).
+
+Per row:
+- `Poza2022`: identified 2026-12-06 by the modeller from the file name and Crossref (not opened).
+- `Ge2026b`: identified 2026-12-06 by the modeller from the file name and Crossref (not opened).
+- `file:522167_Fulltext.pdf`: not identifiable from the file name (2026-12-06); to be read from the first page.
+- `file:74408912.pdf`: not identifiable from the file name (2026-12-06); to be read from the first page.
+- `file:egstar2005.pdf`: not identifiable from the file name (2026-12-06); to be read from the first page.
+- `file:Influence of Surface Condition and Preheating Treatments on the Deposition Characteristics of Cold-Sprayed IN718 Alloy[#1672158]-4755335.pdf`: title from the file name; authors, venue and DOI not found on Crossref 2026-12-06 (to be read from the first page).
+- `Singh2021`: identified 2026-12-06 by the modeller from the file name and Crossref (not opened).
+- `Bardenhagen2000`: identified 2026-12-06 by the modeller from the file name and Crossref (not opened).
+- `KajiharaYonezu2026r`: identified 2026-12-06 by the modeller from the file name and Crossref (not opened); same group as held-out Kajihara2024 (different DOI and topic).
+- `Song2025b`: metadata from Crossref 2026-12-06.
+- `Zhang2026`: matched by authors (Zhang, Wang, Huang) and topic on Crossref 2026-12-06; DOI to be confirmed from the file.
+- `Ochilov2026`: metadata from arXiv listing 2026-12-06.
+- `Xie2015`: metadata from Crossref 2026-12-06; co-authors Nélias, Walter-Le Berre, Ogawa, Ichikawa.
+- `file:AF-2021011-B2.pdf`: Chuo Univ.; Amada-Foundation-style report per b21; same group as held-out Kajihara2024 (not a match by DOI or title).
+- `file:06.pdf`: Chuo Univ.; Amada-Foundation-style report per b21; same group as held-out Kajihara2024 (not a match by DOI or title).
