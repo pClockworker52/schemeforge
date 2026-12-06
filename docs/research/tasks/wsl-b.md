@@ -4,6 +4,37 @@ Procedure: [../coldspray-procedure.md](../coldspray-procedure.md). Pull `claude/
 newest open task, push to the branch named in the task. Write only the files the task names. Blind rules
 (coldspray-blind-literature.md) bind you as before.
 
+## Task 2026-12-06-b23 (prepared; starts on Peter's go): title-only search for formation-vs-survival and interface-switch evidence
+
+**Basis:** scout round 2, synthesis [../scout/synthesis-2026-12-06.md](../scout/synthesis-2026-12-06.md) §4 item 2.
+Branch `coldspray/switch-search` from `claude/exciting-fermi-qy077p`. **Opens nothing**: titles and venue metadata
+only, as b13, b15 part B, b19 and b20.
+**Purpose:** find out whether data exist that separate bond formation from bond survival (A_ever(V)) and that show
+when the interface film gives way. Calibration thirds are screened by method later; held-out thirds stay closed for
+any later test of a switch-type capture rule.
+
+1. Crossref (or similar) title and venue search, 2000–2026, single-particle or single-splat impacts of metals (cold
+   spray, LIPIT, micro-ballistic, gas-gun), one `target` per hit:
+   - **T-ever:** interfaces of particles that **rebounded or were detached**: the particle underside and the crater or
+     substrate imaged as a pair, material transferred between them, torn or fractured metallic ligaments, adhesion
+     marks in craters below the critical velocity;
+   - **T-switch:** the state of the interface film across impact velocity on single impacts: oxide fragmentation,
+     extrusion or retention at the interface (TEM, FIB cross-sections), or the onset of material jetting observed
+     during or after impact (high-speed imaging, rim morphology) against velocity;
+   - **T-flat:** final contact, footprint or crater radius against impact velocity for single particles, with particle
+     size stated (listed for completeness; Peter closed the flattening route with model spec 1, so these are
+     recorded and split, not extracted).
+2. Drop every DOI and title already in `docs/research/data/sources.csv` (any role, held-out included) inside the script
+   before anything is printed, as b19 and b20.
+3. Write `docs/research/data/switch_candidates.csv`: title, first author, year, venue, DOI, `target`, `likely`
+   (yes / half / no, from the title only), one-line reason, `seen_values`.
+4. Add the yes/half rows to `sources.csv` with role `blind_list_switch_candidate`, `open_status = closed_held_out`,
+   until the modeller's split is committed.
+5. **Push and stop.** The modeller leak-scans against every held-out list and splits yes/half by DOI hash per target
+   (a third held out, pattern `scripts/param_split.py`) before any is opened.
+
+Commit only those files. **Do not merge.**
+
 ## Task 2026-12-05-b22 (closed: merged 2026-12-06, 200 shots): extract measured rebound e(V) for the rebound-law check
 
 **Basis:** DECISIONS 2026-12-05 ("Thornton judged; predictions committed"). Spec
