@@ -5,6 +5,48 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-06-a (open; spec frozen 2026-12-06): facet-coupon check (facet-overlap interface on flat coupons)
+
+**Basis:** DECISIONS 2026-12-06 ("Facet-coupon check frozen; b23 released"). Spec
+[../facet-coupon-check-2026-12-06.md](../facet-coupon-check-2026-12-06.md), frozen as drafted in 2f654cd, with
+**amendment 1** (skin on the physical surface, M2b, A_∩ committed). Where this task and the spec differ, the spec
+holds. `kind = check` with a prototype build. **Stop and report at the first failure.** Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p`; merge into `coldspray/opencourant-sph` (never force-push or rebase). Fork
+   `sph-hvi-contact`: new branch `cs13-facet` from `cs12`.
+2. **Preflight**, committed before any code:
+   - the `out.skin` builder (file:line), and whether its facets can carry forces;
+   - the amendment-1 skin construction: s/2 offset and edge extension, and how it would extend to a sphere (not built);
+   - normal consistency on both bodies;
+   - how vertex forces enter the TLSPH force sum;
+   - one-sided or two-sided (if one-sided, C3 is run);
+   - the activation keys per quadrature point (D-3 conditions);
+   - how patches are stored and written to the interface file;
+   - whether `/DT` needs a change;
+   - the key name for `contact.mode`.
+
+   If a spec definition cannot be built as written, stop and ask.
+3. **Build** on `cs13-facet`. **M1:** with `contact.mode = pair`, the output equals `cs12` byte for byte on the A05
+   deck. **M0:** the §52 A05 and U05 rows are reproduced with the pair mode. Commit both rows; stop if either fails.
+4. **Decks:**
+   - C1: A, O and R2 at s = 1, 0.5 and 0.25;
+   - C2: rotated 9.6° and the 0° control at s = 0.5 and 0.25;
+   - C3 if one-sided.
+
+   Diff each against its §50/§51/§52 deck at card level, with the interface key and press definition as the only
+   changes. **M2b** on every deck at t = 0. Commit all of this before any run.
+5. **Runs:** commit each run row before any ratio: validity, energy residual against 0.05 G_c A_∩, stop time, time
+   step against the pair law, and run time.
+6. **Judge** by spec §3 with A_∩ from `data/facet_coupon_area.csv` (do not recompute it). Rows go in
+   `facet_coupon_{decks,runs,verdict}.csv`. The write-up is **§56**, covering:
+   - preflight, build summary and deck diff;
+   - M0, M1 and M2b;
+   - the judged table and the verdict;
+   - the spec §6 predictions against the result;
+   - what was read, and deviations listed before the verdict.
+
+   Push and stop.
+
 ## Task 2026-12-05-a (closed: E between the bands, §55, merged): alignment check (registration vs the e(off) drift)
 
 **Basis:** DECISIONS 2026-12-05 ("Alignment check and rebound-law check frozen"). Spec

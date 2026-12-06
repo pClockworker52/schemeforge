@@ -1,6 +1,7 @@
-# Facet-coupon check, 2026-12-06: does a facet-overlap interface bond and press the physical area whatever the grid? (DRAFT, not frozen)
+# Facet-coupon check, 2026-12-06: does a facet-overlap interface bond and press the physical area whatever the grid? (frozen)
 
-Status: **draft for Peter, 2026-12-06.** Nothing below has been built or run. `kind = check` with a prototype build;
+Status: **frozen 2026-12-06 (Peter: "freeze both"), as drafted in 2f654cd, with amendment 1 (end).** Nothing below
+had been built or run at the freeze. `kind = check` with a prototype build;
 no hunch, no budget slot. Freezing it **unparks the facet interface for flat coupons only** (DECISIONS 2026-12-05 kept
 it parked); impacts need a separate spec.
 
@@ -98,3 +99,24 @@ determinable** if more than one run is invalid.
   definition is ambiguous.
 - **The modeller:** M2 and A_∩ before any run; verdict recomputed from the rows.
 - Cost: a build of a few days; about 14 small runs (C1 9, C2 4, C3 1).
+
+## Amendment 1 (2026-12-06, modeller, at the freeze; before any build, deck or run)
+
+*Found in the modeller's A_∩ computation:* a skin through the boundary-particle **centres** covers (6 − s)² of a
+represented 6 µm face (0.69 at s = 1), and its plane sits s/2 inside the physical surface. As drafted, M2 would fail
+by construction, with an error that depends on the mesh. Amended:
+- **Skin on the physical surface.** Each body's skin lies on its represented boundary: vertices are offset s/2 outward
+  along the face normal from the boundary particles. At face edges and corners they are extended s/2 beyond the
+  outer particle centres, so a 6 µm face has a 6 µm skin. The **face gap** is the distance between the two skins, zero
+  at physical touch. Press depth δ_p = 0.01 µm is measured on that gap. Vertex forces go to the generating particles
+  with the weights that place the vertex. The preflight states the construction (file:line) and how it extends to a
+  curved body (sphere), without building that.
+- **M2b (WSL A, at t = 0 of every C1 and C2 deck):** the summed reference area of each skin face equals 36 µm² to
+  10⁻⁹ relative, and the initial face gap of the aligned decks before the press equals the deck's set-off to 10⁻⁹ µm.
+- **A_∩ committed:** `scripts/facet_coupon_area.py` → `data/facet_coupon_area.csv` (exact polygon clipping; the
+  rotated value checked by grid integration to 10⁻⁶).
+  - C1 A: 36 µm² on every mesh.
+  - C1 O: (6 − s/2)², which is 30.25, 33.0625 and 34.515625 µm² (as §51's A₀).
+  - C1 R2: 33.3714, 34.6739 and 35.3340 µm².
+  - C2 rotated: 33.445363 µm²; control 36 µm².
+- The prediction (§6) is unchanged.

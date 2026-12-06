@@ -4,7 +4,7 @@ Procedure: [../coldspray-procedure.md](../coldspray-procedure.md). Pull `claude/
 newest open task, push to the branch named in the task. Write only the files the task names. Blind rules
 (coldspray-blind-literature.md) bind you as before.
 
-## Task 2026-12-06-b23 (prepared; starts on Peter's go): title-only search for formation-vs-survival and interface-switch evidence
+## Task 2026-12-06-b23 (open; released by Peter 2026-12-06): title-only search for formation-vs-survival and interface-switch evidence
 
 **Basis:** scout round 2, synthesis [../scout/synthesis-2026-12-06.md](../scout/synthesis-2026-12-06.md) §4 item 2.
 Branch `coldspray/switch-search` from `claude/exciting-fermi-qy077p`. **Opens nothing**: titles and venue metadata
