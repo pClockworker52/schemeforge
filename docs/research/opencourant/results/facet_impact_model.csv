@@ -1,0 +1,18 @@
+check,case,value,reference,diff,limit,pass,t_last_over_D_V,run_dir,item,fields_differing
+M0,B16 pair,0.06492715005684191,0.06492715005684191,0.0,5e-07,1,1.9900119,/home/peter/oc_runs/hvi_fi/m0/B16,,
+M3a pair,"CWA05 (section 50 A05, pair)",,,,,1,,,hvi_interface.bin,
+M3a pair,"CWA05 (section 50 A05, pair)",,,,,1,,,hvi_pairs.bin,
+M3a pair,"CWA05 (section 50 A05, pair)",,,,,1,,,tl_diag.csv,
+M3a pair,"CWA05 (section 50 A05, pair)",,,,,1,,,CWA05tlbT01.csv,
+M3a pair,"CWA05 (section 50 A05, pair)",,,,,1,,,CWA05tlb_0000.rad,
+M3a pair,"CWA05 (section 50 A05, pair)",,,,,1,,,CWA05tlb_0001.rad,
+M3b facet,FU05,,,,,0,,,tl_diag.csv,
+M3b facet,FU05,,,,,0,,,FCFU05tlbT01.csv,
+M3b facet,FU05,,,,,0,,,interface globals common to v8/v9 (20),
+M3b facet,FU05,,,,,0,,,facet_coupon run row vs facet_coupon_runs.csv,t_last;t_hold_end;sigma_B_bar;GcAcap;R_pre_J;R_pre_over_GcAcap;R_all_over_GcAcap;dt_press_max;press_per_step_over_delta_p;dt_engine_min;dt_engine_max;dt_ratio_facet_over_pair
+M3b facet,FU05,,,,,0,,,facet_coupon judge row vs facet_coupon_judged.csv,sigma_B_bar;t_hold_end;F_n;q_mean_traction
+M3b facet,FO025,,,,,0,,,tl_diag.csv,
+M3b facet,FO025,,,,,0,,,FCFO025tlbT01.csv,
+M3b facet,FO025,,,,,0,,,interface globals common to v8/v9 (20),
+M3b facet,FO025,,,,,0,,,facet_coupon run row vs facet_coupon_runs.csv,t_last;t_hold_end;t_b;sigma_B_bar;GcAcap;R_pre_J;R_pre_over_GcAcap;R_pull_over_GcAcap;R_all_over_GcAcap;dt_press_max;press_per_step_over_delta_p;dt_engine_min;dt_engine_max;dt_ratio_facet_over_pair
+M3b facet,FO025,,,,,0,,,facet_coupon judge row vs facet_coupon_judged.csv,patches;patches_bonded_hold;sigma_B_bar;patches_per_face_particle;t_a;t_b;W_in;dE_c;W_sep;rho_W
