@@ -115,3 +115,4 @@ the verification log, which stops at §13. **Kept current by the modeller at eve
 
 - At every merge of a WSL section, the modeller adds or updates the lines it touches, in the same commit.
 - A fact that is later found wrong is struck through and corrected, with the section that corrected it.
+| **Facet-overlap interface** (`contact.mode = facet`, fork `cs13-facet` f3d4feb90; skin on the physical surface by trilinear extrapolation, weights 1.5 / −0.5; one-sided, exact clipping, bonded patches on the lower skin): flat kinematic coupons give ρ_A = 1 (≤ 10⁻⁸), ρ_W 0.9997–1.0002, τ ≈ 1 on A, O, R2 and 9.6° rotation at s = 1 to 0.25; pair mode bitwise = cs12 | time step 0.38–0.58 of the pair law; dynamic stability (free bodies, negative vertex weights) untested; a facet pair closes after first activation (no bonding of later sliding overlap); k_p ∝ 1/s | §56 |

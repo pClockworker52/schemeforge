@@ -120,3 +120,37 @@ by construction, with an error that depends on the mesh. Amended:
   - C1 R2: 33.3714, 34.6739 and 35.3340 µm².
   - C2 rotated: 33.445363 µm²; control 36 µm².
 - The prediction (§6) is unchanged.
+
+## Results (2026-12-06, cloud, from WSL A's rows; verification §56, fork `cs13-facet` f3d4feb90)
+
+**Pass.** Recomputed by the modeller from `facet_coupon_{runs,verdict}.csv`, with the committed A_∩: all 14 runs valid
+(energy residual ≤ 0.0019 G_c A_∩) and every judged ratio within 3·10⁻⁴ of 1. M0, M1 and M2b pass. The pair mode
+reproduces cs12 byte for byte and §52's 8 / 144.
+
+| Item | Runs | ρ_A | ρ_W | τ |
+|---|---|---|---|---|
+| C1 A, O, R2 × s = 1, 0.5, 0.25 | 9 | 1 ± 1.4·10⁻¹¹ | 0.99971–1.00019 | — |
+| C2 rotated 9.6° and 0° control × s = 0.5, 0.25 | 4 | 1 ± 9.5·10⁻⁹ | — | 0.999993–1 |
+| C3 master swapped (one-sided build) | 1 | same as FU05 to 4·10⁻¹⁵ | — | same as FU05 to 4·10⁻⁹ |
+
+Against the pair law on the same coupons: O 4.000 A₀ and rotated 5.6 % / 12.5 % (§51, §52).
+
+**What the pass does and does not show (modeller's reading):**
+- It shows that the facet interface books the physical area, and the cohesive work G_c per area, independent of
+  registration, rotation and mesh on flat faces. That is the representation question this check asked.
+- ρ_A is close to exact by construction (patches are the clipped overlap of rigid, flat skins). The informative
+  numbers are ρ_W (energy accounting of the bond law on that area), τ (uniform contact traction under rotation), and
+  the bitwise neutrality of the pair mode.
+- **Not shown, as WSL A states:** dynamic stability. Every particle in these coupons is under prescribed velocity.
+  The skin's vertex weights (1.5, −0.5) are negative on the inner layer. They enlarge the stiffness bound: the time
+  step is 0.38–0.58 of the pair law's. Their effect on a free, deforming body is untested.
+- k_p = stfac · B/s, so the traction at a fixed press depth doubles with each halving of s (1.97 → 3.94 GPa); τ
+  compares within a mesh. Under load-driven contact this sets only the penetration depth.
+- One-sided build: a facet pair is closed after its first activation, so overlap gained later by sliding does not
+  bond (deviation 6). That is irrelevant on coupons and relevant in an impact.
+
+**Against the prediction (§6):** overall pass (0.55): yes. Failure in τ rather than area (0.55): not applicable. C1 O
+ρ_A within 1 % (0.75): yes. Time step within 20 % of the pair law's (0.6): **no** (0.38–0.58).
+
+**By §4:** the facet interface is the candidate host interface. The modeller drafts the impact check (the §55 rebound
+set with facet contact); Peter decides on the freeze. Nothing about impacts is claimed from coupons.

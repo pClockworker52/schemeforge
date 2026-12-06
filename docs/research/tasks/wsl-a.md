@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-06-a (open; spec frozen 2026-12-06): facet-coupon check (facet-overlap interface on flat coupons)
+## Task 2026-12-06-a (closed: PASS, §56, merged): facet-coupon check (facet-overlap interface on flat coupons)
 
 **Basis:** DECISIONS 2026-12-06 ("Facet-coupon check frozen; b23 released"). Spec
 [../facet-coupon-check-2026-12-06.md](../facet-coupon-check-2026-12-06.md), frozen as drafted in 2f654cd, with
