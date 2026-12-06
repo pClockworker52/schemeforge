@@ -6233,3 +6233,48 @@ with the lower bottom fixed, and judge F_c / A_c,ref.
   says otherwise.
 
 `check_untouched.sh` green. No blind-list paper opened.
+
+### 57.1 Status after amendment 1 item 3: build done, M0 and M1 pass, M3 fails on the facet decks, stopped
+
+**Build** `cs13-facet` a9d2b18b4, frozen as `~/oc_runs/ocroot_a9d2b18b4` (engine sha256 `abec9a2d…bf28ae`; starter
+unchanged, the 38639859c binary):
+- `mw` 16 and `mp` = 6 `mw` = 96;
+- every slot overflow in the facet code is now an `fstop` (both loops of `stiff`, both polygon clips);
+- output-only globals `A_c`, `A_c_ref`, `F_n` (interface version 9).
+
+**Rows** (`results/facet_impact_model.csv`, `results/facet_impact_m1.csv`, commit 4049645):
+- **M0:** B16 in pair mode gives e = 0.06492715005684191, with diff 0.0 against §30. Pass.
+- **M1:** checked on the five written I1 decks (B8, B16, B32, J16, J32). The affine error is ≤ 2.7·10⁻¹⁵ R, and the
+  sphere-skin area is 0.9963 / 0.9990 / 0.9997 of πR²/2 at R/8, R/16 and R/32. Pass.
+- **M3a:** the §50 A05 pair-mode run is byte-identical to the §56 M1 run in the interface, pairs, `tl_diag`, T01 and
+  both .rad files. Pass.
+- **M3b:** FU05 and FO025 are not reproduced. The engine dt already differs at cycle 0: 7.73665e-12 against
+  7.78753e-12 for FU05, and 3.26491e-12 against 3.29847e-12 for FO025. The run rows and judged rows differ in every
+  dt-dependent field. Fail.
+
+**Mechanism.** The §56 facet files hold vertices with up to 8 weights, on the corner F2 vertices, so one facet carries up
+to 16 coefficients and a facet pair up to 32. The old `mp = 24` therefore dropped up to 8 coefficients of the second
+facet in `stiff` (the silent `exit`), and the new build keeps them. The time-step stiffness rises, so dt falls (by 0.65 %
+on FU05 and 1.0 % on FO025, from the cycle-0 values above), and every later record shifts.
+
+The first loop never exceeded 16 slots, so §56 had no out-of-bounds write. The other edits (array sizes, output
+globals) do not enter the force.
+
+**Conflict.** Amendment 1 asks for two things that cannot both hold on the §56 decks:
+- make the overflow a hard stop and size `mp` so that it does not stop;
+- reproduce the §56 FU05 and FO025 rows to round-off.
+
+§56's dt rested on the dropped terms. **Stopped here per the task; no I0 deck written, no I0 or I1 run.**
+
+**For the modeller:**
+1. Accept M3b as changed by the `stiff` fix. One way is a check with the old `mp = 24` truncation kept behind a
+   test-only switch, to show round-off identity. Another is to rerun §56's judged rows on a9d2b18b4 and report how far
+   they move. Or name another M3.
+2. The I0 decks, still open from the preflight: amendment 1 says "z free for every particle of both blocks" with §53's
+   stretch kept. In §53, z was held until t_ps = 11 ns. With z free from t = 0, the plastic blocks thin during the
+   10 ns stretch and open a gap of a few µm, which the F1 ramp does not close within the 4 ns hold. I read this as z free
+   from t_ps. Please confirm.
+
+The I1 decks are written (`~/oc_runs/hvi_fi/decks`). Each differs from its base deck only by the two sidecar lines
+`contact.mode = facet` and `contact.facets = facets.txt`, plus `facets.txt`. They are not yet committed as rows.
+`check_untouched.sh` green. No blind-list paper opened.
