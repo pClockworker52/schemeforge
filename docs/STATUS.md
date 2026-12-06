@@ -1,6 +1,6 @@
 # STATUS
 Phase: 6 — Gate 6 PASSED 2026-11-27; cold-spray track UNPAUSED 2026-11-27 (resumes with the kernel-completion probe, Stage A FAILS, §43; next for the track: Peter); Phase 7 not started  Judges: euler1d-v1.6 (2590e3e), contact-v1.0 (6eef4c9, tag)  Plan: v1.2 + docs/plans/2026-10-30-phase6.md
-Last session: 2026-12-05 (cloud) — facet contact parked, jitter default, Thornton judged; e0 predictions committed; WSL B b22 (extract e(V)) open
+Last session: 2026-12-06 (cloud) — rebound-law check FAILS (Cu r 0.59; Al 0.84, Ni 0.81 pass); law route for e0 closed; Peter decides the model's e0
 2026-12-04 (cloud, end): §54 merged. kappa R/256: Al800 1.157, Al1000 1.018, Cu500 1.166, Cu700 1.103, Ni600 1.162; Cu900, Ni800 not converged. Table branch. Next: PDFs (pdf-wishlist-2026-12-04.md), then WSL B b21; ROM extraction spec after the screening.
 2026-12-04 (cloud, night): Peter chose option 3. R2 parked. ROM skeleton: kinematics (eq. 15-16) + CS-20c ring + capture rule G_c A_el >= 1/2 m (e0 V)^2. Next: Peter supplies b20 calibration PDFs (b21) and the 11 CS-20c PDFs; answers 2 ROM questions.
 2026-12-04 (cloud, evening): §53 merged. FA05 valid, M-F pass; 8 rotated runs unsettled; f_F (end) FU05 0.28/0.14, FU025 0.57/0.38, ever <= 0.66, one pair per particle. Next: Peter decides (facet bond+contact, deformable-face check, or park in-solver bonding and go to the reduced-order model).

@@ -1,2 +1,2 @@
 
-| Load-driven press on a rotated face (pre-check F, rigid upper block via /RLINK, `pair` law, F_A and F_A/4) | not determinable (no rotated run settles: the rigid block rattles on the few engaged pairs). Reported: f_F 0.28 / 0.14 (s = 0.5 µm), 0.57 / 0.38 (0.25 µm); ever bonded at most 0.56 / 0.66; one pair per particle. A load does not make a rigid misregistered lattice bond the face | §53, count-area-once amendments 2–3 |
+| Closed-form rebound law for e₀(V) (Thornton 1997, p_y = 1.61 Y, plate-impact Y; rebound-law check) | fail: median e_pred/e_obs below v_cr Al 0.84, Cu 0.59, Ni 0.81 (HG2018b, 200 shots); too little rebound, measured fall steeper than V^(−1/4) for Al and Ni; no Y input passes all three | e0-law-check-2026-12-05.md |

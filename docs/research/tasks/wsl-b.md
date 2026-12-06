@@ -1,6 +1,6 @@
 
 
-## Task 2026-12-05-b22 (open): extract measured rebound e(V) for the rebound-law check
+## Task 2026-12-05-b22 (closed: merged 2026-12-06, 200 shots): extract measured rebound e(V) for the rebound-law check
 
 **Basis:** DECISIONS 2026-12-05 ("Thornton judged; predictions committed"). Spec
 [../e0-law-check-2026-12-05.md](../e0-law-check-2026-12-05.md), frozen, amendment 1. The predictions are already
