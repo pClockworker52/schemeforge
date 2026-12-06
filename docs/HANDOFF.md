@@ -11,7 +11,7 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 ## Current state (2026-12-02)
 
-**Newest (2026-12-06):** rebound-law check fails (Thornton too low; Cu 0.59). The model has no independent e₀(V); Peter decides.
+**Newest (2026-12-06):** rebound-law check fails (Thornton too low; Cu 0.59). Peter: e₀(V) = measured HG2018b e(V) (calibration); v_cr tests now the non-HG2018b rows (Al, Cu; Ni none). Next: model spec (e₀ fit form, window, size rule), then Peter freezes.
 
 **Newest (2026-12-05):** facet contact parked; jitter default for TLSPH decks; rebound-law check: Thornton predictions committed, WSL B b22 extracts measured e(V) (HG2018a/b), then the modeller judges.
 
