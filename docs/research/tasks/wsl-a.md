@@ -5,6 +5,49 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-06-b (open; spec frozen 2026-12-06): facet-impact check (free press, no-bond rebound with facet contact)
+
+**Basis:** DECISIONS 2026-12-06 ("Facet-impact check frozen"). Spec
+[../facet-impact-check-2026-12-06.md](../facet-impact-check-2026-12-06.md), frozen as drafted in 536aa0d. Where this
+task and the spec differ, the spec holds. `kind = check` with a build extension. **Bond `none` throughout.** **Stop and
+report at the first failure.** Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p`; merge into `coldspray/opencourant-sph` (never force-push or rebase). Fork
+   `~/sph-hvi-contact`, branch `cs13-facet` (continue from f3d4feb90).
+2. **Preflight**, committed before any code:
+   - the embedded sphere skin: triangulation of the reference sphere of radius R (quarter), facet edge ≈ s;
+   - the linear-exact interpolation used for both vertex motion and force return (file:line, support, whether any
+     weight is negative);
+   - handling of the symmetry planes x = 0, y = 0;
+   - the §53 decks with the /RLINK removed, the force ramp to F₁ on the upper block's top layer, and both blocks
+     deformable;
+   - which §30/§55 decks are the I1 bases;
+   - the jitter generator as §55 (seed 20261205).
+
+   If a definition cannot be built as written, stop and ask.
+3. **Build** the sphere skin. **M0:** with `contact.mode = pair`, B16 reproduces §55's e = 0.064927 to the last digit.
+   **M1:** under a prescribed affine motion (translation plus uniform stretch 1.1), the skin vertices follow to
+   10⁻¹⁰ R, and the reference skin area is within 1 % of the stated exact value. Commit the rows; stop if either fails.
+4. **Decks:** I0 (A05 and U05 free press) and I1:
+   - B at R/8, R/16 and R/32;
+   - J at R/16 and R/32.
+
+   Diff each at card level against its §53 / §30 / §55 base, committed before any run.
+5. **I0 runs:**
+   - commit each run row (t_end reached, minimum dt against the initial dt, energy residual against the work input);
+   - judge by spec §2: the mean facet traction over the last 20 % of the hold against F₁/A_∩;
+   - **if I0 fails, stop**.
+6. **I1 runs:** commit each run row (2.0 D/V reached, mass, energy residual, dt and wall time against the pair law)
+   before reading any e.
+7. **Judge** Q1 and Q2 by spec §3. Rows go in `facet_impact_{decks,runs,verdict}.csv`. The write-up is **§57**:
+   - preflight, build summary and deck diff;
+   - M0 and M1;
+   - I0 and I1 tables, Q1 and Q2 classes, and the spec §4 branch;
+   - the spec §7 predictions against the result;
+   - what was read, and deviations listed before the verdict.
+
+   Push and stop.
+
 ## Task 2026-12-06-a (closed: PASS, §56, merged): facet-coupon check (facet-overlap interface on flat coupons)
 
 **Basis:** DECISIONS 2026-12-06 ("Facet-coupon check frozen; b23 released"). Spec

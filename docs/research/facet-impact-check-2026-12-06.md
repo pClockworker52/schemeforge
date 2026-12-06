@@ -1,6 +1,7 @@
-# Facet-impact check, 2026-12-06: does the facet interface remove registration from the no-bond rebound, and how much of the mesh drift goes with it? (DRAFT, not frozen)
+# Facet-impact check, 2026-12-06: does the facet interface remove registration from the no-bond rebound, and how much of the mesh drift goes with it? (frozen)
 
-Status: **draft for Peter, 2026-12-06.** Nothing below has been built or run. `kind = check` with a build extension;
+Status: **frozen 2026-12-06 (Peter: "freeze"), as drafted in 536aa0d.** Nothing below had been built or run at the
+freeze. `kind = check` with a build extension;
 no hunch, no budget slot. Basis: facet-coupon check (passed, §56), its §4 outcome rule; alignment check (§55).
 **No bonding:** bond `none` throughout. Bonded impacts need their own spec after the activation rule is fixed (§6).
 
