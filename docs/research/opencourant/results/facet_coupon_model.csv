@@ -1,0 +1,4 @@
+check,deck,engine,reference_run,compared,result,value,reference_value,pass
+M1,"§50 A05 (CWA05tlb) + sidecar line contact.mode = pair",f3d4feb90 (sha256 882494e9...),"~/oc_runs/hvi_cw/runs/CWA05tlb (38639859c)","hvi_interface.bin, hvi_pairs.bin, tl_diag.csv, T01.csv, .rad 0000/0001, skin.txt","byte-identical; T01 binary differs only in 9 header date bytes (97-115)",,,1
+M0 A05,"as M1 (run ~/oc_runs/hvi_fc/m1/CWA05tlb)",f3d4feb90,"§51 judged A05","cohesive_work.py judge: rho_B, rho_W",reproduced,rho_B 0.9999999999999994; rho_W 1.000425450773279,rho_B 1.0000; rho_W 1.0004,1
+M0 U05,"§52 U05 (CWU05tlb) + contact.mode = pair",f3d4feb90,"~/oc_runs/hvi_cu/runs/CWU05tlb (38639859c), §52 judged U05","interface, pairs, tl_diag, T01.csv byte-identical; count_area_u.py judge",reproduced,8 / 144 (f 0.0556),8 / 144 (f 0.0556),1
