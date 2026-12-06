@@ -5951,3 +5951,252 @@ blind-list paper was opened.
 - **J re-lift** moves every particle of J by +0.191 s (rigid); interior particles keep their relative positions.
 
 **Task 2026-12-05-a done** (step 6). Run directories `~/oc_runs/hvi_align/runs` (24G) kept.
+
+## 56. Facet-coupon check: pass; the facet-overlap interface bonds and presses the exact overlap on every registration and mesh (task 2026-12-06-a)
+
+**Verdict by the frozen rule (spec §3): pass.** All 14 runs are valid, and every judged ratio is within 5 % of 1. The
+largest deviation of any ratio from 1 is 2.9·10⁻⁴.
+- **C1** (A, O, R2 at s = 1 / 0.5 / 0.25 µm): ρ_A = 1 to 1.4·10⁻¹¹ on all nine runs; ρ_W 0.99971–1.00019.
+- **C2** (rotated 9.6° and the 0° control, s = 0.5 / 0.25 µm): ρ_A = 1 to 1·10⁻⁸; τ = 0.999993 / 0.999997.
+- **C3** (master swapped): the swapped run's ρ_A and τ equal the unswapped run's to 4·10⁻¹⁵ and 4·10⁻⁹.
+
+The bonded reference area A_b equals the committed A_∩ on every registration: 30.25 to 36 µm², half-shifted,
+generic offset and rotated. The pair law of §51/§52 had booked 4 A₀ on the half-shifted grids and 6–13 % of the face
+under the rotation. By spec §4, the facet interface becomes the candidate host interface; nothing about impacts is
+claimed from these coupons. The time step is 0.38–0.58 of the pair law's (reported; spec §6 predicted within 20 %).
+
+`kind = check` with a prototype build. Spec `docs/research/facet-coupon-check-2026-12-06.md`, frozen as drafted in
+2f654cd, with **amendment 1**:
+- skin on the physical surface;
+- M2b;
+- A_∩ committed in `data/facet_coupon_area.csv`. That file was read and not recomputed.
+
+**Commits.**
+- Fork `sph-hvi-contact`, new branch **`cs13-facet`** from `cs12` `ff1c81c7f`:
+  - build `f3d4feb90` (engine binary `~/oc_runs/ocroot_f3d4feb90`, engine sha256 882494e9…; starter and tools as
+    `38639859c`);
+  - decks, deck-diff tool and evaluation script `43b18b635`, before any judged run.
+- Schemeforge `coldspray/opencourant-sph`:
+  - preflight `a5aba7e`, before any code;
+  - M0/M1 rows `f6334e2`;
+  - deck rows, deck diff and M2b `0b7c28a`, before any run;
+  - run rows, one commit per run, each before any ratio: `75c8ffc` (FU025), `017b18b` (FC025), `876405f` (FA1),
+    `d09df31` (FA05), `91f7b84` (FO1), `92e93e0` (FO05), `9d1dce2` (FR1), `6d96666` (FR05), `9d74c49` (FC05),
+    `83732ea` (FU05), `de06d62` (FU05M2), `8c233c4` (FO025), `048a28e` (FR025), `e8fee19` (FA025);
+  - judged rows and verdict `2eee105`.
+
+**Rows** (`opencourant/results/`): `facet_coupon_{preflight.md, model.csv, decks.csv, deck_diff.txt, m2b.csv,
+runs.csv, judged.csv, verdict.csv}`.
+
+### 56.1 Preflight (summary; full text with file:line in `facet_coupon_preflight.md`)
+
+- **`out.skin`** is a particle-id list (`hvi_out.F90:106–125`). Its facets exist only in post-processing
+  (`tl_cal5_skin.py:73`), so they cannot carry forces.
+- cs12's `bond.skin` facets (`hvi_bond.F90:284–368`) pass through the particle **centres** and feed only Y. Neither
+  could be reused. A new facet file (`contact.facets`) is written by the deck.
+- **Skin (amendment 1):** one vertex per facing-layer particle, placed by **trilinear extrapolation** from the
+  particle cell:
+  - 1.5 x_p − 0.5 x_inner in the normal direction;
+  - the same in plane on the outer row and column;
+  - weights are tensor products of (1.5, −0.5), 2 / 4 / 8 particles per vertex, summing to 1.
+  - The map is affine-exact. Vertex forces go to the same particles with the same weights.
+  - **Sphere (stated, not built):** the outer-shell particle extrapolated half a shell spacing along its reference
+    radial line from the barycentric point on the inner shell.
+- **Normals:** outward vertex order from the deck, checked by the engine at its first call. Facing pairs only
+  (n_a·n_b < −0.5).
+- **Force sum:** thread 0 computes the facet interface between barriers (inside `HVI_CONTACT_FORCES`,
+  `forintp.F:897`). Each thread adds its own particles' force and stiffness in the existing gather pass (`WA(10:12)`,
+  `WA(7)`). BCT is off.
+- **One-sided**, master `contact.master` (default body 1). C3 was therefore run.
+- **Activation per quadrature point**, D-3 conditions:
+  - g < 0, t ≥ t_on;
+  - min facet Y > Y′, with facet Y = 1 − A_f0/A_f of the facet skin;
+  - p = k_p(−g) > p_E, from the current cycle;
+  - min flow stress of the generating face particles > 0.
+- **Patches:**
+  - one per activated point;
+  - stored on the lower skin: barycentrics on both facets, reference area on the lower facet, opening at activation;
+  - bilinear D-3 law per area: K₀ = k_p, d₀ = σ_B/k_p, δ_c = 0.02 µm, G_c = ½σ_B δ_c;
+  - the facet-pair record is closed at its first activation, so a patch is never re-created.
+  - Patches are written to the interface file, **version 8**.
+- **`/DT`:** unchanged. The facet stiffness (Gershgorin row sums) gives the contact time-step candidate, as the pair
+  law's does.
+- **Keys:** `contact.mode = pair | facet` (default `pair`), `contact.facets`, `contact.master`.
+
+### 56.2 Build
+
+- New module `hvi_facet.F90`. Hooks in `hvi_contact.F90` (pair loops skipped in facet mode, facet force in the gather
+  pass, facet globals), `hvi_mod.F90` (keys and checks) and `hvi_out.F90` (version 8). Reader
+  `read_interface.py` v8.
+- Per cycle:
+  - vertices from the particle weights;
+  - candidate facet pairs by a sorted bounding-box sweep;
+  - other-body facet projected on the master facet's plane and clipped exactly (Sutherland–Hodgman), then clipped
+    exactly at g = 0;
+  - fan triangles with three edge-midpoint points each (exact for the quadratic penalty energy);
+  - p = k_p⟨−g⟩, forces with the gap's own barycentric weights, then the vertex weights to particles;
+  - patches;
+  - per-particle force, stiffness and counts.
+- E_c, E_b, W_b and A_b go into the existing globals; W_d = 0 (no contact damping in facet mode).
+- **Development smoke runs**, diagnostics only, no verdict: DEVR1 (shift (0.3, 0.1) s), DEVU1 and DEVU1M2 (9.6°)
+  at s = 1 µm, on `f3d4feb90`, before the judged decks were committed (see 56.7).
+
+### 56.3 Model checks
+
+| Check | Result | Row |
+|---|---|---|
+| **M1** | **Pass.** §50 A05 deck plus `contact.mode = pair` on `f3d4feb90`. Byte-identical to §50's `38639859c` run: interface file, per-pair file, `tl_diag.csv`, T01.csv, both `.rad`, skin. The binary T01 differs only in 9 header date bytes (97–115). | `facet_coupon_model.csv` |
+| **M0** | **Pass.** A05 (the M1 run): ρ_B = 1.0000 (0.99999999999999), ρ_W 1.00043, as §51. U05 with `pair`: all outputs byte-identical to §52's run; 8 / 144 bonded (f = 0.0556), as §52. | same |
+| **M2b** | **Pass** on all 14 decks. Each skin face sums to 36 µm² within 4·10⁻¹³ relative. The t = 0 face gap is ≤ 4.2·10⁻¹⁵ µm against the deck's set-off 0 (facing layers s apart). Normals all ±z. | `facet_coupon_m2b.csv` |
+
+### 56.4 Decks and deck diff (`facet_coupon_decks.csv`, `facet_coupon_deck_diff.txt`)
+
+Builder `hvi/decks/fc_cs13.py`. Each deck is diffed at card level against its base deck.
+
+| Deck | Base | Changes |
+|---|---|---|
+| FA1, FA05, FA025 | §51 / §50 A decks | `.rad` byte-identical after name masking; sidecar +2 lines (`contact.mode = facet`, `contact.facets = facets.txt`); new `facets.txt` |
+| FO1, FO05, FO025 | §51 O decks | `/FUNCT/2`, t_end and the TH interval: the press definition, preflight §10 item 3. Press from face gap 0 to −δ_p at 5 m/s over 11–13 ns, no approach, as A. Hold to 15 ns, pull at 1 m/s to face gap +1.5 δ_c. Sidecar and facets as A. |
+| FR1, FR05, FR025 | A deck of the same mesh (no R2 deck existed) | upper `/NODE` shifted (0.175 s, 0.271 s); the stretch plane groups and their `/IMPVEL` scales; `skin.txt`; sidecar and facets |
+| FC05, FC025 | A05, A025 | `/FUNCT/2` with no pull; t_end 15 ns (end of the hold); TH interval; sidecar and facets |
+| FU05, FU025 | §52 U decks | the facet press (dz = s − δ_p) instead of the nearest-pair press; no pull; t_end 15 ns; sidecar and facets |
+| FU05M2 | §52 U05 | as FU05, plus `contact.master = 2` |
+
+### 56.5 Run rows (`facet_coupon_runs.csv`; each committed before any ratio)
+
+- **Validity as §51:** normal termination, t_end reached, separated (C1), R_pre ≤ 0.05 G_c A_∩, and press per engine
+  step ≤ 0.1 δ_p.
+- **Residual:** R(t) = W_in,0 − (E_c + W_d + E_b + W_b), with W_in,0 over every particle of each record's contact
+  list (deviation 4).
+- **Run conditions:** 2 threads per run, 4 runs at a time.
+- **σ̄_B** (area-weighted over patches): 78.1060–78.1068 MPa on every run.
+
+| Run | Item | Valid | R_pre / G_c A_∩ | R_pull / G_c A_∩ (reported) | Press per step / δ_p | Engine dt min (s) | Pair-law dt (s) | dt ratio | Engine wall (s) |
+|---|---|---|---|---|---|---|---|---|---|
+| FA1 | C1 | yes | 0.00048 | 0.00024 | 0.0047 | 9.464·10⁻¹² | 2.361·10⁻¹¹ | 0.401 | 7 |
+| FA05 | C1 | yes | 0.00117 | 0.00035 | 0.0023 | 4.601·10⁻¹² | 1.181·10⁻¹¹ | 0.390 | 92 |
+| FA025 | C1 | yes | 0.00067 | 0.00007 | 0.0012 | 2.268·10⁻¹² | 5.903·10⁻¹² | 0.384 | 1361 |
+| FO1 | C1 | yes | 0.00097 | 0.00002 | 0.0051 | 1.014·10⁻¹¹ | 2.361·10⁻¹¹ | 0.430 | 7 |
+| FO05 | C1 | yes | 0.00152 | 0.00005 | 0.0025 | 5.035·10⁻¹² | 1.181·10⁻¹¹ | 0.427 | 93 |
+| FO025 | C1 | yes | 0.00056 | 0.00006 | 0.0013 | 2.456·10⁻¹² | 5.903·10⁻¹² | 0.416 | 1329 |
+| FR1 | C1 | yes | 0.00191 | 0.00009 | 0.0049 | 9.860·10⁻¹² | 2.361·10⁻¹¹ | 0.418 | 7 |
+| FR05 | C1 | yes | 0.00063 | 0.00034 | 0.0025 | 4.930·10⁻¹² | 1.181·10⁻¹¹ | 0.418 | 92 |
+| FR025 | C1 | yes | 0.00068 | 0.00008 | 0.0012 | 2.465·10⁻¹² | 5.903·10⁻¹² | 0.418 | 1337 |
+| FC05 | C2 | yes | 0.00117 | | 0.0023 | 4.693·10⁻¹² | 1.181·10⁻¹¹ | 0.398 | 24 |
+| FC025 | C2 | yes | 0.00067 | | 0.0012 | 2.268·10⁻¹² | 5.903·10⁻¹² | 0.384 | 357 |
+| FU05 | C2 | yes | 0.00125 | | 0.0030 | 5.990·10⁻¹² | 1.181·10⁻¹¹ | 0.507 | 21 |
+| FU025 | C2 | yes | 0.00074 | | 0.0017 | 3.427·10⁻¹² | 5.903·10⁻¹² | 0.581 | 262 |
+| FU05M2 | C3 | yes | 0.00125 | | 0.0030 | 5.990·10⁻¹² | 1.181·10⁻¹¹ | 0.507 | 21 |
+
+Notes on the run rows:
+- For C2/C3, R_pre is taken over the whole run.
+- The pair-law reference dt comes from the §50/§51/§52 run of the base deck.
+- §51's pair-law engine times were 1.6 / 26.6 / 403 s (A1 / A05 / A025). Those ran alone; these ran four at a time.
+
+### 56.6 Judged table (`facet_coupon_judged.csv`, `facet_coupon_verdict.csv`)
+
+| Run | A_∩ (µm²) | A_b at hold end (µm²) | ρ_A | ρ_W | ρ_B (reported) | τ | Patches / face particles | Within 5 % |
+|---|---|---|---|---|---|---|---|---|
+| FA1 | 36 | 36.0000 | 1.0000 | 1.0002 | 1.0000 | | 327 / 72 | yes |
+| FA05 | 36 | 36.0000 | 1.0000 | 0.9997 | 1.0000 | | 1326 / 288 | yes |
+| FA025 | 36 | 36.0000 | 1.0000 | 1.0000 | 1.0000 | | 5100 / 1152 | yes |
+| FO1 | 30.25 | 30.2500 | 1.0000 | 1.0000 | 1.0000 | | 960 / 72 | yes |
+| FO05 | 33.0625 | 33.0625 | 1.0000 | 0.9999 | 1.0000 | | 5400 / 288 | yes |
+| FO025 | 34.515625 | 34.5156 | 1.0000 | 1.0000 | 1.0000 | | 24972 / 1152 | yes |
+| FR1 | 33.371425 | 33.3714 | 1.0000 | 1.0000 | 1.0000 | | 972 / 72 | yes |
+| FR05 | 34.673856 | 34.6739 | 1.0000 | 1.0000 | 1.0000 | | 5292 / 288 | yes |
+| FR025 | 35.333964 | 35.3340 | 1.0000 | 0.9999 | 1.0000 | | 24300 / 1152 | yes |
+| FC05 | 36 | 36.0000 | 1.0000 | | | 1 (control) | 1326 / 288 | yes |
+| FC025 | 36 | 36.0000 | 1.0000 | | | 1 (control) | 5100 / 1152 | yes |
+| FU05 | 33.445363 | 33.4454 | 1.0000 | | | 0.999993 | 5700 / 288 | yes |
+| FU025 | 33.445363 | 33.4454 | 1.0000 | | | 0.999997 | 25788 / 1152 | yes |
+| FU05M2 | 33.445363 | 33.4454 | 1.0000 | | | 0.999993 | 5700 / 288 | yes (C3: 4·10⁻¹⁵, 4·10⁻⁹) |
+
+Exact values are in the rows. ρ_A deviates from 1 by at most 1.4·10⁻¹¹ (C1) and 9.5·10⁻⁹ (C2). ρ_W ranges
+0.99971 (FA05) to 1.00019 (FA1).
+
+**Reported (spec §3).**
+- **Time step:** 0.38–0.58 of the pair law's. Cause, from the preflight construction: the vertex weights (1.5, −0.5)
+  enlarge the Gershgorin stiffness bound.
+- **Run time:** above.
+- **Patches against particles:** 4.4–4.6 per face particle (both faces) on the aligned decks, 13–22 on offset and
+  rotated decks. One patch is one quadrature point of a clipped facet-pair polygon.
+- **ρ_W split by region** (deviation 8): W_b per G_c and region area is 1.0000 for both the edge cells and the
+  interior on every C1 run (all ≥ 0.999999).
+- **Pair law, C1, not re-run:**
+
+| Registration | s = 1 µm: ρ_W / ρ_B | s = 0.5 µm: ρ_W / ρ_B | s = 0.25 µm: ρ_W / ρ_B | Source |
+|---|---|---|---|---|
+| A | 1.0007 / 1.0000 | 1.0004 / 1.0000 | 0.9995 / 1.0000 | §51 |
+| O | 2.8126 / 4.0000 | 3.4781 / 4.0000 | 3.7485 / 4.0000 | §51 |
+| R2 | no pair-law run | no pair-law run | no pair-law run | |
+
+  Under the rotation the pair law bonded 8 / 144 and 72 / 576 face particles (ρ_B on the overlap 0.0598 / 0.1345,
+  §52).
+
+### 56.7 What was read (disclosure)
+
+- **Before the judged decks were committed:** the three development smoke runs (DEVR1, DEVU1, DEVU1M2; s = 1 µm, not
+  in the spec's set). Their globals and patches were read, and so were the evaluation script's run and judged rows,
+  computed to scratch, uncommitted, with A_∩ patched in for the dev geometries.
+  - They showed A_b equal to the exact overlap (33.63 and 33.445363 µm²), ρ_W within 2.2·10⁻⁴ and the dt ratio
+    0.42–0.44.
+  - So the C1/C2 outcome on these kinematic coupons was foreseeable before the judged runs.
+  - No engine code changed after them. The evaluation script was written using them: the contact-list W_in,0 and
+    the patch-based σ̄_B.
+- **Before any ratio:** the run rows (validity, residuals, σ̄_B, dt, run time), each committed as its run finished.
+  R_pull is in them, as in §51.
+- **Ratios:** computed for all 14 runs in one step after the last run row (`e8fee19`).
+- **After the verdict**, a diagnostic: I first misread six R_pull values, because my print truncated the exponent.
+  - The check found the contact-list force sums equal to the body forces to 4·10⁻¹⁵ relative.
+  - R(t) over the pull is 10⁻¹⁵ J on FA05, FA025 and FR1.
+  - Nothing was changed.
+- M0/M1 read the §50 A05 and §52 U05 run files.
+
+### 56.8 Deviations (listed before the verdict)
+
+1. **k_p = stfac · B_ab / s_ab** (the spec leaves k_p open; preflight §10.1). With it, the aligned facet traction at
+   λ = 1 equals the pair law's, and K₀ = k_p as in D-3.
+2. **No contact damping in facet mode** (spec traction p = k_p⟨−g⟩): W_d = 0, so W_damp = 0 in ρ_W.
+3. **Press definition on O, R2 and the rotated decks:** face gap −δ_p (dz = s − δ_p). This replaces the §51/§52
+   nearest-pair press. All C1 decks therefore share A's z schedule. C2/C3 end at the end of the hold (15 ns).
+4. **W_in,0 over the contact list**, not SURF0. In facet mode the inner-layer particles carry weighted vertex
+   forces, and not all of them are in SURF0.
+5. **R2 deck built from the A deck** of the same mesh (no earlier R2 deck). It is diffed against that deck.
+6. **One-sided build** (master body 1; C3 run with master 2). Patches are stored on the lower skin in both cases.
+   - A facet pair is closed after its first activation, so overlap gained later by sliding would not bond. This does
+     not arise on these coupons: every patch activated in the same cycle.
+7. **Activation p** is the current cycle's point traction (the pair law uses the previous gather pass's per-particle
+   p_n). Facet Y is from the facet skin, not from `bond.skin`.
+8. **"ρ_W with patches split by registration region"** read as W_b per G_c and region area for patches on the
+   edge cells (1.5 s wide) against the interior.
+9. **σ̄_B** is the area-weighted mean over patches (per-pair file empty in facet mode).
+10. **Carried over from §50–§52:**
+    - interface interval 0.05 ns;
+    - press condition read from `tl_diag.csv` steps;
+    - the sidecar's comment line keeps the base case's text (masked in the diff).
+11. **Run concurrency:** four runs at a time, 2 threads each; engine wall times are not comparable with §51's single
+    runs.
+
+### 56.9 Class and spec §6 predictions
+
+**Class: pass** (`facet_coupon_verdict.csv`). No run is invalid and no run fails.
+
+| Prediction (modeller, before any build) | P | Outcome |
+|---|---|---|
+| Overall pass | 0.55 | yes |
+| If it fails, the failure is in τ rather than in bonded area | 0.55 | not applicable (no failure) |
+| C1 O passes ρ_A within 1 % | 0.75 | yes (\|ρ_A − 1\| ≤ 1·10⁻¹³) |
+| The facet build's stable time step is within 20 % of the pair law's | 0.6 | **no** (0.38–0.58) |
+
+Per spec §4, the modeller drafts the impact check that follows (the §55 rebound set with facet contact), and Peter
+decides whether to freeze it. These coupons are fully kinematic: every particle is under `/IMPVEL`. So the build's
+stability under the larger stiffness bound and the negative vertex weights is untested.
+
+**Files:**
+- runs `~/oc_runs/hvi_fc/runs` (14, 11 GB);
+- decks `~/oc_runs/hvi_fc/decks`;
+- M0/M1 `~/oc_runs/hvi_fc/{m0,m1}`;
+- dev runs `~/oc_runs/hvi_fc/dev`.
+
+All are kept. **Task 2026-12-06-a done.**
