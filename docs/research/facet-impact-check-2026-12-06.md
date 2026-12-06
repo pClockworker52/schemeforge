@@ -1,0 +1,110 @@
+# Facet-impact check, 2026-12-06: does the facet interface remove registration from the no-bond rebound, and how much of the mesh drift goes with it? (DRAFT, not frozen)
+
+Status: **draft for Peter, 2026-12-06.** Nothing below has been built or run. `kind = check` with a build extension;
+no hunch, no budget slot. Basis: facet-coupon check (passed, §56), its §4 outcome rule; alignment check (§55).
+**No bonding:** bond `none` throughout. Bonded impacts need their own spec after the activation rule is fixed (§6).
+
+**Why.** On flat kinematic coupons the facet interface books the physical area whatever the registration (§56). In an
+impact, two things are open:
+- whether the build is stable on free, deforming bodies (the skin's inner-layer weight is −0.5, and the time step was
+  0.38–0.58 of the pair law's);
+- how much of the no-bond rebound drift (e(off) 0.0936 / 0.0649 / 0.0571 at R/8 / R/16 / R/32, §30) the facet
+  contact removes. §55 put registration at 20–40 % of the R/16 → R/32 step (E = 0.0030 against D = 0.0078).
+
+## 1. Build extension (WSL A, `cs13-facet`)
+
+- **Sphere skin.** The TLSPH sphere is cut from a cubic lattice (solver-facts §3, F2: "the sphere stays the
+  lattice"), so its boundary is a staircase. A skin on the staircase would bring registration back. The sphere skin
+  is therefore **embedded**:
+  - a triangulated sphere of radius R in the reference configuration (the quarter of it in the quarter model), facet
+    edge ≈ s;
+  - each vertex moves with, and returns its force to, nearby particles through **one** linear-exact interpolation of
+    the particle displacement field (corrected kernel or moving least squares, as the preflight names), with the
+    same weights both ways.
+
+  The substrate keeps the §56 flat-face skin. The preflight states the construction (file:line), the support of each
+  vertex, and whether any weight is negative.
+- **Symmetry planes:** facets end on the planes x = 0 and y = 0; clipping handles them as edges. The preflight states
+  how a facet pair across a plane is excluded.
+- Everything else as §56 (one-sided, master body 1, k_p = stfac · B/s, no contact damping in facet mode). The pair
+  mode stays bitwise.
+
+## 2. Rungs (in order; stop at the first failure)
+
+| Rung | Deck | Meshes | Judged |
+|---|---|---|---|
+| **I0 free press** | the §53 geometry (A05 and U05 blocks), both blocks deformable; the upper block loaded by the §53 force ramp to F₁ on its top layer, no /RLINK, no /IMPVEL on it; facet mode, bond `none` | s = 0.5 µm | per run: reaches t_end without time-step collapse (dt ≥ 0.2 of the run's initial dt), energy residual ≤ 0.02 of the work input, and the mean facet traction over the last 20 % of the hold within 5 % of F₁ / A_∩ |
+| **I1 rebound** | the §30 off deck (quarter model, P-HG-Al, 600 m/s, to 2.0 D/V, bond `none`) with `contact.mode = facet`; base lattice B, and jitter J (§55's J: ±0.2 s within 2 s of the surface, seed 20261205) | B: R/8, R/16, R/32; J: R/16, R/32 | §3 |
+
+I0 tests what §56 could not: free bodies under load, with the negative vertex weights. If I0 fails, I1 is not run.
+
+## 3. Quantities and rule (I1)
+
+e as §30: particle centre-of-mass z-velocity at the last output / V. All runs must reach 2.0 D/V with the §30 validity
+checks (mass, energy residual as §30). An invalid run counts as a failure of the rung.
+
+- **Q1, registration:** E_f = |e_J16 − e_B16|. Pair contact (§55): 0.0030.
+  - E_f ≤ 0.0016: **registration removed**.
+  - E_f ≥ 0.0039: **registration persists**.
+  - Between: reported, and Peter decides.
+- **Q2, mesh drift:** D_f = |e_B16 − e_B32| and D_Jf = |e_J16 − e_J32|. Pair contact: 0.0078 and 0.0046.
+  - Both ≤ 0.0016: **converged at R/16–R/32**.
+  - D_f ≤ 0.0047 (0.6 of the pair step) and not converged: **drift reduced**.
+  - D_f > 0.0047: **drift unchanged**. The rest is in the bulk or the kernel, not the interface.
+
+**Reported:**
+- e per run against the pair-law runs of the same mesh (§30, §55);
+- |e_B8 − e_B16| against 0.029;
+- the time step and wall time against the pair law;
+- a(t) at A019 and the peak contact force against §30;
+- the I0 traction history.
+
+## 4. Outcome rule (fixed now)
+
+| Q1 | Q2 | Next (Peter decides each) |
+|---|---|---|
+| removed | converged | the solver can supply e₀(V): the modeller drafts a no-bond speed series (Al, then Cu and Ni) as the e₀ source, and the bonded-impact spec after §6 |
+| removed | reduced or unchanged | the interface is no longer the problem; the remaining drift is the TLSPH body. Facet contact is kept for bonding. Rebound convergence needs a bulk investigation, which is a separate decision. |
+| persists | any | the embedded sphere skin is not registration-free in an impact: recorded; the modeller reports which rung or quantity shows it |
+
+Recorded in solver-facts.md and, for a failure, in multi-particle-tried.md.
+
+## 5. Model checks (before any I-run is read)
+
+- **M0:** with `contact.mode = pair`, B16 reproduces §55's 0.064927 to the last digit.
+- **M1 (sphere skin, static):**
+  - under a prescribed affine motion of the particle body (translation plus uniform stretch 1.1), every skin vertex
+    follows the affine map to 10⁻¹⁰ R;
+  - the reference skin area is within 1 % of πR²/2 (the quarter's surface below the equator; the exact reference is
+    stated in the preflight).
+- **M2:** I0 itself (dynamic stability) before any impact.
+
+## 6. Not in this check, but a prerequisite for bonded impacts
+
+§56 deviation 6: a facet pair is closed after its first activation, so overlap gained later by sliding does not bond.
+In an impact the contact edge sweeps outward across the substrate. Before any bonded impact the activation rule needs
+amending, for example by re-clipping open facet pairs each cycle and bonding only the not-yet-bonded part of the
+overlap. A coupon test of that fix (slide then press) is part of the bonded-impact spec, not this one.
+
+## 7. Prediction (modeller, before any build)
+
+- I0 passes: 0.7.
+- Q1 registration removed: 0.5; persists: 0.2.
+- Q2 converged: 0.1; reduced: 0.3; unchanged: 0.6. Reason: §55 put registration at 20–40 % of the step, so the drift
+  should mostly stay.
+- The facet e_B16 lies within 10 % of the pair law's 0.0649: 0.5.
+
+## 8. Who does what, cost
+
+- **WSL A:**
+  - preflight (sphere skin construction and weights, symmetry handling, the §53 deck without /RLINK, the
+    load-ramp keys), committed before code;
+  - build and M0–M1;
+  - decks with a card-level diff against §53 / §30 / §55;
+  - I0 runs, then I1 runs, with each run row committed before any e;
+  - rows `facet_impact_{decks,runs,verdict}.csv`; write-up **§57**.
+- **The modeller:** recomputes the verdict.
+- **Cost:**
+  - the sphere skin is a new construction (days);
+  - I0 is two small runs;
+  - I1 is five impact runs at 1.7–2.6 times the pair law's step count, and the R/32 runs are about 11–13 GB each.
