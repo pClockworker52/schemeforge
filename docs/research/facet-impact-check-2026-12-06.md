@@ -172,3 +172,81 @@ within 16 slots.
    ramp starts at t_ps, as in §53.
 3. The I1 decks as written (only the sidecar lines and facets.txt differ from the base) are accepted; commit them
    as rows with the card-level diff before any run.
+
+## Results so far (2026-12-07, cloud, from WSL A's rows; §57.2, build a9d2b18b4)
+
+Recomputed by the modeller from the committed rows. Both agree with WSL A.
+
+**M3b′ passes** (`facet_coupon_rerun_{runs,verdict,vs56}.csv`). All 14 §56 decks are valid on a9d2b18b4, and the
+largest |ratio − 1| over ρ_A, ρ_B, ρ_W and τ is 4.1·10⁻⁴ (ρ_W of FA1). Against §56, ρ_W moves by at most 6·10⁻⁴ and dt_min
+by −5.6 % (FA05) to +0.8 % (FC025). **§56's pass stands on the corrected build.**
+
+**I0 fails in all four runs** (`facet_impact_{runs,i0_judged,verdict}.csv`). Every run reaches t_end; every run
+fails all three limits:
+
+| run | dt_min / dt_first (≥ 0.2) | R_max / W_in (≤ 0.02) | F̄_n / F₁ (1 ± 0.05) |
+|---|---|---|---|
+| I0-A05 | 0.080 | 0.408 | 0.525 |
+| I0-U05 | 0.062 | 0.469 | 0.529 |
+| I0M-A05 | 0.076 | 0.443 | 0.436 |
+| I0M-U05 | 0.058 | 0.443 | 0.436 |
+
+By §2, I1 is not run.
+
+**Modeller's reading.** The failure says nothing about the facet interface either way. It comes from the I0 deck, and
+the deck is the modeller's (amendments 1 and 2):
+- **The load.** Amendment 1 changed the judged quantity to the total force, but kept F₁ = 4.11·10⁻² N. That is still
+  1.1–1.2 GPa on blocks that yield at 300 MPa, so the free blocks collapse plastically (ε_p up to 8.7, det F down to
+  0.29). This is the very finding amendment 1 answered, and the answer did not remove it. The modeller's error.
+- **The release.** Amendment 2 kept §53's lateral stretch (ε_p 0.17 before any load) and freed z at t_ps. The stored
+  energy then goes into z motion: about 3.6·10⁻⁷ J of kinetic energy, six times the whole load work. The residual
+  peaks 0.1 ns after the release. At that point the contact energy is about 10⁻³⁵ J, i.e. no facet pair is engaged.
+- **The time step.** dt_min falls during the ramp, in a step with no active facet pair. The facet time step's own
+  minimum stays about 9 times above the engine minimum. So the collapse is in the bulk, not in the contact
+  stiffness.
+- **The force.** F_n swings between 0 and 3.7–4.7 F₁ in the window, so the blocks separate and collide again. With a
+  2 ns ramp and a 4 ns hold, a free, unloaded system cannot settle.
+- The F2 skin (weights 1.5 / −0.5) and the MLS skin (−0.21 to 1.31) fail alike. Nothing here singles out the negative
+  weights.
+
+**Status:** the I0 rung as frozen has **failed**, and the failure is recorded. The question I0 was meant to answer
+(is the facet build stable on free, deforming bodies under load?) **is still open**. What happens next is Peter's
+decision; see amendment 3 (draft) below.
+
+**Against the prediction (§7):** I0 passes (0.7): no. I0-M passes (0.6): no. The I1 predictions are not tested.
+
+## Amendment 3 (DRAFT 2026-12-07, modeller; not adopted, Peter decides)
+
+Written after the I0 rows were read. It does not change any limit; it changes only the load and kinematics so that the
+deck tests the interface and not plastic collapse. The I0 fail above stays recorded.
+
+**I0′, quasi-static elastic free press.** Same §53 A05 and U05 geometry and material, same `facets.txt` skins (F2,
+and MLS for I0′-M). Four runs, as before.
+1. **No stretch.** Remove the §53 stretch cards. The blocks start at face gap 0: the skins touch, with no overlap.
+2. **Constraints:**
+   - the lower block's bottom layer is fixed in x, y and z;
+   - the upper block's top layer is fixed in x and y, and its z is free (this removes the lateral rigid-body modes);
+   - every other particle is free in x, y and z, from t = 0.
+3. **Load:** a total force of F₁′ = 30 MPa × A_∩ on the top layer, split equally per particle. That is 0.1 of yield:
+   1.080·10⁻³ N for A05 (36 µm²) and 1.003·10⁻³ N for U05 (33.445363 µm²).
+4. **Ramp:** a half-cosine, F(t) = ½ F₁′ (1 − cos(π t/t_r)), tabulated in /FUNCT at ≥ 200 points.
+   - t_r = 4 T₁, where T₁ = 4 L / c_L is the fundamental period of the 8 µm stack, with c_L taken from the card. WSL
+     A states T₁ in the preflight. This keeps the dynamic overshoot to about 1–2 % of F₁′.
+   - Hold 2.5 T₁ after the ramp; t_end = t_r + 2.5 T₁.
+5. **Judged:** as amendment 1: dt ≥ 0.2 of the initial dt, energy residual ≤ 0.02 W_in, and mean total facet normal
+   force over the last 20 % of the hold within 5 % of F₁′. All four runs must pass before I1.
+6. **Reported:**
+   - ε_p,max (expected 0; anything above 0 is reported against the 300 MPa yield);
+   - the facet and bulk time-step minima;
+   - **I0′-P:** A05 in `pair` mode (aligned, the case where the pair law works), as a bulk reference for dt and the
+     residual. Not judged.
+7. **Prediction:** all four pass, 0.6. If anything fails, it is the residual (a small absolute W_in, of order
+   10⁻¹² J): 0.6.
+
+**Alternatives for Peter:**
+- **(b)** Skip I0 and go straight to I1, whose §30 validity checks then carry the stability question. This saves one
+  short step but risks 5 large runs, with the R/32 runs at about 11–13 GB each.
+- **(c)** Stop the facet-impact line here. The modeller does not recommend this, because nothing has yet been
+  learned about the interface in an impact.
+
+The modeller recommends amendment 3: four runs of about a minute each.

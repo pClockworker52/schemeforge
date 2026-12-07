@@ -154,3 +154,7 @@ Against the pair law on the same coupons: O 4.000 A₀ and rotated 5.6 % / 12.5 
 
 **By §4:** the facet interface is the candidate host interface. The modeller drafts the impact check (the §55 rebound
 set with facet contact); Peter decides on the freeze. Nothing about impacts is claimed from coupons.
+
+**Rerun on the corrected build (2026-12-07; facet-impact amendment 2, M3b′, §57.2):** all 14 decks were rerun on
+a9d2b18b4 (mp = 96; the old mp = 24 silently dropped stiffness terms). All runs are valid, and every judged ratio is
+within 4.1·10⁻⁴ of 1. dt_min changes by −5.6 % to +0.8 %. **The pass stands on the corrected build.**

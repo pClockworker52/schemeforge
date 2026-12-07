@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-06-b (open; spec frozen 2026-12-06): facet-impact check (free press, no-bond rebound with facet contact)
+## Task 2026-12-06-b (stopped at I0, 2026-12-07, §57.2: M3b′ pass, I0 fail on its deck; waiting on Peter for amendment 3; spec frozen 2026-12-06): facet-impact check (free press, no-bond rebound with facet contact)
 
 **Basis:** DECISIONS 2026-12-06 ("Facet-impact check frozen"). Spec
 [../facet-impact-check-2026-12-06.md](../facet-impact-check-2026-12-06.md), frozen as drafted in 536aa0d. Where this
