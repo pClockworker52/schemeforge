@@ -6325,3 +6325,50 @@ All four terminate normally and reach t_end; the limits are 0.2, 0.02 and 1 ± 0
 
 **Stopped per the task: I1 not run** (spec §2: if I0 fails, I1 is not run). `check_untouched.sh` green. No blind-list
 paper opened.
+
+### 57.3 I0′ (amendment 3): slow elastic free press passes in all four runs; I1 released
+
+**Preflight** (`facet_impact_i0p_preflight.{md,csv}`, `facet_impact_i0p_funct.csv`; a7c907d, before any deck):
+- c_L = 5907.65 m/s, the dilatational speed from the `/MAT/LAW2` card (ρ 2700, E 70 GPa, ν 0.3), as the engine's
+  LAW2 computes it (`m2law.F:194`).
+- T₁ = 4 · 8 µm / c_L = 5.4167 ns, so t_r = 21.667 ns and t_end = 35.209 ns. The judged window is t ≥ 32.500 ns.
+- The load is a half-cosine table of 201 points on [0, t_r].
+- F₁′ = 30 MPa × A_∩: 1.0800·10⁻³ N (A05) and 1.0033609·10⁻³ N (U05). The amendment rounds the second to 1.003·10⁻³;
+  the definition is used.
+- Group 3003 (the lower bottom layer) is held by /BCS 111. Group 3004 (the upper top layer) is held by /BCS 110 and
+  carries the /CLOAD.
+
+**Decks** (`facet_impact_i0p_decks.csv`, `facet_impact_i0p_deck_diff.md`; 45b60b4, before any run):
+- Against the I0 decks of 50c7cc8 (their hashes are re-checked), all stretch cards are removed: FUNCT/1, FUNCT/3,
+  the plane groups, every /IMPVEL, and groups 3001 and 3002. The /BCS cards are added, FUNCT/4 and /CLOAD/1 are
+  changed, and the /RUN time changes.
+- The upper block is shifted rigidly by 5.0·10⁻¹⁸ m, which gives a skin face gap of 1.0·10⁻¹¹ µm for both the F2
+  and MLS skins, measured on the written decks.
+- I0′-P is A05 in pair mode.
+
+**Runs and verdict** (`facet_impact_i0p_runs.csv`, one commit per row, 35182bd … 8a3ca7f, each before any force;
+`facet_impact_i0p_judged.csv` and `facet_impact_verdict.csv`, a821447). Engine a9d2b18b4, 2 threads:
+
+| run | dt_min / dt_first | R_max / W_in | W_in (J) | ε_p,max | F̄_n / F₁′ (window) | F_n range / F₁′ | pass |
+|---|---|---|---|---|---|---|---|
+| I0′-A05 | 0.836 | 1.4·10⁻⁴ | 1.740·10⁻¹² | 0 | 1.00027 | 0.9988–1.0014 | yes |
+| I0′-U05 | 1.000 | 1.5·10⁻⁴ | 1.521·10⁻¹² | 0 | 1.00036 | 0.9998–1.0006 | yes |
+| I0′M-A05 | 0.915 | 1.4·10⁻⁴ | 1.753·10⁻¹² | 0 | 1.00031 | 0.9999–1.0004 | yes |
+| I0′M-U05 | 1.000 | 2.8·10⁻⁴ | 1.527·10⁻¹² | 0 | 1.00053 | 0.9993–1.0012 | yes |
+| I0′-P (pair; reported) | 1.000 | 3.6·10⁻³ | 1.544·10⁻¹² | 0 | – | −f_z1/F₁′ 1.0074 | – |
+
+The limits are 0.2, 0.02 and 1 ± 0.05. Every run reaches t_end (35.2 ns) and terminates normally.
+
+**Time steps (reported):**
+- In facet mode the engine step is contact-limited on 99.3 % (A05) and 100 % (U05) of the records. The facet dt
+  minimum, which equals the engine minimum, is 5.0 / 7.7 / 5.9 / 8.4·10⁻¹² s (I0′-A05, I0′-U05, I0′M-A05, I0′M-U05).
+  That is 0.42–0.71 of the pair reference's 1.18·10⁻¹¹ s, which is bulk-limited throughout; its own contact minimum
+  is 2.28·10⁻¹¹ s.
+- The bulk minimum of the facet runs is 5.0 / 5.9·10⁻¹² s on the A05 decks, from the few records that are not
+  contact-limited. It is not defined on the U05 decks, which are contact-limited on every record.
+
+**Reading:** on free elastic blocks loaded below yield, the facet build is stable and balances the load to 0.05 %.
+This holds with both the F2 and the MLS (N = 16) skins, aligned or rotated 9.6°. The negative vertex weights cause no
+instability here. The amendment's §7 prediction was "all four pass, 0.6", and that is what happened. The predicted
+failure mode, the residual on a small W_in (about 1.5·10⁻¹² J), did not occur: R/W_in ≤ 2.8·10⁻⁴. **I1 is released**
+(items 6–7, decks of 837f2c1, unchanged). `check_untouched.sh` green. No blind-list paper opened.
