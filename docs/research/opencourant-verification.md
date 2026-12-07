@@ -6278,3 +6278,50 @@ globals) do not enter the force.
 The I1 decks are written (`~/oc_runs/hvi_fi/decks`). Each differs from its base deck only by the two sidecar lines
 `contact.mode = facet` and `contact.facets = facets.txt`, plus `facets.txt`. They are not yet committed as rows.
 `check_untouched.sh` green. No blind-list paper opened.
+
+### 57.2 Status after amendment 2: M3b′ passes, all four I0 runs fail, stopped; I1 not run
+
+**I1 decks** are committed as rows before any run (`facet_impact_decks.csv`, `facet_impact_deck_diff_i1.md`, 837f2c1).
+Each differs from its base only by `facets.txt` and the two sidecar lines.
+
+**M3b′ passes** (`facet_coupon_rerun_{runs,judged,verdict}.csv`, `facet_coupon_rerun_vs56.csv`; run rows committed
+one by one, 5adf4ff … 31283c6, verdict 90431dd):
+- All 14 §56 coupon decks were rerun unchanged on a9d2b18b4, and every run is valid. R_pre/(G_c A_∩) stays ≤ 0.0014.
+- Every judged ratio is within 5 % of 1. Against §56, ρ_A is unchanged, ρ_W moves by at most 6·10⁻⁴ (FA1), and τ and
+  the C3 ratios move by at most 2·10⁻⁵.
+- dt_min moves by −5.6 % (FA05) to +0.8 % (FC025); FU025 is unchanged.
+
+**I0 decks** are committed before any run (`facet_impact_decks.csv`, `facet_impact_deck_diff_i0.md`, 50c7cc8):
+- The base is §53 FA05 and FU05-1, rebuilt card-identical to the §53 run decks, with a 4 ns hold.
+- In the lower block, z is held to t_ps, while group 3003 (the bottom layer, 144 particles) is held throughout.
+- The /RLINK is removed, and bond, cohesive and pair-output keys are dropped.
+- `facets.txt` holds the F2 skins. In I0-M, the upper skin uses MLS (N = 16) at the same reference points: weights
+  −0.21 to 1.31, cond ≤ 67, reproduction of the points ≤ 6·10⁻¹⁴ s.
+
+**I0 fails in all four runs** (`facet_impact_runs.csv`, rows 5dc2340 … cdf239b, each committed before any force;
+`facet_impact_i0_judged.csv` and `facet_impact_verdict.csv`, 9ab78d3):
+
+| run | dt_min / dt_first | R_max / W_in | F̄_n / F₁ (last 20 % of hold) |
+|---|---|---|---|
+| I0-A05 | 0.080 | 0.41 | 0.53 |
+| I0-U05 | 0.062 | 0.47 | 0.53 |
+| I0M-A05 | 0.076 | 0.44 | 0.44 |
+| I0M-U05 | 0.058 | 0.44 | 0.44 |
+
+All four terminate normally and reach t_end; the limits are 0.2, 0.02 and 1 ± 0.05.
+
+**Diagnosis** (read after the rows were committed; the rules were not changed):
+- **Residual.** The maximum falls at t ≈ 11.1 ns, 0.1 ns after the z release. There, KE rises by 3.6·10⁻⁷ J and
+  E_int falls by 3.9·10⁻⁷ J, while ΔW_ext is 2.5·10⁻¹¹ J and E_c is about 10⁻³⁵ J. This is the stretch's stored energy
+  released in z, six times the whole load work (W_in ≈ 6.5·10⁻⁸ J). The balance misses 2.7·10⁻⁸ J of that
+  exchange. The same definition gives 0.006 on the §53 FA05 run.
+- **dt.** The minimum falls at 12.55 ns, during the ramp, with no facet pair active in that step (the contact dt is
+  unbounded). The blocks reach eps_p_max 8.2–8.7, stretch_min 0.25 and detF_min 0.29. The contact time step's
+  minimum over the run is 4.2–6.3·10⁻¹² s, about 9 times the engine minimum.
+- **Force.** In the window, F_n swings between 0 and 3.7–4.7 F₁: the blocks separate and collide again rather than
+  settle.
+- **Reading.** The failure comes from the I0 loading, not from the facet interface: the release of a pre-stretched
+  plastic pair in z, then concentrated top-layer loads on free plastic blocks. The F2 and MLS skins fail alike.
+
+**Stopped per the task: I1 not run** (spec §2: if I0 fails, I1 is not run). `check_untouched.sh` green. No blind-list
+paper opened.
