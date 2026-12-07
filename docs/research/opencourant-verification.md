@@ -6372,3 +6372,15 @@ This holds with both the F2 and the MLS (N = 16) skins, aligned or rotated 9.6°
 instability here. The amendment's §7 prediction was "all four pass, 0.6", and that is what happened. The predicted
 failure mode, the residual on a small W_in (about 1.5·10⁻¹² J), did not occur: R/W_in ≤ 2.8·10⁻⁴. **I1 is released**
 (items 6–7, decks of 837f2c1, unchanged). `check_untouched.sh` green. No blind-list paper opened.
+
+**Stopped before I1: a definition question to the modeller.** Spec §3 says "All runs must reach 2.0 D/V with the §30
+validity checks (mass, energy residual as §30). An invalid run counts as a failure of the rung." §30 (and
+`al_cs22.py`) applies only one validity rule: reaching t_end. Mass is not checked there; §55 reported
+m_body/m_deck. The energy balance B = (KE + E_int + E_c − W_hg − W_visc − W_wall + W_d)/KE₀
+(`tl_cal5_survival.energy`) is reported, not judged; the §30 off rows have B_end 1.009 / 1.009 / 1.011. There is
+therefore no limit for mass or residual to apply. My proposed reading:
+- valid = normal termination and 2.0 D/V reached;
+- mass and B reported as in §30 and §55, together with the B-deck initial penalty energy and its share of B
+  (amendment 1 item 4).
+
+Alternatively the modeller names limits. No I1 run has started.
