@@ -298,7 +298,7 @@ occur.
 (mass, energy residual as §30)" names no limit, and §30 has none. This is the modeller's drafting error. See amendment
 4.
 
-## Amendment 4 (DRAFT 2026-12-07, modeller; answers WSL A §57.3 before any I1 run; Peter decides)
+## Amendment 4 (2026-12-07, modeller; adopted by Peter: "Adopt"; answers WSL A §57.3 before any I1 run)
 
 **I1 run validity**, decided per run before any e is read. The limits are those already used for TLSPH impact runs:
 the §46 dissipation sweep (spec `dissipation-sweep-2026-11-29.md`) and the body-mass check of §55.

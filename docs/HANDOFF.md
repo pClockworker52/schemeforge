@@ -11,7 +11,9 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 ## Current state (2026-12-02)
 
-**Newest (2026-12-07, evening):** I0′ passes, 4 of 4 (§57.3). I1 waits on amendment 4 (draft in the spec), the I1 validity limits. Peter decides; WSL A then runs I1 (task items 6–7, §57.4).
+**Newest (2026-12-07, night):** amendment 4 adopted; WSL A runs I1 (§57.4). Next: merge and verify §57.4 by spec §3–§4.
+
+**Before (2026-12-07, evening):** I0′ passes, 4 of 4 (§57.3). I1 waits on amendment 4 (draft in the spec), the I1 validity limits. Peter decides; WSL A then runs I1 (task items 6–7, §57.4).
 
 **Before (2026-12-07, later):** Peter adopted amendment 3. WSL A task 2026-12-06-b is reopened with item 5′ (I0′, results in §57.3; I1 only if all four I0′ runs pass). Next: merge and verify §57.3.
 

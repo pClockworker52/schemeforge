@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-06-b (open; I0′ passed, §57.3; I1 waits on amendment 4 (validity), Peter; spec frozen 2026-12-06): facet-impact check (free press, no-bond rebound with facet contact)
+## Task 2026-12-06-b (open; I0′ passed, §57.3; I1 released with amendment 4 (validity), 2026-12-07; spec frozen 2026-12-06): facet-impact check (free press, no-bond rebound with facet contact)
 
 **Basis:** DECISIONS 2026-12-06 ("Facet-impact check frozen"). Spec
 [../facet-impact-check-2026-12-06.md](../facet-impact-check-2026-12-06.md), frozen as drafted in 536aa0d. Where this
@@ -53,7 +53,7 @@ report at the first failure.** Never edit the spec.
      and the facet and bulk dt minima. I0′-P is reported only.
    - **Judge** per amendment 1, against F₁′. Rows go in `facet_impact_i0p_*` and the I0′ rows are added to
      `facet_impact_verdict.csv`. Write-up **§57.3**. **If any of the four fails, push and stop.**
-6. **I1 runs** (only after all four I0′ runs pass): commit each run row (2.0 D/V reached, mass, energy residual, dt and wall time against the pair law)
+6. **I1 runs** (released 2026-12-07; validity per **amendment 4**: normal termination, 2.0 D/V, mass unchanged, B within 0.98–1.02 at every record, |v| ≤ 3 V; an invalid B8 is reported only, an invalid B16/B32/J16/J32 fails the rung): commit each run row (2.0 D/V reached, mass, energy residual, dt and wall time against the pair law)
    before reading any e.
 7. **Judge** Q1 and Q2 by spec §3. Rows go in `facet_impact_{decks,runs,verdict}.csv`. The write-up is **§57**:
    - preflight, build summary and deck diff;
