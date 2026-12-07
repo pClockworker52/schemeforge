@@ -266,3 +266,56 @@ The modeller recommends amendment 3: four runs of about a minute each.
   gets the I0′ rows added. The I0 rows stay as they are.
 - **Write-up:** §57.3, then §57.4 for I1 if it runs.
 - **If I0′ fails,** stop and report. There is no further I0 amendment without Peter.
+
+## I0′ result (2026-12-07, cloud, from WSL A's rows; §57.3)
+
+**I0′ passes in all four runs.** Recomputed by the modeller from `facet_impact_i0p_{runs,judged}.csv`; the result
+agrees with WSL A. The preflight gives c_L = 5907.65 m/s, T₁ = 5.4167 ns, t_r = 21.667 ns and t_end = 35.209 ns. The
+initial skin gap is 1.0·10⁻¹¹ µm.
+
+| run | dt_min / dt_first | R_max / W_in | ε_p,max | F̄_n / F₁′ |
+|---|---|---|---|---|
+| I0′-A05 (F2) | 0.836 | 1.4·10⁻⁴ | 0 | 1.00027 |
+| I0′-U05 (F2) | 1.000 | 1.5·10⁻⁴ | 0 | 1.00036 |
+| I0′M-A05 (MLS) | 0.915 | 1.4·10⁻⁴ | 0 | 1.00031 |
+| I0′M-U05 (MLS) | 1.000 | 2.8·10⁻⁴ | 0 | 1.00053 |
+
+The pair reference I0′-P is reported only: R/W_in 3.6·10⁻³ and −f_z1/F₁′ 1.0074.
+
+**Reported:**
+- In facet mode the engine time step is limited by the contact on 99–100 % of records.
+- The facet runs' dt_min is 0.42–0.71 of the pair reference's (bulk-limited) 1.18·10⁻¹¹ s, the same range as on the
+  §56 coupons.
+
+**Reading:** on free elastic blocks below yield, both skins (F2 weights 1.5 / −0.5; MLS −0.21 to 1.31) are stable and
+balance the load to 0.05 %. This holds aligned and under 9.6° rotation. It does not show stability under large
+deformation or at impact speed; I1 tests that.
+
+**Against the prediction (amendment 3):** all four pass (0.6): yes. The predicted failure mode, the residual, did not
+occur.
+
+**I1 is released** by amendment 3, but WSL A stopped on a definition question (§57.3): §3's "§30 validity checks
+(mass, energy residual as §30)" names no limit, and §30 has none. This is the modeller's drafting error. See amendment
+4.
+
+## Amendment 4 (DRAFT 2026-12-07, modeller; answers WSL A §57.3 before any I1 run; Peter decides)
+
+**I1 run validity**, decided per run before any e is read. The limits are those already used for TLSPH impact runs:
+the §46 dissipation sweep (spec `dissipation-sweep-2026-11-29.md`) and the body-mass check of §55.
+1. Normal termination, and 2.0 D/V reached.
+2. Body mass unchanged (m_body / m_deck = 1 to round-off), as §55.
+3. The energy balance B (`tl_cal5_survival.energy`, which includes E_c and W_d) stays within **0.98–1.02 at every
+   record**.
+   - The pair-law runs on the same meshes meet this: θ0 B max is 1.018 / 1.009 / 1.011 at R/8 / R/16 / R/32 (§46,
+     §45), and the §30 off rows have B_end 1.009–1.011.
+4. No particle speed above **3 V** at any frame. The pair law's maximum is 1.13 / 1.46 / 1.99 V.
+5. **Which runs can fail the rung.** An invalid B16, B32, J16 or J32 run (the runs that enter Q1 and Q2) fails the
+   rung. An invalid B8 is reported with its reason and gives no e. |e_B8 − e_B16| is then not reported, and the rung
+   is not failed.
+6. **Reported:**
+   - B max and min;
+   - |v|max / V;
+   - the B-deck initial penalty energy and its share of KE₀ (amendment 1 item 4);
+   - wall time and dt against the pair law.
+
+This replaces "with the §30 validity checks (mass, energy residual as §30)" in §3. Nothing else changes.

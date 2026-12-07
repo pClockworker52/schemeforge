@@ -11,7 +11,9 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 ## Current state (2026-12-02)
 
-**Newest (2026-12-07, later):** Peter adopted amendment 3. WSL A task 2026-12-06-b is reopened with item 5′ (I0′, results in §57.3; I1 only if all four I0′ runs pass). Next: merge and verify §57.3.
+**Newest (2026-12-07, evening):** I0′ passes, 4 of 4 (§57.3). I1 waits on amendment 4 (draft in the spec), the I1 validity limits. Peter decides; WSL A then runs I1 (task items 6–7, §57.4).
+
+**Before (2026-12-07, later):** Peter adopted amendment 3. WSL A task 2026-12-06-b is reopened with item 5′ (I0′, results in §57.3; I1 only if all four I0′ runs pass). Next: merge and verify §57.3.
 
 **Before (2026-12-07):** §57.2 merged. M3b′ passes, so §56's coupon pass stands on the corrected build a9d2b18b4. I0 (free press) fails in all four runs, from its deck (load about 4 × yield, stretch released in z; the modeller's amendments 1–2), not from the interface; I1 not run. Question on the table: amendment 3 (draft in facet-impact-check-2026-12-06.md: elastic, quasi-static I0′, four runs of about a minute), or straight to I1, or stop. WSL A task 2026-12-06-b stopped, waiting on Peter.
 
