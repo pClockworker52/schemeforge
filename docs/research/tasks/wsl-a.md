@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-06-b (stopped at I0, 2026-12-07, §57.2: M3b′ pass, I0 fail on its deck; waiting on Peter for amendment 3; spec frozen 2026-12-06): facet-impact check (free press, no-bond rebound with facet contact)
+## Task 2026-12-06-b (reopened 2026-12-07 with amendment 3: item 5′, I0′; §57.2 M3b′ pass, I0 fail on its deck; spec frozen 2026-12-06): facet-impact check (free press, no-bond rebound with facet contact)
 
 **Basis:** DECISIONS 2026-12-06 ("Facet-impact check frozen"). Spec
 [../facet-impact-check-2026-12-06.md](../facet-impact-check-2026-12-06.md), frozen as drafted in 536aa0d. Where this
@@ -37,7 +37,23 @@ report at the first failure.** Never edit the spec.
    - commit each run row (t_end reached, minimum dt against the initial dt, energy residual against the work input);
    - judge by spec §2: the mean facet traction over the last 20 % of the hold against F₁/A_∩;
    - **if I0 fails, stop**.
-6. **I1 runs:** commit each run row (2.0 D/V reached, mass, energy residual, dt and wall time against the pair law)
+5′. **Amendment 3 (2026-12-07), I0′. Do this now; items 1–5 are done (§57–§57.2).** See the spec, amendment 3 and its
+   implementation notes:
+   - **Preflight**, committed before any deck:
+     - c_L and T₁ = 4 L / c_L for the 8 µm stack (card, file:line);
+     - t_r = 4 T₁ and t_end = t_r + 2.5 T₁;
+     - the half-cosine /FUNCT table (at least 200 points);
+     - the rigid shift that puts the skins at face gap 0;
+     - the constraint groups: lower bottom layer fixed in x, y, z; upper top layer fixed in x, y with z free;
+       everything else free from t = 0; no stretch cards;
+     - the loads F₁′: 1.080·10⁻³ N (A05) and 1.003·10⁻³ N (U05), split equally over the top layer.
+   - **Decks** I0′-A05, I0′-U05, I0′M-A05, I0′M-U05, and I0′-P (A05, `contact.mode = pair`), with a card-level diff
+     against the I0 decks of 50c7cc8. Commit before any run. Check that the initial skin gap is 0 to 10⁻⁹ µm.
+   - **Runs:** commit each run row before any force is read: t_end reached, dt_min / dt_first, R_max / W_in, ε_p,max,
+     and the facet and bulk dt minima. I0′-P is reported only.
+   - **Judge** per amendment 1, against F₁′. Rows go in `facet_impact_i0p_*` and the I0′ rows are added to
+     `facet_impact_verdict.csv`. Write-up **§57.3**. **If any of the four fails, push and stop.**
+6. **I1 runs** (only after all four I0′ runs pass): commit each run row (2.0 D/V reached, mass, energy residual, dt and wall time against the pair law)
    before reading any e.
 7. **Judge** Q1 and Q2 by spec §3. Rows go in `facet_impact_{decks,runs,verdict}.csv`. The write-up is **§57**:
    - preflight, build summary and deck diff;

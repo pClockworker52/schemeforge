@@ -215,7 +215,7 @@ decision; see amendment 3 (draft) below.
 
 **Against the prediction (§7):** I0 passes (0.7): no. I0-M passes (0.6): no. The I1 predictions are not tested.
 
-## Amendment 3 (DRAFT 2026-12-07, modeller; not adopted, Peter decides)
+## Amendment 3 (2026-12-07, modeller; adopted by Peter: "Do amend 3 and the task")
 
 Written after the I0 rows were read. It does not change any limit; it changes only the load and kinematics so that the
 deck tests the interface and not plastic collapse. The I0 fail above stays recorded.
@@ -250,3 +250,19 @@ and MLS for I0′-M). Four runs, as before.
   learned about the interface in an impact.
 
 The modeller recommends amendment 3: four runs of about a minute each.
+
+**Adopted 2026-12-07 (Peter), as drafted above, with these implementation notes (none changes a limit):**
+- **Order:**
+  1. a preflight, committed before any deck: T₁ and c_L from the card with file:line, t_r, t_end, the half-cosine
+     table, the shift that brings the skins to face gap 0, and the constraint groups;
+  2. the I0′ decks, with a card-level diff against the I0 decks of 50c7cc8;
+  3. I0′-P;
+  4. the four I0′ runs, each run row committed before any force is read;
+  5. judged rows;
+  6. **only if all four pass, I1** as in §2–§3 (the decks of 837f2c1, unchanged).
+- **Initial face gap:** measured on the skins at t = 0, it must be 0 to 10⁻⁹ µm. It is reported for both skin types.
+- **The energy residual** uses the same definition as §57.2, and W_in is the work of the top-layer load.
+- **Rows:** `facet_impact_i0p_{preflight.md,decks.csv,deck_diff.md,runs.csv,judged.csv}`. `facet_impact_verdict.csv`
+  gets the I0′ rows added. The I0 rows stay as they are.
+- **Write-up:** §57.3, then §57.4 for I1 if it runs.
+- **If I0′ fails,** stop and report. There is no further I0 amendment without Peter.
