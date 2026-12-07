@@ -1,0 +1,5 @@
+item,case,valid,dt_ok,dt_ratio_min,residual_ok,R_max_over_W_in,force_ok,force_ratio,pass,task,I0_all_four_pass,consequence
+I0,I0-A05,0,0,0.07993556529825961,0,0.40764250141870123,0,0.52516193836391,0,2026-12-06-b,0,"I1 not run (spec 2: if I0 fails, I1 is not run)"
+I0,I0-U05,0,0,0.0619865187128796,0,0.46925267542168386,0,0.5292460735227186,0,2026-12-06-b,0,"I1 not run (spec 2: if I0 fails, I1 is not run)"
+I0,I0M-A05,0,0,0.07586388819697037,0,0.44344526635051873,0,0.4357318042250728,0,2026-12-06-b,0,"I1 not run (spec 2: if I0 fails, I1 is not run)"
+I0,I0M-U05,0,0,0.0584837039979604,0,0.44335369605473784,0,0.4360389369807488,0,2026-12-06-b,0,"I1 not run (spec 2: if I0 fails, I1 is not run)"
