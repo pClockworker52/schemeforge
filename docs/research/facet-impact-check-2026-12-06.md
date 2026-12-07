@@ -149,3 +149,26 @@ overlap. A coupon test of that fix (slide then press) is part of the bonded-impa
 4. **The B-deck initial overlap is accepted and reported:** the initial penalty energy, and its share of the energy
    residual. Decks are not moved.
 5. Prediction (§7) unchanged; I0-M passes: 0.6.
+
+## Amendment 2 (2026-12-07, modeller; answers WSL A §57.1, before any I0 or I1 run)
+
+*Found by WSL A:* the §56 decks have corner vertices with up to 8 weights, so a facet pair needs up to 32 stiffness
+slots. The old mp = 24 silently dropped up to 8 coefficients of the second facet in `stiff`, and §56's time step
+rested on that. The corrected build (a9d2b18b4) keeps them, so dt is 0.65 % (FU05) and 1.0 % (FO025) smaller from
+cycle 0, and M3b cannot reproduce §56 to round-off. No out-of-bounds write occurred in §56: the first loop stayed
+within 16 slots.
+
+*Amended (adopted):*
+1. **M3b is replaced by a §56 rerun on the corrected build.** All 14 §56 coupon decks are rerun on a9d2b18b4,
+   unchanged, with the same scripts and rows (`facet_coupon_rerun_{runs,verdict}.csv`). The run rows are committed
+   before any ratio.
+   - **M3b′ passes** if every run is valid and every judged ratio (ρ_A, ρ_W, τ, C3) is within 5 % of 1, i.e. the §56
+     verdict holds on the corrected code.
+   - **Reported:** each ratio's change against §56, and dt against §56.
+   - **If M3b′ fails, stop.** §56's pass is then withdrawn and the modeller re-judges.
+   - No test-only switch for the old truncation is built.
+2. **I0 decks:** z is held as in §53 until t_ps = 11 ns (the end of the stretch) and is free from t_ps on, for
+   every particle of both blocks, with the lower block's bottom layer fixed. WSL A's reading is confirmed. The F₁
+   ramp starts at t_ps, as in §53.
+3. The I1 decks as written (only the sidecar lines and facets.txt differ from the base) are accepted; commit them
+   as rows with the card-level diff before any run.
