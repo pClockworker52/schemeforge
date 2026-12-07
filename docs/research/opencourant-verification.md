@@ -6430,3 +6430,8 @@ I recommend (b).
 **Deviation:** the runner was restarted once during B8 to correct the free-disk check, which now reads the smaller
 of WSL-available and Windows C:-free. B8's run was not interrupted. Its row was committed by the restart script
 (0cec894) before any e.
+
+**What was read (addendum):** while testing the animation script `hvi/scripts/fi_anim.py`, I viewed one B8 frame
+(t = 0.48 D/V) that included the particle v_z trace of B8 and of §30 AL08. That was after B8's row was committed
+(0cec894); no e value was taken from it. The animations made for Peter (`~/oc_runs/hvi_fi/anim/`, not committed)
+are deformation only, without the trace, until the rung is judged.
