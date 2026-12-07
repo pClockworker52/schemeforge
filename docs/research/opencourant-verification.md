@@ -6384,3 +6384,49 @@ therefore no limit for mass or residual to apply. My proposed reading:
   (amendment 1 item 4).
 
 Alternatively the modeller names limits. No I1 run has started.
+
+### 57.4 I1 (items 6–7): B8, B16 and J16 valid; B32 stopped by the run harness at t = 0; stopped, no e read
+
+**Set-up:**
+- Decks of 837f2c1, unchanged; each deck's hash was re-checked against `facet_impact_decks.csv` before its run.
+- Engine a9d2b18b4. The runner and row code `hvi/decks/fi_cs13.py` (`i1_run`) is in fork 5fc80675d, committed
+  before any I1 run.
+- Order B8, B16, J16, B32, J32, one run at a time, with the threads of the pair-law run of each mesh.
+- Validity per amendment 4. Rows are in `facet_impact_i1_runs.csv`, one commit per run, each before any e: 0cec894
+  (B8), 7cc45c9 (B16), 902250f (J16), 8b0282b (B32).
+
+| run | valid | 2.0 D/V | m_body/m_deck | B min / max | \|v\|max / V | E_c(0)/KE₀ | dt_min (s), / pair | wall (s), / pair (threads) |
+|---|---|---|---|---|---|---|---|---|
+| B8 | yes | yes | 0.99999986 | 1.00002 / 1.00208 | 1.025 | 2.29·10⁻⁵ | 5.04·10⁻¹², 0.356 | 270, 2.68 (8) |
+| B16 | yes | yes | 0.99999986 | 1.00000 / 1.00137 | 1.343 | 7.9·10⁻⁷ | 2.06·10⁻¹², 0.342 | 4564, 2.48 (8) |
+| J16 | yes | yes | 0.99999986 | 1.00000 / 1.00139 | 1.361 | 0 | 2.06·10⁻¹², 0.379 | 5107, 1.39 (12) |
+| B32 | **no** | no | – | – | – | – | – | 7 (24) |
+
+The limits are 0.98–1.02 for B and 3 V for |v|. The pair-law references are §30's AL08/AL16 off runs and §55's J16
+run, read with the same listing reader.
+
+**B32: what happened.** The engine stopped at t = 0, after the starter and the first SPH neighbour search:
+- engine rc 1 after 7 s;
+- peak RSS 8.2 GB;
+- no time-history record and no cycle line.
+
+It ran under the runner's virtual-memory cap of 20 GB with 24 threads. This is the configuration of §30's first
+R/32 attempt (AL32off_try1: 24 threads, 20 GiB cap, failed at t = 0, peak 7.8 GiB), which §30 classed as
+inconclusive. §30's completed R/32 runs used `VMEM_GB=64` with a MemAvailable watchdog (`run_cs22.sh`, mode c). §55's
+J32 also ran with a memory watchdog. The cap is the probable cause. It was not verified: no retry was made. Free disk
+before B32 was 102 GB on Windows C:, which holds the WSL disk (the WSL file system showed 672 GB), so disk was not
+the limit.
+
+**Stopped per the task** ("an invalid B16, B32, J16 or J32 fails the rung: commit its row, push and stop"). J32 was
+not run. **No e was read and nothing was judged**: Q1 and Q2 are not determinable from the rows committed. `check_untouched.sh` green. No blind-list paper opened.
+
+**For Peter and the modeller:** the B32 row is invalid because of the run harness; the deck never ran. Options:
+- (a) Count it as an invalid run, as the task says: the rung fails.
+- (b) Class it as inconclusive, as §30 did with AL32off_try1, and allow B32 and J32 to run with §30's R/32 settings
+  (24 threads, `VMEM_GB=64`, MemAvailable watchdog). The B32 row stays as a recorded failed attempt.
+
+I recommend (b).
+
+**Deviation:** the runner was restarted once during B8 to correct the free-disk check, which now reads the smaller
+of WSL-available and Windows C:-free. B8's run was not interrupted. Its row was committed by the restart script
+(0cec894) before any e.
