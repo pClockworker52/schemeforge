@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-10-b (open; spec frozen 2026-12-10): bonded-impact check (point rule, CS-22b 30× keys, B/J at R/16, R/32)
+## Task 2026-12-10-b (open; spec frozen 2026-12-10, amendment 1 2026-12-10 after the §59.1 preflight): bonded-impact check (point rule, CS-22b 30× keys, B/J at R/16, R/32)
 
 **Basis:** DECISIONS 2026-12-10 ("Bonded-impact check frozen"). Spec
 [../bonded-impact-check-2026-12-10.md](../bonded-impact-check-2026-12-10.md), frozen as drafted in 921b71d. The spec holds

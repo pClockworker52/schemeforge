@@ -160,3 +160,36 @@ Recorded in solver-facts.md and, for a failure, in multi-particle-tried.md.
 - Stick on (`bond.stick`).
 - Bulk rebound drift (§57.4).
 - Any comparison with measured data or held-out sets.
+
+## Amendment 1 (2026-12-10, modeller; answers WSL A's preflight §59.1 / afcc7f0, before any engine code, deck or run)
+
+*Found by WSL A:*
+- **Q-A.** The `point` rule seeds bond points only on body 1's facets (`hvi_facet.F90:220–222, 684` at f11de10c5).
+  On §58's coupons body 1 was the lower block. On the I1 decks body 1 is the **particle**, so the points would sit on
+  the sphere skin (about 157 µm²), not on the substrate skin (1225 µm²) that §3 measures. The modeller confirmed this
+  in the source. The spec's "lower skin" silently assumed that body 1 is the substrate, which was the modeller's
+  error.
+- **Q-B.** §57.4's energy balance B comes from `tl_diag.csv`, which contains neither the stored bond energy E_b nor
+  the bond work W_b.
+- **Q-C.** `bond.model = cs12` requires `bond.skin = skin.txt` (`hvi_mod.F90:312`), and §2 left that line out. In
+  facet mode the file feeds only the skin output: the facet Y is geometric (`hvi_facet.F90:103`), and with
+  Y′ = −10⁶ activation does not read Y.
+- M1's deck: §1 says B8 and the task says C8.
+
+*Amended (no limit changed; adopted by the modeller as a pre-code correction of the build scope, and reported to
+Peter):*
+1. **Q-A, option (b).** A new key `bond.point_body = 1 | 2` (default 1) chooses the body whose facets carry the bond
+   points. The I1 bond lines add `bond.point_body = 2` (the substrate). The facet contact master is unchanged (body 1,
+   the sphere).
+   - This is the one engine change allowed besides the output record.
+   - **M3 (new; before any impact run):** with the default, `cs14` reproduces f11de10c5 byte for byte on K1A05.
+   - **M4 (new; before any impact run):** K1A05 and K1U05 rerun with `bond.point_body = 2`, so that the points sit on
+     the upper block. ρ_A and ρ_W must be within 5 % of 1. If M3 or M4 fails, stop.
+   - M2 is then checked against the substrate skin's 1225 µm².
+2. **Q-B.** The validity limit uses B_full = B + (E_b + W_b)/KE₀, evaluated at every interface record (CS-23's
+   `balance_full`). B_full must stay within 0.98–1.02. B from `tl_diag.csv` is reported.
+3. **Q-C.** The bond lines add `bond.skin = skin.txt`. The B decks reuse CS-22b's 30× `skin.txt` unchanged (their
+   starter decks are byte-identical). The J decks get one written by the same generator on the J lattice; its diff
+   against the B file is reported.
+4. **M1** runs on the C8 deck. Running B8 as well is fine and is reported.
+5. The prediction (§6) is unchanged.
