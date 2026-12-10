@@ -153,3 +153,44 @@ not how θ goes from 0 to θ₀. My reading:
 
 No engine code, no deck, no run. The spec, STATUS, HANDOFF, DECISIONS and the task file are unchanged.
 `check_untouched.sh` is green.
+
+## E. Amendment 1 (spec a916738): the amended press, before any engine code
+
+**Schedule (deck frame, x_h = 0, W = 7.8 µm):**
+- stretch to 10 ns, as §56;
+- **tilt-up** 10–11 ns: θ from 0 to θ₀ = 0.02 at a constant rate, press w = 0, so g = θ(x − x_h) ≥ 0 on the whole
+  lower face;
+- **approach** 11–13 ns: w from 0 to −δ_p at 5 m/s;
+- **closing** 13–15 ns (t_a = 13 ns, t_c = 2 ns): x_f = x_h + 0.5 µm + 7.3 µm (t − t_a)/t_c, θ = δ_p/(x_f − x_h);
+- **θ → 0** 15–15.5 ns, linear from δ_p/W = 1.282·10⁻³;
+- **hold** 15.5–17.5 ns;
+- **§51 pull** at 1 m/s to face gap +1.5 δ_c.
+
+**Front advance per step** (`facet_bond_rule_press_preflight_a1.csv`). The front speed is constant,
+(W − 0.5 µm)/t_c = 3650 m/s.
+
+| K1 deck | advance / step at dt_press_max | of s/10 | at dt_engine_max (§57.2) | of s/10 | t_c in steps (press dt / engine max dt) |
+|---|---|---|---|---|---|
+| A05 | 0.0167 µm | 0.33 | 0.0221 µm | 0.44 | 437 / 330 |
+| A025 | 0.0084 µm | 0.34 | 0.0109 µm | 0.44 | 866 / 667 |
+| O05 | 0.0183 µm | 0.37 | 0.0238 µm | 0.48 | 399 / 307 |
+| O025 | 0.0092 µm | 0.37 | 0.0119 µm | 0.48 | 794 / 613 |
+| R05 | 0.0176 µm | 0.35 | 0.0229 µm | 0.46 | 415 / 319 |
+| R025 | 0.0088 µm | 0.35 | 0.0114 µm | 0.46 | 830 / 638 |
+| rot05 | 0.0217 µm | 0.43 | 0.0282 µm | 0.56 | 336 / 259 |
+| rot025 | 0.0125 µm | 0.50 | 0.0163 µm | 0.65 | 584 / 449 |
+
+All are ≤ s/10. The press dt is the one the closing runs at; dt_engine_max is the largest step of the whole §57.2 run.
+The actual step of each K1 run is in its row.
+
+**Cards.**
+- During the closing θ′(t) = −δ_p ẋ_f/(x_f − x_h)² is not constant. Each upper x-plane k gets one /FUNCT, used by its
+  z /IMPVEL (scale 1): v_z,k(t) = (x_k − x_h) θ′(t) + w′(t).
+  - θ′ is tabulated at knots 0.01 ns apart over the closing.
+  - The tilt-up and θ → 0 phases have constant θ′, and the phase changes get §56's 0.02 ns ramps.
+- **Exact return to θ = 0.** The deck writer integrates the tabulated θ′ (trapezoid, as the function is piecewise
+  linear) and sets the θ → 0 rate so that the integral of θ′ over the whole schedule is 0. The tilt-up rate is set so
+  that θ = θ₀ at 11 ns. The deck row reports the residual tilt.
+- The same holds for w: §56's ramps, with the approach integral exactly −δ_p.
+- There is one function per upper plane because a plane's scale (x_k − x_h) multiplies θ′ but not w′.
+- The upper particles' x and y /IMPVEL are §56's.
