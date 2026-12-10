@@ -1,0 +1,162 @@
+# Bonded-impact check, 2026-12-10: is the bonded area of an impact mesh-converged with facet contact and the point bond rule? (DRAFT, not frozen)
+
+Status: **DRAFT 2026-12-10 (modeller), for Peter.** Nothing below has been built or run. `kind = check` (an
+output-only build extension); no hunch, no budget slot. Basis:
+- the facet-impact check (§57.4: registration removed, contact history converged, rebound drift unchanged);
+- the facet bond-rule check (§58: the `point` rule passes);
+- CS-22b (§31), the bonded-impact precedent with the pair law.
+
+**Scope.** This is a numerical question only: with fixed bond keys, does the bonded area of a single impact converge
+with the mesh, and is it independent of lattice registration? Nothing here concerns the physics of bonding. There is
+no calibration, no comparison with any measured or literature value, and in particular **no comparison with the
+sealed CS-20c ring rule.**
+
+## 0. Why these keys
+
+The bond needs activation keys. Two sets exist:
+- **D-3 thresholds** (Y′ = 0.2, p_E = 175 MPa). These read the skin stretch Y and the contact pressure at the
+  interface, which are edge-local fields that do not converge (§26–§27, §49). With them, a failure to converge could
+  not be told apart from the thresholds' own drift.
+- **CS-22b's contact-only keys** (Y′ = −10⁶, p_E = 0, `bond.t_on` = 11.78 ns = 0.354 D/V). Every point in contact
+  after t_on bonds, with σ_B = σ_flow(T). Activation then follows the contact history, which converges with facet
+  contact (§57.4).
+
+This check uses **CS-22b's keys at its passing rung, δ_c = 937.5 nm (30×).** At that rung the pair law kept the
+particle bonded at R/16 and R/32 and gave a bonded area with a mesh step (table below). So the check has a
+non-trivial bonded area to converge and a pair-law reference to compare it with. The physical activation thresholds
+are a later question (§4).
+
+**Pair-law reference** (§31, quarter model, aligned lattice; booked area = pairs × s², which is registration-biased,
+solver-facts §4):
+
+| mesh | e(on) | A_b end / max (µm²) |
+|---|---|---|
+| R/8 | 0.0462 | 0 / 77.0 |
+| R/16 | −0.0087 | 96.7 / 101.9 |
+| R/32 | −0.0178 | 113.3 / 113.3 |
+
+The R/16 → R/32 step is 0.146 on A_b end and 0.10 on A_b max.
+
+## 1. Build (WSL A, fork branch `cs14-bondpt`, from f11de10c5; output only)
+
+- **Point-state record.** For every bond point on the substrate skin, record its reference position (x, y on the
+  skin), weight, state (0 never bonded, 1 bonded, 2 failed), t_act and t_fail. Written at the last record, plus the
+  global series A_ever(t) and A_bond(t) at every interface record.
+- **M1 (neutrality):** with the record on, the run's existing outputs equal a run with it off, byte for byte (B8
+  deck).
+- No other engine change. `bond.rule = point`, `bond.point_m = 2`.
+- **Preflight**, committed before any code, stating with file:line:
+  - that the facet Y (fy) and flow stress (fsf) are defined on the embedded MLS sphere skin. With Y′ = −10⁶,
+    f_B ≈ 1 whatever Y is, but σ_flow must be > 0 and finite;
+  - that the energy balance B includes the bond work (fct_dwb, fct_eb);
+  - the CS-22b key lines in the §31 decks, and the size of the point record at R/32.
+
+  **If fy or fsf is undefined on the sphere skin, stop and ask.**
+
+## 2. Runs
+
+The I1 decks of 837f2c1 (§57.4: P-HG-Al, 600 m/s, quarter model, to 2.0 D/V, `contact.mode = facet`, embedded MLS
+sphere skin). They change only in the bond lines:
+- `bond.model = cs12`, `bond.rule = point`, `bond.point_m = 2`;
+- `bond.Yp = −1e6`, `bond.pE = 0`, `bond.t_on = 11.78 ns`;
+- `cohesive.delta_c = 937.5 nm`;
+- stick off, BCT off.
+
+The card-level diff against 837f2c1 is committed before any run.
+
+| Run | Lattice | Mesh | Role |
+|---|---|---|---|
+| C8 | B | R/8 | reported |
+| C16, CJ16 | B, J | R/16 | judged |
+| C32, CJ32 | B, J | R/32 | judged |
+
+R/32 uses the §57.4 settings (24 threads, `VMEM_GB=64`, MemAvailable watchdog). An attempt stopped by the harness or
+an OS restart before t_end is recorded as an attempt and rerun from t = 0 (the §57.4 precedent); it is not a failure
+of the rung.
+
+**Validity:** amendment 4 of the facet-impact spec:
+- normal termination and 2.0 D/V reached;
+- mass unchanged;
+- B within 0.98–1.02 at every record;
+- |v| ≤ 3 V at every frame.
+
+An invalid C8 is reported only. An invalid C16, CJ16, C32 or CJ32 fails the rung.
+
+## 3. Quantities and rule
+
+All quantities are on the substrate skin, in reference coordinates, for the quarter model. r = √(x² + y²) is measured
+from the impact axis.
+- **A_ever:** the summed weight of the points ever bonded by 2.0 D/V.
+- **A_end:** the summed weight of the points bonded (not failed) at 2.0 D/V.
+- **φ(r):** the fraction of point weight bonded at the end, in annular bins of width 0.05 R.
+  - r_out is the outermost bin centre with φ ≥ 0.5.
+  - r_in is the innermost bin centre with φ ≥ 0.5. It is the first bin if the centre is bonded.
+- **Determinable:** A_end is judged only if A_end,C16 ≥ 0.05 A_ever,C16. Otherwise "all bonds fail" is recorded,
+  A_end is reported, and only A_ever is judged.
+
+The relative differences are ε(X; a, b) = |X_a − X_b| / X_b.
+
+**Q1, registration (R/16):** ε(A_ever; CJ16, C16) and ε(A_end; CJ16, C16), together with |Δr_in| and |Δr_out|.
+- **Removed:** both ε ≤ 0.05, and both radii within 0.05 R (one bin).
+- **Persists:** either ε > 0.10, or a radius differs by ≥ 0.15 R.
+- **Between:** reported, and Peter decides.
+
+**Q2, mesh (R/16 → R/32, on both lattices):** ε(A_ever; 32, 16) and ε(A_end; 32, 16) on B and on J, with the radii.
+- **Converged:** all four ε ≤ 0.05, and the radii within 0.05 R.
+- **Not converged:** any ε > 0.10 or any radius ≥ 0.15 R. Context: the pair law's steps were 0.146 (A_end) and 0.10
+  (A_max).
+- **Between:** reported, and Peter decides.
+
+**Reported:**
+- e(on) per run, and dR = e(on) − e(off), with e(off) from the §57.4 facet runs. Whether the particle stays bonded
+  (e(on) ≤ 0).
+- φ(r) and the maps of t_act and t_fail.
+- A_ever(t) and A_bond(t).
+- W_b, B, dt and wall time against §57.4.
+- The ratio A_ever / (π a(A019)² / 4) (§57.4's a).
+- The pair-law table above.
+
+## 4. Outcome rule (fixed now)
+
+| Q1 | Q2 | Next (Peter decides each) |
+|---|---|---|
+| removed | converged | The facet host gives a mesh-converged, registration-free bonded area under fixed keys. Next: the activation thresholds. Each candidate (stretch, pressure, a time or rate gate) needs its own convergence check, because the edge-local fields did not converge on earlier hosts. Then a speed series A_ever(V), A_end(V). Any comparison with measured rings or v_cr goes to Peter first (CS-20c is sealed). |
+| removed | A_ever converged, A_end not | Activation converges but failure does not. The cohesive opening under rebound (bulk recovery, d₀ ∝ s) is then the open part. Recorded; the modeller reports where (φ(r), t_fail). |
+| removed | A_ever not converged | The point rule does not converge in an impact. Recorded in multi-particle-tried.md. |
+| persists | any | The facet route is not registration-free in a bonded impact. Recorded; the modeller reports which quantity shows it. |
+
+Recorded in solver-facts.md and, for a failure, in multi-particle-tried.md.
+
+## 5. Model checks (before any judged run is read)
+
+- **M0:** with `bond.model = none`, the cs14 build reproduces §57.4's B16 e = 0.063897 to the last digit.
+- **M1:** the point record is neutral (§1).
+- **M2:** at t = 0, the point weights sum to the reference area of the substrate skin to 10⁻⁹ relative. The exact
+  area is stated in the preflight.
+
+## 6. Prediction (modeller, before any build)
+
+- A_end is determinable (not all bonds fail): 0.6.
+- Q1 removed: 0.6.
+- A_ever converged (ε ≤ 0.05 on both lattices): 0.65.
+- A_end converged, given that it is determinable: 0.35.
+- The particle stays bonded at R/16 and R/32 (e(on) ≤ 0): 0.5.
+
+## 7. Who does what, cost
+
+- **WSL A:**
+  - preflight, then the output build;
+  - M0–M2;
+  - the decks and their diff;
+  - runs in the order C8, C16, CJ16, C32, CJ32, each run row committed before any area or e is read;
+  - rows `bonded_impact_{decks,runs,points,verdict}.csv`; write-up **§59**.
+- **The modeller:** recomputes the verdict from the rows.
+- **Cost:** an output-only build (about a day), then about 1.5 h for each R/16 run and about 20 h for each R/32 run
+  (§57.4). That is about 45 h of runs in all. The R/32 point records need disk space, stated in the preflight.
+
+## 8. Not in this check
+
+- Physical activation thresholds, and any speed series.
+- Stick on (`bond.stick`).
+- Bulk rebound drift (§57.4).
+- Any comparison with measured data or held-out sets.
