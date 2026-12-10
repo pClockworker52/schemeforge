@@ -6778,3 +6778,42 @@ Pushed; stopped per the task.
 
 **Stopped per the task** ("If fy or fsf is undefined …, stop and ask"; "If a definition is ambiguous, stop and ask").
 No engine code, decks or runs. `check_untouched.sh` is green. No blind-list paper was opened.
+
+### 59.2 After amendment 1: build done; M0, M3, M4 running; the J skin file cannot be generated as written (question)
+
+- **Build** (fork `cs14-bondpt` 5e7b24e14; binary `~/oc_runs/ocroot_5e7b24e14`, engine sha256 18e5f4c9…).
+  - `bond.point_body = 1 | 2` (default 1). It replaces the body-1 test of the point facet at three places
+    (`hvi_facet.F90` point test, `bond_points`). Patches stay stored with the body-1 facet as "lower" (`new_patch_pt`,
+    unchanged), so with `point_body = 2` the point is the patch's upper partner.
+  - `out.points = <file>` (point rule only; output only). At every interface record it appends t, A_ever and A_bond
+    to `<file>`, and rewrites `<file>.last` with, per point: facet, index, reference x, y, z, weight, t_act, t_fail
+    and state.
+  - No other engine change.
+  - The §57.4 I1 runner and judge (`fi_cs13.py`, `fi_anim.py` of cs13-facet a496e9a87) were brought onto the branch
+    unchanged (1d523e1a6).
+- **M0, M3, M4** started 2026-12-10 18:42 (`bi_cs14.py` m0/m3/m4, fa90ce42e). Rows follow in
+  `bonded_impact_verdict.csv`.
+- **Decks.** `bi_cs14.py decks` writes the five decks: the I1 sidecar plus CS-22b's lines 5–10 verbatim,
+  `bond.rule = point`, `bond.point_m = 2`, `bond.point_body = 2` and `out.points = hvi_points.bin`.
+  - **B skin.** The generator (`al_cs22.py:95–98`), run on the builder's arrays, reproduces CS-22b's 30× `skin.txt`
+    byte for byte on R/8, R/16 and R/32. On the decks' rounded coordinates it does not: the substrate face is a
+    square grid, so the Delaunay ties break differently.
+  - **J skin: cannot be generated as written.** `ti.sphere_centre` asserts a conforming sphere: every outer-shell
+    particle at R − s/2 within 10⁻³ s (`ti_cs12.py:77`). The J jitter moves particles within 2 s of the surface by up
+    to ±0.2 s per coordinate (`al_align.py:86–103`), so the assertion fails (shell radii 9.532–9.870 µm against
+    9.6875 µm at R/16).
+  - `sphere_skin` also picks the shell by radius (|p − c| > R − 0.75 s, `ti_cs12.py:83`). With the builder's centre,
+    that test drops 10 of the 734 shell particles at R/16. At R/32 it drops 11 of 3029 and adds 1 second-layer
+    particle.
+  - The substrate is not jittered, so the plane part of the J file equals the B file's.
+- **Question Q-D (J skin; output only in facet mode, §59.1 C).** Which file do the J decks get?
+  - (a) The B file of the same mesh unchanged. The particle uids and order are the same, since J = B jittered in
+    place.
+  - (b) The B shell's particles (membership from the unjittered body), triangulated by the generator's convex hull on
+    the jittered positions about the builder's centre.
+  - (c) The generator with only the assertion skipped (builder's centre, radius test as is). This drops 10 / 11
+    shell particles.
+
+  (a) and (b) keep every shell particle. (c) is the generator literally, minus the assertion.
+
+Waiting for the answer to Q-D. M0, M3 and M4 continue; no C deck is written as final and no C run has started.
