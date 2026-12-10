@@ -11,7 +11,9 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 ## Current state (2026-12-02)
 
-**Newest (2026-12-10, late night):** the facet bond-rule check passes (§58), so the `point` rule is the facet bond rule. WSL A has no open task. Next: the bonded-impact check draft (modeller), then Peter's freeze.
+**Newest (2026-12-10, end):** the bonded-impact check is frozen; WSL A task 2026-12-10-b is open (§59, about 45 h of runs). Next: merge and verify §59.
+
+**Before (2026-12-10, late night):** the facet bond-rule check passes (§58), so the `point` rule is the facet bond rule. WSL A has no open task. Next: the bonded-impact check draft (modeller), then Peter's freeze.
 
 **Before (2026-12-10, later+):** the facet bond-rule check is frozen; WSL A task 2026-12-10-a is open (§58). Next: merge and verify §58.
 

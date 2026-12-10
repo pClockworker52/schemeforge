@@ -5,6 +5,40 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-10-b (open; spec frozen 2026-12-10): bonded-impact check (point rule, CS-22b 30× keys, B/J at R/16, R/32)
+
+**Basis:** DECISIONS 2026-12-10 ("Bonded-impact check frozen"). Spec
+[../bonded-impact-check-2026-12-10.md](../bonded-impact-check-2026-12-10.md), frozen as drafted in 921b71d. The spec holds
+over the task. **Stop and report at the first failure.** Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+   Fork `~/sph-hvi-contact`, branch `cs14-bondpt`, from f11de10c5.
+2. **Preflight** (spec §1), committed before any code. It states, with file:line:
+   - that fy and fsf are defined on the embedded MLS sphere skin (if not, stop and ask);
+   - that B includes the bond work;
+   - the CS-22b key lines in the §31 decks;
+   - the exact reference area of the substrate skin;
+   - the size of the point record at R/32, against free disk.
+3. **Build** the output-only point-state record. Then:
+   - **M0:** with bond none, B16 e = 0.063897 to the last digit;
+   - **M1:** record on against off, byte for byte on the existing outputs (C8 deck);
+   - **M2:** at t = 0 the weights sum to the substrate skin's area to 10⁻⁹.
+
+   Commit the rows; stop if any fails.
+4. **Decks** C8, C16, CJ16, C32, CJ32: the I1 decks of 837f2c1 with only the bond lines changed (spec §2). Commit the
+   card-level diff before any run.
+5. **Runs** in the order C8, C16, CJ16, C32, CJ32; R/32 with the §57.4 settings. Commit each run row (validity per
+   amendment 4, dt and wall time against §57.4) before any area or e is read. An attempt stopped by the harness or an
+   OS restart is recorded and rerun from t = 0. An invalid C16, CJ16, C32 or CJ32 run fails the rung: push and stop.
+6. **Judge** by spec §3:
+   - A_ever, A_end, φ(r), r_in and r_out;
+   - the determinability test;
+   - Q1, Q2 and the §4 branch;
+   - the reported items, including e(on), dR against §57.4's e(off), and the pair-law table.
+
+   Rows go in `bonded_impact_{decks,runs,points,verdict}.csv`; the write-up is **§59** (what was read, and
+   deviations listed before the verdict; the §6 predictions against the result). Push and stop.
+
 ## Task 2026-12-10-a (closed 2026-12-10: PASS, §58 merged; spec frozen 2026-12-10, amendment 1): facet bond-rule check (point activation rule, closing-press coupons)
 
 **Basis:** DECISIONS 2026-12-10 ("Facet bond-rule check frozen"). Spec

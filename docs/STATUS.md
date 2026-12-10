@@ -1,6 +1,7 @@
 # STATUS
 Phase: 6 — Gate 6 PASSED 2026-11-27; cold-spray track UNPAUSED 2026-11-27 (resumes with the kernel-completion probe, Stage A FAILS, §43; next for the track: Peter); Phase 7 not started  Judges: euler1d-v1.6 (2590e3e), contact-v1.0 (6eef4c9, tag)  Plan: v1.2 + docs/plans/2026-10-30-phase6.md
-Last session: 2026-12-10 (cloud, end) — Bonded-impact check DRAFTED (bonded-impact-check-2026-12-10.md): §57.4 decks + point rule + CS-22b 30x contact-only keys; judged A_ever/A_end/radii, registration (R/16) and mesh (R/16->R/32), 5 %/10 %; ~45 h runs. Next: Peter freezes.
+Last session: 2026-12-10 (cloud, end+) — Peter: 'Freeze' -> bonded-impact check frozen; WSL A task 2026-12-10-b open (§59).
+2026-12-10 (cloud, end) — Bonded-impact check DRAFTED (bonded-impact-check-2026-12-10.md): §57.4 decks + point rule + CS-22b 30x contact-only keys; judged A_ever/A_end/radii, registration (R/16) and mesh (R/16->R/32), 5 %/10 %; ~45 h runs. Next: Peter freezes.
 2026-12-10 (cloud, late night) — §58 merged, facet bond-rule check PASS: 25/25 valid; K0 rho_A 0.980-1.014, K1 closing press 0.990-1.021, old rule 0.399/0.209 (activation deficit); point rule = M2p except degenerate O (+3.2 %). Point rule is the facet bond rule. Next: modeller drafts the bonded-impact check; Peter freezes.
 2026-12-10 (cloud, night) — §58.1 preflight: frozen closing press 11-17x over the front-advance limit (modeller's error, ~1e3). Amendment 1: front linear over t_c = 2 ns (<= 0.54 of s/10 per step), x_h = 0, W = 7.8 um, tilt-up 10-11 ns, approach 11-13 ns, hold 2 ns, key bond.point_m. WSL A continues 2026-12-10-a.
 2026-12-10 (cloud, later+) — Peter: 'Freeze' -> facet bond-rule check frozen; WSL A task 2026-12-10-a open (§58).

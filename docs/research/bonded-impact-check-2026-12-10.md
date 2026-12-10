@@ -1,6 +1,6 @@
-# Bonded-impact check, 2026-12-10: is the bonded area of an impact mesh-converged with facet contact and the point bond rule? (DRAFT, not frozen)
+# Bonded-impact check, 2026-12-10: is the bonded area of an impact mesh-converged with facet contact and the point bond rule? (frozen)
 
-Status: **DRAFT 2026-12-10 (modeller), for Peter.** Nothing below has been built or run. `kind = check` (an
+Status: **frozen 2026-12-10 (Peter: "Freeze"), as drafted in 921b71d.** Nothing below had been built or run at the freeze. `kind = check` (an
 output-only build extension); no hunch, no budget slot. Basis:
 - the facet-impact check (§57.4: registration removed, contact history converged, rebound drift unchanged);
 - the facet bond-rule check (§58: the `point` rule passes);
