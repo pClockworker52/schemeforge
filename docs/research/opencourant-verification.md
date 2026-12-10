@@ -6817,3 +6817,49 @@ No engine code, decks or runs. `check_untouched.sh` is green. No blind-list pape
   (a) and (b) keep every shell particle. (c) is the generator literally, minus the assertion.
 
 Waiting for the answer to Q-D. M0, M3 and M4 continue; no C deck is written as final and no C run has started.
+
+### 59.3 After amendment 2: M0, M2, M3, M4 pass; M1 is not byte for byte, and neither is a rerun of the same deck (question)
+
+Amendment 2 merged (d0a02f9). Scripts on `cs14-bondpt`: `bi_cs14.py` (decks, m0–m4, m1ctl, run rows), `bi_run_m.sh`,
+`bi_run_c.sh` (dda321ca6 … b44b90323). Rows: `bonded_impact_verdict.csv` (c5e0af0, 506b868 and this commit).
+
+- **Decks** (19da22d, before any run): `bonded_impact_decks.csv`, `bonded_impact_deck_diff.md`. Against the I1 decks
+  of 837f2c1 the `.rad` files and `facets.txt` are identical. The sidecar gains CS-22b's six bond lines,
+  `bond.rule = point`, `bond.point_m = 2`, `bond.point_body = 2` and the record line `out.points = hvi_points.bin`.
+  `skin.txt` is CS-22b's 30× file of the B deck of the same mesh, for B and J (amendment 2 (a)). The generator on the
+  B builder's arrays reproduces it byte for byte on all three meshes. **The J runs' skin output is computed on the B
+  shell topology; it is reported only.**
+- **M0** (B16, bond none, 8 threads): e = 0.06389718164851298, equal to §57.4's to the last bit; `tl_diag.csv` and
+  `AL16T01.csv` byte-identical to the §57.4 run. Pass.
+- **M3** (K1A05, default `bond.point_body`): `hvi_interface.bin`, `tl_diag.csv`, `T01`, both `.rad`, the sidecar,
+  `facets.txt`, `skin.txt` byte-identical to f11de10c5. Pass.
+- **M4** (`bond.point_body = 2`): K1A05 ρ_A = 1.000000, ρ_W = 0.99982; K1U05 ρ_A = 1.00140, ρ_W = 1.00142. Pass.
+- **M2** (one cycle per C deck): Σ w = 1225 µm² within 3.5·10⁻¹³ (C8), 9.9·10⁻¹³ (C16, CJ16), 1.5·10⁻¹² (C32, CJ32)
+  relative; point-body facets 1458 / 6050 / 24642 = the preflight's substrate facets; the engine prints
+  `bond.point_body = 2`. Pass.
+- **M1** (C8, record on against the same deck with the `out.points` line removed):
+  - Deviation: a first attempt is not a result. My script emptied the record-off sidecar before reading it
+    (`open(p, "w")` before the read), so that run stopped at its first input check (`key "bodies" is required`).
+    Fixed (6ba5620f5); the directory is kept as `hvi_bi/m1_try1_emptysidecar`; its rows were removed before commit.
+  - **8 threads** (the I1 count for C8): `tl_diag.csv` and `AL08T01.csv` byte-identical; `hvi_interface.bin`,
+    `AL08T01` and all 51 frames differ. A second run of each deck (rows `M1 control`, `C8 8 thr`) differs from the
+    first by as much: `hvi_interface.bin` 207 bytes on/off, 232 on/on2, 211 off/off2 — the §37 pattern (global
+    contact sums reduced across threads in varying order).
+  - **1 thread** (the spec gives no thread count): `hvi_interface.bin` (56 MB), `tl_diag.csv` and `AL08T01.csv`
+    byte-identical. What differs:
+    - `AL08T01`: 3 bytes, all in the 80-byte date line;
+    - each of the 51 frames: 8–10 bytes, all at offsets 658336–658357, i.e. 7–28 bytes after the frame's
+      `GLOBAL MODEL` label (§37's "unidentified per-run integer in each animation frame's GLOBAL MODEL header").
+    - A second run of the record-off deck (off2) differs from the first in the same places and nowhere else: date line
+      5 bytes, frames 8–10 bytes each in the same window; outside these two spots 0 bytes (rows `M1 control`,
+      `C8 1 thr`; `bi_cs14.py m1ctl`).
+  - So M1 as written ("byte for byte") is not met, and is not meetable: two runs of one unchanged deck already differ
+    in the date line and the frame-header window. Outside those, the record changes nothing at 1 thread.
+
+**Question Q-E (M1).** Does M1 pass on this reading: at 1 thread, record on and off are byte-identical except in the
+raw time history's date line and the 32-byte window after each frame's `GLOBAL MODEL` label, where a rerun of the
+same deck differs equally?
+- (a) Yes: M1 passes; the runs start.
+- (b) No: say what else M1 needs (e.g. masking the window in a named way, or tracing the header bytes first).
+
+No C run has started. Stopped at item 3 ("stop if any check fails").
