@@ -6565,3 +6565,184 @@ No blind-list paper was opened. `check_untouched.sh` is green. Bond none through
 
 **Stopped per the task** ("If a definition cannot be built as written, stop and ask"). No code, decks or runs.
 `check_untouched.sh` is green. No blind-list paper was opened.
+
+### 58.2 After amendment 1: build, model checks, decks
+
+- **Preflight E** (`results/facet_bond_rule_preflight.md` §E, `facet_bond_rule_press_preflight_a1.csv`, committed
+  813dd17 before any engine code). The front moves linearly, so it advances (W − 0.5 µm)/t_c per unit time. At the
+  largest engine step of the §57.2 press, that gives 0.33–0.50 of s/10 on the eight K1 decks, and t_c is 307–866 steps.
+- **Build.** Fork `cs14-bondpt`, engine **f11de10c5**, frozen at `~/oc_runs/ocroot_f11de10c5`.
+  - Keys: `bond.rule = point | pair_first` (default `pair_first`) and `bond.point_m` (1–4, default 2).
+  - Points: 4^m per lower facet, at the centroids of the m-fold midpoint subdivision, each with weight fa0/4^m.
+  - Activation: an inclusive, orientation-free test against the clipped contact polygon, then the gap read at the
+    point's projection along n_a. A bonded point opens a patch with A_ref equal to its weight; a point bonds at most once.
+  - With `pair_first`, the pair path is the a9d2b18b4 code, unchanged.
+- **M0 and M1 pass** (`facet_bond_rule_verdict.csv`, items M0 and M1, f74834d). Every compared file is byte-identical
+  to its reference: hvi_interface.bin, hvi_pairs.bin, tl_diag.csv, T01.csv and the .rad files, plus the sidecar and
+  facets.txt for M1.
+  - M0: pair mode against cs12 on CWA05.
+  - M1: `pair_first` against a9d2b18b4 on FU05 and FO025.
+
+  No slot overflowed: every slot limit in `hvi_facet.F90` stops the engine (`fstop`), and all 28 runs (M0, M1, K)
+  terminated normally.
+- **Decks** (`facet_bond_rule_decks.csv`, `facet_bond_rule_deck_diff.md`, 310bc4d, before any run).
+  - K0: the 14 §57.2 decks with `bond.rule = point` added. The card diff shows only that sidecar line.
+  - K1, K-old and K-m3 differ from their §56 base deck as follows:
+    - /FUNCT 2 and the upper z /IMPVEL on group 3002 are replaced by one /FUNCT, /GRNOD and z /IMPVEL per upper
+      x-plane: 12 / 24 planes for A, O and R2, 144 / 576 for rot;
+    - t_end is 57.5 ns, and /TFILE is t_end/200;
+    - the sidecar gains `bond.rule`, plus `bond.point_m = 3` on KMO05.
+
+    skin.txt and facets.txt are identical to §56.
+  - Press table, the same on all 11 K decks:
+    - θ = 0.02 after the tilt (11 ns);
+    - w = −δ_p after the approach (13 ns);
+    - θ(15 ns) = δ_p/W exactly;
+    - the residual tilt at the end is −6.8·10⁻¹³.
+- **M3 passes** (19d7f7f) on all 23 point-rule decks. The weights sum to 36 µm² with relative error 8.5·10⁻¹⁵ to
+  1.7·10⁻¹³ (KMO05, m = 3). It does not apply to the two `pair_first` decks, which have no points.
+
+### 58.3 Run rows (`facet_bond_rule_runs.csv`; each committed before any ratio)
+
+All 25 runs are valid. Each terminated normally, reached t_end and separated (where the deck has a pull). The approach
+and front-advance checks hold, and K0 meets §56's press check.
+
+| set | R_pre / G_c A_∩ | front advance per step / (s/10) | dt_min / §57.2 | wall time / §57.2 |
+|---|---|---|---|---|
+| K0 (14) | 0.0004–0.0014 | — | 1.000 | 0.92–1.01 |
+| K1 s = 0.5 (4) | 0.0074–0.0084 | 0.34–0.43 | 0.960–1.000 | 0.97–1.02 (A, O, R2); 3.80 (rot) |
+| K1 s = 0.25 (4) | 0.0159–0.0178 | 0.34–0.50 | 0.960–1.000 | 0.95–1.02 (A, O, R2); 3.79 (rot) |
+| K-old (2) | 0.0074, 0.0084 | 0.34, 0.43 | 0.960, 1.000 | 0.75, 2.85 |
+| K-m3 | 0.0083 | 0.37 | 0.996 | 1.09 |
+
+- **The rot wall ratio is not a cost.** The §57.2 base of the rot decks (FU05, FU025) runs to 15 ns; the K decks run to
+  57.5 ns. The A, O and R2 bases run to 55 ns.
+- **dt_min of 0.960 on A** (K1A05, K1A025, KOA05) appears on both rules, so it comes from the closing motion, not from
+  the bond rule.
+- **The residual is the same on both rules.** R_pre in joules is identical on KOA05 and K1A05, and on KOU05 and K1U05
+  (2.0813·10⁻¹³ J and 2.1917·10⁻¹³ J); the ratios differ only through G_c. The maximum therefore does not depend on the rule; where in time it falls was not read.
+
+### 58.4 Judged table (`facet_bond_rule_verdict.csv`, item_row judged / verdict)
+
+| deck | ρ_A | ρ_W | τ | M2p ρ_A | ρ_A/M2p − 1 | bonded points | §56 / §57.2 patches |
+|---|---|---|---|---|---|---|---|
+| K0A1 | 1.0000 | 0.9996 | | 1.0000 | 0 | 800 | 327 / 327 |
+| K0A05 | 1.0000 | 0.9999 | | 1.0000 | 0 | 3872 | 1326 / 1317 |
+| K0A025 | 1.0000 | 0.9999 | | 1.0000 | 0 | 16928 | 5100 / 5241 |
+| K0O1 | 0.9848 | 0.9847 | | 0.9762 | +0.0087 | 688 | 960 / 975 |
+| K0O05 | 1.0137 | 1.0137 | | 0.9889 | +0.0251 | 3675 | 5400 / 5298 |
+| K0O025 | 1.0078 | 1.0077 | | 0.9946 | +0.0133 | 16530 | 24972 / 24645 |
+| K0R1 | 0.9797 | 0.9795 | | 0.9797 | 0 | 741 | 972 / 972 |
+| K0R05 | 0.9901 | 0.9902 | | 0.9901 | 0 | 3741 | 5292 / 5292 |
+| K0R025 | 0.9951 | 0.9949 | | 0.9951 | 0 | 16653 | 24300 / 24300 |
+| K0C05 | 1.0000 | | 1 | 1.0000 | 0 | 3872 | 1326 / 1317 |
+| K0C025 | 1.0000 | | 1 | 1.0000 | 0 | 16928 | 5100 / 5241 |
+| K0U05 | 1.0014 | | 0.99997 | 1.0014 | 0 | 3692 | 5700 / 5700 |
+| K0U025 | 1.0004 | | 0.99999 | 1.0004 | 0 | 16124 | 25788 / 25788 |
+| K0U05M2 | 1.0014 | | 0.99997 | 1.0014 | 0 | 3692 | 5700 / 5700 |
+| K1A05 | 1.0000 | 0.9998 | | 1.0000 | 0 | 3872 | |
+| K1A025 | 1.0000 | 0.9999 | | 1.0000 | 0 | 16928 | |
+| K1O05 | 1.0208 | 1.0208 | | 0.9889 | +0.0323 | 3696 | |
+| K1O025 | 1.0103 | 1.0102 | | 0.9946 | +0.0158 | 16559 | |
+| K1R05 | 0.9901 | 0.9899 | | 0.9901 | 0 | 3741 | |
+| K1R025 | 0.9951 | 0.9951 | | 0.9951 | 0 | 16653 | |
+| K1U05 | 1.0014 | 1.0014 | | 1.0014 | 0 | 3692 | |
+| K1U025 | 1.0004 | 1.0004 | | 1.0004 | 0 | 16124 | |
+| KMO05 (m = 3) | 1.0074 | 1.0074 | | 0.9892 | +0.0184 | 14635 | |
+| KOA05 (`pair_first`) | 0.3986 | 0.3984 | | | | 824 | |
+| KOU05 (`pair_first`) | 0.2094 | 0.2094 | | | | 1565 | |
+
+- **C3 (K0U05M2 against K0U05):** the relative change is 0 on both ρ_A and τ.
+- **K-m3 against K1 O05:** ρ_A is 1.0074 against 1.0208, a relative difference of −0.0131.
+- **M2p.** Wherever M2p is not degenerate (A, R2, rot, control), the point rule's ρ_A equals the static model to the
+  printed digits, in both K0 and K1.
+  - O is the degenerate registration (spec §5). The CSV holds one value per s. Against it, O lies +0.9 % to +3.2 %
+    above, the largest on K1O05.
+  - Every O run lies inside the spec §5 range: s = 1, 0.976–1.046; s = 0.5, 0.989–1.022; s = 0.25, 0.995–1.011.
+- **Bonded points against patches.** In point mode one patch is one bonded point. On A and the control, every point is
+  bonded at the end of the hold (4^m × lower facets: 3872 and 16928), on K0 and K1 alike. The counts are not
+  comparable one to one with §56's pair patches.
+- **ρ_A(t) over the closing** (the full series is the `rho_A(t)` rows, record spacing 0.05 ns):
+
+| deck | 12.9 ns | 13.5 | 14.0 | 14.5 | 15.0 | 15.5 | hold end |
+|---|---|---|---|---|---|---|---|
+| K1A05 | 0.047 | 0.250 | 0.448 | 0.646 | 0.854 | 1.000 | 1.000 |
+| K1A025 | 0.055 | 0.276 | 0.490 | 0.708 | 0.922 | 1.000 | 1.000 |
+| K1O05 | 0.015 | 0.231 | 0.440 | 0.648 | 0.868 | 1.021 | 1.021 |
+| K1O025 | 0.040 | 0.267 | 0.487 | 0.711 | 0.936 | 1.010 | 1.010 |
+| K1R05 | 0.031 | 0.236 | 0.435 | 0.634 | 0.843 | 0.990 | 0.990 |
+| K1R025 | 0.047 | 0.269 | 0.483 | 0.703 | 0.922 | 0.995 | 0.995 |
+| K1U05 | 0.031 | 0.235 | 0.445 | 0.657 | 0.863 | 1.001 | 1.001 |
+| K1U025 | 0.037 | 0.262 | 0.489 | 0.722 | 0.951 | 1.000 | 1.000 |
+| KMO05 | 0.008 | 0.223 | 0.430 | 0.643 | 0.850 | 1.007 | 1.007 |
+| KOA05 | 0.003 | 0.052 | 0.128 | 0.225 | 0.336 | 0.399 | 0.399 |
+| KOU05 | 0.002 | 0.034 | 0.084 | 0.127 | 0.174 | 0.209 | 0.209 |
+
+  - On the point rule, ρ_A rises steadily with the front and reaches its final value within 0.5 ns after the closing
+    ends.
+  - No point fails at any record of any run: the failed-patch count is 0 throughout, on K-old as well.
+  - `pair_first` (K-old) stalls at 0.40 / 0.21, with no failed patch: the deficit is one of activation, not of
+    failure. This matches the defect the spec names; the mechanism was not read further.
+
+### 58.5 What was read (disclosure)
+
+- **Read:**
+  - the spec, its amendment 1 and the §58.1 answer;
+  - M2p (`data/facet_point_rule_model.csv`) and `data/facet_coupon_area.csv`;
+  - §56's and §57.2's committed rows (`facet_coupon_judged.csv`, `facet_coupon_rerun_judged.csv`) and the
+    §57.2 run directories, for dt and wall time;
+  - the fork's code: `hvi_facet.F90`, `hvi_mod.F90`, `fc_cs13.py`, `cw_cs12.py`, `d3_cs12.py`, `facet_coupon.py`,
+    `cohesive_work.py`, `fc_deck_diff.py` and `cw_deck_diff.py`.
+- **Not opened:** any blind-list paper and `~/.schemeforge/`.
+- **Unchanged:** STATUS, HANDOFF, DECISIONS, the spec and the task files.
+- `check_untouched.sh` was green before every fork commit.
+
+### 58.6 Deviations (listed before the verdict)
+
+1. **The preflight stop (§58.1) and amendment 1.** The closing schedule is the modeller's amended one: a linear front
+   over t_c = 2 ns, θ → 0 over 0.5 ns, the tilt-up over 10–11 ns, the approach over 11–13 ns, a 2 ns hold, then the
+   §51 pull. x_h = 0 and W = 7.8 µm, in the deck frame.
+2. **The closing table is sampled.** /FUNCT tables are piecewise linear in velocity, so θ(t) is sampled at 413 knots,
+   evenly spaced in log x_f. The closing samples are scaled by α = 1.00468, and the θ → 0 rate is solved, so that
+   θ(15 ns) = δ_p/W and θ_end = 0 exactly (residual −6.8·10⁻¹³). Between knots θ departs from the amended law by at
+   most 0.46 % relative.
+3. **Per-plane z motion.** z-only plane motion follows from C2/C3. Each upper x-plane gets its own z velocity
+   (λ₁X_k − x_h)θ′(t) + w′(t). These reach 952–1046 m/s at the start of the closing, at the far edge.
+4. **M3 by one-cycle runs.** Each deck was copied with /RUN t_end = 10⁻¹⁵ s and run on 1 thread. The setup line was
+   read from the engine's stdout (unit 6). Two earlier passes wrote no weights: the first called the executables
+   without the run harness's environment (starter rc 127), and the second read the `.out` file. Their rows were replaced in the
+   committed table; neither touched an engine run.
+5. **The K hold end i_h and the press checks.**
+   - i_h comes from the deck schedule: the last record at or before the pull ramp start. `cohesive_work.pull_window`
+     cannot be used, because it locates the switch in the single upper z function of the §56 decks.
+   - §56's single press check becomes two checks: the approach (5 m/s · dt_max over 11–13 ns ≤ 0.1 δ_p) and the front
+     advance ((W − 0.5 µm)/t_c · dt_max over 13–15 ns ≤ s/10).
+   - K0 uses `facet_coupon.py` unchanged.
+6. **Comparison bases.** dt and wall time are compared with the §57.2 rerun of each K deck's base geometry (§58.3 note).
+   Patch counts are given against both the §56 and the §57.2 runs.
+7. **M2p for O.** The CSV value is one end of the degenerate range stated in spec §5. Both readings are reported in
+   §58.4.
+
+### 58.7 Class, §4 branch and §6 predictions
+
+**Class: pass** (`facet_bond_rule_verdict.csv`, item_row verdict). Every run is valid.
+- K0: all 14 runs meet §56's limits. The largest |ρ_A − 1| is 0.020 (K0R1), the largest |τ − 1| is 3·10⁻⁵, and C3 is 0.
+- K1: all 8 runs have |ρ_A − 1| and |ρ_W − 1| ≤ 5 %. The largest is 0.021 (K1O05).
+- K-old: ρ_A is 0.399 and 0.209, both ≤ 0.90.
+
+**§4 branch: pass.** The `point` rule becomes the facet bond rule. The modeller drafts the bonded-impact check: the
+§55/§57.4 rebound set with `bond.rule = point`, judged on the mesh convergence of the bonded area and the bonded-region
+radii, with e reported only. Freezing it is Peter's decision. Nothing about impacts is claimed from these coupons.
+
+**§6 predictions against the result:**
+- **Overall pass (0.65):** it passed.
+- **K-old shows the defect (0.85):** yes, with ρ_A 0.399 and 0.209.
+- **K0 passes (0.85):** yes. The conditional "if anything fails, O at s = 1" did not arise. The smallest ρ_A in K0 is
+  R2 at s = 1 (0.980, equal to M2p), not O at s = 1 (0.985).
+- **K1 ρ_A within 2 % of M2p on every run (0.6):**
+  - against the M2p CSV value, no: K1O05 is +3.2 %;
+  - against the spec §5 range for O, yes: every O run lies inside it.
+
+  All non-O K1 runs equal M2p to the printed digits. Which reading the prediction meant is the modeller's call.
+
+Pushed; stopped per the task.
