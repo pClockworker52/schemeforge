@@ -6863,3 +6863,13 @@ same deck differs equally?
 - (b) No: say what else M1 needs (e.g. masking the window in a named way, or tracing the header bytes first).
 
 No C run has started. Stopped at item 3 ("stop if any check fails").
+
+### 59.4 M1 passes on amendment 3; C runs started
+
+Amendment 3 (merged d0ac7a9) judges M1 at run-to-run level (§30 A2, §37). On the §59.3 rows: at 1 thread record on
+against off differs only in the time-history date line and the frame-header window 7–28 bytes after `GLOBAL MODEL`,
+exactly where two identical record-off runs differ; at 8 threads the interface file differs by 207 bytes on/off
+against 211–232 between identical runs (thread-order summation). **M1 passes.** All model checks (M0–M4) pass.
+
+The runs C8, C16, CJ16, C32, CJ32 start in that order with `bi_run_c.sh` on engine 5e7b24e14; each run row
+(`bonded_impact_runs.csv`) is committed before any area or e is read.
