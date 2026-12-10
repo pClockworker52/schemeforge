@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-10-a (open; spec frozen 2026-12-10): facet bond-rule check (point activation rule, closing-press coupons)
+## Task 2026-12-10-a (open; spec frozen 2026-12-10, amendment 1 2026-12-10 after the §58.1 preflight): facet bond-rule check (point activation rule, closing-press coupons)
 
 **Basis:** DECISIONS 2026-12-10 ("Facet bond-rule check frozen"). Spec
 [../facet-bond-rule-check-2026-12-10.md](../facet-bond-rule-check-2026-12-10.md), frozen as drafted in aeaedf6. Where

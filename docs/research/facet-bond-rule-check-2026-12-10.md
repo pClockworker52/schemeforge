@@ -151,3 +151,35 @@ determinable** if more than one K1 run is invalid.
   D-3. In an impact the jet slides the edge region, so bonds there may form and tear. That is the D-3 law's physics
   and is not changed here.
 - Any calibration of σ_B, δ_c or G_c in the solver.
+
+## Amendment 1 (2026-12-10, modeller; answers WSL A's preflight §58.1 / 99d8f69, before any engine code, deck or run)
+
+*Found by WSL A:*
+- **The closing press as frozen cannot meet its own limit.** θ is linear in t, so the front moves at
+  dx_f/dt = (θ₀/t_c)(x_f − x_h)²/δ_p. That reaches 1.2·10⁵ m/s at the far edge, an advance of 0.28–0.72 µm per step:
+  11–17 times the s/10 limit on every K1 deck. The modeller checked the formula and WSL A's numbers, and they hold.
+  The draft's estimate was wrong by a factor of about 10³. This is the modeller's error.
+- In the deck frame the lower face spans x = 0 to 7.8 µm during the press (§56 stretch λ₁ = 1.3 about x = 0), not
+  −3 to 3 µm.
+- The spec says nothing about the tilt-up to θ₀ or the hold length.
+
+*Amended (no limit changed; adopted by the modeller as a pre-code correction of the spec's kinematics, and reported
+to Peter):*
+1. **C1, frame.** x_h is the lower face's edge in the deck frame at press time (x = 0). W = 7.8 µm is the face's
+   current width. The tangential offset bound becomes W θ₀²/2 = 1.56·10⁻³ µm, which is still below δ_c/10. A_∩ and
+   ρ_A stay in reference coordinates, unchanged.
+2. **C2, closing (WSL A's option a).** The **front** moves linearly, not θ:
+   - x_f(t) = x_h + x₀ + (W − x₀)(t − t_a)/t_c, with x₀ = δ_p/θ₀ = 0.5 µm;
+   - θ(t) = δ_p/(x_f − x_h);
+   - **t_c = 2 ns on every deck.** That is 0.009–0.023 µm per step, at most half the s/10 limit, and rot025 is
+     covered (it needs ≥ 1.07 ns).
+   - When x_f reaches x_h + W (θ = δ_p/W), θ goes linearly to 0 over 0.5 ns. Every point is already in contact by
+     then.
+   - The preflight row of each K1 deck states the maximum advance per step for this schedule. It must be ≤ s/10.
+3. **C3, tilt-up.** WSL A's reading is confirmed: θ goes from 0 to θ₀ over 10–11 ns (after the stretch), as a z-only
+   prescribed motion of the upper x-planes, with the gap ≥ 0 everywhere, i.e. no contact before the approach. The
+   approach (11–13 ns) brings g to θ₀(x − x_h) − δ_p.
+4. **C4, hold.** 2 ns, as §56; then the §51 pull.
+5. **C5, build.** The subdivision key is `bond.point_m` (`bond.m` is taken by bay83). Confirmed.
+6. The prediction (§6) is unchanged. K-old remains the test of whether the press shows the defect. The front now
+   advances at most about s/20 per step, so the old rule should activate each pair on a sliver.
