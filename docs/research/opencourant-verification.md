@@ -6435,3 +6435,99 @@ of WSL-available and Windows C:-free. B8's run was not interrupted. Its row was 
 (t = 0.48 D/V) that included the particle v_z trace of B8 and of §30 AL08. That was after B8's row was committed
 (0cec894); no e value was taken from it. The animations made for Peter (`~/oc_runs/hvi_fi/anim/`, not committed)
 are deformation only, without the trace, until the rung is judged.
+
+### 57.4 (continued) I1 completed after Peter's option (b): Q1 registration removed, Q2 drift unchanged
+
+**Deviations, listed before the verdict:**
+1. **B32 and J32 rerun with §30's R/32 settings (option b).** Peter chose (b): "can you clear up a bit of memory
+   before you retry?", then "you may close steam and retry". B32 and J32 were run with 24 threads, `VMEM_GB=64` and a
+   MemAvailable watchdog at 800 MB (`run_i1_r32.sh`), as §30's completed R/32 runs. B32's failed attempt 1 keeps its
+   row (8b0282b). Attempt 2 has its own row, key (case, attempt), and its own directory `B32_a2`. The watchdog never
+   fired.
+2. **J32 attempt 2 interrupted.** A Windows Update reboot (KB5135566, 2026-12-09 03:46) stopped it at t = 21.1 ns,
+   frame 16 of 51. There is no row and no mid-run restart file. J32 was rerun from t = 0 as attempt 3 with identical
+   settings (`run_i1_r32b.sh`, directory `J32_a3`). Attempt 2's directory is kept; `run_i1.log` records it.
+3. **Judge code changed before any e** (fork a496e9a87). The judge now takes the latest attempt of each case
+   explicitly rather than by row order, and the judged row records the attempt and directory. Before any facet e was
+   read, the reader was dry-run on the five pair-law runs only. It reproduced the committed §30 and §55 e to every
+   digit: 0.0936299, 0.0649272, 0.0571209, 0.0619323, 0.0573740.
+4. **Pushes delayed.** The GitHub token expired on 2026-12-08. The rows fe51167 (B32 attempt 2) and 80ce964 (J32
+   attempt 3) were committed locally before any e and pushed later; the commit times show the order.
+5. Restart files of finished runs and duplicate VTKs were deleted for disk space on 2026-12-08. No I1 input or output
+   that a judged quantity reads was touched.
+6. Already listed above: the runner restart during B8 (disk check).
+
+**Runs** (`facet_impact_i1_runs.csv`; all valid per amendment 4):
+
+| run | m_body/m_deck | B min / max | \|v\|max / V | E_c(0)/KE₀ | dt first / min (s) | dt_min / pair | wall (s) / pair, threads |
+|---|---|---|---|---|---|---|---|
+| B8 | 0.99999986 | 1.00002 / 1.00208 | 1.025 | 2.29·10⁻⁵ | 7.44·10⁻¹² / 5.04·10⁻¹² | 0.356 | 270 / 101 = 2.68, 8 |
+| B16 | 0.99999986 | 1.00000 / 1.00137 | 1.343 | 7.9·10⁻⁷ | 3.68·10⁻¹² / 2.06·10⁻¹² | 0.342 | 4564 / 1837 = 2.48, 8 |
+| J16 | 0.99999986 | 1.00000 / 1.00139 | 1.361 | 0 | 3.77·10⁻¹² / 2.06·10⁻¹² | 0.379 | 5107 / 3671 = 1.39, 12 |
+| B32 (attempt 2) | 0.99999986 | 1.00000 / 1.00099 | 1.982 | 2.7·10⁻⁸ | 1.84·10⁻¹² / 9.27·10⁻¹³ | 0.410 | 74284 / 43574 = 1.70, 24 |
+| J32 (attempt 3) | 0.99999986 | 1.00000 / 1.00098 | 2.059 | 0 | 1.87·10⁻¹² / 9.36·10⁻¹³ | 0.414 | 71307 / 44443 = 1.60, 24 |
+
+All five terminated normally, reached 2.0 D/V and wrote 51 frames. |v| stayed below 3 V at every frame, and B stayed
+within 0.98–1.02 at every record.
+
+**e against the pair law** (`facet_impact_i1_judged.csv`; pair-law e from §30 off and §55):
+
+| mesh | facet e | pair e | facet − pair |
+|---|---|---|---|
+| B8 | 0.076572 | 0.093630 | −0.017058 |
+| B16 | 0.063897 | 0.064927 | −0.001030 |
+| J16 | 0.063397 | 0.061932 | +0.001465 |
+| B32 | 0.069245 | 0.057121 | +0.012124 |
+| J32 | 0.068274 | 0.057374 | +0.010900 |
+
+**Rule (§3, §4):**
+- **Q1:** E_f = |e_J16 − e_B16| = **0.00050** (pair law 0.0030), which is ≤ 0.0016: **registration removed**.
+- **Q2:** D_f = |e_B16 − e_B32| = **0.00535** (pair law 0.0078) and D_Jf = |e_J16 − e_J32| = **0.00488** (pair law
+  0.0046). D_f > 0.0047: **drift unchanged**. D_f is 0.69 of the pair step, just above the 0.6 limit.
+- **§4 branch:** removed / unchanged. Per §4, the interface is no longer the problem; the remaining drift is the TLSPH
+  body. Facet contact is kept for bonding, and rebound convergence needs a bulk investigation, which is a separate
+  decision. Peter decides each.
+
+**Reported:**
+- |e_B8 − e_B16| = 0.0127, against the pair law's 0.029.
+- **The sign of the drift reversed.** With the pair law, e falls with refinement: B16 → B32 −0.0078, J16 → J32
+  −0.0046. With facet contact it rises: +0.00535 and +0.00488. The facet e is not monotone in the mesh: B8 0.0766,
+  B16 0.0639, B32 0.0692. The rule judges |D| only, so this changes no label. It is stated because the §4 reading
+  ("the rest is in the bulk or the kernel") assumes the interface does not set the drift. A reversed sign with the
+  interface as the only change is a fact the modeller may weigh. I draw no conclusion from it.
+- **a(t) at A019** (the record nearest t = 24.0 ns), facet against pair law:
+  - B8 12.86 against 11.50 µm;
+  - B16 12.78 against 12.23 µm;
+  - J16 12.81 against 12.26 µm;
+  - B32 12.78 against 12.58 µm;
+  - J32 12.78 against 12.69 µm.
+
+  The facet contact radius varies less than 0.7 % across the meshes; the pair law's varies by 10 %.
+- **Peak contact force |fz₁|**, facet against pair law:
+  - B8 0.0938 against 0.1046 N;
+  - B16 0.0897 against 0.0951 N;
+  - J16 0.0910 against 0.0943 N;
+  - B32 0.0882 against 0.0915 N;
+  - J32 0.0885 against 0.0925 N.
+
+  The facet peak falls at 0.30–0.32 D/V, the pair law's at 0.30–0.34 D/V.
+- **dt and wall time:** the facet contact dt sets the step. dt_min is 0.34–0.41 of the pair law's, and the wall time
+  is 1.39–2.68 times the pair law's at the same thread count.
+- The I0 traction history is in §57.3.
+
+**§7 predictions against the result:**
+
+| prediction | p | result |
+|---|---|---|
+| Q1 registration removed | 0.5 | **yes** (E_f 0.00050) |
+| Q1 registration persists | 0.2 | no |
+| Q2 converged / reduced / unchanged | 0.1 / 0.3 / 0.6 | **unchanged** (D_f 0.00535) |
+| facet e_B16 within 10 % of 0.0649 | 0.5 | **yes** (0.06390, −1.6 %) |
+
+**What was read:**
+- the committed run rows, each before any e was read;
+- the facet and pair-law time histories and interface files, through the judge;
+- deformation-only animation frames of B8, B16 and J16, made before judging and carrying no e;
+- one B8 test frame with the v_z trace (addendum above).
+
+No blind-list paper was opened. `check_untouched.sh` is green. Bond none throughout.
