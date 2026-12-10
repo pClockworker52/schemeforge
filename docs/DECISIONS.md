@@ -2898,7 +2898,7 @@ the far edge: 11–17 times the s/10-per-step limit on every K1 deck. The draft'
 was the modeller's error.
 
 Amended before any code, with no limit changed:
-- the front moves linearly, x_f from x_h + 0.5 µm to x_h + W over t_c = 2 ns, with θ = δ_p/(x_f − x_h) (≤ s/20 per
+- the front moves linearly, x_f from x_h + 0.5 µm to x_h + W over t_c = 2 ns, with θ = δ_p/(x_f − x_h) (≤ 0.54 of s/10 per
   step), then θ goes to 0 over 0.5 ns;
 - x_h = 0 and W = 7.8 µm, the deck frame after the 1.3 stretch;
 - tilt-up over 10–11 ns with the gap ≥ 0, and the approach over 11–13 ns;

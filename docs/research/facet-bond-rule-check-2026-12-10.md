@@ -171,7 +171,7 @@ to Peter):*
 2. **C2, closing (WSL A's option a).** The **front** moves linearly, not θ:
    - x_f(t) = x_h + x₀ + (W − x₀)(t − t_a)/t_c, with x₀ = δ_p/θ₀ = 0.5 µm;
    - θ(t) = δ_p/(x_f − x_h);
-   - **t_c = 2 ns on every deck.** That is 0.009–0.023 µm per step, at most half the s/10 limit, and rot025 is
+   - **t_c = 2 ns on every deck.** That is 0.009–0.023 µm per step, at most 0.54 of the s/10 limit (rot025), and rot025 is
      covered (it needs ≥ 1.07 ns).
    - When x_f reaches x_h + W (θ = δ_p/W), θ goes linearly to 0 over 0.5 ns. Every point is already in contact by
      then.
@@ -182,4 +182,4 @@ to Peter):*
 4. **C4, hold.** 2 ns, as §56; then the §51 pull.
 5. **C5, build.** The subdivision key is `bond.point_m` (`bond.m` is taken by bay83). Confirmed.
 6. The prediction (§6) is unchanged. K-old remains the test of whether the press shows the defect. The front now
-   advances at most about s/20 per step, so the old rule should activate each pair on a sliver.
+   advances at most 0.54 of s/10 per step, so the old rule should activate each pair on a sliver.
