@@ -6531,3 +6531,37 @@ within 0.98–1.02 at every record.
 - one B8 test frame with the v_z trace (addendum above).
 
 No blind-list paper was opened. `check_untouched.sh` is green. Bond none throughout.
+
+## 58. Facet bond-rule check (task 2026-12-10-a; spec facet-bond-rule-check-2026-12-10.md, frozen as drafted in aeaedf6)
+
+### 58.1 Preflight: stopped at item 2, the closing press cannot meet its front-advance limit
+
+- **Merge.** `claude/exciting-fermi-qy077p` (1103db7) was merged into `coldspray/opencourant-sph` as a fast-forward.
+  The spec changed between aeaedf6 and the freeze only in its header.
+- **Fork.** Branch `cs14-bondpt` from a9d2b18b4. The one commit on it is the preflight calculation script
+  (6fc14a044); there is no engine code.
+- **Preflight.** `results/facet_bond_rule_preflight.md`, with rows in `results/facet_bond_rule_press_preflight.csv`.
+- **Build design** (preflight B): it raises no question.
+  - New keys: `bond.rule`, and `bond.point_m` for the subdivision level. `bond.m` is taken by bay83.
+  - Fixed centroid barycentrics; state per point.
+  - An inclusive convex point-in-polygon test in the master facet's frame.
+  - The upper partner by projection along n_a in both master cases.
+  - `pair_first` takes no new code path.
+- **Closing press (preflight C2, blocking).** θ is linear over t_c = 1 ns, so the front x_f = x_h + δ_p/θ advances
+  at (θ₀/t_c)(x_f − x_h)²/δ_p. At the largest engine step of the §57.2 rerun press on the same geometry, the advance
+  per step at the far edge is:
+  - 0.28–0.72 µm against s/10 = 0.025 / 0.05 µm, i.e. **11.1–16.7× the limit** on all eight K1 decks;
+  - with a 6 µm face, 6.6–9.9×.
+
+  The limit holds only on the first 1.9–2.3 µm of the sweep. Options, for the modeller to choose: (a) move the front
+  linearly instead of θ (0.018–0.046 µm per step; rot025 needs t_c ≥ 1.07 ns); (b) keep θ linear with t_c of
+  11.1–16.7 ns.
+- **Further questions** (preflight C1, C3–C5):
+  - In the deck frame the lower face spans 0–7.8 µm during the press (stretch λ₁ = 1.3 about x = 0), so x_h is at
+    x = 0 and the face width is 7.8 µm, not 6. With 7.8 µm the tangential offset bound is 1.56·10⁻³ µm, still below
+    δ_c/10.
+  - The tilt-up from θ = 0 to θ₀ is not specified. My reading: over 10–11 ns, with gap ≥ 0 everywhere.
+  - The hold: §56's 2 ns.
+
+**Stopped per the task** ("If a definition cannot be built as written, stop and ask"). No code, decks or runs.
+`check_untouched.sh` is green. No blind-list paper was opened.
