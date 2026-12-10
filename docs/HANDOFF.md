@@ -11,7 +11,9 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 ## Current state (2026-12-02)
 
-**Newest (2026-12-10):** the facet-impact check is done (§57.4). Registration is removed, the drift is unchanged, and the contact history converges, so the drift is in the TLSPH body. WSL A has no open task. The question on the table, for Peter: a bulk-drift spec, the activation-rule fix plus a bonded-impact spec (this unparks in-solver bonding), or neither. Still open on Peter's side: the CS-20c PDFs, the b20 and b23 calibration PDFs, and the kept run directories (now including the facet-impact run directories; size not reported).
+**Newest (2026-12-10, later):** Peter chose the bonded-impact route. The facet bond-rule check is drafted (docs/research/facet-bond-rule-check-2026-12-10.md) and waits for Peter's freeze. Then the modeller writes WSL A task 2026-12-10-a (§58).
+
+**Before (2026-12-10):** the facet-impact check is done (§57.4). Registration is removed, the drift is unchanged, and the contact history converges, so the drift is in the TLSPH body. WSL A has no open task. The question on the table, for Peter: a bulk-drift spec, the activation-rule fix plus a bonded-impact spec (this unparks in-solver bonding), or neither. Still open on Peter's side: the CS-20c PDFs, the b20 and b23 calibration PDFs, and the kept run directories (now including the facet-impact run directories; size not reported).
 
 **Before (2026-12-07, night):** amendment 4 adopted; WSL A runs I1 (§57.4). Next: merge and verify §57.4 by spec §3–§4.
 
