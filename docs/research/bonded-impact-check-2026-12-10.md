@@ -193,3 +193,18 @@ Peter):*
    against the B file is reported.
 4. **M1** runs on the C8 deck. Running B8 as well is fine and is reported.
 5. The prediction (§6) is unchanged.
+
+## Amendment 2 (2026-12-10; Peter: "Yes, record both"; answers WSL A §59.2 Q-D, before any C deck or run)
+
+*Found by WSL A:* the `skin.txt` generator (`ti_cs12.py:77`) needs a perfectly spherical outer shell, and the J jitter
+(±0.2 s) breaks that. Its shell selection by radius would also drop 10 of 734 shell particles at R/16, and 11 of 3029
+at R/32 plus one wrong particle. The substrate is not jittered.
+
+*Amended:* **option (a).** The J decks use the `skin.txt` of the B deck of the same mesh, unchanged. The particle ids
+and order are the same, because J is B with particles moved in place.
+- In facet mode the file feeds only the skin output. With Y′ = −10⁶, activation does not read Y, and the facet Y is
+  geometric. The J particles' actual surface enters through the embedded MLS skin (`facets.txt`, built for J in
+  837f2c1, as in §57.4).
+- Consequence: the J runs' skin output is computed on the B shell topology. It is output only and not judged; this
+  is stated in §59.
+- J stays in this check: CJ16 against C16 is the only test of registration for bonding (Q1).
