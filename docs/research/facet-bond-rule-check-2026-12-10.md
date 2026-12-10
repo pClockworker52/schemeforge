@@ -183,3 +183,39 @@ to Peter):*
 5. **C5, build.** The subdivision key is `bond.point_m` (`bond.m` is taken by bay83). Confirmed.
 6. The prediction (§6) is unchanged. K-old remains the test of whether the press shows the defect. The front now
    advances at most 0.54 of s/10 per step, so the old rule should activate each pair on a sliver.
+
+## Results (2026-12-10, cloud, from WSL A's rows; §58.2–§58.7, fork `cs14-bondpt` f11de10c5)
+
+**Pass.** Recomputed by the modeller from `facet_bond_rule_{runs,verdict}.csv`; the result agrees with WSL A. All 25
+runs are valid, and M0, M1 and M3 pass.
+
+| Item | Runs | ρ_A | ρ_W | τ |
+|---|---|---|---|---|
+| K0 (§56 decks, `point`) | 14 | 0.980–1.014 | 0.980–1.014 | 0.99997–1; C3 0 |
+| K1 closing press (`point`) | 8 | 0.990–1.021 | 0.990–1.021 | — |
+| K-old closing press (`pair_first`) | 2 | **0.399 (A05), 0.209 (rot05)** | 0.398, 0.209 | — |
+| K-m3 (O05, m = 3) | 1 | 1.007 | 1.007 | — |
+
+- **The control shows the defect.** The old rule stalls at 0.40 / 0.21 of the area. No patch fails, so the deficit is
+  in activation. With the point rule, ρ_A follows the front and ends at 1 (A, rot) within 0.5 ns of the end of the
+  closing.
+- **The point rule matches the static model.** On A, R2, rot and the control, ρ_A equals M2p to the printed digits.
+  O, the degenerate case with points on the edge, lies inside the §5 range, with the largest value on K1O05 at
+  1.0208.
+- The residual R_pre is 0.0074–0.018 G_c A_∩ on the closing decks, against 0.0004–0.0014 on K0. It is identical on
+  the two rules, so it comes from the closing motion.
+
+**Modeller's note on the amended closing (no label depends on it).** With the front moving linearly, θ ∝ 1/x_f falls
+fast at first. The far edge of the kinematic upper block moves at about 10³ m/s for the first tens of picoseconds of
+the closing. The faces there are still apart, so the judged quantities are unaffected, and every particle is
+prescribed. A deformable-body version of this press would need a different schedule.
+
+**Against the prediction (§6):**
+- overall pass (0.65): yes;
+- K-old shows the defect (0.85): yes;
+- K0 passes (0.85): yes;
+- K1 ρ_A within 2 % of M2p on every run (0.6): **no**. The prediction meant M2p's CSV value, and K1O05 is +3.2 %; the
+  O runs lie inside the degenerate range only.
+
+**By §4:** the `point` rule becomes the facet bond rule. The modeller drafts the bonded-impact check; Peter decides on
+the freeze. Nothing about impacts is claimed from coupons.
