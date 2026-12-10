@@ -6746,3 +6746,35 @@ radii, with e reported only. Freezing it is Peter's decision. Nothing about impa
   All non-O K1 runs equal M2p to the printed digits. Which reading the prediction meant is the modeller's call.
 
 Pushed; stopped per the task.
+
+## 59. Bonded-impact check (task 2026-12-10-b; spec bonded-impact-check-2026-12-10.md, frozen as drafted in 921b71d)
+
+### 59.1 Preflight: stopped at item 2, the bond points would sit on the particle skin
+
+- **Merge.** `claude/exciting-fermi-qy077p` (2cd7938) was merged into `coldspray/opencourant-sph` as a fast-forward.
+- **Fork.** `cs14-bondpt` continues from f11de10c5. The engine source is unchanged. The one new file is the preflight
+  script `hvi/scripts/bi_preflight.py`; there is no engine code.
+- **Preflight.** `results/bonded_impact_preflight.md`, with rows in `results/bonded_impact_preflight.csv`.
+  - **fy and fsf are defined on the MLS sphere skin.** fy is geometric (`hvi_facet.F90:103`). fsf is the SIGY of each
+    vertex's primary particle (:104, `tl_mod.F90:623`), > 0 and finite below T_m.
+  - **B and the bond work.** The engine computes E_b and W_b and writes them to the interface globals, but §57.4's B
+    (amendment 4, from `tl_diag.csv`) does not include them.
+  - **CS-22b's key lines** are `hvi_cs22b/runs/dc30/on/AL*/AL*_hvi.inp:5–10`. Line 8, `bond.skin = skin.txt`, is
+    required by the engine (`hvi_mod.F90:312`) but is not in spec §2's list. In facet mode it affects only the skin
+    output.
+  - **The substrate skin's reference area is exactly 1225 µm²** (35 µm square) on all five decks.
+  - **Point record at R/32:** 17.35 MB (394 272 substrate points). The patch output is ≤ 2.39 GB per run. Free disk is
+    82 GB on C:, which bounds the WSL disk.
+- **Blocking (Q-A).** The point rule places its points on body 1's facets (`hvi_facet.F90:220–222, 684`). On the I1
+  decks body 1 is the particle (`bodies = 1:part 1 ; …`, `/PART/1` "particle"). Built as written, A_ever, A_end and
+  φ(r) would be read on the sphere skin (≈ 157 µm²), and M2 against 1225 µm² would fail. Putting the points on the
+  substrate needs either a deck change beyond the bond lines or an engine change beyond the output record, and the
+  spec excludes both.
+- **Questions to the modeller:**
+  - Q-A: which skin carries the points, and by which change (deck swap with `contact.master = 2`, a key
+    `bond.point_body`, or the particle skin)?
+  - Q-B: is the validity B = B + (E_b + W_b)/KE₀ at the interface records?
+  - Q-C: may the decks gain the `bond.skin` line with a `skin.txt` (built on the J lattice for J)?
+
+**Stopped per the task** ("If fy or fsf is undefined …, stop and ask"; "If a definition is ambiguous, stop and ask").
+No engine code, decks or runs. `check_untouched.sh` is green. No blind-list paper was opened.
