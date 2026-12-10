@@ -1,25 +1,50 @@
-item,case,file,reference,bytes_equal,size,check,engine
-M0,CWA05tlb,hvi_interface.bin,/home/peter/oc_runs/hvi_fc/m1/CWA05tlb/hvi_interface.bin,1,307386944,byte identity,f11de10c5
-M0,CWA05tlb,hvi_pairs.bin,/home/peter/oc_runs/hvi_fc/m1/CWA05tlb/hvi_pairs.bin,1,22193612,byte identity,f11de10c5
-M0,CWA05tlb,tl_diag.csv,/home/peter/oc_runs/hvi_fc/m1/CWA05tlb/tl_diag.csv,1,765233,byte identity,f11de10c5
-M0,CWA05tlb,CWA05tlbT01.csv,/home/peter/oc_runs/hvi_fc/m1/CWA05tlb/CWA05tlbT01.csv,1,111059,byte identity,f11de10c5
-M0,CWA05tlb,CWA05tlb_0000.rad,/home/peter/oc_runs/hvi_fc/m1/CWA05tlb/CWA05tlb_0000.rad,1,312544,byte identity,f11de10c5
-M0,CWA05tlb,CWA05tlb_0001.rad,/home/peter/oc_runs/hvi_fc/m1/CWA05tlb/CWA05tlb_0001.rad,1,150,byte identity,f11de10c5
-M1,FCFU05tlb,hvi_interface.bin,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFU05tlb/hvi_interface.bin,1,129575564,byte identity,f11de10c5
-M1,FCFU05tlb,hvi_pairs.bin,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFU05tlb/hvi_pairs.bin,1,4812,byte identity,f11de10c5
-M1,FCFU05tlb,tl_diag.csv,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFU05tlb/tl_diag.csv,1,208643,byte identity,f11de10c5
-M1,FCFU05tlb,FCFU05tlbT01.csv,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFU05tlb/FCFU05tlbT01.csv,1,110928,byte identity,f11de10c5
-M1,FCFU05tlb,FCFU05tlb_0000.rad,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFU05tlb/FCFU05tlb_0000.rad,1,371024,byte identity,f11de10c5
-M1,FCFU05tlb,FCFU05tlb_0001.rad,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFU05tlb/FCFU05tlb_0001.rad,1,151,byte identity,f11de10c5
-M1,FCFU05tlb,FCFU05tlb_hvi.inp,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFU05tlb/FCFU05tlb_hvi.inp,1,498,byte identity,f11de10c5
-M1,FCFU05tlb,facets.txt,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFU05tlb/facets.txt,1,13464,byte identity,f11de10c5
-M1,FCFO025tlb,hvi_interface.bin,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFO025tlb/hvi_interface.bin,1,2768630552,byte identity,f11de10c5
-M1,FCFO025tlb,hvi_pairs.bin,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFO025tlb/hvi_pairs.bin,1,17612,byte identity,f11de10c5
-M1,FCFO025tlb,tl_diag.csv,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFO025tlb/tl_diag.csv,1,766765,byte identity,f11de10c5
-M1,FCFO025tlb,FCFO025tlbT01.csv,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFO025tlb/FCFO025tlbT01.csv,1,110938,byte identity,f11de10c5
-M1,FCFO025tlb,FCFO025tlb_0000.rad,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFO025tlb/FCFO025tlb_0000.rad,1,2462404,byte identity,f11de10c5
-M1,FCFO025tlb,FCFO025tlb_0001.rad,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFO025tlb/FCFO025tlb_0001.rad,1,152,byte identity,f11de10c5
-M1,FCFO025tlb,FCFO025tlb_hvi.inp,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFO025tlb/FCFO025tlb_hvi.inp,1,499,byte identity,f11de10c5
-M1,FCFO025tlb,facets.txt,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFO025tlb/facets.txt,1,55578,byte identity,f11de10c5
-M0,all,all,,1,,byte identity,f11de10c5
-M1,all,all,,1,,byte identity,f11de10c5
+item,case,file,reference,bytes_equal,size,check,engine,deck,rule,run_line_was,starter_rc,engine_rc,pass,m,points_per_facet,lower_facets,sum_weights_um2,rel_err
+M0,CWA05tlb,hvi_interface.bin,/home/peter/oc_runs/hvi_fc/m1/CWA05tlb/hvi_interface.bin,1,307386944,byte identity,f11de10c5,,,,,,,,,,,
+M0,CWA05tlb,hvi_pairs.bin,/home/peter/oc_runs/hvi_fc/m1/CWA05tlb/hvi_pairs.bin,1,22193612,byte identity,f11de10c5,,,,,,,,,,,
+M0,CWA05tlb,tl_diag.csv,/home/peter/oc_runs/hvi_fc/m1/CWA05tlb/tl_diag.csv,1,765233,byte identity,f11de10c5,,,,,,,,,,,
+M0,CWA05tlb,CWA05tlbT01.csv,/home/peter/oc_runs/hvi_fc/m1/CWA05tlb/CWA05tlbT01.csv,1,111059,byte identity,f11de10c5,,,,,,,,,,,
+M0,CWA05tlb,CWA05tlb_0000.rad,/home/peter/oc_runs/hvi_fc/m1/CWA05tlb/CWA05tlb_0000.rad,1,312544,byte identity,f11de10c5,,,,,,,,,,,
+M0,CWA05tlb,CWA05tlb_0001.rad,/home/peter/oc_runs/hvi_fc/m1/CWA05tlb/CWA05tlb_0001.rad,1,150,byte identity,f11de10c5,,,,,,,,,,,
+M1,FCFU05tlb,hvi_interface.bin,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFU05tlb/hvi_interface.bin,1,129575564,byte identity,f11de10c5,,,,,,,,,,,
+M1,FCFU05tlb,hvi_pairs.bin,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFU05tlb/hvi_pairs.bin,1,4812,byte identity,f11de10c5,,,,,,,,,,,
+M1,FCFU05tlb,tl_diag.csv,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFU05tlb/tl_diag.csv,1,208643,byte identity,f11de10c5,,,,,,,,,,,
+M1,FCFU05tlb,FCFU05tlbT01.csv,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFU05tlb/FCFU05tlbT01.csv,1,110928,byte identity,f11de10c5,,,,,,,,,,,
+M1,FCFU05tlb,FCFU05tlb_0000.rad,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFU05tlb/FCFU05tlb_0000.rad,1,371024,byte identity,f11de10c5,,,,,,,,,,,
+M1,FCFU05tlb,FCFU05tlb_0001.rad,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFU05tlb/FCFU05tlb_0001.rad,1,151,byte identity,f11de10c5,,,,,,,,,,,
+M1,FCFU05tlb,FCFU05tlb_hvi.inp,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFU05tlb/FCFU05tlb_hvi.inp,1,498,byte identity,f11de10c5,,,,,,,,,,,
+M1,FCFU05tlb,facets.txt,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFU05tlb/facets.txt,1,13464,byte identity,f11de10c5,,,,,,,,,,,
+M1,FCFO025tlb,hvi_interface.bin,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFO025tlb/hvi_interface.bin,1,2768630552,byte identity,f11de10c5,,,,,,,,,,,
+M1,FCFO025tlb,hvi_pairs.bin,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFO025tlb/hvi_pairs.bin,1,17612,byte identity,f11de10c5,,,,,,,,,,,
+M1,FCFO025tlb,tl_diag.csv,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFO025tlb/tl_diag.csv,1,766765,byte identity,f11de10c5,,,,,,,,,,,
+M1,FCFO025tlb,FCFO025tlbT01.csv,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFO025tlb/FCFO025tlbT01.csv,1,110938,byte identity,f11de10c5,,,,,,,,,,,
+M1,FCFO025tlb,FCFO025tlb_0000.rad,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFO025tlb/FCFO025tlb_0000.rad,1,2462404,byte identity,f11de10c5,,,,,,,,,,,
+M1,FCFO025tlb,FCFO025tlb_0001.rad,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFO025tlb/FCFO025tlb_0001.rad,1,152,byte identity,f11de10c5,,,,,,,,,,,
+M1,FCFO025tlb,FCFO025tlb_hvi.inp,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFO025tlb/FCFO025tlb_hvi.inp,1,499,byte identity,f11de10c5,,,,,,,,,,,
+M1,FCFO025tlb,facets.txt,/home/peter/oc_runs/hvi_fi/m3p/runs/FCFO025tlb/facets.txt,1,55578,byte identity,f11de10c5,,,,,,,,,,,
+M0,all,all,,1,,byte identity,f11de10c5,,,,,,,,,,,
+M1,all,all,,1,,byte identity,f11de10c5,,,,,,,,,,,
+M3,FCFA025tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,FCFA025tlb,point,5.5e-08,0,0,1,2,16,1058,35.999999999996774,8.960733389863485e-14
+M3,FCFA05tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,FCFA05tlb,point,5.5e-08,0,0,1,2,16,242,36.000000000000306,8.487038232690085e-15
+M3,FCFA1tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,FCFA1tlb,point,5.5e-08,0,0,1,2,16,50,36.00000000000034,9.473903143468002e-15
+M3,FCFC025tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,FCFC025tlb,point,1.5e-08,0,0,1,2,16,1058,35.999999999996774,8.960733389863485e-14
+M3,FCFC05tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,FCFC05tlb,point,1.5e-08,0,0,1,2,16,242,36.000000000000306,8.487038232690085e-15
+M3,FCFO025tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,FCFO025tlb,point,5.5e-08,0,0,1,2,16,1058,35.999999999996774,8.960733389863485e-14
+M3,FCFO05tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,FCFO05tlb,point,5.5e-08,0,0,1,2,16,242,36.000000000000306,8.487038232690085e-15
+M3,FCFO1tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,FCFO1tlb,point,5.5e-08,0,0,1,2,16,50,36.00000000000034,9.473903143468002e-15
+M3,FCFR025tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,FCFR025tlb,point,5.5e-08,0,0,1,2,16,1058,35.999999999996774,8.960733389863485e-14
+M3,FCFR05tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,FCFR05tlb,point,5.5e-08,0,0,1,2,16,242,36.000000000000306,8.487038232690085e-15
+M3,FCFR1tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,FCFR1tlb,point,5.5e-08,0,0,1,2,16,50,36.00000000000034,9.473903143468002e-15
+M3,FCFU025tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,FCFU025tlb,point,1.5e-08,0,0,1,2,16,1058,35.999999999996774,8.960733389863485e-14
+M3,FCFU05M2tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,FCFU05M2tlb,point,1.5e-08,0,0,1,2,16,242,36.000000000000306,8.487038232690085e-15
+M3,FCFU05tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,FCFU05tlb,point,1.5e-08,0,0,1,2,16,242,36.000000000000306,8.487038232690085e-15
+M3,K1A025tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,K1A025tlb,point,5.75e-08,0,0,1,2,16,1058,35.999999999996774,8.960733389863485e-14
+M3,K1A05tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,K1A05tlb,point,5.75e-08,0,0,1,2,16,242,36.000000000000306,8.487038232690085e-15
+M3,K1O025tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,K1O025tlb,point,5.75e-08,0,0,1,2,16,1058,35.999999999996774,8.960733389863485e-14
+M3,K1O05tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,K1O05tlb,point,5.75e-08,0,0,1,2,16,242,36.000000000000306,8.487038232690085e-15
+M3,K1R025tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,K1R025tlb,point,5.75e-08,0,0,1,2,16,1058,35.999999999996774,8.960733389863485e-14
+M3,K1R05tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,K1R05tlb,point,5.75e-08,0,0,1,2,16,242,36.000000000000306,8.487038232690085e-15
+M3,K1U025tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,K1U025tlb,point,5.75e-08,0,0,1,2,16,1058,35.999999999996774,8.960733389863485e-14
+M3,K1U05tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,K1U05tlb,point,5.75e-08,0,0,1,2,16,242,36.000000000000306,8.487038232690085e-15
+M3,KMO05tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,KMO05tlb,point,5.75e-08,0,0,1,3,64,242,35.999999999993925,1.687538997430238e-13
+M3,KOA05tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,KOA05tlb,pair_first,5.75e-08,0,0,n/a (pair_first: no bond points),,,,,
+M3,KOU05tlb,,,,,bond-point weights at t = 0,ocroot_f11de10c5,KOU05tlb,pair_first,5.75e-08,0,0,n/a (pair_first: no bond points),,,,,
