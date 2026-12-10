@@ -1,6 +1,6 @@
-# Facet bond-rule check, 2026-12-10: does a material-point activation rule bond the whole area when contact spreads? (DRAFT, not frozen)
+# Facet bond-rule check, 2026-12-10: does a material-point activation rule bond the whole area when contact spreads? (frozen)
 
-Status: **DRAFT 2026-12-10 (modeller), for Peter.** Nothing below has been built or run. `kind = check` with a build
+Status: **frozen 2026-12-10 (Peter: "Freeze"), as drafted in aeaedf6.** Nothing below had been built or run at the freeze. `kind = check` with a build
 extension; no hunch, no budget slot. Basis: facet-coupon check (§56, passed; rerun on a9d2b18b4, §57.2), facet-impact
 check (§57.4: registration removed, contact history converged, rebound drift unchanged), and facet-impact spec §6.
 Peter chose this route on 2026-12-10 ("I very much would like option 2").

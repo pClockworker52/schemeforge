@@ -5,6 +5,39 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-10-a (open; spec frozen 2026-12-10): facet bond-rule check (point activation rule, closing-press coupons)
+
+**Basis:** DECISIONS 2026-12-10 ("Facet bond-rule check frozen"). Spec
+[../facet-bond-rule-check-2026-12-10.md](../facet-bond-rule-check-2026-12-10.md), frozen as drafted in aeaedf6. Where
+this task and the spec differ, the spec holds. `kind = check` with a build extension. **Stop and report at the first
+failure.** Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+   Fork `~/sph-hvi-contact`: new branch `cs14-bondpt` from a9d2b18b4.
+2. **Preflight** (spec §1, §2), committed before any code:
+   - the bond-point data layout, the point-in-polygon test, the upper partner when the lower body is not the master,
+     and the cost per cycle;
+   - the closing-press cards: per upper x-plane z velocity, the approach, t_c = 1 ns, the maximum front advance per
+     step (it must be ≤ s/10), and t_c in steps.
+
+   If a definition cannot be built as written, stop and ask.
+3. **Build** `bond.rule = point | pair_first`. Then **M0** (pair mode equals cs12 byte for byte on A05) and **M1**
+   (`pair_first` equals a9d2b18b4 byte for byte on FU05 and FO025). Commit the rows; stop if either fails.
+4. **Decks** K0 (the 14 §56 decks), K1 (A, O, R2 and rot at s = 0.5 and 0.25), K-old (A05, rot05) and K-m3 (O05,
+   m = 3), with a card-level diff against §56, committed before any run. **M3** (the bond-point weights sum to 36 µm²
+   to 10⁻⁹ relative) runs at t = 0 on every deck.
+5. **K-old first.** Commit each run row before any ratio. If either run gives ρ_A > 0.90, the check is not
+   determinable: push and stop.
+6. **K0, K1, K-m3.** Commit each run row (validity, residual, dt, wall time) before any ratio.
+7. **Judge** by spec §3. Rows go in `facet_bond_rule_{decks,runs,verdict}.csv`; the write-up is **§58**:
+   - preflight, build, deck diff, M0–M3;
+   - the judged tables, with ρ_A against M2p (`data/facet_point_rule_model.csv`) and ρ_A(t) during the closing;
+   - the class and the §4 branch;
+   - the §6 predictions against the result;
+   - what was read, and deviations listed before the verdict.
+
+   Push and stop.
+
 ## Task 2026-12-06-b (closed 2026-12-10, §57.4 merged: registration removed, drift unchanged; spec frozen 2026-12-06): facet-impact check (free press, no-bond rebound with facet contact)
 
 **Basis:** DECISIONS 2026-12-06 ("Facet-impact check frozen"). Spec
