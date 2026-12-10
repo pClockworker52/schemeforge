@@ -1,0 +1,13 @@
+item,case,file,check,engine,reference,bytes_equal,size,pass,normal_termination,A_cap_key,rho_A,t_hold_end,patches_bonded_hold,separated,rho_W,e,e_6,e_s574,e_minus_e_s574,bytes_equal_tl_diag.csv,bytes_equal_AL16T01.csv
+M3,K1A05tlb,hvi_interface.bin,default bond.point_body = f11de10c5 byte for byte,5e7b24e14,/home/peter/oc_runs/hvi_fb/runs/K1A05tlb/hvi_interface.bin,1,570372144,,,,,,,,,,,,,,
+M3,K1A05tlb,tl_diag.csv,default bond.point_body = f11de10c5 byte for byte,5e7b24e14,/home/peter/oc_runs/hvi_fb/runs/K1A05tlb/tl_diag.csv,1,800723,,,,,,,,,,,,,,
+M3,K1A05tlb,K1A05tlbT01.csv,default bond.point_body = f11de10c5 byte for byte,5e7b24e14,/home/peter/oc_runs/hvi_fb/runs/K1A05tlb/K1A05tlbT01.csv,1,110921,,,,,,,,,,,,,,
+M3,K1A05tlb,K1A05tlb_0000.rad,default bond.point_body = f11de10c5 byte for byte,5e7b24e14,/home/peter/oc_runs/hvi_fb/runs/K1A05tlb/K1A05tlb_0000.rad,1,517799,,,,,,,,,,,,,,
+M3,K1A05tlb,K1A05tlb_0001.rad,default bond.point_body = f11de10c5 byte for byte,5e7b24e14,/home/peter/oc_runs/hvi_fb/runs/K1A05tlb/K1A05tlb_0001.rad,1,150,,,,,,,,,,,,,,
+M3,K1A05tlb,K1A05tlb_hvi.inp,default bond.point_body = f11de10c5 byte for byte,5e7b24e14,/home/peter/oc_runs/hvi_fb/runs/K1A05tlb/K1A05tlb_hvi.inp,1,516,,,,,,,,,,,,,,
+M3,K1A05tlb,facets.txt,default bond.point_body = f11de10c5 byte for byte,5e7b24e14,/home/peter/oc_runs/hvi_fb/runs/K1A05tlb/facets.txt,1,13464,,,,,,,,,,,,,,
+M3,K1A05tlb,skin.txt,default bond.point_body = f11de10c5 byte for byte,5e7b24e14,/home/peter/oc_runs/hvi_fb/runs/K1A05tlb/skin.txt,1,6577,,,,,,,,,,,,,,
+M3,K1A05tlb,all,default bond.point_body = f11de10c5 byte for byte,5e7b24e14,,1,,1,,,,,,,,,,,,,
+M4,K1A05,,"bond.point_body = 2 on the closing press: rho_A, rho_W within 5 %",5e7b24e14,,,,1,1,"C1,A,0.5",1.000000000000008,1.7450560479845128e-08,3872,1,0.9998184166375511,,,,,,
+M4,K1U05,,"bond.point_body = 2 on the closing press: rho_A, rho_W within 5 %",5e7b24e14,,,,1,1,"C2,rot,0.5",1.0014000247436357,1.7455140338347263e-08,3692,1,1.0014176859421566,,,,,,
+M0,B16 (bond none),,e to the last digit (0.063897),5e7b24e14,,,,1,,,,,,,,0.06389718164851298,0.063897,0.06389718164851298,0.0,1,1
