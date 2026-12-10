@@ -1,0 +1,6 @@
+case,i1_deck,i1_deck_sha256_837f2c1,lattice,n_r,name,skin_source,generator_on_B_arrays_reproduces_cs22b_file,skin_facets,skin_sha256,deck_sha256,dir,skin_note
+C8,B8,8a13025e4db6f2d0,B,8,AL08,~/oc_runs/hvi_cs22b/runs/dc30/on/AL08/skin.txt,1,1768,fa9a7063f824237d,c357755f8e9f12cd,/home/peter/oc_runs/hvi_bi/decks/C8,
+C16,B16,60a0e2972b0b6c92,B,16,AL16,~/oc_runs/hvi_cs22b/runs/dc30/on/AL16/skin.txt,1,7422,fd736ed04b291a62,13b9868fbc77003d,/home/peter/oc_runs/hvi_bi/decks/C16,
+CJ16,J16,1454a719a6874bad,J,16,AL16,~/oc_runs/hvi_cs22b/runs/dc30/on/AL16/skin.txt,1,7422,fd736ed04b291a62,3878dcae9116bedd,/home/peter/oc_runs/hvi_bi/decks/CJ16,amendment 2 (a): the B file unchanged; skin output on the B shell topology (reported only)
+C32,B32,90b2c424b8c86b07,B,32,AL32,~/oc_runs/hvi_cs22b/runs/dc30/on/AL32/skin.txt,1,30516,e1dfa5922aeb5473,0f7119c00fe9cb30,/home/peter/oc_runs/hvi_bi/decks/C32,
+CJ32,J32,d475d6592338f819,J,32,AL32,~/oc_runs/hvi_cs22b/runs/dc30/on/AL32/skin.txt,1,30516,e1dfa5922aeb5473,6d1e3d9e8f6c2f96,/home/peter/oc_runs/hvi_bi/decks/CJ32,amendment 2 (a): the B file unchanged; skin output on the B shell topology (reported only)
