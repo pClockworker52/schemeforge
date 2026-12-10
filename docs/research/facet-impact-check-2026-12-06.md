@@ -319,3 +319,54 @@ the §46 dissipation sweep (spec `dissipation-sweep-2026-11-29.md`) and the body
    - wall time and dt against the pair law.
 
 This replaces "with the §30 validity checks (mass, energy residual as §30)" in §3. Nothing else changes.
+
+## I1 result and verdict (2026-12-10, cloud, from WSL A's rows; §57.4)
+
+**Registration removed, drift unchanged.** Recomputed by the modeller from `facet_impact_i1_{runs,judged,verdict}.csv`;
+it agrees with WSL A. All five runs are valid per amendment 4: B within 1.00000–1.00208 and |v|max ≤ 2.06 V. B32 and
+J32 are from attempts 2 and 3. Attempt 1 of B32 stopped at t = 0 under the harness's 20 GB memory cap, and Peter chose
+WSL A's option (b): rerun with §30's R/32 settings. J32 attempt 2 was stopped by a Windows reboot.
+
+| mesh | facet e | pair e | facet − pair |
+|---|---|---|---|
+| B8 | 0.076572 | 0.093630 | −0.01706 |
+| B16 | 0.063897 | 0.064927 | −0.00103 |
+| J16 | 0.063397 | 0.061932 | +0.00147 |
+| B32 | 0.069245 | 0.057121 | +0.01212 |
+| J32 | 0.068274 | 0.057374 | +0.01090 |
+
+- **Q1:** E_f = |e_J16 − e_B16| = 0.00050 (≤ 0.0016; pair law 0.0030), so **registration is removed**. Reported: at
+  R/32, |e_J32 − e_B32| = 0.00097.
+- **Q2:** D_f = |e_B16 − e_B32| = 0.00535 (> 0.0047; pair law 0.0078) and D_Jf = 0.00488 (pair law 0.0046), so the
+  **drift is unchanged**. D_f is 0.69 of the pair step, against the 0.6 limit.
+- **§4 branch: removed / unchanged.** The interface is no longer the problem; the remaining drift is in the TLSPH body.
+  Facet contact is kept for bonding. Rebound convergence needs a bulk investigation, which is a separate decision.
+  Peter decides each. The solver does not supply e₀(V): e₀ stays HG2018b (DECISIONS 2026-12-06).
+
+**Against the prediction (§7):**
+- registration removed (0.5): yes;
+- drift unchanged (0.6): yes;
+- facet e_B16 within 10 % of 0.0649 (0.5): yes, −1.6 %;
+- I0 passes (0.7): no. That was the deck (§57.2); I0′ passed.
+
+**Modeller's reading (reported quantities; no label depends on it):**
+1. **The contact history converges with facet contact.**
+   - a at A019 is 12.86 / 12.78 / 12.78 µm (B8 / B16 / B32); B16 and B32 differ by 0.04 %. With the pair law it is
+     11.50 / 12.23 / 12.58.
+   - The peak contact force moves by −1.7 % from B16 to B32.
+   - So whatever moves e from R/16 to R/32 is not in the contact radius or the force up to the peak.
+2. **e is not monotone in the mesh, and the drift's sign has reversed** against the pair law (B8 0.0766, B16 0.0639,
+   B32 0.0692). With the pair law, part of the drift was registration, and it pushed e down with refinement. With
+   that removed, the bulk's own trend shows, and it rises.
+3. **Bulk numerical dissipation is large next to the rebound energy.**
+   - W_hg at the end is 0.086 / 0.062 / 0.041 of KE₀ (B8 / B16 / B32), while the rebound energy e² is only about
+     0.004–0.006 of KE₀.
+   - The hourglass work changes by 0.021 KE₀ from R/16 to R/32, about 5 times the whole rebound energy.
+   - So a small shift in where bulk dissipation goes can move e by the size of the drift. This is a candidate, not a
+     finding. §46 found e(off) not dissipation-driven, but under the pair law with registration in it.
+4. **Penalty energy does not explain the rise.** The stored penalty energy E_c,max is 0.0016 / 0.00067 / 0.00029 of
+   KE₀, scaling with s (k_p ∝ 1/s). Returned to the rebound, it would make e fall with refinement, not rise.
+5. **Cost:** the time step is 0.34–0.41 of the pair law's, and the wall time 1.4–2.7 times as long.
+6. **Not shown:** anything about bonding. The activation-rule fix (§6) is still a prerequisite for bonded impacts.
+
+Recorded in solver-facts.md and multi-particle-tried.md (the drift part).
