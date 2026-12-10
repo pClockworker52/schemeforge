@@ -208,3 +208,22 @@ and order are the same, because J is B with particles moved in place.
 - Consequence: the J runs' skin output is computed on the B shell topology. It is output only and not judged; this
   is stated in §59.
 - J stays in this check: CJ16 against C16 is the only test of registration for bonding (Q1).
+
+## Amendment 3 (2026-12-10; Peter: "Record"; answers WSL A §59.3 Q-E, after the M1 rows and before any C run)
+
+*Found by WSL A (§59.3, 71d8f10):* M1 cannot be met "byte for byte", even by two runs of the same unchanged deck.
+- At 1 thread, record on against off: `hvi_interface.bin`, `tl_diag.csv` and the time-history values are
+  byte-identical. Only the time-history date line (3 bytes) and 8–10 bytes per animation frame, 7–28 bytes after its
+  `GLOBAL MODEL` label, differ.
+- Two record-off runs differ in exactly the same places.
+- At 8 threads the interface sums also differ: 207 bytes on against off, and 211–232 bytes between identical runs.
+  This is thread-order summation (§37).
+
+*Amended:* **M1 is judged at run-to-run level**, the standard of §30 amendment A2 and §37. Record on against off may
+differ only:
+- where two identical record-off runs also differ (the date line, and the frame-header window 7–28 bytes after
+  `GLOBAL MODEL`);
+- at 8 threads, in the interface sums at round-off.
+
+On that reading **M1 passes**. "Byte for byte" in §1 was the modeller's wording for this standard. The rule is relaxed
+after the M1 rows were read; Peter decided. Nothing else changes.
