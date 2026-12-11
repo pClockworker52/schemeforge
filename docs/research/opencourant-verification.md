@@ -6873,3 +6873,52 @@ against 211–232 between identical runs (thread-order summation). **M1 passes.*
 
 The runs C8, C16, CJ16, C32, CJ32 start in that order with `bi_run_c.sh` on engine 5e7b24e14; each run row
 (`bonded_impact_runs.csv`) is committed before any area or e is read.
+
+### 59.5 Q-F and amendment 4; judge script; deviations so far
+
+**Runs so far** (`bonded_impact_runs.csv`, each row committed before any area or e): C8 valid (3f8ef01), C16 valid
+(7a01d17), CJ16 valid (a2aa054). C32 started 2026-12-11 00:42 (free disk 83 GB on C:, MemAvailable 23 GB; 24 threads,
+`VMEM_GB=64`, watchdog). No C16 or CJ16 area, radius or e has been read; none will be until CJ32's row is committed.
+
+**Question Q-F (asked 2026-12-11, before any judged quantity was read).** §3 leaves two cases open:
+- no bin with φ ≥ 0.5: r_in and r_out do not exist, yet Q1's "removed" and Q2's "converged" need them;
+- all bonds fail: the spec does not say whether the radii count.
+
+Proposed: (a) such a run's radii are undefined and a comparison involving one is "between"; in the all-fail branch
+the radii are reported, not judged. Or (b) radii from an A_ever-based φ.
+
+**Answer: amendment 4 (86a428c, modeller; option a).**
+1. No bin with φ_end ≥ 0.5: r_in, r_out undefined; any Q1/Q2 comparison involving one is "between" (Peter decides);
+   the area criteria apply as written.
+2. All bonds fail (A_end,C16 < 0.05 A_ever,C16): φ_end radii reported only; Q1 and Q2 on A_ever alone.
+3. Reported, not judged, in every run: r_in,ever and r_out,ever from φ_ever(r), same 0.5 rule.
+
+**Judge script** `hvi/scripts/bi_judge.py` (85e691939), committed before C32 ends:
+- Per run, from the point record (`hvi_points.bin.last`, `hvi_points.bin`): A_ever, A_end, φ_end and φ_ever in
+  0.05 R bins of r = √(x² + y²) of the reference position (R = 10 µm), r_in/r_out and r_in,ever/r_out,ever, mean t_act
+  and t_fail per bin; the last A_ever(t), A_bond(t) entry is checked against the per-point sums.
+- Radii are compared in integer bin steps (≤ 1 bin = within 0.05 R; ≥ 3 bins = ≥ 0.15 R).
+- e(on) as §57.4 (`fi_cs13._e_and_more`), dR against §57.4's e of the same I1 deck, A_ever / (π a² / 4) with §57.4's
+  `a_A019_um`; W_b, B, B_full, dt, wall time from the run rows; the pair-law table.
+- Q1, Q2, sub-classes (A_ever converged, A_end converged) and the §4 row. Readings made in the script, stated here:
+  - an undefined radius makes its comparison "between"; an area ε > 0.10 or a defined radius ≥ 3 bins still gives
+    persists / not converged ("the area criteria apply as written");
+  - §4 has no row for "all bonds fail"; the script then names the row the A_ever results point to, labelled
+    "all bonds fail (A_end not judged)", for Peter.
+- `judge` mode refuses unless every judged run's row is valid and committed in schemeforge HEAD.
+- Tested on C8 only (reported, not judged), into a scratch file; nothing from that test is quoted here. The Q1/Q2/§4
+  logic is tested on synthetic inputs (`bi_judge_selftest.py`, nine cases, no run data).
+- Plots (φ(r), A(t), t_act/t_fail maps) go to `hvi_bi/plots`, not committed (binaries).
+
+**Deviations so far (draft; the final list precedes the verdict):**
+1. Amendment 1: bond points on the substrate (`bond.point_body = 2`, the only engine change besides the record);
+   checks M3, M4 added; M2 against the substrate skin's 1225 µm²; validity on B_full; `bond.skin` added.
+2. Amendment 2: the J decks use the B deck's `skin.txt`; the J runs' skin output is on the B shell topology, reported
+   only.
+3. M1 ran on C8, not B8: `out.points` is accepted only with `bond.rule = point`, so B8 cannot carry the record.
+4. M1's first attempt was broken by my script (empty record-off sidecar); not a result, directory kept.
+5. M1 ran at 1 thread (the spec gives no count) besides the 8-thread pair, with run-to-run controls; amendment 3
+   judges M1 at run-to-run level (relaxed after the M1 rows were read; Peter decided).
+6. The judged decks carry the record line `out.points = hvi_points.bin` beyond the bond lines (needed for the record;
+   neutral per M1).
+7. Amendment 4: undefined radii, the all-fail branch, φ_ever radii reported; plus the two script readings above.
