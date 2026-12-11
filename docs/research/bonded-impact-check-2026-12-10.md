@@ -227,3 +227,21 @@ differ only:
 
 On that reading **M1 passes**. "Byte for byte" in §1 was the modeller's wording for this standard. The rule is relaxed
 after the M1 rows were read; Peter decided. Nothing else changes.
+
+## Amendment 4 (2026-12-11, modeller; answers WSL A's Q-F before any judged run's area, radius or e is read)
+
+*Found by WSL A:* §3 leaves two cases open.
+- **No bin with φ ≥ 0.5.** A_end can pass the 5 % determinability test and still be spread thinly, for example as a
+  partly failed ring. Then r_in and r_out do not exist, yet Q1's "removed" and Q2's "converged" need them.
+- **All bonds fail.** In that branch the spec does not say whether the radii count.
+
+*Amended (WSL A's option a; no definition changed, no limit changed):*
+1. If no bin of a run reaches φ ≥ 0.5, that run's r_in and r_out are **undefined**. Any Q1 or Q2 comparison that
+   involves an undefined radius is classed **between**, and Peter decides. The area criteria are applied as written.
+2. **All bonds fail** (A_end,C16 < 0.05 A_ever,C16): the radii from φ_end are reported, not judged. Q1 and Q2 are then
+   judged on A_ever alone.
+3. **Reported only, in every run:** r_in,ever and r_out,ever from φ_ever(r), the fraction of point weight ever bonded
+   per bin, with the same 0.5 rule. They are not judged.
+
+This was adopted by the modeller before any judged quantity was read (the judge script is tested on C8 only, which is
+reported and not judged), and reported to Peter, who may overrule it.

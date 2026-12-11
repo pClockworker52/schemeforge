@@ -1,6 +1,7 @@
 # STATUS
 Phase: 6 — Gate 6 PASSED 2026-11-27; cold-spray track UNPAUSED 2026-11-27 (resumes with the kernel-completion probe, Stage A FAILS, §43; next for the track: Peter); Phase 7 not started  Judges: euler1d-v1.6 (2590e3e), contact-v1.0 (6eef4c9, tag)  Plan: v1.2 + docs/plans/2026-10-30-phase6.md
-Last session: 2026-12-10 (cloud, final) — §59.3 merged: M0, M2, M3, M4 pass; amendment 3 (Peter): M1 at run-to-run level -> pass. C runs start (~44 h).
+Last session: 2026-12-11 (cloud) — amendment 4 (Q-F, pre-data): undefined radii -> 'between'; all-fail branch: radii reported only; phi_ever radii reported. C runs in progress.
+2026-12-10 (cloud, final) — §59.3 merged: M0, M2, M3, M4 pass; amendment 3 (Peter): M1 at run-to-run level -> pass. C runs start (~44 h).
 2026-12-10 (cloud, end+++) — §59.2 merged (build 5e7b24e14). Peter: amendment 2 (J decks reuse B skin.txt; J kept for Q1); jitter default retired for facet-contact decks (pair-law decks keep it).
 2026-12-10 (cloud, end++) — §59.1 preflight: point rule seeds body 1 = particle on impact decks (modeller's error). Amendment 1: bond.point_body key (=2), M3/M4 coupon checks, B_full validity, bond.skin line. WSL A continues 2026-12-10-b.
 2026-12-10 (cloud, end+) — Peter: 'Freeze' -> bonded-impact check frozen; WSL A task 2026-12-10-b open (§59).
