@@ -1,0 +1,11 @@
+case,check,value,limit,unit,passed,note
+C8,construction: reference skin at bond points vs .last,0.0,1e-09,R,1,23328 points
+C8,frame 0: rebuilt skins within float32 bound per vertex,0.408901897668098,1.0,err/bound (max over vertices),1,AL08A001 t=0.0; 920 vertices; max err 1.210e-07 R; vertices over bound 0; coordinate block at byte 323
+C16,construction: reference skin at bond points vs .last,0.0,1e-09,R,1,96800 points
+C16,frame 0: rebuilt skins within float32 bound per vertex,0.48283849691719405,1.0,err/bound (max over vertices),1,AL16A001 t=0.0; 3601 vertices; max err 2.703e-07 R; vertices over bound 0; coordinate block at byte 323
+CJ16,construction: reference skin at bond points vs .last,0.0,1e-09,R,1,96800 points
+CJ16,frame 0: rebuilt skins within float32 bound per vertex,0.40890189673501914,1.0,err/bound (max over vertices),1,AL16A001 t=0.0; 3601 vertices; max err 2.703e-07 R; vertices over bound 0; coordinate block at byte 323
+C32,construction: reference skin at bond points vs .last,0.0,1e-09,R,1,394272 points
+C32,frame 0: rebuilt skins within float32 bound per vertex,0.5183092289568224,1.0,err/bound (max over vertices),1,AL32A001 t=0.0; 14314 vertices; max err 1.553e-07 R; vertices over bound 0; coordinate block at byte 323
+CJ32,construction: reference skin at bond points vs .last,0.0,1e-09,R,1,394272 points
+CJ32,frame 0: rebuilt skins within float32 bound per vertex,0.48364077529635224,1.0,err/bound (max over vertices),1,AL32A001 t=0.0; 14314 vertices; max err 1.553e-07 R; vertices over bound 0; coordinate block at byte 323
