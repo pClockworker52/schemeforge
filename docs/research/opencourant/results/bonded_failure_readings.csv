@@ -1,0 +1,37 @@
+reading,case,quantity,value,threshold,holds,note
+R-shear,C16,failed weight share with |delta_t| >= |g| at delta_max,1.0,> 0.5,1,failed weight 14.9048 um2
+R-normal,C16,failed weight share with |g| > |delta_t| at delta_max and t_fail > t_rb,0.0,> 0.5,0,t_rb 23.6678 ns
+R-normal,C16,t_rb_ns (first T01 record with particle ZMOM >= 0),23.66775,,,
+R-normal,C16,failed weight share with t_fail > t_rb (any mode),1.0,,,
+R-shear,CJ16,failed weight share with |delta_t| >= |g| at delta_max,1.0,> 0.5,1,failed weight 20.0073 um2
+R-normal,CJ16,failed weight share with |g| > |delta_t| at delta_max and t_fail > t_rb,0.0,> 0.5,0,t_rb 23.6674 ns
+R-normal,CJ16,t_rb_ns (first T01 record with particle ZMOM >= 0),23.667370000000002,,,
+R-normal,CJ16,failed weight share with t_fail > t_rb (any mode),1.0,,,
+R-strength,C16/C32,"median sigma_B onset failed R/16, failing bins (MPa)",333.35959065624274,<= 0.8,undefined (C32 not rerun),n 1172
+R-strength,CJ16/C32,"median sigma_B onset failed R/16, failing bins (MPa)",332.5302862643942,<= 0.8,undefined (C32 not rerun),n 1574
+R-margin,C32,"median delta_max / delta_c, failing bins",,>= 0.8,undefined (C32 not rerun),
+R-facet,C16,"median lambda_max at t_fail (failed) / median at end (surviving), failing bins",0.9901754730685418,>= 1.3,0,failed 1.2665 (n 1172); surviving 1.2790 (n 884)
+R-facet,C16,median lambda_max of surviving points at the failed points' median t_fail frame,1.2815892872053412,,,"frame 33, t 42.667 ns; ratio failed/this 0.9882"
+R-facet x-mesh,C16/C32,"bin 15: median lambda_max of all bond points at frame 35 (45.334 ns), R/16 and R/32",1.3340384627989856,,,R/32 1.4458; ratio 0.9227
+R-facet x-mesh,C16/C32,"bin 16: median lambda_max of all bond points at frame 33 (42.667 ns), R/16 and R/32",1.2994544257034992,,,R/32 1.3935; ratio 0.9325
+R-facet x-mesh,C16/C32,"bin 17: median lambda_max of all bond points at frame 32 (41.335 ns), R/16 and R/32",1.2615260144471447,,,R/32 1.3334; ratio 0.9461
+R-facet x-mesh,C16/C32,"bin 18: median lambda_max of all bond points at frame 33 (42.667 ns), R/16 and R/32",1.228607430081775,,,R/32 1.2745; ratio 0.9640
+R-facet,CJ16,"median lambda_max at t_fail (failed) / median at end (surviving), failing bins",1.0122120352046569,>= 1.3,0,failed 1.2758 (n 1574); surviving 1.2605 (n 472)
+R-facet,CJ16,median lambda_max of surviving points at the failed points' median t_fail frame,1.2627383680347497,,,"frame 33, t 42.667 ns; ratio failed/this 1.0104"
+R-facet x-mesh,CJ16/CJ32,"bin 15: median lambda_max of all bond points at frame 34 (44.002 ns), R/16 and R/32",1.3342057447782454,,,R/32 1.4445; ratio 0.9236
+R-facet x-mesh,CJ16/CJ32,"bin 16: median lambda_max of all bond points at frame 33 (42.667 ns), R/16 and R/32",1.2998995988107802,,,R/32 1.3910; ratio 0.9345
+R-facet x-mesh,CJ16/CJ32,"bin 17: median lambda_max of all bond points at frame 30 (38.667 ns), R/16 and R/32",1.2589009500644601,,,R/32 1.3334; ratio 0.9441
+R-facet x-mesh,CJ16/CJ32,"bin 18: median lambda_max of all bond points at frame 34 (44.002 ns), R/16 and R/32",1.2312105703894392,,,R/32 1.2770; ratio 0.9642
+R-lattice,C16/CJ16,bin 15: delta_max/delta_c relative difference,0.03910563357192748,,,B 0.961648; J 1; rank 1
+R-lattice,C16/CJ16,bin 15: shear share relative difference,0.002059732234809463,,,B 0.995885; J 0.997938; rank 2
+R-lattice,C16/CJ16,bin 15: sigma_B onset relative difference,0.0008835188469410256,,,B 3.29633e+08; J 3.29342e+08; rank 4
+R-lattice,C16/CJ16,bin 15: lambda_max relative difference,0.0012707169888207803,,,B 1.33074; J 1.33243; rank 3
+R-lattice,C16/CJ16,bin 18: delta_max/delta_c relative difference,0.034487435393131705,,,B 0.965968; J 0.999867; rank 1
+R-lattice,C16/CJ16,bin 18: shear share relative difference,0.0,,,B 1; J 1; rank 4
+R-lattice,C16/CJ16,bin 18: sigma_B onset relative difference,0.0021507884810980094,,,B 3.38813e+08; J 3.38085e+08; rank 2
+R-lattice,C16/CJ16,bin 18: lambda_max relative difference,0.0009357741653806852,,,B 1.22691; J 1.22806; rank 3
+R-lattice,C16/CJ16,pooled 15 18: delta_max/delta_c relative difference,0.038059240169701025,,,B 0.962654; J 1; rank 1
+R-lattice,C16/CJ16,pooled 15 18: shear share relative difference,0.0009322510648555638,,,B 0.99812; J 0.999051; rank 2
+R-lattice,C16/CJ16,pooled 15 18: sigma_B onset relative difference,0.00018137041643633911,,,B 3.33432e+08; J 3.33372e+08; rank 4
+R-lattice,C16/CJ16,pooled 15 18: lambda_max relative difference,0.0007059386613609624,,,B 1.26699; J 1.26789; rank 3
+R-lattice,C16/CJ16,bins with |phi_end(C16) - phi_end(CJ16)| > 0.1,15 18,,,
