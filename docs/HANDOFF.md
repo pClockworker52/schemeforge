@@ -11,7 +11,9 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 ## Current state (2026-12-02)
 
-**Newest (2026-12-10, end):** the bonded-impact check is frozen; WSL A task 2026-12-10-b is open (§59, about 45 h of runs). Next: merge and verify §59.
+**Newest (2026-12-13):** the bonded-impact check is done (§59). Activation converges, but bond survival does not: failure falls with refinement and carries the R/16 lattice difference, so Q1 "persists" and Q2 is "not converged". WSL A has no open task. Question for Peter: a post-processing diagnostic (σ_B per point, rim opening, facet stretch) from the existing outputs.
+
+**Before (2026-12-10, end):** the bonded-impact check is frozen; WSL A task 2026-12-10-b is open (§59, about 45 h of runs). Next: merge and verify §59.
 
 **Before (2026-12-10, late night):** the facet bond-rule check passes (§58), so the `point` rule is the facet bond rule. WSL A has no open task. Next: the bonded-impact check draft (modeller), then Peter's freeze.
 

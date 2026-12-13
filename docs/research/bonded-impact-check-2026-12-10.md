@@ -245,3 +245,53 @@ after the M1 rows were read; Peter decided. Nothing else changes.
 
 This was adopted by the modeller before any judged quantity was read (the judge script is tested on C8 only, which is
 reported and not judged), and reported to Peter, who may overrule it.
+
+## Results (2026-12-13, cloud, from WSL A's rows; §59.6, engine 5e7b24e14)
+
+Recomputed by the modeller from `bonded_impact_{runs,verdict,points}.csv`; it agrees with WSL A. All five runs are
+valid: B_full stays within 1.0000–1.0172, and |v| ≤ 2.06 V. C16 is determinable (A_end/A_ever = 0.763).
+
+| Run | A_ever (µm²) | A_end (µm²) | r_in, r_out (R) | e(on) | dR |
+|---|---|---|---|---|---|
+| C8 (reported) | 56.69 | 0 (all fail) | undefined | 0.0617 | −0.0148 |
+| C16 | 62.88 | 47.97 | 0.075, 0.925 | −0.0325 | −0.0964 |
+| CJ16 | 62.95 | 42.94 | 0.075, 0.725 | −0.0248 | −0.0882 |
+| C32 | 61.64 | 61.64 (none fail) | 0.025, 0.875 | +0.0024 | −0.0669 |
+| CJ32 | 61.97 | 61.97 (none fail) | 0.075, 0.875 | +0.0024 | −0.0658 |
+
+- **Q1, registration: persists.** ε(A_ever) = 0.0011, but ε(A_end) = 0.105, against the 0.10 limit, and r_out
+  differs by 0.20 R (C16 0.925 R, CJ16 0.725 R; limit 0.15 R). Both triggers sit at the rim. Inside 0.75 R the two
+  lattices agree bin by bin within 0.073.
+- **Q2, mesh: not converged.** A_ever is converged (B 0.020, J 0.016). A_end is not (B 0.285, J 0.443).
+- **§4 row: persists / any.** The facet route is not registration-free in a bonded impact as judged. The quantity that
+  shows it is A_end, together with r_out at R/16: failure at the rim.
+
+**Against the prediction (§6):**
+- A_end determinable (0.6): yes;
+- Q1 removed (0.6): no;
+- A_ever converged (0.65): yes;
+- A_end converged (0.35): no;
+- the particle stays bonded at R/16 and R/32 (0.5): no. It stays at R/16 (e −0.03); at R/32, e is +0.0024 with no
+  point failed.
+
+**Modeller's reading (reported quantities; it does not change the label):**
+1. **Activation is converged and registration-free.** A_ever agrees within 0.1 % between the lattices and within 2 %
+   between the meshes. A_ever/(πa²/4) is 0.48–0.49 on all four judged runs. The point rule does in an impact what the
+   coupons showed.
+2. **Failure is what is not converged, and it falls with refinement.** Every point fails at R/8, a rim annulus fails
+   at R/16 (around 0.8–0.9 R, t_fail 40–47 ns), and nothing fails at R/32. The registration difference at R/16 lives
+   in that marginal rim (φ_end 0.67 against 0.49 at 0.925 R). At R/32, where nothing fails, the lattices agree within
+   0.5 %, though that comparison is not judged. So "persists" is a property of the rim failure, not of the bond
+   representation.
+3. **The rebound load does not explain the trend.** e(off) is 0.077 / 0.064 / 0.069 (§57.4), so R/32 rebounds more
+   strongly than R/16, yet nothing fails there.
+4. **Candidates for the failure trend** (not findings):
+   - σ_B = σ_flow(T, ε_p) of the rim particles, frozen at activation. It inherits the edge-local, unconverged flow
+     state.
+   - Facet distortion at the rim.
+   - The opening geometry at the rim.
+
+   All three can be read from existing outputs (the patch σ_B, the per-point opening, and the facet geometry rebuilt
+   from the animation frames) without a new run.
+
+Recorded in solver-facts.md and multi-particle-tried.md.
