@@ -6980,7 +6980,7 @@ a = §57.4's a(A019) of the same I1 deck. Pair-law reference (§31, spec table; 
 - r_in equal (0 bins); r_out 0.725 against 0.925 R: 4 bins = 0.20 R (≥ 0.15 R).
 - Both triggers are near their limits and both sit at the rim: ε(A_end) is 0.005 above 0.10, and r_out turns on
   the bin at 0.925 R, where φ_end is 0.670 (C16) against 0.488 (CJ16). In the bin at 0.775 R φ_end is 0.960 against
-  0.387. Inside 0.75 R the two lattices agree bin by bin within 0.06 (`bonded_impact_points.csv`).
+  0.387. Inside 0.75 R the two lattices agree bin by bin within 0.073 (largest at 0.425 R; `bonded_impact_points.csv`).
 
 **Q2 (R/16 → R/32): not converged.**
 - ε(A_ever): B 0.020, J 0.016 — **A_ever converged** on both lattices.
