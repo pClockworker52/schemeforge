@@ -1,0 +1,35 @@
+item,case,quantity,value,source
+P1,C8,run_dir,~/oc_runs/hvi_bi/runs/C8,ls
+P1,C8,frames,51,AL08A001-A051
+P1,C16,run_dir,~/oc_runs/hvi_bi/runs/C16,ls
+P1,C16,frames,51,AL16A001-A051
+P1,CJ16,run_dir,~/oc_runs/hvi_bi/runs/CJ16,ls
+P1,CJ16,frames,51,AL16A001-A051
+P1,C32,run_dir,~/oc_runs/hvi_bi/runs/C32,ls
+P1,C32,frames,51,AL32A001-A051
+P1,CJ32,run_dir,~/oc_runs/hvi_bi/runs/CJ32,ls
+P1,CJ32,frames,51,AL32A001-A051
+P1,all,frame_interval_s,1.33333333333e-09,/ANIM/DT in *_0001.rad
+P1,all,th_interval_s,3.33333333333e-10,/TFILE/4 in *_0001.rad
+P2,all,vertex_generator,fi_cs13.py:282-288 (sphere MLS N=16); fi_cs13.py:291-323 (substrate F2); fi_cs13.py:326-330 (writer),cs14-bondpt 4a6fc481f
+P2,all,vertex_engine,hvi_facet.F90:576-592 (read); :609-614 (reference xv0); :102-107 (current),5e7b24e14
+P2,all,point_reference_position,hvi_facet.F90:769 (xv0 . bpb),5e7b24e14
+P2,C16,substrate_facets_with_facet_level_weight_tie,5832 of 6050,facets.txt (deck file only)
+P3,all,g,pat_r(15) hvi_facet.F90:493;496,5e7b24e14
+P3,all,abs_delta_t,pat_r(16) hvi_facet.F90:494-497; t0 pat_r(8:10) :465-469,5e7b24e14
+P3,all,D,pat_r(13) hvi_facet.F90:513;519-524,5e7b24e14
+P3,all,kappa,pat_r(14) hvi_facet.F90:514;517-518;523 (only while g>0 :511),5e7b24e14
+P3,all,sigma_B,pat_r(11) hvi_facet.F90:471;501-510 (refreshed while D=0),5e7b24e14
+P3,all,onset_opening,d0 = sigma_B / k_p (hvi_facet.F90:515); k_p = stfac B_ab / s_ab per area (:498-500); spec's sigma_B w / k_p corrected,5e7b24e14
+P3,C8,k_p_Pa_per_m,1.824e17,stfac 3; B 76.0 GPa; s 1.25e-6
+P3,C16,k_p_Pa_per_m,3.648e17,stfac 3; B 76.0 GPa; s 6.25e-7
+P3,C32,k_p_Pa_per_m,7.296e17,stfac 3; B 76.0 GPa; s 3.125e-7
+P4,C32,last_bytes_present,23656340,hvi_points.bin.last
+P4,C32,points,394272,(23656340-20)/60
+P4,C32,last_bytes_ext10,55198100,+80 B per point
+P4,C32,last_bytes_ext14,67814804,+112 B per point (Q-3 b)
+P4,C32,engine_mem_ext_MB,35.8 (10 fields) / 50.2 (14),16 x 28006 x 8 B per field
+P4,C32,max_rss_children_kB_s59,15638440,bonded_impact_runs.csv
+P4,all,rerun_output_GB,10.9,C16+CJ16 2.4; C32 8.1; M1' 0.34 (section 59 dir sizes)
+P4,host,free_disk_C_GB,48,df /mnt/c 2026-12-13
+P5,all,anim_coordinates,float32 (xyznod.F:49-62; write_routines.c:517),OpenCourant source
