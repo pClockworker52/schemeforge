@@ -6922,3 +6922,100 @@ the radii are reported, not judged. Or (b) radii from an A_ever-based φ.
 6. The judged decks carry the record line `out.points = hvi_points.bin` beyond the bond lines (needed for the record;
    neutral per M1).
 7. Amendment 4: undefined radii, the all-fail branch, φ_ever radii reported; plus the two script readings above.
+
+### 59.6 Result: Q1 persists, Q2 not converged (A_ever converged, A_end not); §4 row "persists"
+
+**What was read.** Run rows `bonded_impact_runs.csv` (C8 3f8ef01, C16 7a01d17, CJ16 a2aa054, C32 07bdf99, CJ32 8471ec4),
+each committed before any area or e was read. Judged rows `bonded_impact_verdict.csv` (items `J run`, `J verdict`,
+`J pair-law reference`) and `bonded_impact_points.csv` (per run and 0.05 R bin: weight, φ_end, φ_ever, mean t_act,
+mean t_fail), a072148, written by `bi_judge.py judge` (85e691939) after CJ32's row was committed. Every number below
+is from those rows. Engine 5e7b24e14 throughout.
+
+**Validity (amendment 4 of the facet-impact spec; B_full per amendment 1).** All five runs valid: normal termination,
+2.0 D/V reached, mass unchanged, B_full within 0.98–1.02 at every interface record, |v| ≤ 3 V; the point record
+complete in each (series records = interface records; last series entry = the per-point sums).
+
+| Run | valid | B range | B_full range | v_max/V | dt_min / §57.4 | wall (h) | wall / §57.4 | threads |
+|---|---|---|---|---|---|---|---|---|
+| C8 | 1 | 0.9982–1.0020 | 1.0000–1.0172 | 1.03 | 0.9950 | 0.08 | 1.02 | 8 |
+| C16 | 1 | 0.9964–1.0013 | 1.0000–1.0140 | 1.34 | 0.9995 | 1.50 | 1.19 | 8 |
+| CJ16 | 1 | 0.9962–1.0014 | 1.0000–1.0142 | 1.36 | 0.9956 | 1.53 | 1.08 | 12 |
+| C32 | 1 | 0.9982–1.0011 | 1.0000–1.0042 | 1.98 | 1.0051 | 25.84 | 1.25 | 24 |
+| CJ32 | 1 | 0.9982–1.0010 | 1.0000–1.0049 | 2.06 | 1.0084 | 25.16 | 1.27 | 24 |
+
+**Deviations (before the verdict).**
+1. Amendment 1: bond points on the substrate skin (`bond.point_body = 2`, the only engine change besides the record);
+   M3, M4 added; M2 against the substrate skin's 1225 µm²; validity on B_full; `bond.skin` added.
+2. Amendment 2: the J decks use the B deck's `skin.txt`; **the J runs' skin output is computed on the B shell
+   topology and is reported only.**
+3. M1 ran on C8, not B8 (`out.points` is accepted only with `bond.rule = point`).
+4. M1's first attempt was broken by my script (empty record-off sidecar); not a result.
+5. M1 also ran at 1 thread, with run-to-run controls; amendment 3 judged M1 at run-to-run level (relaxed after the
+   M1 rows were read; Peter decided). M1 passes on that reading.
+6. The judged decks carry `out.points = hvi_points.bin` beyond the bond lines.
+7. Amendment 4 (undefined radii "between"; all-fail branch on A_ever; φ_ever radii reported), adopted before any
+   judged quantity was read. Neither of its cases arose: every judged run has defined radii and C16 is
+   determinable. The script's two readings (§59.5) did not change any class.
+8. Reported quantity `t_A_bond_max_ns` is the first record at which A_bond(t) reaches its maximum; at R/32, where
+   A_bond(t) stays on a plateau to the end, it is a round-off pick on the plateau (CJ32 48.0 ns) and carries no
+   meaning.
+
+**Quantities** (r in R, bins of 0.05 R; C8 reported, not judged):
+
+| Run | A_ever (µm²) | A_end (µm²) | A_end/A_ever | r_in, r_out | r_in,ever, r_out,ever | e(on) | e(off) §57.4 | dR | A_ever/(πa²/4) | W_b/KE₀ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| C8 | 56.69 | 0.00 | 0.000 | undefined | 0.175, 0.925 | 0.0617 | 0.0766 | −0.0148 | 0.436 | 0.0190 |
+| C16 | 62.88 | 47.97 | 0.763 | 0.075, 0.925 | 0.075, 0.925 | −0.0325 | 0.0639 | −0.0964 | 0.490 | 0.0152 |
+| CJ16 | 62.95 | 42.94 | 0.682 | 0.075, 0.725 | 0.075, 0.925 | −0.0248 | 0.0634 | −0.0882 | 0.488 | 0.0159 |
+| C32 | 61.64 | 61.64 | 1.000 | 0.025, 0.875 | 0.025, 0.875 | 0.0024 | 0.0692 | −0.0669 | 0.481 | 0.0035 |
+| CJ32 | 61.97 | 61.97 | 1.000 | 0.075, 0.875 | 0.075, 0.875 | 0.0024 | 0.0683 | −0.0658 | 0.483 | 0.0039 |
+
+a = §57.4's a(A019) of the same I1 deck. Pair-law reference (§31, spec table; not judged against): e(on) 0.0462 /
+−0.0087 / −0.0178, A_b end 0 / 96.7 / 113.3 µm², max 77.0 / 101.9 / 113.3 µm² at R/8 / R/16 / R/32.
+
+**Determinability:** A_end,C16 / A_ever,C16 = 0.763 ≥ 0.05: determinable; A_end is judged.
+
+**Q1 (CJ16 against C16): persists.**
+- ε(A_ever) = 0.0011; ε(A_end) = 0.105 (> 0.10).
+- r_in equal (0 bins); r_out 0.725 against 0.925 R: 4 bins = 0.20 R (≥ 0.15 R).
+- Both triggers are near their limits and both sit at the rim: ε(A_end) is 0.005 above 0.10, and r_out turns on
+  the bin at 0.925 R, where φ_end is 0.670 (C16) against 0.488 (CJ16). In the bin at 0.775 R φ_end is 0.960 against
+  0.387. Inside 0.75 R the two lattices agree bin by bin within 0.06 (`bonded_impact_points.csv`).
+
+**Q2 (R/16 → R/32): not converged.**
+- ε(A_ever): B 0.020, J 0.016 — **A_ever converged** on both lattices.
+- ε(A_end): B 0.285, J 0.443 — A_end not converged.
+- Radii: B r_in 1 bin, r_out 1 bin; J r_in 0, r_out 3 bins (0.15 R).
+
+**§4 row: "persists / any" — the facet route is not registration-free in a bonded impact.** By the spec this is
+recorded in solver-facts.md and multi-particle-tried.md; those files are not mine to edit (task rules), so the
+recording is left to the modeller and Peter. The quantity that shows it is A_end and r_out at R/16, i.e. failure at
+the rim; A_ever does not show it (ε 0.0011).
+
+**Observations from the rows (not judged):**
+- Activation is mesh- and lattice-converged: A_ever 62.88 / 62.95 (R/16), 61.64 / 61.97 µm² (R/32); A_ever/(πa²/4)
+  0.481–0.490 on all four judged runs.
+- Failure is what changes with the mesh. R/8: every point fails. R/16: failure only in a rim annulus, φ_end
+  0.005–0.085 at 0.825–0.875 R on B (0.006–0.387 at 0.775–0.875 R on J) with mean t_fail 39.5–46.6 ns, and the
+  0.925 R bin partly surviving. R/32: no point fails on either lattice; at R/32 the two lattices give A_end within
+  0.5 % and r_out equal (not a judged comparison; Q1 is defined at R/16).
+- W_b/KE₀ falls with the mesh (0.0190, 0.0152–0.0159, 0.0035–0.0039), following the failed area.
+- e(on): R/16 −0.0325 / −0.0248 (the particle stays bonded); R/32 +0.0024 on both lattices with no point failed.
+  By §3's criterion (e(on) ≤ 0) the particle does not stay bonded at R/32; e is the momentary z-velocity at the last
+  record, and A_bond(t) is constant there.
+- wall time 1.08–1.27 × §57.4 on the judged runs; dt_min within 0.9956–1.0084 of §57.4.
+
+**§6 predictions (modeller, before the build) against the result:**
+
+| Prediction | p | Result |
+|---|---|---|
+| A_end determinable | 0.6 | yes (0.763) |
+| Q1 removed | 0.6 | no: persists |
+| A_ever converged (ε ≤ 0.05 on both lattices) | 0.65 | yes (0.020, 0.016) |
+| A_end converged, given determinable | 0.35 | no (0.285, 0.443) |
+| Particle stays bonded at R/16 and R/32 (e(on) ≤ 0) | 0.5 | no: yes at R/16, not at R/32 (+0.0024) |
+
+Plots (φ(r), A(t), t_act/t_fail maps) are in `hvi_bi/plots`; bond-state animations (`bi_anim.py`, f896ab314) in
+`hvi_bi/anim`; neither is committed (binaries). No comparison with measured data or CS-20c was made.
+
+Task 2026-12-10-b done; stopped.
