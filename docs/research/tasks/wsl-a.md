@@ -5,6 +5,30 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-13-a (prepared; start only after the spec is frozen): bonded-failure diagnostic (why rim bond survival changes with the mesh)
+
+**Basis:** DECISIONS 2026-12-13 (§59 recorded). Spec
+[../bonded-failure-diagnostic-2026-12-13.md](../bonded-failure-diagnostic-2026-12-13.md) (frozen commit to be named
+here). The spec holds over the task. `kind = diagnostic`: reported only, no verdict. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight**, committed before any script or code:
+   - the kept run directories and frame counts for C16, CJ16, C32 and CJ32;
+   - how a skin vertex is built from `facets.txt` / `skin.txt` (file:line of the generator);
+   - where g, δ_t, D and σ_B live per point in `hvi_facet.F90` (file:line);
+   - the size of the extended record at R/32, against free disk.
+3. **Part A** (spec §2 A): the script, with the spec's definitions in its docstring, is committed before it reads any
+   frame. Then the frame-0 check. Then the rows `bonded_failure_{facets,points_a,bins_a}.csv`.
+4. **Part B** (spec §2 B):
+   - build `out.points_ext`;
+   - M1′ on C8;
+   - the reruns C16, CJ16, then C32 (Peter may cut C32). Commit each run row, and the reproduction of §59's
+     A_ever / A_end / t_fail, before reading the extended record.
+
+   Rows: `bonded_failure_{runs,points_b,bins_b,readings}.csv`.
+5. Write-up **§60**: preflight, checks, the spec §3 readings each with its numbers, the §6 prediction against them, what
+   was read, and deviations listed first. Push and stop.
+
 ## Task 2026-12-10-b (closed 2026-12-13, §59 merged: Q1 persists, Q2 not converged; A_ever converged, A_end not; spec frozen 2026-12-10, amendments 1–4): bonded-impact check (point rule, CS-22b 30× keys, B/J at R/16, R/32)
 
 **Basis:** DECISIONS 2026-12-10 ("Bonded-impact check frozen"). Spec

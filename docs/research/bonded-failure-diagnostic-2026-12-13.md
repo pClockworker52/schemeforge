@@ -1,0 +1,132 @@
+# Bonded-failure diagnostic, 2026-12-13: why does bond survival in the impact change with the mesh? (DRAFT, not frozen)
+
+Status: **draft 2026-12-13, modeller.** Nothing below has been built, run or read. `kind = diagnostic` (reported
+only, no pass/fail, no label changes). There is no hunch and no budget slot. Basis: the bonded-impact check (§59,
+"persists / any").
+
+**What §59 left open.** Activation (A_ever) is converged and registration-free. Survival (A_end) is neither.
+- At R/8 every point fails.
+- At R/16 a rim annulus fails, at 0.775–0.925 R and t_fail 40–47 ns. B and J differ only there.
+- At R/32 no point fails.
+
+The rebound does not explain the trend: e(off) is larger at R/32 than at R/16. This diagnostic asks *what* drives a
+rim point past δ_c and why that changes with the mesh. It reads the mechanism, not a verdict, and picks the next
+numerical step.
+
+**Scope.** These are numerical questions about the existing decks and keys only. There is no calibration, no new
+physics, no comparison with measured or literature data, and no comparison with CS-20c.
+
+## 1. What decides survival (the law, as built)
+
+A bonded point fails once its opening δ = √(g² + |δ_t|²) reaches δ_c = 937.5 nm, where:
+- g is the normal gap;
+- δ_t is the tangential offset since activation.
+
+The law is bilinear, with peak traction σ_B at d₀ = σ_B w / k_p and D → 1 at δ_c. A failed point never re-bonds. So
+
+  A_end = A_ever − Σ w over the points whose δ reached δ_c before the end.
+
+Three things can set whether δ reaches δ_c:
+- **(a) Demand, normal:** the surfaces separate in g (springback, rebound, lift of the rim).
+- **(b) Demand, tangential:** the surfaces slide after bonding (jetting and radial flow at the rim).
+- **(c) Capacity:** σ_B = σ_flow(T) of the bonded material, frozen at damage onset. It sets how hard the bond resists
+  (a) and (b).
+
+There is also a representation route:
+- **(d) Facet distortion:** the skins keep their topology, and the rim facets stretch by my unmeasured estimate of
+  1.5–7. A stretched facet misplaces the point and its partner, so g and δ_t carry an interpolation error.
+
+## 2. Two parts
+
+### Part A: post-processing only (no build, no run)
+
+Inputs: the kept run directories of C16, CJ16, C32 and CJ32 (animation frames, `facets.txt`, `skin.txt`, and
+`hvi_points.bin` with `.last`). C8 is reported.
+
+1. **Facet geometry over time.** Rebuild both skins at every frame from the particle positions and the `facets.txt` /
+   `skin.txt` weights, by stable ELEMENT_ID. Compute the following per facet:
+   - λ_max(t), the largest edge stretch against the reference;
+   - J_A(t), the area ratio.
+
+   First check: the rebuilt skin at frame 0 must equal the reference to 10⁻⁹ relative. If it does not, stop and ask.
+2. **Per bond point** (from `.last`: facet, reference position, w, t_act, t_fail, state):
+   - λ_max and J_A of its facet at t_act, at t_fail (or at the end, if it survives) and over its bonded life;
+   - ε_p of the substrate particle carrying the most weight at its facet, at t_act. This is a proxy for the σ_flow
+     state: T is not written, so σ_B itself is not available here.
+3. **Per radial bin** (0.05 R, as §59) and run: failed and surviving weight, with the medians of the quantities above.
+
+### Part B: output-only record extension and reruns (build, runs)
+
+The point record holds no opening, traction or strength, so (a)–(c) cannot be read from the existing outputs.
+
+1. **Build** (fork `cs14-bondpt`, from 5e7b24e14, output only), under the key `out.points_ext = 1`. For each point,
+   `.last` gains:
+   - σ_B at damage onset, and σ_B at the end or at failure;
+   - δ_max, the largest opening reached, with g and |δ_t| at that moment and its time;
+   - g, |δ_t| and D at the end;
+   - the time of damage onset (D > 0 first).
+2. **Neutrality (M1′).** On C8, compare record-ext on with record-ext off, at the run-to-run level of the bonded-impact
+   amendment 3. A_ever(t), A_bond(t), t_act and t_fail must be identical per point.
+3. **Reruns, in this order:**
+   - C16 and CJ16: about 1.5 h each;
+   - C32: about 26 h, last. Peter may cut it after the R/16 pair.
+
+   CJ32 is not rerun. Each run row (validity as in §59) is committed before any record is read. A rerun must
+   reproduce its §59 A_ever, A_end and per-point t_fail. If not, report it and stop.
+
+## 3. Readings, fixed before any data is read
+
+All readings are reported only. Each is stated so the data can show it wrong.
+
+- **R-shear (b).** At R/16, more than half of the failed weight fails with |δ_t| ≥ |g| at δ_max.
+- **R-normal (a).** At R/16, more than half of the failed weight fails with |g| > |δ_t|, at t_fail after the particle's
+  rebound onset.
+- **R-strength (c).** In the failing bins (0.775–0.925 R), the median σ_B at onset of the failed R/16 points is
+  ≤ 0.8 × the median at R/32 in the same bins.
+- **R-facet (d).** In the failing bins, at R/16 the median λ_max at t_fail of the failed points is ≥ 1.3 × that of
+  the surviving points in the same bins. The comparison is also made across meshes, in the same bins at the same
+  times.
+- **R-margin.** At R/32, the median δ_max / δ_c in 0.775–0.925 R is ≥ 0.8. In that case "none fail at R/32" is near
+  the threshold, not far from it.
+- **R-lattice.** At R/16, compare C16 and CJ16 in the bins where φ_end differs by more than 0.1: which of δ_max, the
+  shear share, σ_B and λ_max differs most (relative)? This is reported as a ranking, not a threshold.
+
+## 4. What each outcome means for the next step (Peter decides)
+
+| Dominant reading | What it means | Candidate next step |
+|---|---|---|
+| R-shear | rim points are torn by sliding after bonding; the demand is jet slip, which is edge-local and mesh-dependent | a spec on tangential demand: whether slip at the rim converges in the no-bond runs (§57.4 decks, post-processing), before any change to the law |
+| R-normal | the rim lifts off in the rebound | compare the lift with the bond capacity; check σ_B·w against the local separating force |
+| R-strength | the capacity inherits the unconverged edge flow stress | a spec testing σ_B taken from a converged quantity (for example one layer in, or the bulk σ_flow(T)), as a numerical choice, judged on A_end convergence |
+| R-facet | the representation, not the physics, fails at the rim | skin quality: a stretch limit, or remeshing of the skin; a coupon check first |
+| R-margin only | no single route; R/32 survival is marginal | any convergence test of A_end needs a margin statement; R/64 is not affordable, so the test changes |
+
+More than one reading can hold. The table then gives several candidates, and the modeller ranks them by the share of
+failed weight each explains.
+
+## 5. What is read
+
+- Part A: frames, skins and the point record of the four judged §59 runs. No e or A value is re-judged.
+- Part B: the extended record of the reruns.
+- Nothing from CS-20c, nothing measured, no held-out paper.
+
+## 6. Prediction (modeller, before any data)
+
+- R-shear: 0.5. Bonds form under the jet and the rim keeps flowing outward.
+- R-normal: 0.25.
+- R-strength (≤ 0.8): 0.3.
+- R-facet (≥ 1.3): 0.3.
+- R-margin (≥ 0.8 at R/32): 0.45.
+- Part A frame-0 check passes: 0.9. M1′ passes: 0.85.
+
+## 7. Cost
+
+- Part A: a script, and minutes of compute per run.
+- Part B: a small build, C8 neutrality in minutes, about 3 h for the R/16 pair, and about 26 h for C32.
+- The record size at R/32: WSL A states it in the preflight against free disk.
+
+## 8. Not in this diagnostic
+
+- Any change to the bond law, δ_c, σ_B or the activation keys.
+- New decks or meshes.
+- The physical activation thresholds (the bonded-impact spec §4) and the rebound drift.
