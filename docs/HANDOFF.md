@@ -11,7 +11,7 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 ## Current state (2026-12-02)
 
-**Newest (2026-12-13):** the bonded-impact check is done (§59). Activation converges, but bond survival does not: failure falls with refinement and carries the R/16 lattice difference, so Q1 "persists" and Q2 is "not converged". WSL A has no open task. Question for Peter: a post-processing diagnostic (σ_B per point, rim opening, facet stretch) from the existing outputs.
+**Newest (2026-12-13):** the bonded-impact check is done (§59). Activation converges, but bond survival does not: failure falls with refinement and carries the R/16 lattice difference, so Q1 "persists" and Q2 is "not converged". WSL A has no open task. The bonded-failure diagnostic is frozen (488a399), and WSL A task 2026-12-13-a is open (§60). Part A is post-processing only. Part B is an output-only record plus reruns of C16, CJ16 and C32; Peter may cut C32.
 
 **Before (2026-12-10, end):** the bonded-impact check is frozen; WSL A task 2026-12-10-b is open (§59, about 45 h of runs). Next: merge and verify §59.
 

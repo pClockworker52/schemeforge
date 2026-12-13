@@ -1,6 +1,6 @@
-# Bonded-failure diagnostic, 2026-12-13: why does bond survival in the impact change with the mesh? (DRAFT, not frozen)
+# Bonded-failure diagnostic, 2026-12-13: why does bond survival in the impact change with the mesh? (frozen)
 
-Status: **draft 2026-12-13, modeller.** Nothing below has been built, run or read. `kind = diagnostic` (reported
+Status: **frozen 2026-12-13 (Peter: "Freeze"), as drafted in 488a399.** Nothing below had been built, run or read at the freeze. `kind = diagnostic` (reported
 only, no pass/fail, no label changes). There is no hunch and no budget slot. Basis: the bonded-impact check (§59,
 "persists / any").
 

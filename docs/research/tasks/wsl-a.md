@@ -5,11 +5,11 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-13-a (prepared; start only after the spec is frozen): bonded-failure diagnostic (why rim bond survival changes with the mesh)
+## Task 2026-12-13-a (open; spec frozen 2026-12-13): bonded-failure diagnostic (why rim bond survival changes with the mesh)
 
 **Basis:** DECISIONS 2026-12-13 (§59 recorded). Spec
-[../bonded-failure-diagnostic-2026-12-13.md](../bonded-failure-diagnostic-2026-12-13.md) (frozen commit to be named
-here). The spec holds over the task. `kind = diagnostic`: reported only, no verdict. Never edit the spec.
+[../bonded-failure-diagnostic-2026-12-13.md](../bonded-failure-diagnostic-2026-12-13.md) (frozen as drafted in
+488a399). The spec holds over the task. `kind = diagnostic`: reported only, no verdict. Never edit the spec.
 
 1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
 2. **Preflight**, committed before any script or code:
