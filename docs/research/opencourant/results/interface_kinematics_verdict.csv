@@ -1,0 +1,5 @@
+item,quantity,a,b,eps,cls,bins_used,bins_judged,note
+Q1,t1_ns,J16,B16,0.02981838273516867,converged,6 7 11 14 15 16 17,6 7 11 14 15 16 17,
+Q2,t1_ns,B32,B16,0.11257333972838444,not converged,6 7 11 14 15 16 17,6 7 11 14 15 16 17,
+Q2,t1_ns,J32,J16,0.09709864978468563,intermediate,6 7 11 14 15 16 17,6 7 11 14 15 16 17,
+gate,t1_ns,,,0.11257333972838444,fail,,6 7 11 14 15 16 17,t1 converged in Q1 and both Q2 comparisons
