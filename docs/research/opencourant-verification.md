@@ -7307,8 +7307,8 @@ the touching places the skins stand slightly apart.
 (Bin-weight fractions.)
 
 - At these two frames, in bins 3–15, no weight has a gap above 0.1 s and every point has a partner. The weighted
-  mean g/s is −0.005 to +0.006 there, against 0.37–0.46 at the patch edge (bin 17 or 18, frame 9).
-- **Interrupted contact:** 0.15–0.31 of the weight in bins 6–12 drops out of contact and comes back, on every run.
+  mean g/s is −0.007 to +0.006 there, against 0.37–0.46 at the patch edge (bin 17 or 18, frame 9).
+- **Interrupted contact:** 0.14–0.40 of the weight in bins 6–12 drops out of contact and comes back, on every run.
 - **The pole never reaches g ≤ 0 on the R/16 lattices:** in bin 0, all the weight has 0 < g ≤ 0.1 s at frames 9 and
   15 on B16, J16 and B8. J16's bin 0 is never in contact (6 points).
 
