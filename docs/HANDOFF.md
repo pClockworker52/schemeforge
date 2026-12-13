@@ -11,6 +11,20 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 
 ## Current state (2026-12-02)
 
+**Background goals (Peter, 2026-12-13; not a plan, keep in view when choosing next steps):**
+1. **Upstream contributions to OpenCourant, in tiers.**
+   - Small bug fixes first, for example element-temperature output (`quadtemp`).
+   - The facet contact interface once these hold: it is stable for free bodies, it passes an outside benchmark, and it
+     is clean of schemeforge keys. Read the contribution rules and contact the maintainers early.
+   - The bond rule only once bond failure converges.
+2. **Paper 1 (methods): a registration-free facet contact and point bond rule for TLSPH.** It needs:
+   - a resolved or explained bond-failure convergence;
+   - an outside benchmark (for example an elastic sphere impact);
+   - a prior-art and referee label;
+   - the rebound drift characterised.
+3. **Paper 2 (physics): a bonding prediction scored against held-out data** (CS-20c or a successor) under the sealed
+   rules. This is the main goal.
+
 **Newest (2026-12-13):** the bonded-impact check is done (§59). Activation converges, but bond survival does not: failure falls with refinement and carries the R/16 lattice difference, so Q1 "persists" and Q2 is "not converged". WSL A has no open task. The bonded-failure diagnostic is frozen (488a399), and WSL A task 2026-12-13-a is open (§60). Part A is post-processing only. Part B is an output-only record plus reruns of C16, CJ16 and C32; Peter may cut C32.
 
 **Before (2026-12-10, end):** the bonded-impact check is frozen; WSL A task 2026-12-10-b is open (§59, about 45 h of runs). Next: merge and verify §59.
