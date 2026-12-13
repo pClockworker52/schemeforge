@@ -7019,3 +7019,203 @@ Plots (φ(r), A(t), t_act/t_fail maps) are in `hvi_bi/plots`; bond-state animati
 `hvi_bi/anim`; neither is committed (binaries). No comparison with measured data or CS-20c was made.
 
 Task 2026-12-10-b done; stopped.
+
+## 60. Bonded-failure diagnostic (task 2026-12-13-a; spec bonded-failure-diagnostic-2026-12-13.md, frozen as drafted in 488a399, amendment 1 in 9ecdbd2)
+
+Kind: diagnostic. Everything below is reported only; there is no verdict and no §59 label changes. All numbers are
+from committed rows in `docs/research/opencourant/results/`: `bonded_failure_{preflight,checks,facets,points_a,bins_a,
+runs,points_b,bins_b,readings}.csv`. Counts not in a readings row (C8 shares, mode medians, σ_B equality, amax
+against dmax) were counted from `bonded_failure_points_b.csv` (cfef225) and are reproducible from it.
+
+### 60.1 Deviations
+
+1. **M1′ writer crash and rerun.** The first M1′ pass ended with rc = 1 in the row writer: a `KeyError 'item'`
+   because `bonded_failure_checks.csv` already held the frame-0 rows, which have no `item` column (`run.log`,
+   08:20–09:28). The writer was fixed (`bf_partb.py`, aed0f1886: `r.get`, `restval=""`), and `m1p` was run again.
+   It reused the three finished engine runs (no engine output changed) and wrote the rows (9137244).
+2. **Coordinates read from the binary frames.** `anim_to_vtk` prints 6 significant digits, too coarse for the
+   frame-0 bound. `bf_parta.py` locates the float32 coordinate block in each `A0nn` file by matching the VTK text,
+   then reads the exact 4-byte values (block at byte 323 in all five runs). This was found and settled before the
+   script was committed.
+3. **Commit message placeholder.** The message of 53bef89 (frame-0 rows) says "e3?" where the script hash belongs.
+   The script is `bf_parta.py` at 45bdedeae (f73927ed2 plus a fix to the `deck_nodes` return value made before
+   any frame was read). The message was not amended, because that would need a force-push.
+4. **Extra rows in `bonded_failure_checks.csv`.** The M1′ rows (one per compared file, plus a summary row) share
+   the file with the frame-0 rows, so the file has a wider header. Empty cells are not values.
+5. **C8's extended record comes from the M1′ on-run** (`hvi_bf/m1p/on`, 1 thread). C8 was not rerun separately.
+   That run is the one M1′ shows identical to off, and C8 is reported only.
+6. **R-lattice and R-facet λ come from Part A on the §59 runs.** The reruns reproduce §59's per-point t_act,
+   t_fail and state exactly (§60.3), so Part A's facet geometry is not recomputed on the rerun frames.
+7. **C32 was not rerun** (Peter: "C32 will wait for now"). R-strength and R-margin are undefined (§60.4). CJ32 is
+   not rerun, as in the spec.
+
+### 60.2 Adopted readings (amendment 1)
+
+Adopted as answers to the preflight, not deviations:
+- **Q-1:** a two-part frame-0 check: construction at 10⁻⁹ R, and frame 0 within the float32 bound
+  2⁻²⁴·Σ|w|·max|x| per vertex.
+- **Q-2:** ε_p at a point comes from the particle with the largest weight at that point; on a tie, the mean of the
+  tied particles.
+- **Q-3:** δ_max = κ, recorded with its g, |δ_t| and t. The all-cycle maximum of √(g² + |δ_t|²) is also recorded
+  (amax), with its g, |δ_t| and t.
+- **Q-4:** rebound onset is the first T01 record with particle ZMOM ≥ 0.
+- **Preflight readings 1–6:**
+  1. Times are taken at the nearest frame.
+  2. Bin medians are unweighted, in 0.05 R bins of the reference r.
+  3. The R-facet cross-mesh comparison uses, per failing bin, the frame nearest the R/16 median t_fail.
+  4. The R-strength median at R/32 is taken over points with damage onset.
+  5. R-lattice uses relative differences of bin medians and the weight share of shear at δ_max.
+  6. Failed weight is read at δ_max; a tie |δ_t| = |g| counts as shear.
+- **d₀:** the d₀ correction from the preflight (d₀ = σ_B/k_p, `hvi_facet.F90:515`) is accepted.
+
+### 60.3 Preflight and checks
+
+- **Preflight** (e8efabb): the §59 run directories C8, C16, CJ16, C32 and CJ32 are kept, with 51 frames each,
+  1.333 ns apart. The extended `.last` at R/32 is 67.8 MB with Q-3 (b), against 48 GB free on C:.
+- **Frame-0 check, part 1 (construction).** The reference skin at the bond points, rebuilt from the deck's float64
+  positions, equals the `.last` positions to **0 R** in all five runs (23 328 / 96 800 / 96 800 / 394 272 /
+  394 272 points).
+- **Frame-0 check, part 2 (frame 0 within the float32 bound).** The largest err/bound over all vertices is:
+
+  | Run | C8 | C16 | CJ16 | C32 | CJ32 |
+  |---|---|---|---|---|---|
+  | max err/bound | 0.409 | 0.483 | 0.409 | 0.518 | 0.484 |
+
+  No vertex is over its bound. **Both parts pass.**
+- **Engine.** 2bcd9546b is 5e7b24e14 plus `out.points_ext` (output only):
+  - with the key, `.last` is version 2, adding 14 float64 per point;
+  - without it, the output is unchanged (version 1);
+  - the build log is `~/oc_runs/build_2bcd9546b.log`.
+- **M1′ on C8** (1 thread, `out.points_ext` on against off, at the run-to-run level of bonded-impact
+  amendment 3): **pass** (9137244).
+  - 58 files compared. No byte differs outside the known spots: the T01 date line and the frame-label window.
+  - The `.last` version-1 part, per-point t_act, t_fail and state, and the A_ever and A_bond series are identical.
+  - `hvi_interface.bin` and `tl_diag.csv` are identical.
+- **Reruns** (engine 2bcd9546b, the §59 decks plus `out.points_ext = 1`):
+
+  | Run | Threads | Engine time (s) | Max RSS (kB) | B min–max | Valid |
+  |---|---|---|---|---|---|
+  | C16 | 8 | 5585 | 1 661 252 | 0.9964–1.0013 | 1 |
+  | CJ16 | 12 | 5569 | 1 776 556 | 0.9962–1.0014 | 1 |
+
+  Each row was committed with its §59 reproduction before any extended record was read (C16 6c23c25, CJ16 40b074a).
+  **Both reproduce §59 exactly:**
+  - A_ever (C16 62.878 µm², CJ16 62.946 µm²) and A_end (C16 47.974 µm², CJ16 42.938 µm²) are equal to §59;
+  - the series are identical, and per-point t_act, t_fail and state are equal (0 t_fail differ).
+- **Extended record checks:**
+  - every failed point (C8 1006, C16 1172, CJ16 1574) has D_end = 1, δ_max ≥ δ_c, t_dmax = t_fail and
+    0 ≤ t_on ≤ t_fail;
+  - no surviving point has δ_max ≥ δ_c or D_end ≥ 1;
+  - amax ≥ dmax everywhere, to within 1 ulp.
+
+### 60.4 Readings (spec §3)
+
+Failing bins k = 15–18 (0.775–0.925 R).
+
+- **R-shear: holds at R/16.** The failed-weight share with |δ_t| ≥ |g| at δ_max is **1.0** for C16 (failed weight
+  14.905 µm²) and **1.0** for CJ16 (20.007 µm²).
+  - No failed R/16 point is near the tie: min |δ_t|/|g| at failure is 3.20 for C16 and 2.63 for CJ16.
+  - Median g/δ_c at failure is 0.224 for C16 and 0.238 for CJ16; median |δ_t|/δ_c is 0.975 and 0.971.
+  - C8 (reported): shear share by weight 0.882; min |δ_t|/|g| 0.32.
+- **R-normal: does not hold.** The failed-weight share with |g| > |δ_t| and t_fail after rebound onset is **0.0**
+  for both C16 and CJ16.
+  - Rebound onset t_rb is 23.668 ns for C16 and 23.667 ns for CJ16.
+  - Every failed R/16 point fails after rebound: weight share 1.0 in both. The earliest t_fail is 35.15 ns for C16
+    and 34.71 ns for CJ16, against median t_act 11.78 ns.
+  - C8: t_rb 23.005 ns; 970 of 1006 points fail after it, and the earliest t_fail is 21.41 ns.
+- **R-strength: undefined (C32 not rerun).** The R/16 side alone, as the median σ_B at onset of the failed points
+  in the failing bins:
+  - C16: 333.36 MPa (n 1172);
+  - CJ16: 332.53 MPa (n 1574).
+
+  For every failed point, σ_B at onset equals σ_B at failure (1172 of 1172, 1574 of 1574, and 1006 of 1006 for C8):
+  σ_B is frozen at the onset and not refreshed after it. Median onset times for the failed points:
+
+  | Run | t_on (ns) | t_fail (ns) |
+  |---|---|---|
+  | C16 | 28.80 | 42.47 |
+  | CJ16 | 28.66 | 42.70 |
+- **R-facet: does not hold.** The median λ_max of the failed points at t_fail, divided by that of the surviving
+  points at the end, in the failing bins:
+  - C16: **0.990** (1.2665, n 1172, against 1.2790, n 884);
+  - CJ16: **1.012** (1.2758, n 1574, against 1.2605, n 472).
+
+  Against the surviving points at the failed points' median t_fail frame (frame 33, 42.667 ns) the ratio is 0.988
+  for C16 and 1.010 for CJ16.
+
+  **Across meshes**, at the frame nearest each bin's R/16 median t_fail, the median λ_max of all bond points at R/16
+  is below R/32 in every failing bin:
+
+  | Bin | C16 | C32 | C16/C32 | CJ16 | CJ32 | CJ16/CJ32 |
+  |---|---|---|---|---|---|---|
+  | 15 | 1.334 | 1.446 | 0.923 | 1.334 | 1.445 | 0.924 |
+  | 16 | 1.299 | 1.394 | 0.933 | 1.300 | 1.391 | 0.935 |
+  | 17 | 1.262 | 1.333 | 0.946 | 1.259 | 1.333 | 0.944 |
+  | 18 | 1.229 | 1.275 | 0.964 | 1.231 | 1.277 | 0.964 |
+
+  So the rim facets stretch more at R/32, where no point fails, than at R/16.
+- **R-margin: undefined (C32 not rerun).** On the R/16 side only: in the failing bins the median δ_max/δ_c of the
+  surviving points is 0.962 / 0.995 / 0.972 / 0.922 (C16, bins 15–18). Over all surviving points it is 0.759 for
+  C16 and 0.771 for CJ16, with median D_end 0.9997 for both. This is not the R/32 reading.
+- **R-lattice (ranking).** The bins with |φ_end(C16) − φ_end(CJ16)| > 0.1 are **15 and 18**. Relative differences
+  of the bin medians, with rank:
+
+  | Quantity | Bin 15 | Bin 18 | Bins 15+18 pooled | Rank (15 / 18 / pooled) |
+  |---|---|---|---|---|
+  | δ_max/δ_c | 0.0391 | 0.0345 | 0.0381 | 1 / 1 / 1 |
+  | shear share | 0.0021 | 0 | 0.0009 | 2 / 4 / 2 |
+  | λ_max | 0.0013 | 0.0009 | 0.0007 | 3 / 3 / 3 |
+  | σ_B onset | 0.0009 | 0.0022 | 0.0002 | 4 / 2 / 4 |
+
+  δ_max differs most: the CJ16 bin medians are at δ_c (1.000 and 0.99987), while the C16 medians are 0.962 and
+  0.966.
+
+**δ_max (κ) and the all-cycle maximum (amax) per bin**, as medians over δ_c of the ever-bonded points. Every
+other bin of C16 and CJ16 also has equal medians, and amax exceeds dmax by more than 10⁻⁹ relative at no R/16 point.
+
+| Bin | C16 dmax | C16 amax | CJ16 dmax | CJ16 amax | C16 failed dmax | C16 surv. dmax | CJ16 failed dmax | CJ16 surv. dmax |
+|---|---|---|---|---|---|---|---|---|
+| 15 | 0.9616 | 0.9616 | 1.0000 | 1.0000 | 1.0000 | 0.9616 | 1.0000 | 0.9809 |
+| 16 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.9954 | 1.0000 | 0.8816 |
+| 17 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.9722 | 1.0000 | 0.9118 |
+| 18 | 0.9660 | 0.9660 | 0.9999 | 0.9999 | 1.0000 | 0.9223 | 1.0000 | 0.9212 |
+
+C8 (all 1006 points failed) is the exception:
+- amax exceeds dmax at 158 points;
+- the bin medians differ in bins 12–17 (largest gap bin 16: dmax 1.1777, amax 1.1809);
+- the failure-cycle overshoot of δ_c is large there, with median dmax/δ_c up to 1.178.
+
+**Part A context** (`bonded_failure_bins_a.csv`). No point ever bonded fails at R/32: 0 failed, against 19 484 (C32)
+and 19 598 (CJ32) surviving. In the failing bins at R/32:
+- the median λ_max at the end is 1.283–1.443;
+- the median ε_p at t_act of the surviving points is 1.48–1.78;
+- at R/16, the median ε_p at t_act is 1.08–1.41.
+
+### 60.5 Spec §6 predictions against the readings
+
+| Item | Prediction | Reading |
+|---|---|---|
+| R-shear | 0.5 | holds (1.0 / 1.0) |
+| R-normal | 0.25 | does not hold (0.0 / 0.0); every failure comes after rebound onset, but in shear |
+| R-strength (≤ 0.8) | 0.3 | undefined (C32 not rerun) |
+| R-facet (≥ 1.3) | 0.3 | does not hold (0.990 / 1.012); R/16 rim stretch is below R/32's |
+| R-margin (≥ 0.8 at R/32) | 0.45 | undefined (C32 not rerun) |
+| Frame-0 check | 0.9 | passes (both parts, all five runs) |
+| M1′ | 0.85 | passes |
+
+Per spec §4, the dominant defined reading is R-shear. The R/16 rim points fail by tangential opening after rebound
+onset. The candidate next steps are Peter's and the modeller's to choose.
+
+### 60.6 What was read
+
+- **Part A:** the §59 runs C8, C16, CJ16, C32 and CJ32: frames 1–51 (coordinates from the binary, ε_p), the decks'
+  `/NODE`, `facets.txt`, `fi_meta.json` and the `hvi_points.bin.last` records.
+- **Part B:**
+  - the reruns C16 and CJ16 and the M1′ runs (C8): run outputs, `T01.csv` (ZMOM) and the extended `.last`;
+  - §59's `bonded_impact_points.csv` (φ_end per bin) and the §59 run rows, for the reproduction.
+- No comparison with measured data or CS-20c. No blind-list paper was opened, and `~/.schemeforge/` was not read.
+
+**Scripts** (fork `cs14-bondpt`, pushed): `hvi/scripts/bf_parta.py` (45bdedeae), `bf_partb.py` and `bf_run.sh`
+(745e0a59c, writer fix aed0f1886), `bf_readings.py` (668b59ff9). `check_untouched.sh` is green.
+
+Task 2026-12-13-a done (C32 held); stopped.
