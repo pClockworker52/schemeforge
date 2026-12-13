@@ -25,7 +25,7 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 3. **Paper 2 (physics): a bonding prediction scored against held-out data** (CS-20c or a successor) under the sealed
    rules. This is the main goal.
 
-**Newest (2026-12-13):** the bonded-impact check is done (§59). Activation converges, but bond survival does not: failure falls with refinement and carries the R/16 lattice difference, so Q1 "persists" and Q2 is "not converged". WSL A has no open task. The bonded-failure diagnostic is done (§60). The R/16 rim fails by tangential slip of about δ_c after rebound, so A_end at the rim is a threshold outcome. WSL A has no open task. Open question for Peter: run C32 (about 26 h) to read its uncensored δ_max, which tells marginal from robust survival at R/32.
+**Newest (2026-12-13):** the bonded-impact check is done (§59). Activation converges, but bond survival does not: failure falls with refinement and carries the R/16 lattice difference, so Q1 "persists" and Q2 is "not converged". WSL A has no open task. The bonded-failure diagnostic is done (§60). The R/16 rim fails by tangential slip of about δ_c after rebound, so A_end at the rim is a threshold outcome. C32 is held. Step back (DECISIONS 2026-12-13): no bond law is chosen. Step 1, the interface-kinematics check, is frozen (959ead0), and WSL A task 2026-12-13-b is open (§61). Step 2 lets data constrain the law; then each candidate law becomes its own hunch.
 
 **Before (2026-12-10, end):** the bonded-impact check is frozen; WSL A task 2026-12-10-b is open (§59, about 45 h of runs). Next: merge and verify §59.
 

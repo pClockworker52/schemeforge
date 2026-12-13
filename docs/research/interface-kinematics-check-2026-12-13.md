@@ -1,6 +1,6 @@
-# Interface-kinematics check, 2026-12-13: do slip and opening at the interface converge on the facet host, with no bond? (DRAFT, not frozen)
+# Interface-kinematics check, 2026-12-13: do slip and opening at the interface converge on the facet host, with no bond? (frozen)
 
-Status: **draft 2026-12-13, modeller.** Nothing below has been built, run or read. `kind = check`, post-processing
+Status: **frozen 2026-12-13 (Peter: "Freeze"), as drafted in 959ead0.** Nothing below had been built, run or read at the freeze. `kind = check`, post-processing
 only: no build, no run, no hunch, no budget slot.
 
 ## Why, and what this check does not decide
