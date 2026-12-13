@@ -130,3 +130,29 @@ failed weight each explains.
 - Any change to the bond law, δ_c, σ_B or the activation keys.
 - New decks or meshes.
 - The physical activation thresholds (the bonded-impact spec §4) and the rebound drift.
+
+## Amendment 1 (2026-12-13; answers WSL A's preflight §P5 / e8efabb, before any frame was read or any code built)
+
+- **Q-1, frame-0 check (Peter).** Frames hold float32 coordinates (`xyznod.F:49–62`), so the check has two parts:
+  1. the skin rebuilt from the deck's float64 positions equals the engine's reference point positions in `.last` to
+     10⁻⁹ R;
+  2. the frame-0 rebuild lies within the float32 bound 2⁻²⁴·Σ|w|·max|x| per vertex.
+- **Q-2, which ε_p (modeller).** Take it per point: the particle carrying the most weight at the point itself. Where
+  the weights tie, as at the centroid point, take the mean ε_p of the tied particles.
+- **Q-3, δ_max (modeller).** δ_max is the law's κ, the running maximum of the opening, which grows only while g > 0.
+  This is the quantity that reaches δ_c at failure, and R-margin, R-shear, R-normal and R-lattice read it. The record
+  also carries the all-cycle maximum of √(g² + |δ_t|²), compression included, with its g, |δ_t| and time; this is
+  reported only. Reason: §35 showed sliding under compression. The two maxima side by side show whether slip under
+  compression builds up offset that later counts once the gap opens.
+- **Q-4, rebound onset (modeller).** The first time-history record at which the particle's z-momentum is ≥ 0.
+- **Correction to §1.** The facet law's onset opening is d₀ = σ_B / k_p, where k_p is a stiffness per area
+  (`hvi_facet.F90:498–500, 515`). Point weight does not enter. Since d₀ ≪ δ_c (sub-nm against 937.5 nm), the law
+  softens almost linearly from σ_B to zero over δ_c. So D > 0 starts at almost any opening, and the "σ_B at damage
+  onset" is in practice σ_B at the first opening.
+- **WSL A's readings 1–6 of §P5 are adopted as written:**
+  1. "at t" means the nearest frame;
+  2. bin medians are unweighted, on the reference radius;
+  3. R-facet across meshes is read at the median t_fail frame per bin;
+  4. R-strength at R/32 uses only points with D > 0 (undefined if there are none);
+  5. R-lattice uses relative differences of bin medians, and the shear share is a weight fraction;
+  6. a tie |δ_t| = |g| counts as shear.
