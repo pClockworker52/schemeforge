@@ -7219,3 +7219,130 @@ onset. The candidate next steps are Peter's and the modeller's to choose.
 (745e0a59c, writer fix aed0f1886), `bf_readings.py` (668b59ff9). `check_untouched.sh` is green.
 
 Task 2026-12-13-a done (C32 held); stopped.
+
+## 61. Interface-kinematics check: stopped at the t₁ gate (task 2026-12-13-b; spec interface-kinematics-check-2026-12-13.md, frozen as drafted in 959ead0)
+
+Kind: check, post-processing only (no build, no engine run). **The t₁ gate fails, so nothing else is judged**
+(spec §3: "If it does not, the partner definition is broken. Stop and ask before judging anything else"). No s_off, L,
+t_sep or g_open value has been read or written to a row. All numbers are from committed rows in
+`docs/research/opencourant/results/`: `interface_kinematics_{preflight,checks,bins,verdict,gate_diag}.csv`.
+
+### 61.1 Deviations
+
+1. **Extra row files.** `interface_kinematics_checks.csv` holds the frame-0 check. `interface_kinematics_gate_diag.csv`
+   is a diagnosis written after the gate rows were committed (`ik_gate_diag.py`, 0e82eca7a); it is reported only.
+2. **Readings taken** (preflight K4, 9d97329, not answered yet, so listed here):
+   - s = the particle spacing R/n;
+   - the ray is the full line along n_X, with |g| ≤ s;
+   - times off the frame grid are read at the nearest frame;
+   - W in ε comes from run b, the reference.
+
+   The script fixes one more reading: in Q2, b is the R/16 run (ε(q; B32, B16), ε(q; J32, J16)), as §59's ε.
+3. **The §5 split of L** at the contact-edge passage is not reported: the preflight found no clean definition (K4.9).
+
+### 61.2 Preflight and checks
+
+- **Preflight** (9d97329). All seven run directories hold 51 frames, 0 to 66.67 ns, 1.333 ns apart:
+  - B8, B16 and J16 (§57.4 I1);
+  - B32 attempt 2 and J32 attempt 3;
+  - C16 and C32 (§59).
+
+  The no-bond runs have no point record. Their decks' `/NODE` blocks and their `facets.txt` are byte-identical to
+  those of the §59 runs, so the §59 `.last` gives the material points (B8 ← C8, B16 ← C16, J16 ← CJ16, B32 ← C32,
+  J32 ← CJ32).
+- **Ray cast.**
+  - Normal as `tri_geom` (`hvi_facet.F90:274–281`).
+  - g = (x_Y − x_X)·n_X, positive when open.
+  - Candidates from a k-d tree, then Möller–Trumbore (`ik_check.py`, 969659f48, committed before any frame was read).
+  - Tested on a synthetic case: a shared-edge tie goes to the smallest |g|.
+- **Two-part frame-0 check** (`interface_kinematics_checks.csv`): passes on all seven runs.
+  - Construction against `.last`: 0 R.
+  - Frame 0 against the float32 bound: max err/bound 0.409 (B8, J16), 0.483 (B16, C16), 0.518 (B32, C32),
+    0.484 (J32).
+
+### 61.3 The t₁ gate: fails
+
+**Judged bins** are those with ≥ 95 % of their weight in contact at some frame on all four judged runs. Only
+**6, 7, 11, 14, 15, 16 and 17** qualify. Bins 0–5, 8–10, 12 and 13 drop out because of contact fraction, inside the
+contact patch.
+
+| Comparison | ε(t₁) | Class |
+|---|---|---|
+| Q1: J16 against B16 | 0.0298 | converged |
+| Q2: B16 → B32 | 0.1126 | not converged |
+| Q2: J16 → J32 | 0.0971 | intermediate |
+
+**Gate: fail.**
+
+**Bin means of t₁ (ns)** in the judged bins (`interface_kinematics_bins.csv`):
+
+| Bin | B16 | J16 | B32 | J32 |
+|---|---|---|---|---|
+| 6 | 1.89 | 1.67 | 2.12 | 2.11 |
+| 7 | 1.76 | 2.59 | 2.04 | 2.14 |
+| 11 | 4.23 | 4.45 | 4.04 | 4.07 |
+| 14 | 7.58 | 7.67 | 6.89 | 6.97 |
+| 15 | 8.85 | 8.87 | 8.60 | 8.64 |
+| 16 | 10.60 | 10.91 | 11.11 | 11.17 |
+| 17 | 13.02 | 13.29 | 16.06 | 15.75 |
+
+Bin 17 (0.875 R) carries most of the Q2 difference.
+
+### 61.4 Diagnosis (reported only; `interface_kinematics_gate_diag.csv`)
+
+**The rule "in contact = partner and g ≤ 0" classifies points on gaps of a few nanometres** inside the contact patch.
+The particle skin (MLS sphere skin, 841 facets at R/16) is coarser than the substrate skin (6050 facets), and the two
+skins touch only in places. The engine applies force only where g < 0 (`hvi_facet.F90:186` at a9d2b18b4), so between
+the touching places the skins stand slightly apart.
+
+| Run | Bin | Contact, frame 9 (10.7 ns) | 0 < g ≤ 0.1 s, frame 9 | Contact, frame 15 (18.7 ns) | 0 < g ≤ 0.1 s, frame 15 |
+|---|---|---|---|---|---|
+| B16 | 9 | 0.755 | 0.245 | 0.614 | 0.386 |
+| B16 | 12 | 0.796 | 0.204 | 0.593 | 0.407 |
+| J16 | 9 | 0.773 | 0.227 | 0.582 | 0.418 |
+| B32 | 9 | 0.876 | 0.124 | 0.700 | 0.300 |
+| B32 | 12 | 0.900 | 0.100 | 0.725 | 0.275 |
+| J32 | 12 | 0.900 | 0.100 | 0.707 | 0.293 |
+
+(Bin-weight fractions.)
+
+- At these two frames, in bins 3–15, no weight has a gap above 0.1 s and every point has a partner. The weighted
+  mean g/s is −0.005 to +0.006 there, against 0.37–0.46 at the patch edge (bin 17 or 18, frame 9).
+- **Interrupted contact:** 0.15–0.31 of the weight in bins 6–12 drops out of contact and comes back, on every run.
+- **The pole never reaches g ≤ 0 on the R/16 lattices:** in bin 0, all the weight has 0 < g ≤ 0.1 s at frames 9 and
+  15 on B16, J16 and B8. J16's bin 0 is never in contact (6 points).
+
+So t₁, and the judged-bin set, depend on how a coarse particle facet sits on the finer substrate facets. That changes
+with the mesh, so the partner definition is mesh-sensitive at the scale of a few nanometres of gap, which is what the
+gate was set up to catch.
+
+### 61.5 Question to the modeller (stopped here)
+
+How should "in contact" be defined? Options:
+- **(a) A gap tolerance:** in contact if partner and g ≤ γ s. The diag rows separate inside the patch
+  (g ≤ 0.1 s everywhere in bins 3–15) from the edge (g ≈ 0.4 s), and γ would be named by the modeller.
+- **(b) Keep g ≤ 0 for t₁ only**, and treat contact as continuous from t₁ to the last frame with g ≤ γ s, which
+  removes the interruptions.
+- **(c) Take t₁(r) from the contact radius a(t)**, which §57.4 found converged, and keep the ray only for the partner
+  Y₁ and for L.
+
+With the frames cached, any of them is a rerun of the script of a few minutes.
+
+### 61.6 Spec §6 predictions so far
+
+| Item | p | Result |
+|---|---|---|
+| t₁ gate passes | 0.85 | **no** |
+
+The other predictions are not reached.
+
+### 61.7 What was read
+
+- Frames 1–51 of B8, B16, J16, B32 (attempt 2) and J32 (attempt 3). C16 and C32 frames come from §60's caches,
+  after their own frame-0 check.
+- The decks, `facets.txt`, `fi_meta.json`, `T01.csv` (particle ZMOM) and the §59 `.last` files (point positions
+  and weights only).
+- The per-point arrays (`~/oc_runs/hvi_ik/pts_*.npz`, not committed) hold s_off, L, t_sep and g_open. Only t₁ and
+  the contact counts were taken from them.
+- No measured data, no CS-20c, no unbonded-centre radius, no blind-list paper, nothing from `~/.schemeforge/`.
+  `check_untouched.sh` is green.
