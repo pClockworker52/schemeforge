@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-13-a (open; spec frozen 2026-12-13): bonded-failure diagnostic (why rim bond survival changes with the mesh)
+## Task 2026-12-13-a (closed 2026-12-13, §60 merged: R-shear holds, R-normal and R-facet do not; R-strength and R-margin undefined, C32 held by Peter; spec frozen 2026-12-13, amendment 1): bonded-failure diagnostic (why rim bond survival changes with the mesh)
 
 **Basis:** DECISIONS 2026-12-13 (§59 recorded). Spec
 [../bonded-failure-diagnostic-2026-12-13.md](../bonded-failure-diagnostic-2026-12-13.md) (frozen as drafted in

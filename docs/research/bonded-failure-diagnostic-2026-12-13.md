@@ -156,3 +156,50 @@ failed weight each explains.
   4. R-strength at R/32 uses only points with D > 0 (undefined if there are none);
   5. R-lattice uses relative differences of bin medians, and the shear share is a weight fraction;
   6. a tie |δ_t| = |g| counts as shear.
+
+## Results (2026-12-13, cloud, from WSL A's rows; §60, engine 2bcd9546b; C32 held by Peter)
+
+Recomputed by the modeller from `bonded_failure_points_b.csv` and `_readings.csv`; it agrees with WSL A. Both checks
+pass. The reruns C16 and CJ16 reproduce §59 exactly, per point.
+
+| Reading | C16 | CJ16 | Prediction |
+|---|---|---|---|
+| R-shear (failed weight in shear at δ_max) | **1.0** (min \|δ_t\|/\|g\| 3.2) | **1.0** (2.6) | 0.5: right |
+| R-normal | 0.0 | 0.0 | 0.25: right that it fails |
+| R-strength | undefined (C32 not rerun); σ_B onset 333 MPa | 333 MPa | — |
+| R-facet (failed / surviving λ_max) | 0.990 | 1.012 | 0.3: right that it fails |
+| R-margin at R/32 | undefined | undefined | — |
+| R-lattice, first-ranked quantity | δ_max/δ_c (3.5–3.9 % relative) | | — |
+
+**What fails, and how:**
+- **Mode and timing.** Every failed R/16 point fails in tangential opening after the particle's rebound onset
+  (23.67 ns), between 35 and 47 ns. At failure the median |δ_t| is 0.97 δ_c and g is 0.22–0.24 δ_c.
+- **Not facet stretch.** The rim facets stretch more at R/32 (1.27–1.45) than at R/16 (1.23–1.33), and nothing fails
+  at R/32.
+- **No hidden slip under compression.** The all-cycle maximum equals κ at every R/16 point.
+- **Strength does not separate the lattices.** σ_B differs by ≤ 0.2 % between B and J.
+
+**How to read D_end (modeller).** WSL A reports a median D_end of 0.9997 for the survivors. That does not mean they
+are broken. With d₀ ≪ δ_c, D is close to 1 at any opening. The traction a surviving point still carries is
+(1 − δ_max/δ_c) σ_B:
+- in the rim bins 15–18 at R/16, the surviving medians of δ_max/δ_c are 0.92–0.995, so 0.5–8 % of σ_B remains;
+- over all survivors the median is 0.76, so about 24 % of σ_B remains.
+
+**Modeller's reading** (it does not change the label):
+1. **The rim fails by sliding during the rebound.** Points bond at about 11.8 ns. After the rebound starts, the rim
+   slides by about 1 µm tangentially, the size of δ_c (937.5 nm at the 30× rung), while the gap stays at about
+   0.2 δ_c.
+2. **A_end at the rim is a threshold outcome.** The tangential demand sits at δ_c across the whole rim annulus. Failed
+   points reach it, and the survivors stop at 0.92–0.995 of it. A few percent of change in the demand flips points
+   between failed and bonded.
+3. **The continuous quantity behind it is nearly lattice-free.** The R/16 lattices differ by 3.5–3.9 % in the bin
+   medians of δ_max, and that is enough to move φ_end by more than 0.1 in two bins and r_out by 0.2 R. The §59
+   "persists" verdict comes from a threshold amplifying a small difference in a continuous field. It is not a large
+   registration error in the bond representation.
+4. **Consequence for any convergence test of bonding at this rung.** Judge the demand field (δ_t or δ_max per radius)
+   rather than the bonded area, or state a margin. As read, A_end cannot converge where the demand sits at δ_c.
+5. **Why R/32 does not fail is open.**
+   - The demand may fall below δ_c, or σ_B may be higher: ε_p at activation is 1.48–1.78 against 1.08–1.41 at R/16.
+   - The answer needs C32. Its δ_max is uncensored there, since no point fails.
+   - The R/16 failed points are censored at δ_c, so an R/16 → R/32 comparison of demand is one-sided unless a run
+     without bond failure is added.
