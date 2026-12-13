@@ -5,6 +5,25 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-13-b (prepared; start only after the spec is frozen): interface-kinematics check (slip and opening, no bond, post-processing)
+
+**Basis:** spec [../interface-kinematics-check-2026-12-13.md](../interface-kinematics-check-2026-12-13.md) (frozen
+commit to be named here). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight** (spec §1), committed before any frame is read:
+   - the §57.4 run directories for B8, B16, J16, B32 and J32, and §59's C16 and C32: frames present, and their
+     times;
+   - the partner ray cast against the skin geometry (file:line of the skin builder).
+
+   If a judged run is missing, stop and ask.
+3. **Script**, with the spec §2 definitions in its docstring, committed before any frame is read. Reuse §60's Part A
+   skin rebuild and its frame-0 check.
+4. **The t₁ gate** (spec §3). Commit its rows. Stop and ask if it fails.
+5. **Judge** by spec §3–§4. Rows go in `interface_kinematics_{points,bins,verdict}.csv`; the write-up is **§61**:
+   deviations first, preflight, the gate, the judged table, the §4 row, the reported items, the §6 predictions against
+   the result, and what was read. Push and stop.
+
 ## Task 2026-12-13-a (closed 2026-12-13, §60 merged: R-shear holds, R-normal and R-facet do not; R-strength and R-margin undefined, C32 held by Peter; spec frozen 2026-12-13, amendment 1): bonded-failure diagnostic (why rim bond survival changes with the mesh)
 
 **Basis:** DECISIONS 2026-12-13 (§59 recorded). Spec

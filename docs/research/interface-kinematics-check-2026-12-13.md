@@ -1,0 +1,140 @@
+# Interface-kinematics check, 2026-12-13: do slip and opening at the interface converge on the facet host, with no bond? (DRAFT, not frozen)
+
+Status: **draft 2026-12-13, modeller.** Nothing below has been built, run or read. `kind = check`, post-processing
+only: no build, no run, no hunch, no budget slot.
+
+## Why, and what this check does not decide
+
+Every candidate bond law we are weighing reads the motion of the two surfaces against each other:
+- the free-slip law, where slip under pressure counts as damage;
+- sticking;
+- slip-activated bonding (E);
+- a weld torn only by the rebound.
+
+Before any law is chosen, the host has to deliver that motion converged. §27 found that on 2D quads a pressure–slip
+history did not converge; only the contact radius did. The facet host now gives a converged contact history (§57.4),
+but slip and opening have never been measured on it.
+
+This check measures them with **no bond at all**, on the existing §57.4 runs, so no law choice enters.
+
+It decides nothing about the physics of bonding. It does not compare with measured or literature data, and in
+particular it makes **no comparison with CS-20c** and reports no unbonded-centre radius.
+
+## 1. Runs read
+
+The §57.4 I1 no-bond runs (facet contact, engine a9d2b18b4, 51 frames each to 2.0 D/V):
+- **judged:** B16, J16, B32 and J32;
+- **reported:** B8.
+
+Reported only, as a law-in-the-loop reference: the same quantities on the §59 bonded runs C16 and C32, over the
+compression phase.
+
+**Preflight** (WSL A, committed before any frame is read):
+- the run directories exist and hold all 51 frames;
+- the frame times;
+- `facets.txt` for both skins.
+
+If a judged run's frames are missing, stop and ask Peter. A rerun costs time and is his call.
+
+## 2. Definitions
+
+**Material points.** Use the bond points of the bonded-impact check (§59): 16 per substrate skin facet (m = 2),
+with weights w and reference radius r. They are fixed material points on the substrate skin (body 2). Rebuild both
+skins at every frame with §60's Part A machinery, which passes the two-part frame-0 check of amendment 1. The
+particle skin is the embedded MLS sphere skin (body 1).
+
+**Partner.** For a substrate point X at frame k, cast a ray from x_X(k) along the current substrate facet normal n_X.
+The partner Y(k) is the hit on the particle skin with the smallest |g| among hits with |g| ≤ s; record its facet and
+barycentric coordinates (material). The signed gap g(k) is positive when open. If there is no hit within s, X has no
+partner at k.
+
+**In contact.** X is in contact at frame k if it has a partner and g(k) ≤ 0, as the facet penalty acts on overlap.
+Then:
+- t₁(X) is the first frame in contact;
+- t_sep(X) is the first frame after t₁ that is not in contact and is followed by no further contact frame.
+
+**Quantities per point** (all in µm and ns):
+- **s_off(X, t):** the tangential offset since first contact.
+
+  s_off = |P_t (x_{Y₁}(t) − x_X(t))|, where Y₁ is the partner at t₁ (a fixed material point of the particle skin)
+  and P_t projects onto the plane normal to n_X(t).
+
+  This is the tangential opening a bond formed at first contact would see under free slip. Read it at:
+  - t_rb, the particle's rebound onset (the first T01 record with z-momentum ≥ 0, as amendment 1 Q-4 of the
+    diagnostic);
+  - t_sep.
+- **L(X):** the slip path length while in contact, Σ |P_t (x_{Y(k)}(t_k) − x_{Y(k−1)}(t_k))| over consecutive
+  frames both in contact. Each step is measured as the distance between the two successive partners' positions at
+  the current frame. This is the scrubbing distance.
+- **g_open(X, t):** the gap at fixed times after t_rb. Read it at t_rb + 5 ns and t_rb + 10 ns, only for points in
+  contact at t_rb. This is reported only: without a bond the particle leaves, so the opening mainly follows e(off),
+  whose drift §57.4 already reports.
+- **t₁ and t_sep** themselves.
+
+**Per bin.** Use 0.05 R bins of reference r, as §59. In each bin take the weight-weighted mean of each quantity over
+the points that are defined. The **judged bins** are those where at least 95 % of the weight is in contact at some
+frame, on all four judged runs.
+
+**Sampling check (reported).** Recompute L from every second frame. If the two differ by more than 5 % in a judged
+bin, flag it. Frames 1.333 ns apart may cut corners of the slip path.
+
+## 3. Judged items
+
+For a quantity q, with per-bin means q_a and q_b over the judged bins:
+
+  ε(q; a, b) = Σ_bins W |q_a − q_b| / Σ_bins W |q_b|,  where W is the bin's reference weight.
+
+The judged quantities are:
+- s_off at t_rb;
+- s_off at t_sep;
+- L;
+- t₁;
+- t_sep.
+
+- **Q1, lattice:** J16 against B16.
+- **Q2, mesh:** B16 → B32 and J16 → J32.
+
+For each quantity and each comparison:
+- ε ≤ 0.05: **converged**;
+- ε > 0.10: **not converged**;
+- in between: **intermediate**.
+
+**Gate.** t₁ must come out converged in Q1 and Q2, consistent with §57.4's converged contact history. If it does
+not, the partner definition is broken. Stop and ask before judging anything else.
+
+## 4. Outcome rule (fixed now)
+
+| s_off and L | Meaning | Next |
+|---|---|---|
+| all converged | the facet host delivers law-neutral slip; laws that read slip can be judged numerically in this host | step 2 (data that constrains the law); then each candidate law as its own hunch |
+| L converged, s_off not (or the reverse) | only the converged one can drive a law | recorded; candidate laws restricted accordingly |
+| none converged | no law that reads slip can be judged in this host; only opening-only laws remain numerically admissible | recorded in multi-particle-tried.md as the facet-host repeat of §27; host question for Peter |
+
+Intermediate results are reported per quantity and do not move the row.
+
+## 5. Reported only
+
+- B8, all quantities.
+- g_open per bin.
+- The sampling check.
+- C16 and C32: s_off at t_rb (during compression the bond carries no force under the §59 law), as a check that the
+  bonded runs follow the no-bond kinematics up to rebound.
+- L split at the time the contact edge passes, if the preflight finds a clean way to define it.
+
+## 6. Prediction (modeller, before any data)
+
+- t₁ gate passes: 0.85.
+- L converged in Q1 and Q2: 0.4. It is an integral over the whole contact phase, so it may average out edge noise.
+- s_off at t_rb converged: 0.35. §60's R/16 rows show a smooth rise with r; mesh dependence near the rim is likely.
+- Everything slip-related not converged: 0.3.
+
+## 7. Cost
+
+A script (Part A machinery plus a ray cast) and minutes per run. No engine time.
+
+## 8. Not in this check
+
+- Any bond law, stick, friction, t_on or δ_c.
+- Any physical threshold (slip length ℓ, or Y′).
+- New runs.
+- The rebound drift of §57.4.
