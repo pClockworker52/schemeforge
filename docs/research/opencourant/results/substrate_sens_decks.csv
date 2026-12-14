@@ -1,0 +1,9 @@
+case,dir,deck_sha256,base_sha256,diff_AL16_0000.rad,diff_AL16_0001.rad,diff_AL16_hvi.inp,diff_facets.txt,task,v1_n_vertices,v1_nw,v1_w_min,v1_w_max,v1_sum_abs_w_max,v1_cond_max,v1_cond_median,v1_ref_dev_max_over_s,v1_first_particle_same,v1_first_particle_part3,v1_f2_w_min,v1_f2_w_max
+M0,/home/peter/oc_runs/hvi_ss/decks/M0,60a0e2972b0b6c92,60a0e2972b0b6c92,identical,identical,identical,identical,2026-12-14-b (spec 2adce9a),,,,,,,,,,,,
+V1,/home/peter/oc_runs/hvi_ss/decks/V1,af051898b7ffee12,60a0e2972b0b6c92,identical,identical,identical,"3136 lines removed, 3136 added; bytes 473418 -> 1665715",2026-12-14-b (spec 2adce9a),3136,16,-0.2105861907474411,1.2785918427247078,2.8825848358094897,65.87844443356688,49.34409732848714,2.439454888092385e-13,3136,3136,-1.105806404311405,3.317419212934215
+V2,/home/peter/oc_runs/hvi_ss/decks/V2,494a04c9a174e958,60a0e2972b0b6c92,identical,identical,"0 lines removed, 1 added; bytes 342 -> 361",identical,2026-12-14-b (spec 2adce9a),,,,,,,,,,,,
+V3a,/home/peter/oc_runs/hvi_ss/decks/V3a,5e2024bdd546f13b,60a0e2972b0b6c92,identical,identical,"1 lines removed, 1 added; bytes 342 -> 344",identical,2026-12-14-b (spec 2adce9a),,,,,,,,,,,,
+V3b,/home/peter/oc_runs/hvi_ss/decks/V3b,63fdda4bb3aabfad,60a0e2972b0b6c92,identical,identical,"1 lines removed, 1 added; bytes 342 -> 342",identical,2026-12-14-b (spec 2adce9a),,,,,,,,,,,,
+V4a,/home/peter/oc_runs/hvi_ss/decks/V4a,a833b3cd73d274e3,60a0e2972b0b6c92,identical,identical,"1 lines removed, 1 added; bytes 342 -> 342",identical,2026-12-14-b (spec 2adce9a),,,,,,,,,,,,
+V4b,/home/peter/oc_runs/hvi_ss/decks/V4b,1728276cf9af6c3f,60a0e2972b0b6c92,identical,identical,"1 lines removed, 1 added; bytes 342 -> 343",identical,2026-12-14-b (spec 2adce9a),,,,,,,,,,,,
+V5,/home/peter/oc_runs/hvi_ss/decks/V5,c58f2e6031487cfe,60a0e2972b0b6c92,"4 lines removed, 4 added; bytes 15841123 -> 15841123",identical,identical,identical,2026-12-14-b (spec 2adce9a),,,,,,,,,,,,
