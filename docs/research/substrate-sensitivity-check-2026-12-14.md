@@ -1,7 +1,7 @@
-# Substrate sensitivity check, 2026-12-14: which numerical setting moves the substrate surface flow? (DRAFT, not frozen)
+# Substrate sensitivity check, 2026-12-14: which numerical setting moves the substrate surface flow? (frozen)
 
-Status: **draft 2026-12-14 (Peter: "Draft the sensitivity spec with the substrate-skin swap first"); not frozen.**
-`kind = check`, one mesh (R/16), no hunch, no budget slot. Nothing below has been run or read.
+Status: **frozen 2026-12-14 (Peter: "Freeze"), as drafted in 2adce9a.** Drafted at Peter's request ("Draft the sensitivity spec with the substrate-skin swap first").
+`kind = check`, one mesh (R/16), no hunch, no budget slot. Nothing below had been run or read at the freeze.
 
 ## Why, and what this check does not decide
 

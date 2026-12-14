@@ -5,6 +5,27 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-14-b (open; spec frozen 2026-12-14): substrate sensitivity check (eight R/16 runs)
+
+**Basis:** spec [../substrate-sensitivity-check-2026-12-14.md](../substrate-sensitivity-check-2026-12-14.md) (frozen as
+drafted in 2adce9a). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+   Fork work on `cs14-bondpt` (or the branch the preflight names) in `~/sph-hvi-contact`.
+2. **Preflight** (spec §10), committed before any run: build and branch; the I1 B16 deck with file:line for
+   `contact.stfac`, `tl.hg_alpha`, `contact.master`, `MAT_TMELT` and their values; the V1 skin build (script, N = 16,
+   weight range, condition number); the byte diff of all eight decks against the baseline; how the coefficient limits
+   (`mw`, `mp`) behave on overflow; the §57.4 I1 B16 wall time and memory. If V1 or V2 would need an engine change,
+   stop and ask.
+3. **Script**, with spec §2–§4 definitions in its docstring, committed before any new run is read. Reuse §61's skin
+   rebuild, cast and u_r per bin.
+4. **M0 first:** commit its row; if u₀ differs from §61's B16 by more than 10⁻⁶ R, stop and ask.
+5. **Runs V1–V5:** commit each run's validity row (spec §3) before reading any u.
+6. **Rows:** `substrate_sens_{decks,runs,bins,verdict}.csv` under `docs/research/opencourant/results/`. Commit the
+   judged rows before writing any reading. Write-up **§63** of `opencourant-verification.md`: deviations first,
+   preflight, deck diff, checks, S and T per variant with class, the reported items, the §6 outcome row(s), the §8
+   predictions against the result, and what was read. Push and stop.
+
 ## Task 2026-12-14-a (closed 2026-12-14, §62: row 4, opening not converged; spec frozen 2026-12-14): retrospective law check (post-processing)
 
 **Basis:** spec [../retrospective-law-check-2026-12-14.md](../retrospective-law-check-2026-12-14.md) (frozen as drafted
