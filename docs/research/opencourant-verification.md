@@ -8043,3 +8043,103 @@ whether heat conduction is pursued. I leave that to Peter and the modeller.
 `check_untouched.sh` is green. No measured data, no CS-20c, no unbonded-centre radius, no blind-list paper, nothing
 from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, solver-facts, hunch, spec and task files are not edited. No R/32
 run. **Stopped.**
+
+## 64. α·s collapse check: holds (P1 C 0.199, P2 C 0.158) (task 2026-12-14-c; spec alpha-s-collapse-check-2026-12-14.md, frozen as drafted in c625f2f)
+
+Kind: check on existing rows only. No run, no frame and no build.
+- Script: `hvi/scripts/as_check.py` on fork `cs14-bondpt` (207f36d5f), committed before any C was computed.
+- Rows: `alpha_s_collapse_{bins,verdict}.csv` in `docs/research/opencourant/results/` (f4750cd), committed before
+  any reading. All numbers below are from those rows.
+
+**Verdict: holds.** Both pairs collapse: P1 has C = 0.199 and P2 has C = 0.158, against a threshold of 0.25. By the
+spec §5 row "holds", the hypothesis survives a test it could have failed. The spec reads this as "refinement acts on
+the surface flow like lowering α"; the check shows the collapse, not the mechanism. The next question is Peter's.
+
+### 64.1 Deviations
+
+1. **Extra reported quantity** (reading Q4 in the docstring, fixed before any C was computed): the interpolation
+   leverage aggregated like C, Σ W |L| / Σ W |Δ₂| (column `leverage_agg`). The spec asks for the leverage per bin
+   only; the per-bin values are in the bins file as well.
+2. **Row layout.** The raw V4a–B32 comparison is a verdict-file row with `item = reported` and no class. The verdict
+   is its own row (`item = verdict`).
+3. **Readings Q1–Q3** (docstring), within the spec's text:
+   - Q1: B16 in both steps is §61's B16 row, and M0 is used only as the α = 5 end of the interpolation. §63.4 shows
+     the two are equal to 0.0 R.
+   - Q2: W is read from the M0 rows of the §63 bins file.
+   - Q3: "has a value" means present and finite. For the interpolated run, that needs both V4a and M0.
+
+### 64.2 Inputs, with their commits
+
+| File | Commit | Used |
+|---|---|---|
+| `interface_kinematics_ur_rb.csv` (§61, γ = 0.2) | a17d33c | B8, B16, B32: `u_r_X_over_R` per bin, own t_rb |
+| `substrate_sens_bins.csv` (§63) | ce5a1bc | M0 (α 5), V4a (α 2), V4b (α 10): `u_X_over_R` at own t_rb; `W_B16_um2` |
+| `substrate_sens_verdict.csv` (§63) | ce5a1bc | S_lat (floor, reported) |
+
+All 19 bins 0–18 have a value in every pair (`n_bins` 19; 15 are needed).
+
+### 64.3 C and C_s per pair (`alpha_s_collapse_verdict.csv`)
+
+| Pair | Run a | Run b | α·s (a / b) | Step | C | C_s | Class |
+|---|---|---|---|---|---|---|---|
+| P1 | V4b (R/16, α 10) | B8 (R/8, α 5) | 0.625 / 0.625 | Δ₁ = B16 − B8 | **0.199** | +0.199 | collapses |
+| P2 | R/16 at α 2.5 (ln α interpolation of V4a and M0) | B32 (R/32, α 5) | 0.156 / 0.156 | Δ₂ = B32 − B16 | **0.158** | −0.138 | collapses |
+| raw (reported) | V4a (R/16, α 2) | B32 | 0.125 / 0.156 | Δ₂ | 0.139 | +0.139 | – |
+
+The floor is §63's S_lat = 0.0016.
+
+- **P1:** V4b lies beyond B8 in the refinement direction in every bin except bin 0. u_a − u_b runs from +0.002 to
+  +0.024 R (largest in bins 10–11), against Δ₁ of 0.022 to 0.114 R in bins 1–18. In bin 0, u_a − u_b is −0.002 R and
+  Δ₁ is +0.007 R.
+- **P2:** the interpolated R/16 run lies beyond B32 in bins 0–6 (+0.003 to +0.010 R) and short of it in bins 7–18
+  (−0.001 to −0.019 R; −0.018 R in bin 12).
+- **Raw:** V4a lies beyond B32 in every bin, by +0.001 to +0.027 R, most in bins 3–7.
+
+Bin values in R (`alpha_s_collapse_bins.csv`):
+
+| Bin (r/R) | V4b | B8 | Δ₁ | R/16 α 2.5 | V4a | B32 | Δ₂ | Leverage L |
+|---|---|---|---|---|---|---|---|---|
+| 6 (0.325) | 0.152 | 0.134 | 0.090 | 0.295 | 0.318 | 0.291 | 0.067 | −0.023 |
+| 12 (0.625) | 0.220 | 0.197 | 0.113 | 0.401 | 0.431 | 0.419 | 0.109 | −0.030 |
+| 18 (0.925) | 0.203 | 0.188 | 0.081 | 0.327 | 0.346 | 0.339 | 0.070 | −0.019 |
+
+### 64.4 Raw comparison and interpolation leverage
+
+- **Leverage.** L(b) = (u_M0 − u_V4a) · ln 1.25 / ln 2.5 runs from −0.003 R (bin 0) to −0.030 R (bins 10–12).
+  Aggregated like C, Σ W |L| / Σ W |Δ₂| = 0.277.
+- **In aggregate, the interpolation shifts u by more than either residual.** Σ W |L| / Σ W |Δ₂| = 0.277 is larger
+  than P2's C (0.158) and the raw C (0.139). The ln α interpolation does not lower the residual: the raw comparison is already
+  below 0.25, and its C_s has the opposite sign.
+- **B32 lies between R/16 at α 2 and at α 2.5 in the aggregate:** C_s is +0.139 raw and −0.138 interpolated. Per bin
+  this does not hold in bins 0–6, where the interpolated run also lies beyond B32.
+
+### 64.5 Verdict and spec §5 outcome row
+
+| P1 | P2 | Verdict |
+|---|---|---|
+| collapses (0.199) | collapses (0.158) | **holds** |
+
+**§5 row "holds":** refinement acts on the surface flow like lowering α. The next question (Peter decides): does a
+yield-stress hourglass modulus for LAW4 (key-gated) remove the α sensitivity, and does the surface flow then
+converge from R/16 to R/32?
+
+As the spec notes (§ "Why"), the verdict covers the substrate surface flow only; e(off) does not follow α·s.
+
+### 64.6 Spec §6 prediction against the result
+
+| Prediction (modeller, informed by values seen) | p | Result |
+|---|---|---|
+| holds | 0.45 | **yes** |
+| partial | 0.35 | no |
+| killed | 0.2 | no |
+| P1 the less certain pair | – | P1 has the larger C (0.199 vs 0.158); both collapse |
+
+### 64.7 What was read
+
+- The spec, the task, `coldspray-procedure.md` and `solver-facts.md`.
+- The three input files above.
+- The two new row files.
+
+No frame, no run, no build. No measured data, no CS-20c, no unbonded-centre radius, no blind-list paper, nothing from
+`~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, solver-facts, hunch, spec and task files are not edited.
+`check_untouched.sh` is green. **Stopped.**
