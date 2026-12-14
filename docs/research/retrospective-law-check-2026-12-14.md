@@ -133,3 +133,20 @@ A script reusing §60 and §61, plus ray casts for CJ16 and CJ32. Minutes per ru
 - Heat conduction (open for Peter).
 - Calibration of δ_c or σ_B.
 - The physics of activation (t_on stays a known gap).
+
+## Amendment 1 (2026-12-14, modeller; answers WSL A's preflight before any quantity was computed)
+
+- **Item E is dropped.** The §48 softening-off directory (`~/oc_runs/hvi_softoff`) was deleted on 2026-12-02, and no
+  frames are left. Its §6 prediction is void. The isothermal question for the surface flow stays open and would need
+  a run (Peter's call).
+- **Item D collapse test: option (a).** Take the excess profiles Δ(B8 → B16) and Δ(B16 → B32), each divided by its
+  surface value. Compare them against z/s (s of the finer mesh of each pair) and against z/R.
+  - **Collapse:** ε ≤ 0.10 over the common depth range, where ε = mean |a − b| / mean |b| at common depths, unweighted.
+  - The d½/s agreement between B and J is checked on the 16 → 32 pair.
+  - The collapse part rests on B alone, since J has no R/8. State this as a limitation.
+  - Item D stays reported only.
+- **Readings R1–R9 of the preflight are adopted as written:** gap and slip to a fixed partner; nearest-frame times
+  (t_on → the 12.00 ns frame); windows open at the start and closed at the end; "in contact at t_on" means inside the
+  contact interval; activation at the first interval frame at or after t_on, with no activation if the interval ends
+  before; L-gate built from items A and B; the failed-fraction base is the points with a t₁; judged bins per
+  comparison; "defined" per quantity; G_c from σ_B at onset; the item D profile conventions.
