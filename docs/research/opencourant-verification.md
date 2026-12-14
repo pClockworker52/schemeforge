@@ -7346,3 +7346,117 @@ The other predictions are not reached.
   the contact counts were taken from them.
 - No measured data, no CS-20c, no unbonded-centre radius, no blind-list paper, nothing from `~/.schemeforge/`.
   `check_untouched.sh` is green.
+
+### 61.8 Amendment 1: contact interval with gap tolerance; the t₁ gate fails again (stopped)
+
+Amendment 1 (e652a4c, Peter, after the gate stop above) replaces "in contact":
+- a point has one contact interval, from t₁ (the first frame with a partner and g ≤ γ·s) to the last such frame;
+- γ = 0.2 is judged, and γ = 0.1 and 0.3 are reported.
+
+The first gate (§61.3, frozen rule) stays as the stop that led to the amendment. Its rows are kept in
+`interface_kinematics_{bins,verdict}.csv` with gamma = `frozen g<=0`.
+
+**Deviations and readings (amendment 1):**
+1. **t_sep** = the last frame with g ≤ γ·s, plus one. This reads "the first frame after which no frame has
+   g ≤ γ·s" as the first frame of the final separation, as the frozen §2 t_sep. It is not read further here.
+2. **Scripts:**
+   - `ik_check_a1.py` (fork d5befe966) casts the rays once per run and evaluates the three γ from the stored casts;
+     the partner rule and the ray cast are unchanged from `ik_check.py`.
+   - `ik_pole.py` (same commit) does the pole report.
+   - Both were committed before any amended quantity was computed.
+   - `ik_gate_diag_a1.py` (d75a7294d) was written after the failed gate rows were committed (854485b); it is
+     reported only.
+3. **Extra row files:** `interface_kinematics_pole.csv` and `interface_kinematics_gate_diag_a1.csv`.
+
+**Gate** (`interface_kinematics_verdict.csv`, 854485b):
+
+| γ | Judged bins | Q1 J16/B16 | Q2 B32/B16 | Q2 J32/J16 | Gate |
+|---|---|---|---|---|---|
+| 0.2 (judged) | 0–18 | 0.0408 converged | **0.1819 not converged** | **0.1442 not converged** | **fail** |
+| 0.1 | 0–17 | 0.0446 converged | 0.0812 intermediate | 0.0727 intermediate | fail |
+| 0.3 | 0–18 | 0.0434 converged | 0.1907 not converged | 0.1477 not converged | fail |
+
+- The gate fails at all three γ.
+- **γ-sensitive:** the Q2 classes (intermediate at 0.1, not converged at 0.2 and 0.3).
+- At γ = 0.1, bin 18 drops out of the judged set: B32's contact fraction there is 0.928. That bin carries the largest
+  difference.
+- With the interval rule, every bin 0–18 is fully in contact on all four judged runs (contact fraction 1.000 at
+  γ = 0.2), so the centre problem of §61.3 is gone.
+
+**Where the difference is** (γ = 0.2, bin means of t₁ in ns, `interface_kinematics_bins.csv`):
+
+| Bin (r/R) | B16 | J16 | B32 | J32 |
+|---|---|---|---|---|
+| 0–12 (0.025–0.625) | 0.00–4.00 | 0.00–4.00 | 0.00–4.00 | 0.82–4.00 |
+| 14 (0.725) | 5.62 | 5.88 | 5.98 | 6.09 |
+| 15 (0.775) | 6.94 | 7.09 | 7.39 | 7.44 |
+| 16 (0.825) | 8.28 | 8.50 | 9.34 | 9.38 |
+| 17 (0.875) | 10.02 | 10.17 | 12.17 | 12.08 |
+| 18 (0.925) | 12.29 | 12.46 | 17.81 | 17.23 |
+
+The lattices agree with each other. R/32 is later than R/16 from about 0.7 R outward, by 2.1 ns in bin 17 and
+5.2–5.5 ns in bin 18.
+
+**Diagnosis** (reported only; `interface_kinematics_gate_diag_a1.csv`). It shows each point's current radius r_cur
+and its radial displacement u_r = r_cur − r_ref at its t₁, as bin means:
+
+| Bin | t₁ B16 | t₁ B32 | r_cur/R B16 | r_cur/R B32 | u_r/R B16 | u_r/R B32 | u_r/R J16 | u_r/R J32 |
+|---|---|---|---|---|---|---|---|---|
+| 12 | 4.00 | 4.00 | 0.722 | 0.739 | 0.096 | 0.114 | 0.089 | 0.109 |
+| 14 | 5.62 | 5.98 | 0.849 | 0.884 | 0.124 | 0.159 | 0.125 | 0.159 |
+| 16 | 8.28 | 9.34 | 0.990 | 1.048 | 0.165 | 0.222 | 0.165 | 0.221 |
+| 17 | 10.02 | 12.17 | 1.060 | 1.138 | 0.184 | 0.263 | 0.183 | 0.260 |
+| 18 | 12.29 | 17.81 | 1.130 | 1.236 | 0.205 | 0.311 | 0.205 | 0.306 |
+
+- **The contact edge arrives on time.** Paired by time, the current radius at t₁ agrees across the meshes: B16 bin 17
+  reaches 1.060 R at 10.02 ns, and B32 bin 16 reaches 1.048 R at 9.34 ns; B16 bin 18 reaches 1.130 R at 12.29 ns,
+  and B32 bin 17 reaches 1.138 R at 12.17 ns.
+- **The material is elsewhere.** At R/32 the substrate surface material is carried farther outward before the edge
+  reaches it: u_r is larger by 0.02 R in bin 12 and by 0.10 R in bin 18. It is the same on B and J.
+
+So t₁, which the spec defines per material point, takes up the mesh dependence of the substrate surface's radial flow
+ahead of the contact edge. That flow is the slip-carrying motion that s_off and L would measure. By the spec's words
+the gate failure means "the partner definition is broken". The rows above say the partner and contact test find the
+edge consistently in space, and that the material-point timing differs with the mesh. Which of the two the gate was
+meant to test is the modeller's call.
+
+### 61.9 Pole gap and engine contact force (amendment 1, reported; `interface_kinematics_pole.csv`)
+
+- **Engine contact test** (`hvi_facet.F90` at a9d2b18b4):
+  - master facets are the particle's (`hvi_cmaster` default 1, `hvi_mod.F90:80`; facet loop `:128–129`);
+  - per pair, the substrate facet is clipped by the particle facet, and the gap is gv = λ·hb on the polygon
+    (`:154–172`);
+  - **no force if gmin ≥ 0** (`:173`, `:183`);
+  - otherwise the polygon is clipped at g = 0 (`:184–199`), and force kp(−g_q)·a_t/3 acts at fan-triangle
+    edge-midpoint points with g_q < 0 (`:205–221`).
+- **Replication check.** `ik_pole.py` replicates this on the rebuilt skins, with kp = 3 × 76.0 GPa / s (diagnostic
+  preflight P3). The summed normal force over the whole interface peaks at 0.0952 N (B16) and 0.0950 N (B32) over
+  frames 1 to t_rb. §57.4 reports the engine's peak |fz₁| as 0.0897 N and 0.0882 N from the time history. That is a
+  per-cycle z-component, and these are frame snapshots of the full normal force, so the comparison is a plausibility
+  check of the replication, not an equality.
+- **Pole gap** during compression, frames 3 to t_rb: the w-weighted mean g/s of the bin-0 points (r < 0.05 R, all with
+  a partner), and whether the engine applies force at quadrature points with r < 0.05 R:
+
+  | Run | Points | Mean g/s (range over frames) | Min–max g/s | Frames with engine force at r < 0.05 R | Largest force at r < 0.10 R (N) |
+  |---|---|---|---|---|---|
+  | B8 | 2 | 0.039–0.080 | 0.039–0.080 | 0 of 16 | 0 |
+  | B16 | 6 | 0.016–0.032 | 0.009–0.046 | 0 of 16 | 4.3·10⁻⁴ |
+  | J16 | 6 | 0.022–0.039 | 0.014–0.057 | 0 of 17 | 3.2·10⁻⁴ |
+  | B32 | 26 | −0.001 to 0.003 | −0.010 to 0.025 | 14 of 17 | 9.4·10⁻⁴ |
+  | J32 | 26 | 0.001–0.006 | −0.012 to 0.036 | 12 of 17 | 1.3·10⁻³ |
+
+  At R/8 and R/16 the pole stands open by 0.02–0.08 s through compression, and **the engine applies no contact force
+  within 0.05 R** after frame 2 (B16 had 9 force points there at frame 2, t = 1.33 ns). At R/32 the pole sits at
+  g ≈ 0, and the engine applies a small force there in most compression frames.
+
+### 61.10 Spec §6 predictions (unchanged by the amendment)
+
+| Item | p | Result |
+|---|---|---|
+| t₁ gate passes | 0.85 | **no**: fails under the frozen rule, and under amendment 1 at γ = 0.1, 0.2 and 0.3 |
+
+The other predictions are not reached. No s_off, L, t_sep or g_open value has been written to a row or read. The
+per-γ point arrays hold them uncommitted (`~/oc_runs/hvi_ik/pts_*_g*.npz`).
+
+**Stopped per amendment 1** ("If it fails again, stop and report"). `check_untouched.sh` is green. No measured data,
+no CS-20c, no unbonded-centre radius, no blind-list paper, nothing from `~/.schemeforge/`.
