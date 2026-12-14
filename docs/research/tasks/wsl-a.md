@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-14-c (open; spec frozen 2026-12-14): α·s collapse check (existing rows only)
+## Task 2026-12-14-c (closed 2026-12-14, §64: holds, P1 0.199, P2 0.158; spec frozen 2026-12-14): α·s collapse check (existing rows only)
 
 **Basis:** spec [../alpha-s-collapse-check-2026-12-14.md](../alpha-s-collapse-check-2026-12-14.md) (frozen as drafted in
 c625f2f). The spec holds over the task. Never edit the spec.

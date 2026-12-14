@@ -131,3 +131,27 @@ recomputes. The computation takes minutes.
 - Depth-profile collapse: the depth rows exist only for V4a and for the B refinement pairs, at different reference
   layers.
 - e(off), which does not follow α·s (see above).
+
+## Results (§64, WSL A; merged and recomputed by the modeller 2026-12-14)
+
+Rows `alpha_s_collapse_{bins,verdict}.csv` (f4750cd), script `as_check.py` 207f36d5f. The modeller recomputed C,
+C_s and the leverage from the input rows; all match.
+
+| Pair | C | C_s | Class |
+|---|---|---|---|
+| P1: R/16 α 10 against R/8 α 5 | 0.199 | +0.199 | collapses |
+| P2: R/16 α 2.5 (interpolated) against R/32 α 5 | 0.158 | −0.138 | collapses |
+| raw: R/16 α 2 against R/32 α 5 (reported) | 0.139 | +0.139 | – |
+
+**Verdict: holds** (§5 row "holds"). The prediction (holds 0.45) hit. It was not blind (see above).
+
+**Modeller's notes:**
+- **P1's residual is one-sided:** R/16 at α 10 lies beyond R/8 at α 5 in 18 of 19 bins. So α·s carries about
+  four fifths of the coarse step, not all of it.
+- **The interpolation moves u more than either residual** (leverage 0.277). The result does not depend on it,
+  because the raw α 2 comparison is also below 0.25, and B32 lies between R/16 at α 2 and at α 2.5 in aggregate.
+- **No sign of convergence in α·s:** each halving of α·s adds about the same amount (bin 12: +0.11 R per step at
+  both ends). The α·s → 0 limit is not reachable with E in the spring, because α = 0 leaves the zero-energy modes
+  unstopped.
+- **The collapse shows the scaling, not the mechanism.** Whether the Young's-modulus spring is the culprit is the
+  switch test's question.
