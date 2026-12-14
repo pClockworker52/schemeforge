@@ -5,6 +5,25 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-14-a (prepared; start only after the spec is frozen): retrospective law check (post-processing)
+
+**Basis:** spec [../retrospective-law-check-2026-12-14.md](../retrospective-law-check-2026-12-14.md) (frozen commit
+to be named here). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight**, committed before any frame or array is read beyond what §61 already read:
+   - the N and C sets: run directories, frames, and the stored §61 casts;
+   - the CJ16 and CJ32 casts still to compute;
+   - whether the §48 runs' frames exist (item E);
+   - how σ_B per point is available from the §60 record (C16, CJ16 only).
+3. **Script**, with spec §2–§3 definitions in its docstring, committed before any new quantity is computed. Reuse §61's
+   skin rebuild, frame-0 check, cast and contact interval.
+4. **Rows:** `retro_law_{points,bins,verdict,depth}.csv`.
+   - Commit the judged rows before writing any reading.
+   - Then the §5 row.
+   - Write-up **§62**: deviations first, preflight, checks, items A–E, the §5 row, the §6 predictions against the
+     result, and what was read. Push and stop.
+
 ## Task 2026-12-13-b (closed 2026-12-14, §61 merged: "none converged"; amendments 1–2; spec frozen 2026-12-13): interface-kinematics check (slip and opening, no bond, post-processing)
 
 **Basis:** spec [../interface-kinematics-check-2026-12-13.md](../interface-kinematics-check-2026-12-13.md) (frozen as
