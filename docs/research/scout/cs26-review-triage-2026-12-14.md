@@ -1,8 +1,8 @@
-# CS-26 outside review: modeller's triage (2026-12-14; Gemini filed, Astra pending)
+# CS-26 outside review: modeller's triage (2026-12-14; Gemini and Astra filed)
 
 Reviews:
 - [gemini-2026-12-14.md](gemini-2026-12-14.md) (verbatim);
-- Astra: pending.
+- [astra-2026-12-14.md](astra-2026-12-14.md) (verbatim).
 
 Nothing is adopted until both are in and Peter decides. CS-26 stays registered and not frozen.
 
@@ -43,7 +43,7 @@ confirms.
 | Counting slip under compression as damage was unphysical | DECISIONS 2026-11-22 said the same; CS-23 tested stick | **Agree.** This part of CS-26 fixes a known artefact. |
 | (a): ASI is local, absent at the centre; ASI as a prerequisite is contested (HG2018a) | HG2018a is already in our labels (jetting without thermal softening) | **Agree, but it bears on activation more than failure.** CS-26 keeps the t_on gate, which bonds the centre by fiat (a known gap). |
 | τ = 0 "double-counts" softening; σ_B = σ_flow(T) makes hot rim bonds weak | solver-facts row 102: σ_B falls with T, frozen at T_m | **Valid.** The constant-σ_B control is worth adopting. |
-| Adiabatic is invalid: √(αt) ≈ 1 µm at 10 ns, and a band of width s cools in about 1 ns | CS-13c (heat conduction as a regulariser) was **refuted at reachable resolution** on 2D quads, as a rediscovery; the thermal question is closed in OpenCourant (DECISIONS 2026-11-05) | **Variant of a tried idea.** The numbers are right, and CS-13c's refutation concerned regularising the edge on quads, not the facet host. The isothermal toggle (T* = 0) is a cheap, untried diagnostic on this host. Adding conduction would reopen CS-13 and is Peter's call. |
+| Adiabatic is invalid: √(αt) ≈ 1 µm at 10 ns, and a band of width s cools in about 1 ns | see "Heat conduction: what we actually know" below (this row's first wording was stale) | The physics numbers are right. Conduction has **never** been available or tested on the TLSPH host. |
 | (b) misapplied: G_IIc > G_Ic does not imply τ = 0; "greased bowl" | — | **Valid and the strongest argument against CS-26.** For a normal, axisymmetric impact the consequence is bounded, but it makes CS-26 a solver-feasibility test, not physics. |
 | The judge flatters: censoring to [0, 1] with relative ε; the 5–95 % window is too wide | — | **Agree.** Use absolute error, a narrower window (20–80 %), and ε over partially damaged bins as a companion. |
 | Passive tracer: q may only mirror unbonded lift-off | — | **Agree; important.** Adopt a feedback floor: the bond must change e or the normal impulse by a pre-set margin. Also run the same metric on the unbonded runs (zero compute). |
@@ -74,3 +74,75 @@ Gemini's verdict, "do not freeze as written", holds for the judge, not for the i
      the fixed β = 0. That would be a re-registration, so CS-26 would be retired and a new hunch drafted.
 3. The isothermal toggle as a host diagnostic. The conduction question stays with Peter, since CS-13c refuted it on
    quads.
+
+## Heat conduction: what we actually know (corrected 2026-12-14 after Peter's challenge)
+
+My first wording above was stale on two points. The record:
+
+| Host | Conduction | Source |
+|---|---|---|
+| 2D quads (OpenCourant) | **none at all**: `/HEAT/MAT` gives T ≈ 0 | solver-facts row 19, §11 |
+| 3D bricks (OpenCourant) | works; matches erfc to 0.017 % | row 39, §11 |
+| Collocated SPH (OpenCourant `/HEAT/MAT`) | first order, 2.5 % at s = 0.156 µm; a brick substrate with an SPH particle runs out of memory, or reaches about 9·10⁴ K | rows 39–40, §12 |
+| **TLSPH fork (our current host)** | **adiabatic only**: particles heat by plastic work and Grüneisen compression and soften, with **no conduction implemented or tested** | row 75; nothing in the record |
+
+**CS-13c** (heat conduction as a regulariser) ran on **3D bricks** at R/32 → R/48, not on quads. It was refuted:
+- t_f still falls 22–37 %, and the edge ε_p rises 35–66 %;
+- the record's reading was "the thermal length (≈ 0.7 µm at 5 ns) is too small to resolve" (row 42, §13).
+
+**The stop rule** (DECISIONS 2026-11-05, parked 2026-11-07):
+- It closed the *OpenCourant built-in* thermal protocols for CS-13. The only route left was "a JAX port with
+  conduction", which was parked.
+- It predates the TLSPH fork (CS-18, 2026-11-12). **Conduction inside our own TLSPH fork was never assessed.**
+- The stop rule does not cover it. Whether to open it is Peter's decision.
+
+**The isothermal toggle has already run on the TLSPH host** (§48, DECISIONS 2026-11-27; pair contact, AL off decks):
+- with JC thermal softening off (T_m = 10²⁰), the R/16 → R/32 step of e(off) stayed at **0.80** of the baseline,
+  and of substrate E_int at 0.82;
+- the record's reading: "thermal softening carries at most a small part of the mesh drift on this host";
+- that answers both reviewers' first diagnostic for the **rebound drift**;
+- it has **not** been applied to the **substrate surface flow** (u_r) found in §61.
+
+If §48's frames are kept, u_r at the contact edge could be read from them at zero compute. The caveat is that they
+use pair contact, not facet contact.
+
+**What changes:**
+- "Adding conduction reopens CS-13" was wrong: it would be a new, never-assessed build in our own fork.
+- §48 already weakens the "thermal localisation is the cause" ranking, at least for the rebound drift.
+- Whether thermal softening drives the surface flow is open, and §48's runs may answer it cheaply.
+
+## Astra's points (beyond Gemini's)
+
+| Point | Check | Assessment |
+|---|---|---|
+| (b) is a category error: G_IIc > G_Ic is about shear *fracture* resistance, not shear *traction* | — | **Agree.** The CS-26 argument (b) should be dropped or rewritten. |
+| Opening-only sliding replaces metallurgical neighbours, or breaks the gap geometry | facet point law: the partner is the upper facet fixed at activation, with barycentrics fixed (`hvi_facet.F90:425–436`) | The partner is retained, so the second horn applies: after large slip, g is measured to a far-away material point. State this, and report the slip at failure. |
+| Why would a softened material keep tensile strength? | σ_B = σ_flow(T) falls with T (solver-facts row 102) | Consistent with Gemini; supports the constant-σ_B control. |
+| Counterexample: equal censored means, 50 % against 0 % failed | — | **Decisive against a mean-of-censored judge.** The failed fraction per bin and the surviving area must be judged. |
+| Selection on regular R/16 only; J and R/32 held out | — | **Adopt.** It is cleaner than "closest to 0.5". |
+| Freeze the radial coordinate (initial substrate radius, reference area) | §59–§61 already bin on reference r | Adopt explicitly. |
+| Tang, Ichikawa, Hassani 2025, PNAS (10.1073/pnas.2424355122) | Crossref verified; `sources.csv`: **exposed, may_open**; calibration role in `ring_radii_calibration.csv`; not held out. (Tang 2026, Acta Mater., **is held out** and was not cited.) | A real relative: centre tensile rebound damage by a cohesive model. Read before the freeze; it may be opened. |
+| Non-invasive retrospective evaluation of the laws on the unbonded trajectories | §61 arrays: per-point, per-frame gap, partner and slip | **Agree; same direction as Gemini's zero-compute split. Do this first.** |
+| A fourth law: zero shear while compressed, finite shear stiffness from unloading with a fresh reference, normal-only damage | — | A good candidate between CS-26 and Camacho–Ortiz. Its post-unloading slip must converge first (the Gemini split). |
+| Depth profile of the extra u_r against z/s and z/R | frames hold all particle positions | **Zero compute; the most informative host diagnostic.** Adopt in the post-processing step. |
+
+## Synthesis of both reviews (modeller, for Peter)
+
+They agree on four things:
+1. **Do not freeze CS-26 as written.** The judge can pass falsely (censoring, passive tracer, selection), and the 5 %
+   gate sits on a drift of about 17 % in rebound energy.
+2. **Physics argument (b) is wrong as stated.** τ = 0 is a modelling limit, not a consequence of G_IIc > G_Ic.
+   CS-26 is at best a numerical limiting case. Its label is "variant of Profizi 2016"; Tang 2025 is a relative.
+3. **Do a zero-compute step first,** on the existing no-bond arrays and frames:
+   - the normal-opening history and its convergence;
+   - slip split before and after local unloading;
+   - the laws evaluated retrospectively without forces (isotropic, opening-only, and a gated mixed law);
+   - the depth profile of the extra substrate u_r against z/s and z/R.
+4. **Bonded area and its spatial distribution must come back into any judged criterion.**
+
+**Proposal:**
+- Keep CS-26 registered, not frozen.
+- Write the zero-compute check as a frozen spec.
+- Then redraft CS-26 or replace it, taking the reviews' rule changes, with Peter deciding which law (β = 0,
+  Astra's fourth law, or a β sweep).
+- The conduction-in-TLSPH question stays open for Peter.
