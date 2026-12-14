@@ -1,0 +1,28 @@
+case,check,value,limit,unit,passed,note
+M0,construction: reference skin at bond points vs .last,0.0,1e-09,R,1,96800 points; points from C16 (/home/peter/oc_runs/hvi_bi/runs/C16); run dir /home/peter/oc_runs/hvi_ss/runs/M0
+M0,frame 0: rebuilt skins within float32 bound per vertex,0.48283849691719405,1.0,err/bound (max over vertices),1,AL16A001 t=0.0; 3601 vertices; max err 2.703e-07 R; vertices over bound 0; coordinate block at byte 323; points from C16 (/home/peter/oc_runs/hvi_bi/runs/C16); run dir /home/peter/oc_runs/hvi_ss/runs/M0
+M0,"u0 vs section 61 B16, bin 0",0.0,1e-06,R,1,n 6 vs 6; t_rb 23.333950 vs 23.333950 ns
+M0,"u0 vs section 61 B16, bin 1",0.0,1e-06,R,1,n 20 vs 20; t_rb 23.333950 vs 23.333950 ns
+M0,"u0 vs section 61 B16, bin 2",0.0,1e-06,R,1,n 54 vs 54; t_rb 23.333950 vs 23.333950 ns
+M0,"u0 vs section 61 B16, bin 3",0.0,1e-06,R,1,n 88 vs 88; t_rb 23.333950 vs 23.333950 ns
+M0,"u0 vs section 61 B16, bin 4",0.0,1e-06,R,1,n 118 vs 118; t_rb 23.333950 vs 23.333950 ns
+M0,"u0 vs section 61 B16, bin 5",0.0,1e-06,R,1,n 152 vs 152; t_rb 23.333950 vs 23.333950 ns
+M0,"u0 vs section 61 B16, bin 6",0.0,1e-06,R,1,n 182 vs 182; t_rb 23.333950 vs 23.333950 ns
+M0,"u0 vs section 61 B16, bin 7",0.0,1e-06,R,1,n 214 vs 214; t_rb 23.333950 vs 23.333950 ns
+M0,"u0 vs section 61 B16, bin 8",0.0,1e-06,R,1,n 248 vs 248; t_rb 23.333950 vs 23.333950 ns
+M0,"u0 vs section 61 B16, bin 9",0.0,1e-06,R,1,n 280 vs 280; t_rb 23.333950 vs 23.333950 ns
+M0,"u0 vs section 61 B16, bin 10",0.0,1e-06,R,1,n 310 vs 310; t_rb 23.333950 vs 23.333950 ns
+M0,"u0 vs section 61 B16, bin 11",0.0,1e-06,R,1,n 350 vs 350; t_rb 23.333950 vs 23.333950 ns
+M0,"u0 vs section 61 B16, bin 12",0.0,1e-06,R,1,n 372 vs 372; t_rb 23.333950 vs 23.333950 ns
+M0,"u0 vs section 61 B16, bin 13",0.0,1e-06,R,1,n 410 vs 410; t_rb 23.333950 vs 23.333950 ns
+M0,"u0 vs section 61 B16, bin 14",0.0,1e-06,R,1,n 436 vs 436; t_rb 23.333950 vs 23.333950 ns
+M0,"u0 vs section 61 B16, bin 15",0.0,1e-06,R,1,n 480 vs 480; t_rb 23.333950 vs 23.333950 ns
+M0,"u0 vs section 61 B16, bin 16",0.0,1e-06,R,1,n 498 vs 498; t_rb 23.333950 vs 23.333950 ns
+M0,"u0 vs section 61 B16, bin 17",0.0,1e-06,R,1,n 546 vs 546; t_rb 23.333950 vs 23.333950 ns
+M0,"u0 vs section 61 B16, bin 18",0.0,1e-06,R,1,n 562 vs 562; t_rb 23.333950 vs 23.333950 ns
+M0,"u0 vs section 61 B16, bin 19",0.0,1e-06,R,1,n 608 vs 608; t_rb 23.333950 vs 23.333950 ns
+M0,"u0 vs section 61 B16, bin 20",0.0,1e-06,R,1,n 576 vs 576; t_rb 23.333950 vs 23.333950 ns
+M0,"u0 vs section 61 B16, bin 21",0.0,1e-06,R,1,n 10 vs 10; t_rb 23.333950 vs 23.333950 ns
+M0,"u0 vs section 61 B16, all bins",0.0,1e-06,R,1,"22 bins in section 61, 22 contact bins in M0 (same set: True); 99 bins hold any point"
+M0,output files byte-identical to section 57.4 B16 (engine a9d2b18b4),2,55,files,0,identical 2; differ: hvi_interface.bin AL16T01 AL16A001 AL16A002 AL16A003 AL16A004 AL16A005 AL16A006 AL16A007 AL16A008 AL16A009 AL16A010 AL16A011 AL16A012 AL16A013 AL16A014 AL16A015 AL16A016 AL16A017 AL16A018 AL16A019 AL16A020 AL16A021 AL16A022 AL16A023 AL16A024 AL16A025 AL16A026 AL16A027 AL16A028 AL16A029 AL16A030 AL16A031 AL16A032 AL16A033 AL16A034 AL16A035 AL16A036 AL16A037 AL16A038 AL16A039 AL16A040 AL16A041 AL16A042 AL16A043 AL16A044 AL16A045 AL16A046 AL16A047 AL16A048 AL16A049 AL16A050 AL16A051; missing in either: none
+M0,"hvi_interface.bin records vs section 57.4 B16, field by field",1.3877787807814457e-17,0.0,abs (SI),0,.glob.fx_1 max diff 6.94e-18 (field max 0.0288); .glob.fx_2 max diff 6.94e-18 (field max 0.0288); .glob.fy_1 max diff 6.94e-18 (field max 0.0288); .glob.fy_2 max diff 6.94e-18 (field max 0.0288); .glob.fz_1 max diff 1.39e-17 (field max 0.0897); .glob.fz_2 max diff 1.39e-17 (field max 0.0897)
