@@ -25,7 +25,7 @@ Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep
 3. **Paper 2 (physics): a bonding prediction scored against held-out data** (CS-20c or a successor) under the sealed
    rules. This is the main goal.
 
-**Newest (2026-12-14, §64):** the α·s collapse check holds (P1 0.199, P2 0.158). The substrate surface flow depends on the hourglass coefficient and the spacing mainly through α·s: halving s acts like halving α. This was not blind, and it shows the scaling, not the mechanism. WSL A has no open task. Next for Peter: the key-gated yield-stress hourglass modulus for LAW4 (spec, then a build), which tests the mechanism.
+**Newest (2026-12-14, §64):** the α·s collapse check holds (P1 0.199, P2 0.158). The substrate surface flow depends on the hourglass coefficient and the spacing mainly through α·s: halving s acts like halving α. This was not blind, and it shows the scaling, not the mechanism. WSL A has no open task. The key-gated yield-stress hourglass switch check is drafted (`hourglass-yield-switch-check-2026-12-14.md`) and waits for Peter's freeze.
 
 **Before (hourglass reading):** `hourglass-reading-2026-12-14.md`. On our LAW4 decks the hourglass spring keeps Young's modulus in plastic zones; the intended switch to the yield stress is coded for LAW2 only. The modeller's hypothesis is that refinement weakens this over-stiff resistance just as lowering α does, which fits §63's sign and size. The α·s collapse check is drafted (`alpha-s-collapse-check-2026-12-14.md`, zero compute, not blind: the values already seen are listed) and is frozen (c625f2f); WSL A task 2026-12-14-c is open (§64). The key-gated LAW4 switch at R/16 and R/32 (a new build) would follow if the collapse holds.
 
