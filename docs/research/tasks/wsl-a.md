@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-13-b (open; spec frozen 2026-12-13): interface-kinematics check (slip and opening, no bond, post-processing)
+## Task 2026-12-13-b (closed 2026-12-14, §61 merged: "none converged"; amendments 1–2; spec frozen 2026-12-13): interface-kinematics check (slip and opening, no bond, post-processing)
 
 **Basis:** spec [../interface-kinematics-check-2026-12-13.md](../interface-kinematics-check-2026-12-13.md) (frozen as
 drafted in 959ead0). The spec holds over the task. Never edit the spec.

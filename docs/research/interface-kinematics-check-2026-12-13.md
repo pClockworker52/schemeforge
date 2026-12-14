@@ -185,3 +185,37 @@ A script (Part A machinery plus a ray cast) and minutes per run. No engine time.
    mesh. This shows whether the two surfaces' outward motion differs together.
 
 *Unchanged:* ε, the classes, the 95 % judged-bin rule, the §4 outcome table and the §6 predictions.
+
+## Results (2026-12-14, cloud, from WSL A's rows; §61.11–61.17)
+
+Recomputed by the modeller from `interface_kinematics_bins.csv` (γ = 0.2); it agrees with WSL A to 10⁻⁴.
+
+| Quantity | Q1 J16/B16 | Q2 B32/B16 | Q2 J32/J16 |
+|---|---|---|---|
+| s_off at t_rb | 0.187 | 1.183 | 1.213 |
+| s_off at t_sep | 0.080 | 1.033 | 1.022 |
+| L | 0.049 | 0.314 | 0.279 |
+| t_sep | 0.005 | 0.048 | 0.049 (γ-sensitive) |
+| t₁ (finding) | 0.041 | 0.182 | 0.144 |
+
+- **§4 row: "none converged"**, at every γ. No law that reads slip can be judged on the facet host at R/16–R/32. Only
+  opening-only laws remain numerically admissible. Contact timing (t_sep) converges.
+- **Predictions:** gate 0.85 (no); L converged 0.4 (no); s_off converged 0.35 (no); nothing slip-related converged
+  0.3 (yes).
+
+**Where the mesh dependence sits** (reported u_r at t_rb, §61.15):
+- The particle surface's outward motion barely changes with the mesh: Y₁ within 0.03 R over R/8–R/32.
+- The substrate surface's motion grows by about 0.1 R per refinement at mid-radius (bin 12: 0.197 / 0.309 / 0.419 R).
+- Both lattices agree to 0.002 R.
+
+So the relative slip inherits a substrate-side surface-flow error that is mesh-dependent and lattice-free.
+
+**Modeller's reading:** this is the §41 surface-layer non-convergence, now seen as motion, and it is on the
+substrate side only. The two skins are built differently:
+- the particle carries the embedded MLS sphere skin;
+- the substrate carries the flat F2 skin by trilinear extrapolation (weights 1.5 / −0.5), on layers whose first
+  volume is 0.71 s³ (solver-facts row 57).
+
+That difference is a candidate host lead, not a finding.
+
+Recorded in solver-facts.md and multi-particle-tried.md as the facet-host repeat of §27.
