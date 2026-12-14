@@ -138,3 +138,25 @@ A script (Part A machinery plus a ray cast) and minutes per run. No engine time.
 - Any physical threshold (slip length ℓ, or Y′).
 - New runs.
 - The rebound drift of §57.4.
+
+## Amendment 1 (2026-12-14, Peter, adopted after the t₁ gate was read; no judged quantity had been read)
+
+*Found by WSL A* (§61 gate stop, `coldspray/opencourant-sph`):
+- The t₁ gate failed under the frozen rule: ε(t₁) is 0.030 (Q1), 0.113 (Q2 B) and 0.097 (Q2 J).
+- The cause is the contact test, not the contact. The faceted skins leave gaps of a few nm inside the patch: the
+  mean is within ±0.007 s, and 10–40 % of the weight sits at 0 < g ≤ 0.1 s, against about 0.4 s at the patch edge.
+- So "g ≤ 0" flickers (14–40 % of the weight in bins 6–12), and the R/16 pole never registers as in contact.
+
+*Change* (replaces §2 "In contact"):
+- **One contact interval:** X is in contact from t₁, the first frame with a partner and g ≤ γ·s, to t_sep, the
+  first frame after which no frame has g ≤ γ·s.
+- **γ = 0.2, judged.** It is twice the largest interior gap seen and half the edge gap. γ was chosen after the gap
+  rows were read, so the gate and the whole check are also run at γ = 0.1 and 0.3, reported only. A judged item
+  whose class differs across the three values is marked γ-sensitive.
+- **Inside the interval:** L sums the slip over consecutive frames that have a partner, and s_off and Y₁ are taken at
+  the new t₁.
+
+*Unchanged:* the gate thresholds, the 95 % judged-bin rule, ε, the classes, the outcome table and the predictions.
+
+*Reported addition:* the pole gap during compression per mesh, and whether the engine applies a contact force there
+(file:line of its contact test).
