@@ -1,10 +1,12 @@
-# Cold spray: hunch CS-26 (opening-only bond: slip is free, only normal opening breaks a bond), registration (DRAFT, not frozen)
+# Cold spray: hunch CS-26 (opening-only bond: slip is free, only normal opening breaks a bond), registration (registered, not yet frozen)
 
 Drafted 2026-12-14 by claude, at Peter's request, after §59–§61.
 
 Status:
-- **Draft, not registered.** Nothing below has been built or run. Registration and freeze are Peter's. It would take
-  budget slot 4 of 5 (open: CS-10, CS-17, CS-20c).
+- **Registered 2026-12-14 (Peter: "Register"), as drafted in 3b5320b; not yet frozen.** It takes budget slot 4 of 5
+  (open: CS-10, CS-17, CS-20c, CS-26). The predictions below are fixed as of registration.
+- **Outside review** (Gemini, Astra) comes before the freeze. Changes the modeller adopts from it go into "Proposed
+  before the freeze" (the CS-23 pattern) and are frozen together. Nothing is built or run before the freeze.
 - **Post hoc by construction.** The law and the test were chosen after these were seen:
   - §59: the bonded area does not converge under the isotropic law;
   - §60: the rim fails in shear during the rebound;
@@ -113,7 +115,7 @@ of §60: a threshold amplifies small field differences.
 
 ```yaml
 - id: CS-26
-  registered: draft 2026-12-14 (not frozen)
+  registered: 2026-12-14 (Peter: "Register"); freeze after outside review
   assumption_broken: >-
     That tangential motion of a bonded interface counts toward its failure (the isotropic opening
     sqrt(g^2 + |delta_t|^2) of D-3, cs12 and the facet point law).
@@ -141,6 +143,8 @@ of §60: a threshold amplifies small field differences.
     - adiabatic shear instability as the bonding mechanism (Assadi et al. 2003)
     - CS-22b (isotropic, free slip), CS-23 (stick, cap sigma_B/sqrt 3), §59-§61 (facet host)
   label: none yet (referee); expected "variant of a mode-I cohesive law"; never "novel"
-  status: draft
+  status: registered (not frozen)
   author: claude (draft), Peter (physics picture)
 ```
+
+## Proposed before the freeze (from the outside review; empty until the reviews are filed)
