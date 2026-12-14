@@ -1,0 +1,6 @@
+item,file,a,b,size_a,size_b,n_bytes_differ,first_diff_offset,last_diff_offset,first_diff_bytes_from_end,identical_excluding_last_16_bytes
+B1,CWFA05tlb_0000_0001.rst,hvi_hs/runs/B1a,hvi_hs/runs/B1b,3749747,3749747,4,3749740,3749743,7,1
+B1,CWFA05tlb_0001_0001.rst,hvi_hs/runs/B1a,hvi_hs/runs/B1b,3750219,3750219,10,3750204,3750217,15,1
+B2,D3n06tlb_0000_0001.rst,hvi_hs/runs/B2a,hvi_hs/runs/B2b,858210,858210,4,858204,858207,6,1
+B2,D3n06tlb_0001_0001.rst,hvi_hs/runs/B2a,hvi_hs/runs/B2b,858682,858682,9,858668,858679,14,1
+"control: same deck, same starter binary",AL16_0000_0001.rst,hvi_ss/runs/M0,hvi_hs/runs/B0,238928490,238928490,5,238928483,238928487,7,1
