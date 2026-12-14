@@ -7460,3 +7460,156 @@ per-γ point arrays hold them uncommitted (`~/oc_runs/hvi_ik/pts_*_g*.npz`).
 
 **Stopped per amendment 1** ("If it fails again, stop and report"). `check_untouched.sh` is green. No measured data,
 no CS-20c, no unbonded-centre radius, no blind-list paper, nothing from `~/.schemeforge/`.
+
+### 61.11 Amendment 2: the gate becomes a reported finding; s_off, L and t_sep are judged
+
+Amendment 2 (95df1d2, Peter, adopted after §61.8 was read; merged here before any further work):
+- the t₁ gate is read as a partner check and is no longer a stop condition;
+- t₁ becomes a reported finding;
+- s_off at t_rb, s_off at t_sep, L and t_sep are judged as in spec §3–§4 under amendment 1 (γ = 0.2 judged, 0.1 and
+  0.3 reported, γ-sensitivity marks);
+- reported addition: u_r at t_rb of the particle-skin partner Y₁ alongside the substrate point X.
+
+The failed gates (§61.3 frozen rule, §61.8 amendment 1) stay as written above.
+
+**Deviations and readings (amendment 2):**
+1. **Script.** `ik_check_a2.py` (fork a915cfc1f), committed before any of the values below was computed.
+   - `judge` runs `ik_check_a1.py` `run('judge')` (d5befe966) unchanged; only the refusal on a failed gate is not
+     applied.
+   - The gate rows keep their values and gain the note "amendment 2: reported finding, not a stop condition".
+2. **No committed value changed.** Every row and column committed in 854485b comes out identical in the regenerated
+   `interface_kinematics_{bins,verdict}.csv` (checked column by column, 0 mismatches).
+3. **Commit order.** Judged rows (`interface_kinematics_{bins,verdict,points}.csv`) in 80b7a68, before any reading;
+   the u_r rows (`interface_kinematics_ur_rb.csv`) in a17d33c.
+4. **u_r definition** (reading of amendment 2 item 4).
+   - u_r = √(x² + y²) at the t_rb frame minus √(x² + y²) at frame 1 (t = 0), for the same material point, over R.
+   - Y₁ is the partner at the amendment-1 t₁: facet and barycentrics from the stored ray cast at frame t₁.
+   - Only points with t₁ ≤ t_rb are counted, i.e. the points that carry s_off at t_rb. In the judged bins that is
+     every point on every run.
+   - Frame 1 is the reference for both surfaces; for X it equals the bond-point reference position to round-off
+     (`interface_kinematics_checks.csv`).
+   - Rows are w-weighted bin means per run and γ.
+5. **Points file.** `interface_kinematics_points.csv` holds γ = 0.2 only (18 MB).
+
+### 61.12 t₁: reported finding
+
+The arrival of the substrate surface material at the contact edge is lattice-independent but not mesh-converged:
+Q1 0.041, Q2 0.182 / 0.144 at γ = 0.2 (§61.8). The partner and contact test find the contact edge consistently in
+space (§61.8: paired by time, r_cur at t₁ agrees across meshes).
+
+### 61.13 Judged items (`interface_kinematics_verdict.csv`, 80b7a68)
+
+Judged bins: 0–18 at γ = 0.2 and 0.3, and 0–17 at γ = 0.1. Every judged bin has s_off at t_rb for all its points on
+all runs.
+
+| Quantity | Q1 J16/B16 | Q2 B32/B16 | Q2 J32/J16 | Classes at γ = 0.1 / 0.3 | γ-sensitive |
+|---|---|---|---|---|---|
+| s_off at t_rb | 0.1870 not converged | **1.1833 not converged** | **1.2127 not converged** | same | no |
+| s_off at t_sep | 0.0803 intermediate | **1.0333 not converged** | **1.0215 not converged** | same | no |
+| L | 0.0490 converged | **0.3140 not converged** | **0.2792 not converged** | same | no |
+| t_sep | 0.0051 converged | 0.0475 converged | 0.0492 converged | Q2: converged at 0.1, intermediate at 0.3 | **yes (Q2)** |
+| t₁ (reported finding) | 0.0408 converged | 0.1819 not converged | 0.1441 not converged | §61.8 | yes (Q2) |
+
+- **L's Q1 ε (0.0490) sits just below the 0.05 limit.** Its values at γ = 0.1 and 0.3 are 0.0483 and 0.0491.
+- **ε above 1 for s_off in Q2** means the R/32 and R/16 bin means differ by more than the R/16 means themselves. The
+  radial profiles have different shapes, not just different levels (§61.14).
+
+**Spec §4 outcome row: "none converged"**, at γ = 0.2 and also at 0.1 and 0.3 (not γ-sensitive). Neither s_off nor
+L is converged in Q1 and both Q2 comparisons. By the §4 table: no law that reads slip can be judged in this host;
+only opening-only laws remain numerically admissible. The table's next step is a record in multi-particle-tried.md as
+the facet-host repeat of §27, plus a host question for Peter. This task does not edit that file; the record is left
+to the modeller and Peter.
+
+### 61.14 Where the slip differs (γ = 0.2, bin means in µm, `interface_kinematics_bins.csv`)
+
+| Bin (r/R) | s_off(t_rb) B16 | J16 | B32 | J32 | L B16 | J16 | B32 | J32 |
+|---|---|---|---|---|---|---|---|---|
+| 0 (0.025) | 0.134 | 0.130 | 0.172 | 0.163 | 0.169 | 0.194 | 0.175 | 0.170 |
+| 3 (0.175) | 0.503 | 0.466 | 0.739 | 0.759 | 0.656 | 0.701 | 0.781 | 0.814 |
+| 6 (0.325) | 0.690 | 0.763 | 1.268 | 1.291 | 1.016 | 1.178 | 1.362 | 1.400 |
+| 8 (0.425) | 0.877 | 0.496 | 1.464 | 1.353 | 1.305 | 1.146 | 1.612 | 1.552 |
+| 9 (0.475) | 0.499 | 0.446 | 1.349 | 1.336 | 1.105 | 1.192 | 1.568 | 1.583 |
+| 12 (0.625) | 0.161 | 0.108 | 1.212 | 1.201 | 1.122 | 1.182 | 1.534 | 1.550 |
+| 15 (0.775) | 0.433 | 0.518 | 0.535 | 0.505 | 0.988 | 1.006 | 1.026 | 1.041 |
+| 16 (0.825) | 0.584 | 0.680 | 0.237 | 0.209 | 0.978 | 0.984 | 0.805 | 0.801 |
+| 17 (0.875) | 0.686 | 0.776 | 0.099 | 0.105 | 1.016 | 1.018 | 0.567 | 0.573 |
+| 18 (0.925) | 0.686 | 0.776 | 0.197 | 0.219 | 1.015 | 1.015 | 0.393 | 0.425 |
+
+- **R/16:** s_off at t_rb rises to bins 6–8, drops to 0.11–0.19 µm in bins 12–13, and rises again to 0.69–0.78 µm
+  at the rim.
+- **R/32:** s_off at t_rb rises to 1.2–1.5 µm over bins 6–12 and falls to 0.10–0.22 µm in bins 17–18.
+- **B8** (reported) has a third shape: below 0.2 µm out to bin 8, then 0.54–1.40 µm in bins 9–18, highest at
+  bin 16.
+- **The lattices disagree locally at R/16:** bin 8 is 0.877 (B16) against 0.496 (J16), and bin 11 is 0.360 against
+  0.179. At R/32 the two lattices agree to within 0.111 µm in every judged bin (largest in bin 8).
+- **L:** R/32 is larger than R/16 in bins 1–15 (bin 12: 1.53–1.55 against 1.12–1.18 µm) and smaller in bins 16–18
+  (bin 18: 0.39–0.43 against 1.02 µm).
+
+### 61.15 Reported items
+
+**u_r at t_rb of X (substrate) and Y₁ (particle skin)** (γ = 0.2, bin means over R, `interface_kinematics_ur_rb.csv`):
+
+| Bin | X B8 | X B16 | X J16 | X B32 | X J32 | Y₁ B8 | Y₁ B16 | Y₁ J16 | Y₁ B32 | Y₁ J32 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0.019 | 0.025 | 0.025 | 0.031 | 0.032 | 0.011 | 0.012 | 0.012 | 0.014 | 0.014 |
+| 3 | 0.078 | 0.133 | 0.134 | 0.167 | 0.168 | 0.062 | 0.073 | 0.076 | 0.082 | 0.082 |
+| 6 | 0.134 | 0.224 | 0.224 | 0.291 | 0.292 | 0.127 | 0.136 | 0.137 | 0.148 | 0.148 |
+| 9 | 0.174 | 0.284 | 0.284 | 0.382 | 0.382 | 0.194 | 0.201 | 0.206 | 0.216 | 0.219 |
+| 12 | 0.197 | 0.309 | 0.309 | 0.419 | 0.418 | 0.255 | 0.257 | 0.263 | 0.272 | 0.275 |
+| 15 | 0.202 | 0.303 | 0.303 | 0.400 | 0.400 | 0.313 | 0.308 | 0.316 | 0.314 | 0.318 |
+| 18 | 0.188 | 0.269 | 0.269 | 0.339 | 0.339 | 0.346 | 0.344 | 0.352 | 0.336 | 0.341 |
+
+- **The particle surface's outward motion varies little with the mesh.** Y₁ differs by at most 0.03 R between R/8,
+  R/16 and R/32 in these bins.
+- **The substrate surface's outward motion grows with each refinement, by about 0.1 R per step at mid-radius.** Bin
+  12 goes 0.197 → 0.309 → 0.419. The lattices agree to 0.002 R.
+- So the two surfaces do not change together. The mesh dependence of the relative tangential motion sits on the
+  substrate side.
+- The C runs follow their no-bond pairs: X 0.133 (C16) against 0.133 (B16) in bin 3, and 0.417 (C32) against 0.419
+  (B32) in bin 12.
+- The γ = 0.1 and 0.3 rows are in the same file.
+
+**C16 and C32, s_off at t_rb** (spec §5, check that the bonded runs follow the no-bond kinematics up to rebound):
+- C16 lies within 0.022 µm of B16 in every bin 0–18 (bin 18: 0.708 against 0.686).
+- C32 lies within 0.06 µm of B32 (bin 6: 1.214 against 1.268; bin 18: 0.227 against 0.197).
+
+**B8** (all quantities, judged bins 0–18):
+- s_off at t_rb 0.05–1.40 µm, L 0.37–1.64 µm, t_sep 34.4–37.3 ns;
+- its profile shape is the one given in §61.14.
+
+**g_open** (γ = 0.2, judged bins, for points in contact at t_rb):
+- at t_rb + 5 ns: 0.006–0.058 µm over all runs;
+- at t_rb + 10 ns: 0.04–0.25 µm (0.08–0.25 µm on the no-bond runs; the C runs are the lower ones);
+- no point had lost its partner at either time.
+
+**Sampling check** (L from odd frames against all frames; flag above 5 % in a judged bin):
+
+| Run | Flagged judged bins (of 19) | Relative difference range |
+|---|---|---|
+| B8 | 10 | 0.005–0.486 |
+| B16 | 13 | 0.000–0.204 |
+| J16 | 15 | 0.001–0.263 |
+| B32 | 14 | 0.000–0.140 |
+| J32 | 16 | 0.000–0.142 |
+
+The 1.333 ns frame spacing cuts corners of the slip path in most judged bins. L as judged is a frame-sampled path
+length, and its Q2 failure (0.31 / 0.28) is larger than the largest sampling difference at R/32 (0.14).
+
+### 61.16 Spec §6 predictions against the result
+
+| Prediction | p | Result |
+|---|---|---|
+| t₁ gate passes | 0.85 | **no**: fails under the frozen rule and under amendment 1 at γ = 0.1, 0.2 and 0.3 |
+| L converged in Q1 and Q2 | 0.4 | **no**: Q1 0.0490 converged; Q2 0.314 / 0.279 not converged |
+| s_off at t_rb converged | 0.35 | **no**: Q1 0.187, Q2 1.18 / 1.21, all not converged |
+| everything slip-related not converged | 0.3 | **yes** in the §4 sense: no slip quantity converges in Q1 and Q2 (L converges in Q1 only) |
+
+### 61.17 What was read
+
+- Rows: `interface_kinematics_{bins,verdict,points,ur_rb}.csv` (80b7a68, a17d33c), and the §61.8 rows for t₁.
+- Stored ray casts and frames in `~/oc_runs/hvi_ik/` and the §60 frame caches.
+- Spec and amendment 2.
+
+`check_untouched.sh` is green. No measured data, no CS-20c, no unbonded-centre radius, no blind-list paper, nothing
+from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, solver-facts, multi-particle-tried, hunch, spec and task files are
+not edited. C32 stays held. **Stopped.**
