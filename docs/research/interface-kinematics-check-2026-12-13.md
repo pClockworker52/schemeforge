@@ -160,3 +160,28 @@ A script (Part A machinery plus a ray cast) and minutes per run. No engine time.
 
 *Reported addition:* the pole gap during compression per mesh, and whether the engine applies a contact force there
 (file:line of its contact test).
+
+## Amendment 2 (2026-12-14, Peter, adopted after the amendment-1 gate was read; no s_off, L, t_sep or g_open value had been read)
+
+*Found by WSL A* (§61.8, 854485b and 5edd1df):
+- The t₁ gate fails at γ = 0.1, 0.2 and 0.3. At γ = 0.2, Q1 is 0.041 (converged) and Q2 is 0.182 / 0.144.
+- The partner and contact test find the contact edge consistently in space: paired by time, the current radius at t₁
+  agrees across meshes.
+- What differs is the substrate surface material. Before the edge reaches it, it is carried farther outward at R/32:
+  u_r/R in bin 18 is 0.205 against 0.311, and it is the same on B and J. So the material-point t₁ takes up the mesh
+  dependence of the surface flow ahead of the edge.
+- The modeller's spec had assumed that a converged a(t) implies a converged per-point t₁. That is the modeller's
+  design error.
+
+*Change:*
+1. **The gate is read as what it showed.** The partner definition finds the edge consistently, and that is the
+   purpose §3 gave the gate. It is no longer a stop condition.
+2. **t₁ becomes a reported finding:** "the substrate surface material's arrival at the contact edge is
+   lattice-independent but not mesh-converged (Q2 0.18 / 0.14 at γ = 0.2)". The failed gates (frozen rule and
+   amendment 1) stay on record.
+3. **s_off (at t_rb and t_sep), L and t_sep are judged** exactly as in §3–§4. γ = 0.2 is judged, 0.1 and 0.3 are
+   reported, and the γ-sensitivity marks of amendment 1 apply.
+4. **Reported addition:** u_r at t_rb for the particle-skin partner Y₁ alongside the substrate point X, per bin and
+   mesh. This shows whether the two surfaces' outward motion differs together.
+
+*Unchanged:* ε, the classes, the 95 % judged-bin rule, the §4 outcome table and the §6 predictions.
