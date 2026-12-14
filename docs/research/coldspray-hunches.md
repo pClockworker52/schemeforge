@@ -2,7 +2,15 @@
 
 Registered before any blind measurement exists. Each must be tested on materials or conditions measured after
 its registration, never on the rows of `data/vcr_lipit.csv` v0.1, which inspired it. Ledger format as in
-`ledger/schema.yaml`; research track, not a ledger arena. Assumption numbers refer to the inventory in
+`ledger/schema.yaml`; research track, not a ledger arena. Cold-spray hunch files (from 2026-12-14) carry four further
+required YAML fields:
+- `claim_kind`: physical, or solver feasibility;
+- `facts_and_relatives_checked`: the procedure line, with the closest relatives;
+- `how_it_could_pass_trivially`;
+- `how_it_could_fail_for_unrelated_reasons`.
+
+They are written before the predictions. `ledger/schema.yaml` (validated by `sforge hunch add` for the numerics
+arenas) is unchanged. Assumption numbers refer to the inventory in
 [coldspray-go-nogo.md](coldspray-go-nogo.md).
 
 ## Hunch budget (adopted 2026-11-07, DECISIONS "Hunch budget and end point of the single-impact phase")
