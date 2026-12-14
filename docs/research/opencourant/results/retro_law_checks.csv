@@ -1,0 +1,18 @@
+check,case,t1_equal,t_ul_equal_tsep_minus_1,n_t1,n_act,n_defB,t_rb_ns,frame_on,t_on_frame_ns,frame_rb5,frame_rb10
+contact interval = section 61 (gamma 0.2),B8,1,1,,,,,,,,
+contact interval = section 61 (gamma 0.2),B16,1,1,,,,,,,,
+contact interval = section 61 (gamma 0.2),J16,1,1,,,,,,,,
+contact interval = section 61 (gamma 0.2),B32,1,1,,,,,,,,
+contact interval = section 61 (gamma 0.2),J32,1,1,,,,,,,,
+contact interval = section 61 (gamma 0.2),C16,1,1,,,,,,,,
+contact interval = section 61 (gamma 0.2),C32,1,1,,,,,,,,
+frames,B8,,,1702,1702,1702,23.0008,10,12.0041,22,26
+frames,B16,,,6526,6526,6526,23.3339,10,12.0012,22,26
+frames,J16,,,6533,6533,6533,23.6684,10,12.0012,23,26
+frames,B32,,,22790,22790,22790,24.0003,10,12.0004,23,26
+frames,J32,,,22963,22963,22963,24.0003,10,12.0003,23,26
+frames,C8,,,1688,1688,1688,23.0049,10,12.0041,22,26
+frames,C16,,,6514,6514,4028,23.6678,10,12.0012,23,26
+frames,CJ16,,,6522,6522,6522,23.6674,10,12.0012,22,26
+frames,C32,,,22888,22888,178,24.0005,10,12.0004,23,27
+frames,CJ32,,,23082,23082,145,24.0009,10,12.0003,23,27

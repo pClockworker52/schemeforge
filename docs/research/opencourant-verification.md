@@ -7613,3 +7613,196 @@ length, and its Q2 failure (0.31 / 0.28) is larger than the largest sampling dif
 `check_untouched.sh` is green. No measured data, no CS-20c, no unbonded-centre radius, no blind-list paper, nothing
 from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, solver-facts, multi-particle-tried, hunch, spec and task files are
 not edited. C32 stays held. **Stopped.**
+
+## 62. Retrospective law check: §5 row 4, normal opening not converged (task 2026-12-14-a; spec retrospective-law-check-2026-12-14.md, frozen as drafted in a5f399d, amendment 1 in 1a2308a)
+
+Kind: check, post-processing only (no build, no engine run; C32 stays held). All numbers are from committed rows in
+`docs/research/opencourant/results/`: `retro_law_{checks,bins,points,verdict,depth}.csv` (7feb976) and the
+preflight `retro_law_preflight.md` (9c4170e). Script `hvi/scripts/rl_check.py` on fork `cs14-bondpt`: 8dd54b7f7,
+committed before any new quantity, and 1d5d06aea (deviation 1).
+
+**§5 outcome: row 4, "the solver does not supply converged opening".** Item A is not converged on either set, so by
+the table bond-law work pauses and host diagnosis comes first (item D below; item E is dropped).
+
+### 62.1 Deviations
+
+1. **Item D crash and fix.** The first `judge` pass stopped in item D before writing any row: the ±0.025 R annulus
+   at 0.4 R holds no B8 particle (the band is 0.5 µm wide, the R/8 spacing 1.25 µm). The fix (1d5d06aea) makes an
+   empty annulus undefined; nothing else changed. Item D at 0.4 R is therefore undefined for the collapse test.
+2. **Extra row file** `retro_law_checks.csv`: the contact-interval check against §61 and per-run frame facts.
+3. **A on two sets (my reading, in the docstring before any computation).** "A converged" in the §5 table is taken
+   to need every A quantity converged in Q1 and both Q2 on N and on C. Here A is not converged on either set, so the
+   reading does not decide the row.
+4. **Item C partner on the N set.** The laws use the activation partner Y_act (R4) on both sets. On the C set this
+   is item A's Y₁ for every activated point (R5); on the N set item A's Y₁ is the partner at t₁. Item C on N is
+   reported only.
+5. **Reported extras in the verdict file:** item B on the C set; ε of each law's running maximum on the C set
+   (`C law max`); the B16 failed fractions; item C on N for every law and δ_c.
+6. **Points file** `retro_law_points.csv` (15 MB) holds the points with a t₁ only.
+
+### 62.2 Adopted readings (amendment 1)
+
+R1–R9 as proposed in the preflight: R1 gap and slip to a fixed partner; R2 nearest frame (t_on → frame 10, 12.00 ns)
+and windows (start, end]; R3 "in contact at t_on" = inside the contact interval; R4 activation at the first interval
+frame at or after t_on (none if the interval ends before; same on N); R5 L-gate from item A's g⁺ and item B's s_post
+(shear term zero before t_ul; frames with g > 0); R6 failed-fraction base = points with a t₁, determinability over all
+C16 bins; R7 judged bins per comparison, "defined" per quantity; R8 G_c from σ_B at onset; R9 item D profile
+conventions. Item D collapse test: amendment 1 option (a).
+
+### 62.3 Preflight and checks
+
+- **Runs** (preflight): all ten runs have 51 frames. t_rb: B8 23.001, B16 23.334, J16 23.668, B32 24.000,
+  J32 24.000, C8 23.005, C16 23.668, CJ16 23.667, C32 24.001, CJ32 24.001 ns. t_on → frame 10 on every run.
+- **Casts:** C8, CJ16 and CJ32 were cast with `ik_check_a1.cast` (d5befe966), unchanged; the others are §61's.
+- **Frame-0 checks:** from §60 (C runs) and §61 (N runs), all pass; not repeated.
+- **Contact interval** (`retro_law_checks.csv`): for the seven runs with §61 arrays (B8, B16, J16, B32, J32, C16,
+  C32), t₁ equals §61's for every point, and t_ul equals §61's t_sep minus one frame.
+- **Points with a t₁:** B8 1702, B16 6526, J16 6533, B32 22 790, J32 22 963, C8 1688, C16 6514, CJ16 6522,
+  C32 22 888, CJ32 23 082. Every one is activated in the window.
+- **Item B coverage:** on the N set every point has t_ul before the last frame. On the C set only C16 4028, C32 178
+  and CJ32 145 points do (CJ16 all 6522): most bonded points stay in contact to the last frame. Item B on C is
+  reported, and its Q2 has no defined bins.
+- **Judged bins:** Q1 bins 0–19, Q2 bins 0–18 for items A and C; item B on N the same.
+
+### 62.4 Item A, normal opening (judged, N and C)
+
+| Quantity | Set | Q1 | Q2 (R/16 → R/32, B or C) | Q2 (J or CJ) |
+|---|---|---|---|---|
+| g⁺ at t_rb + 5 ns | N | 0.405 not converged | **1.484 not converged** | **0.550 not converged** |
+| g⁺ at t_rb + 10 ns | N | 0.047 converged | **0.227 not converged** | **0.225 not converged** |
+| g⁺_max | N | 0.047 converged | **0.227 not converged** | **0.225 not converged** |
+| g⁺ at t_rb + 5 ns | C | 0.314 not converged | **0.501 not converged** | **0.265 not converged** |
+| g⁺ at t_rb + 10 ns | C | 0.019 converged | **0.338 not converged** | **0.344 not converged** |
+| g⁺_max | C | 0.019 converged | **0.405 not converged** | **0.416 not converged** |
+
+**A is not converged on either set.** Q1 converges at t_rb + 10 ns and for g⁺_max; no Q2 comparison does. On the N
+set g⁺_max and g⁺ at t_rb + 10 ns give identical ε.
+
+Bin means of g⁺ at t_rb + 10 ns in µm (`retro_law_bins.csv`):
+
+| Bin (r/R) | B16 | J16 | B32 | J32 | C16 | CJ16 | C32 | CJ32 |
+|---|---|---|---|---|---|---|---|---|
+| 0 (0.025) | 0.216 | 0.208 | 0.219 | 0.215 | 0.144 | 0.144 | 0.106 | 0.096 |
+| 6 (0.325) | 0.203 | 0.203 | 0.250 | 0.245 | 0.140 | 0.142 | 0.106 | 0.105 |
+| 9 (0.475) | 0.181 | 0.174 | 0.244 | 0.237 | 0.141 | 0.140 | 0.096 | 0.094 |
+| 12 (0.625) | 0.149 | 0.141 | 0.203 | 0.195 | 0.123 | 0.122 | 0.072 | 0.071 |
+| 16 (0.825) | 0.108 | 0.101 | 0.091 | 0.086 | 0.081 | 0.079 | 0.044 | 0.043 |
+| 18 (0.925) | 0.158 | 0.150 | 0.182 | 0.172 | 0.116 | 0.112 | 0.132 | 0.123 |
+
+- **N set:** R/32 opens more than R/16 in bins 0–14 and 18, most in bins 6–12 (by 0.04–0.07 µm); less in bins
+  15–17 (by 0.006–0.021 µm).
+- **C set:** R/32 opens less than R/16 in every bin 0–17, by 0.027–0.052 µm; more in bin 18.
+- B8 and C8 (reported) lie in 0.198–0.248 and 0.186–0.215 µm over bins 0–9.
+
+### 62.5 Item B, slip after unloading (judged, N)
+
+| Quantity | Q1 J16/B16 | Q2 B32/B16 | Q2 J32/J16 |
+|---|---|---|---|
+| s_post at t_ul + 5 ns | 0.062 intermediate | **0.294 not converged** | **0.261 not converged** |
+| max s_post | 0.013 converged | **0.271 not converged** | **0.255 not converged** |
+
+**B is not converged.** max s_post (µm) rises with radius on every run. R/32 is smaller in bins 0–4 and larger from
+bin 6 outward, by up to 0.096 µm (bin 16), e.g. bin 17 0.337 / 0.330 (B32 / J32) against 0.244 / 0.245 (B16 / J16). B8 (reported) is 0.202–0.204 µm in bins 16–18.
+Item B on C (reported): Q1 0.064 (s_post at t_ul + 5 ns) and 0.079 (max), both intermediate, over bins 0–13.
+
+### 62.6 Item C, laws without forces (judged on C, determinable cases only)
+
+**Determinability** (C16 failed weight over the weight of points with a t₁):
+
+| δ_c (nm) | L-iso | L-open | L-gate(0.25) | L-gate(1) |
+|---|---|---|---|---|
+| 93.75 | 1 | **0.779** | **0.779** | **0.779** |
+| 312.5 | 0.841 | 0.026 | 0.026 | 0.028 |
+| 937.5 | 0 | 0 | 0 | 0 |
+
+Three cases are determinable, all at δ_c = 93.75 nm: L-open, L-gate(0.25) and L-gate(1). They give identical D in
+every comparison:
+
+| Case | Q1 CJ16/C16 | Q2 C32/C16 | Q2 CJ32/CJ16 |
+|---|---|---|---|
+| L-open, L-gate(0.25), L-gate(1) at 93.75 nm | 0.020 converged | **0.472 not converged** | **0.513 not converged** |
+
+**No determinable case converges.**
+- **Where it differs** (failed fraction of L-open at 93.75 nm per bin): C16 and CJ16 are 1.000 in bins 0–12. C32
+  is 0.000–0.004 in bins 9–17 and CJ32 0.000–0.001, while C16 is 0.857 / 0.373 in bins 14 / 15. At R/32 the
+  bonded points open less than 93.75 nm over most of the contact.
+- **Identical D.** L-gate equals L-open here: the shear term enters only after t_ul (R5), and on the C set most
+  points have t_ul after the window (§62.3).
+- **The window ends before the engine's failures.** L-iso at 937.5 nm (the §59 law and rung) predicts no failed
+  point on C16 within the window, which ends at t_rb + 10 ns = 33.67 ns. §60's earliest C16 failure is at 35.15 ns.
+- **Non-determinable cases** (reported): all converged (D ≤ 0.019) except L-iso at 312.5 nm, whose Q2 is
+  0.680 / 0.695.
+- **Running maxima** (ε, reported, C set): Q1 0.013–0.020 for all four laws; Q2 0.40–0.42 (L-open, L-gate) and
+  0.62 / 0.63 (L-iso).
+- **N set** (reported): L-iso and L-open at 93.75 nm fail every point on B16 (failed fraction 1); L-iso at 312.5
+  nm 0.939, at 937.5 nm 0.226. D at 93.75 nm: L-open Q1 0.015, Q2 0.173 / 0.207; L-gate(1) Q2 0.000 / 0.017.
+
+**Hypothetical cohesive work** (reported; σ_B at damage onset from §60, C16 and CJ16):
+- bin means of σ_B over the bins with onset points (1–18) are 327.7–352.3 MPa for C16 and 326.9–351.6 MPa for
+  CJ16; bin 0 has no onset point;
+- G_c = ½ σ_B δ_c, e.g. C16 bin 12: 15.4 / 51.2 / 153.6 J/m² at 93.75 / 312.5 / 937.5 nm (all bins in
+  `retro_law_bins.csv`).
+
+### 62.7 Item D, depth profile (reported; `retro_law_depth.csv`)
+
+d½ of Δu_r, in units of the finer mesh's s and of R:
+
+| Annulus | Pair | Surface Δu_r/R | d½/s (finer) | d½/R |
+|---|---|---|---|---|
+| 0.4 R | B8 → B16 | undefined (no B8 particle) | – | – |
+| 0.4 R | B16 → B32 | 0.0848 | 4.51 | 0.141 |
+| 0.4 R | J16 → J32 | 0.0846 | 4.55 | 0.142 |
+| 0.7 R | B8 → B16 | 0.1092 | 4.41 | 0.275 |
+| 0.7 R | B16 → B32 | 0.1082 | 5.47 | 0.171 |
+| 0.7 R | J16 → J32 | 0.1078 | 5.49 | 0.172 |
+| 0.9 R | B8 → B16 | 0.0868 | 4.80 | 0.300 |
+| 0.9 R | B16 → B32 | 0.0785 | 6.24 | 0.195 |
+| 0.9 R | J16 → J32 | 0.0784 | 6.25 | 0.195 |
+
+Collapse test (B only; J has no R/8, a limitation stated by amendment 1):
+
+| Annulus | ε on z/s | ε on z/R | d½/s agreement B/J (16 → 32) | Reading |
+|---|---|---|---|---|
+| 0.4 R | undefined | undefined | 0.009 (agrees) | undefined |
+| 0.7 R | 0.270 (no collapse) | 0.395 (no collapse) | 0.005 (agrees) | **mixed** |
+| 0.9 R | 0.311 (no collapse) | 0.404 (no collapse) | 0.002 (agrees) | **mixed** |
+
+- The extra outward motion under refinement is a surface layer of about 4.4–6.2 finer-mesh spacings at half
+  height.
+- From B8 → B16 to B16 → B32, d½ shrinks by a factor of 0.62 (0.7 R) and 0.65 (0.9 R). Neither profile collapses
+  within 0.10, and z/s comes closer than z/R.
+- The lattices agree closely, within 0.01 in d½/s.
+
+### 62.8 §5 outcome
+
+| A (N / C) | B (N) | C (determinable cases) | Row |
+|---|---|---|---|
+| not converged / not converged | not converged | none converged (3 determinable, all at 93.75 nm) | **row 4: the solver does not supply converged opening; bond-law work pauses; host diagnosis (items D and E) first** |
+
+Item E is dropped (amendment 1), so the host diagnosis available here is item D: mixed at 0.7 and 0.9 R. Next steps
+are Peter's and the modeller's.
+
+### 62.9 Spec §6 predictions against the result
+
+| Prediction | p | Result |
+|---|---|---|
+| A converged on the C set | 0.45 | **no** (Q2 0.27–0.50) |
+| A converged on the N set | 0.35 | **no** (Q2 0.22–1.48) |
+| B converged | 0.3 | **no** (Q2 0.25–0.29) |
+| ≥ 1 determinable L-open case converged | 0.35 | **no** (Q2 0.47 / 0.51) |
+| ≥ 1 determinable L-gate case converged | 0.2 | **no** (Q2 0.47 / 0.51) |
+| Item D: discretisation layer 0.5, resolved 0.2, mixed 0.3 | – | **mixed** at 0.7 and 0.9 R; undefined at 0.4 R |
+| Item E: softening off removes most of the difference | 0.3 | **void** (amendment 1: §48 frames deleted 2026-12-02) |
+
+### 62.10 What was read
+
+- The §60/§61 frame caches (N and C runs), the §61 casts, and the new casts of C8, CJ16 and CJ32.
+- T01 (particle ZMOM) for t_rb.
+- The t_rb frame (`A0nn`) and `/NODE` and `/SPHCEL` of the five N runs, for item D.
+- The §60 extended `.last` of C16 and CJ16 (σ_B at onset).
+- The rows above, plus §59/§60 rows for t_fail.
+- The spec and amendment 1.
+
+`check_untouched.sh` is green. No measured data, no CS-20c, no unbonded-centre radius, no blind-list paper, nothing
+from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, solver-facts, multi-particle-tried, hunch, spec and task files are
+not edited. C32 stays held (no engine run). **Stopped.**
