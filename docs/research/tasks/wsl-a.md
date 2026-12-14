@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-14-a (open; spec frozen 2026-12-14): retrospective law check (post-processing)
+## Task 2026-12-14-a (closed 2026-12-14, §62: row 4, opening not converged; spec frozen 2026-12-14): retrospective law check (post-processing)
 
 **Basis:** spec [../retrospective-law-check-2026-12-14.md](../retrospective-law-check-2026-12-14.md) (frozen as drafted
 in a5f399d). The spec holds over the task. Never edit the spec.

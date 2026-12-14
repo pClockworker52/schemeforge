@@ -150,3 +150,33 @@ A script reusing §60 and §61, plus ray casts for CJ16 and CJ32. Minutes per ru
   contact interval; activation at the first interval frame at or after t_on, with no activation if the interval ends
   before; L-gate built from items A and B; the failed-fraction base is the points with a t₁; judged bins per
   comparison; "defined" per quantity; G_c from σ_B at onset; the item D profile conventions.
+
+## Results (§62, WSL A; merged and recomputed by the modeller 2026-12-14)
+
+Source: `opencourant-verification.md` §62; rows `retro_law_{checks,bins,points,verdict,depth}.csv` (7feb976),
+preflight 9c4170e, script `rl_check.py` 8dd54b7f7 and 1d5d06aea (empty annulus → undefined). The modeller recomputed
+all 110 ε and D values in `retro_law_verdict.csv` from `retro_law_bins.csv` with the §3 formulas (weights of the
+reference run b); every value and class matches. The 95 % definedness choice of bins was taken from the rows, not
+recomputed.
+
+**§5 outcome: row 4, "the solver does not supply converged opening".** Bond-law work pauses; host diagnosis first.
+
+| Item | Q1 | Q2 (B or C / J or CJ) | Class |
+|---|---|---|---|
+| A, N set: g⁺ at t_rb + 5 ns, + 10 ns, max | 0.405, 0.047, 0.047 | 1.484 / 0.550, 0.227 / 0.225, 0.227 / 0.225 | not converged |
+| A, C set: same | 0.314, 0.019, 0.019 | 0.501 / 0.265, 0.338 / 0.344, 0.405 / 0.416 | not converged |
+| B, N set: s_post at t_ul + 5 ns, max | 0.062, 0.013 | 0.294 / 0.261, 0.271 / 0.255 | not converged |
+| C, determinable cases (L-open, L-gate 0.25 and 1, all at δ_c 93.75 nm; identical) | D 0.020 | D 0.472 / 0.513 | not converged |
+
+- **Direction is not monotone.** On the N set R/32 opens more than R/16 over most of the contact; on the C set
+  (bonded until failure) it opens less in every bin 0–17. At R/32 the bonded points stay below 93.75 nm over most of
+  the contact, while at R/16 they all exceed it.
+- **Item B on the C set** cannot be judged: most bonded points are still in contact at the last frame.
+- **Item C at the §59 rung** (L-iso, 937.5 nm) predicts no failure inside the window, which ends before §60's first
+  failure (35.15 ns). The determinability rule therefore leaves only the 93.75 nm rung.
+- **Item D (reported):** the extra outward motion under refinement is a surface layer, d½ = 4.4–6.2 spacings of the
+  finer mesh (0.14–0.30 R). It shrinks with refinement (factor 0.62 / 0.65 per halving at 0.7 / 0.9 R) but collapses
+  neither on z/s (ε 0.27 / 0.31) nor on z/R (0.40), so the reading is **mixed**; undefined at 0.4 R (no B8
+  particle). B and J agree to 0.01 in d½/s.
+- **Item E:** void (amendment 1).
+- **Predictions (§6):** all missed (A 0.45 / 0.35; B 0.3; L-open 0.35; L-gate 0.2); item D "mixed" (0.3) hit.
