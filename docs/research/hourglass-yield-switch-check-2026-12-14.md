@@ -160,3 +160,25 @@ u(b): the §61 / §63 definition (substrate skin point X, u_r/R at the run's own
 - Heat conduction.
 - The skin route (§63 V1).
 - An upstream pull request (a later step, Peter's call).
+
+## Amendment 1 (2026-12-14, modeller; PROPOSED, awaiting Peter; answers WSL A's stop at B1/B2, before any judged run)
+
+WSL A stopped after B0–B3 (`hg_switch_verify.csv`, `hg_switch_rst_diag.csv`, 58bdb7a):
+- B0 passes (the §63.4 rule; only the global force sums differ, at 10⁻¹⁷).
+- B3 passes: ehg = sigy on every plastic particle and E on every elastic one, at all 10 records and on both bodies.
+- **B1 and B2 "fail" only in the restart files.** `tl_diag.csv`, `T01.csv` and the other output files are
+  identical. The two `.rst` files differ in their last 6–15 bytes only and are identical without the last 16 bytes.
+  The same trailer differs between two runs of the *identical* M0/B0 deck on the same binary (control row). So the
+  bytes are run-specific, not data.
+
+The spec's "identical output" did not say whether restart files count. This was my omission.
+
+1. **Reading of "identical output" in B1 and B2.** Every result file the run writes is byte-identical: `tl_diag`,
+   `T01`, animation frames, interface files and `tl_hg.csv` where written. Restart files must be identical except for
+   a trailer of at most 16 bytes that also differs between two runs of an identical deck on the same binary. Under
+   this reading B1 and B2 pass, as the committed rows show.
+2. **The reported count "ehg < 0.01 E" (§1) is mis-set.** B3 shows σ_y/E ≈ 0.0021, so the count is every plastic
+   particle. The intent was to find flow-stress collapse near T_m. It is replaced by the count of plastic particles
+   with **ehg < 0.1 A** (A = 148.4 MPa, the JC initial yield of P-HG-Al), with its minimum ehg. This is reported only.
+
+Nothing judged changes. No H run had started.
