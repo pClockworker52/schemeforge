@@ -5,6 +5,25 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-14-d (open; spec frozen 2026-12-14): hourglass yield-stress switch (build + six I1 runs)
+
+**Basis:** spec [../hourglass-yield-switch-check-2026-12-14.md](../hourglass-yield-switch-check-2026-12-14.md) (frozen
+as drafted in f7826f1). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight** (spec §10), committed before the build.
+3. **Build** (spec §1): a new branch off `cs14-bondpt` 2bcd9546b in `~/sph-hvi-contact`, key `tl.hg_plastic`;
+   `check_untouched.sh` green; commit and push before any run.
+4. **Verification B0–B3** (spec §2); commit the rows; stop at the first failure.
+5. **A_hg script** committed before any run is read. Run **H16 first**; commit its validity and guard row (spec §4);
+   if it fails, stop and ask.
+6. Then H16a2, H16a10, HJ16, H8 and H32; commit each run's validity and guard row before reading any u.
+7. **Rows:** `hg_switch_{build,verify,runs,bins,verdict}.csv` under `docs/research/opencourant/results/`. Commit the
+   judged rows before any reading.
+8. **Write-up §65** of `opencourant-verification.md`: deviations first, preflight, build diff, verification,
+   validity and guard, R_α and ε_H with classes, the reported items, the §7 row, the §9 predictions against the
+   result, and what was read. Push and stop.
+
 ## Task 2026-12-14-c (closed 2026-12-14, §64: holds, P1 0.199, P2 0.158; spec frozen 2026-12-14): α·s collapse check (existing rows only)
 
 **Basis:** spec [../alpha-s-collapse-check-2026-12-14.md](../alpha-s-collapse-check-2026-12-14.md) (frozen as drafted in

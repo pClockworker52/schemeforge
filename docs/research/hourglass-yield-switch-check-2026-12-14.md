@@ -1,7 +1,7 @@
-# Hourglass yield-stress switch, 2026-12-14: does a plastic-aware hourglass modulus remove the α sensitivity and converge the substrate surface flow? (DRAFT, not frozen)
+# Hourglass yield-stress switch, 2026-12-14: does a plastic-aware hourglass modulus remove the α sensitivity and converge the substrate surface flow? (frozen)
 
-Status: **draft 2026-12-14 (Peter: "Draft switch spec"); not frozen.** `kind = check` with a small build (one
-key-gated line in the fork). No hunch, no budget slot. Nothing below has been built, run or read.
+Status: **frozen 2026-12-14 (Peter: "Freeze switch spec"), as drafted in f7826f1.** `kind = check` with a small build (one
+key-gated line in the fork). No hunch, no budget slot. Nothing below had been built, run or read at the freeze.
 
 ## Why
 
