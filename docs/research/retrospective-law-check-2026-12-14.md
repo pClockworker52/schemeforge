@@ -1,6 +1,6 @@
-# Retrospective law check, 2026-12-14: do normal opening, rebound slip and law-predicted failure converge on existing trajectories? (DRAFT, not frozen)
+# Retrospective law check, 2026-12-14: do normal opening, rebound slip and law-predicted failure converge on existing trajectories? (frozen)
 
-Status: **draft 2026-12-14, modeller.** Nothing below has been computed or read. `kind = check`, post-processing
+Status: **frozen 2026-12-14 (Peter: "Give me pasteable prompt for wsl", read by the modeller as the go to freeze), as drafted in a5f399d.** Nothing below had been computed or read at the freeze. `kind = check`, post-processing
 only: no build, no engine run, no hunch, no budget slot. CS-26 stays registered and not frozen until this check is
 done (reviews: `scout/cs26-review-triage-2026-12-14.md`).
 

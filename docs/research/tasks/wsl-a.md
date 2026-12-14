@@ -5,10 +5,10 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-14-a (prepared; start only after the spec is frozen): retrospective law check (post-processing)
+## Task 2026-12-14-a (open; spec frozen 2026-12-14): retrospective law check (post-processing)
 
-**Basis:** spec [../retrospective-law-check-2026-12-14.md](../retrospective-law-check-2026-12-14.md) (frozen commit
-to be named here). The spec holds over the task. Never edit the spec.
+**Basis:** spec [../retrospective-law-check-2026-12-14.md](../retrospective-law-check-2026-12-14.md) (frozen as drafted
+in a5f399d). The spec holds over the task. Never edit the spec.
 
 1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
 2. **Preflight**, committed before any frame or array is read beyond what §61 already read:
