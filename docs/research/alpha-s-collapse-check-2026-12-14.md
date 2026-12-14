@@ -1,6 +1,6 @@
-# α·s collapse check, 2026-12-14: does the substrate surface flow depend on α and s only through α·s? (DRAFT, not frozen)
+# α·s collapse check, 2026-12-14: does the substrate surface flow depend on α and s only through α·s? (frozen)
 
-Status: **draft 2026-12-14 (Peter: "Draft collapse spec"); not frozen.** `kind = check`, zero compute: existing rows
+Status: **frozen 2026-12-14 (Peter: "Freeze"), as drafted in c625f2f.** No C value had been computed at the freeze. `kind = check`, zero compute: existing rows
 only, no run, no build, no hunch, no budget slot.
 
 ## Why

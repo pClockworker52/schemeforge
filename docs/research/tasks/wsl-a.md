@@ -5,6 +5,19 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-14-c (open; spec frozen 2026-12-14): α·s collapse check (existing rows only)
+
+**Basis:** spec [../alpha-s-collapse-check-2026-12-14.md](../alpha-s-collapse-check-2026-12-14.md) (frozen as drafted in
+c625f2f). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Script**, with spec §2–§3 definitions in its docstring, committed before any C is computed. Inputs:
+   `interface_kinematics_ur_rb.csv` (γ = 0.2; B8, B16, B32) and `substrate_sens_bins.csv` (M0, V4a, V4b).
+   No run and no frame is read.
+3. **Rows:** `alpha_s_collapse_{bins,verdict}.csv`. Commit them before writing any reading.
+4. **Write-up §64:** deviations first, inputs with their commits, C and C_s per pair, the raw V4a–B32 comparison and
+   the interpolation leverage, the verdict, the §5 outcome row, and the §6 prediction against the result. Push and stop.
+
 ## Task 2026-12-14-b (closed 2026-12-14, §63: V4 hourglass and V1 skin suspect, V5 partial; spec frozen 2026-12-14): substrate sensitivity check (eight R/16 runs)
 
 **Basis:** spec [../substrate-sensitivity-check-2026-12-14.md](../substrate-sensitivity-check-2026-12-14.md) (frozen as
