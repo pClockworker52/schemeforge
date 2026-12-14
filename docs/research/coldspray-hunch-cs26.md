@@ -1,8 +1,12 @@
-# Cold spray: hunch CS-26 (opening-only bond: slip is free, only normal opening breaks a bond), registration (registered, not yet frozen)
+# Cold spray: hunch CS-26 (opening-only bond: slip is free, only normal opening breaks a bond), registration (registered, never frozen; PARKED 2026-12-14)
 
 Drafted 2026-12-14 by claude, at Peter's request, after §59–§61.
 
 Status:
+- **Parked 2026-12-14 (Peter: "Park CS-26").** The retrospective law check (§62, spec §5 row 4) found that the facet
+  host does not supply converged normal opening (Q2 0.22–1.48 N, 0.27–0.50 C), so an opening-only law cannot be
+  judged at R/16–R/32. It was never frozen; nothing was built or run under it. The slot is freed (3 of 5). Unparking
+  needs a host that converges the opening, and a redraft with the four required YAML fields and the reviewers' rules.
 - **Registered 2026-12-14 (Peter: "Register"), as drafted in 3b5320b; not yet frozen.** It takes budget slot 4 of 5
   (open: CS-10, CS-17, CS-20c, CS-26). The predictions below are fixed as of registration.
 - **Outside review** (Gemini, Astra) comes before the freeze. Changes the modeller adopts from it go into "Proposed
