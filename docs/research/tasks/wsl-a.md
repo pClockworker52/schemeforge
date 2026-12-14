@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-14-b (open; spec frozen 2026-12-14): substrate sensitivity check (eight R/16 runs)
+## Task 2026-12-14-b (closed 2026-12-14, §63: V4 hourglass and V1 skin suspect, V5 partial; spec frozen 2026-12-14): substrate sensitivity check (eight R/16 runs)
 
 **Basis:** spec [../substrate-sensitivity-check-2026-12-14.md](../substrate-sensitivity-check-2026-12-14.md) (frozen as
 drafted in 2adce9a). The spec holds over the task. Never edit the spec.

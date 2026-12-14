@@ -164,3 +164,31 @@ V5's row applies alongside the others, since V5 also gates the heat-conduction o
 ## 11. Cost
 
 Eight R/16 runs, no build. §46's R/16 runs took hours each; the preflight gives the I1 figure.
+
+## Results (§63, WSL A; merged and recomputed by the modeller 2026-12-14)
+
+Source: `opencourant-verification.md` §63; rows `substrate_sens_{decks,runs,checks,bins,verdict,depth}.csv`
+(df8de26 … ce5a1bc). The modeller recomputed Δ_ref and S_lat from §61's `interface_kinematics_ur_rb.csv` (γ = 0.2),
+and S and T of all seven variants from `substrate_sens_bins.csv`, at each run's own t_rb and at M0's t_rb. Every
+value matches; M0 equals §61's B16 to 0.0 R. All eight runs are valid (B ≤ 1.0019, v ≤ 1.49 V).
+
+| Variant | S | T | Class |
+|---|---|---|---|
+| V1 MLS substrate skin | 0.524 | −0.524 | **suspect** (holds the surface back) |
+| V2 substrate as master | 0.024 | −0.024 | cleared at R/16 |
+| V3 stfac 1.5 / 6 | 0.005 / 0.023 | +0.005 / −0.023 | cleared at R/16 |
+| V4 hg_alpha 2 / 10 | **1.139 / 0.886** | +1.139 / −0.886 | **suspect** (brackets the baseline) |
+| V5 softening off | 0.226 | −0.226 | partial |
+
+S_lat = 0.0016. No class changes at M0's t_rb (S within 0.012). No suspect acts via the contact area (|Δa| ≤ 0.043 R).
+
+- **§6 rows:** "V1 or V2 suspect" and "several suspects". Peter picks the R/32 follow-up.
+- **§6 gap (modeller's):** the table has no row for a partial V5, so it does not say whether heat conduction is
+  pursued. That call is Peter's.
+- **Reported:**
+  - V4a's difference is a surface layer, half at 4 s, like §62's refinement excess (4.4–6.2 s).
+  - V1's difference reaches deeper (6–7 s).
+  - V1 moves the particle side more (+0.085 R in bin 12) while it holds the substrate back.
+  - e(off) moves with α (0.083 / 0.064 / 0.054 at α 2 / 5 / 10) and with V1 (0.045).
+- **Predictions (§8):** "at least one suspect" (0.5), V1 (0.15) and V4 (0.3) hit. V2, V3 and V5 missed, as did
+  "all cleared".
