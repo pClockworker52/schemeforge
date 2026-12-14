@@ -7806,3 +7806,240 @@ are Peter's and the modeller's.
 `check_untouched.sh` is green. No measured data, no CS-20c, no unbonded-centre radius, no blind-list paper, nothing
 from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, solver-facts, multi-particle-tried, hunch, spec and task files are
 not edited. C32 stays held (no engine run). **Stopped.**
+
+## 63. Substrate sensitivity check: V1 and V4 suspect, V5 partial (task 2026-12-14-b; spec substrate-sensitivity-check-2026-12-14.md, frozen as drafted in 2adce9a)
+
+Kind: check, eight R/16 runs on the fork build 2bcd9546b (`cs14-bondpt`, bond off), no build. All numbers are from
+committed rows in `docs/research/opencourant/results/`:
+- the preflight `substrate_sens_preflight.md` and the deck rows `substrate_sens_decks.csv` and
+  `substrate_sens_deck_diff.md` (df8de26);
+- the run rows `substrate_sens_runs.csv` (0919452, dba3a0a, caee9ba, cdfda6c, 7b63f7b, 5fc0d70, 2537936, c0068c5),
+  each committed before any u of that run was read;
+- the check rows `substrate_sens_checks.csv` (6f1a4cc, f64cd8a, 8b9d4cc, 99ddc50);
+- the judged rows `substrate_sens_{bins,verdict,depth}.csv` (ce5a1bc), committed before any reading.
+
+Scripts on the fork: `hvi/decks/ss_cs15.py` (decks and runs; 096f0e0d1, b77619ba7) and `hvi/scripts/ss_check.py`
+(checks and judgement; 4cf510880, committed before any run was read; deviation 1 in cc397f761).
+
+**Outcome: two suspects, V1 (substrate skin, S = 0.524) and V4 (hourglass α, S = 1.139). V5 (softening off) is
+partial (S = 0.226). V2 and V3 are cleared at R/16.** By §6 the rows "V1 or V2 suspect" and "several suspects"
+apply. No §6 row covers a partial V5 (see 63.7). Next steps are Peter's and the modeller's.
+
+### 63.1 Deviations
+
+1. **M0 gate: bin-count criterion fixed after the first pass.**
+   - What happened: the first `m0` pass reported "FAIL". All 22 bins of §61's B16 row matched u₀ with a
+     difference of 0.0 R and equal n. The failing clause compared the number of bins holding any point (99) with
+     §61's 22, which are the bins holding contact points.
+   - The fix (cc397f761) compares the set of bins with n_contact > 0 against §61's bin set. It also adds a
+     field-by-field row for `hvi_interface.bin`.
+   - Nothing else changed, and no variant had been run or read at the time. The rerun passes.
+2. **Runs in parallel.** V1–V4b ran three at a time on 8 threads each; M0 and V5 ran alone. The engine times in the
+   run rows are therefore not comparable with §57.4's 4564 s, or with each other.
+3. **Depth profiles for the deciding run only.** `judge` writes the §5 depth profile for the run that sets the
+   variant's class: V1, and V4a (the larger S of the V4 pair). V4b is also above 0.5 (0.886) but has no depth
+   profile.
+4. **Extra row file** `substrate_sens_checks.csv`. It holds:
+   - the construction check (reference skin at the bond points against C16's `.last`);
+   - the frame-0 skin check per run;
+   - the M0 rows (u₀ per bin, output byte identity, interface records field by field).
+
+### 63.2 Preflight (df8de26)
+
+- **P1 build.** 2bcd9546b. Since a9d2b18b4 every engine change is gated on bond `cs12`, `bond.rule = point` or
+  `out.points`, so with the bond off the run path is unchanged. M0 decides; see 63.4.
+- **P2 keys** in the I1 B16 deck (`hvi_fi/decks/B16`, sha 60a0e2972b0b6c92):
+  - `contact.stfac = 3` (`AL16_hvi.inp:3`);
+  - `tl.hg_alpha = 5` (`:14`);
+  - `contact.master` not set, so the default 1 (`hvi_mod.F90:83`);
+  - `MAT_TMELT = 933` on the four LAW4 cards (`AL16_0000.rad` lines 159090, 303801, 321387, 324861; field 4,
+    columns 61–80).
+- **P4 V1 skin:** linear MLS on the 16 nearest body-2 particles at the F2 reference points, with the same facets.
+  - Weights run from −0.2106 to 1.2786; Σ|w| is at most 2.883.
+  - Condition number at most 65.9 (median 49.3).
+  - Reference-position change at most 2.4·10⁻¹³ s.
+  - Every vertex keeps its first particle (`vprim`, `hvi_facet.F90:610`).
+  - Neither V1 nor V2 needs an engine change.
+- **P5 coefficient limits** (`mw` = 16, `mp` = 96): an overflow calls `fstop` (facet reader `hvi_facet.F90:598`;
+  `stiff` at :364 and :372). Nothing is truncated silently. The V1 worst case is 96 coefficients, exactly `mp`.
+- **P6 cost:** §57.4 B16 took 4564 s on 8 threads, with a maximum RSS of 1 366 388 kB.
+- **P7 readings** R1–R4, plus R5–R9 in the script docstring before any run was read:
+  - R1 u(b) by §61 amendment 2 (`ik_check_a2.ur`, γ = 0.2) on each run's own frames and cast, W = B16's W_um2;
+  - **R2: V1's X lies on V1's own MLS skin** (the alternative, a rebuilt F2 skin on V1's particles, was flagged for
+    the modeller and not computed);
+  - R3 Δ_ref and S_lat from `interface_kinematics_ur_rb.csv`;
+  - R4 the M0 check on every §61 B16 bin (0–21);
+  - R5 an empty judged bin stops the script;
+  - R6 the class order, which stops on overlapping classes or a half-valid pair;
+  - R7 a(t_rb) and the penetration;
+  - R8 e(off);
+  - R9 ε_p stations;
+  - u at M0's frame, and the depth profile.
+
+### 63.3 Deck diff (`substrate_sens_decks.csv`, `substrate_sens_deck_diff.md`)
+
+Each deck differs from the baseline only in its own setting:
+
+| Run | sha256 (16) | Changed file: lines |
+|---|---|---|
+| M0 | 60a0e2972b0b6c92 | none (byte-identical in all four files) |
+| V1 | af051898b7ffee12 | `facets.txt`: the 3136 vertex lines of the substrate skin (467–3602) |
+| V2 | 494a04c9a174e958 | `AL16_hvi.inp`: 1 line added (`contact.master = 2`) |
+| V3a / V3b | 5e2024bdd546f13b / 63fdda4bb3aabfad | `AL16_hvi.inp`: 1 line (`contact.stfac` 1.5 / 6) |
+| V4a / V4b | a833b3cd73d274e3 / 1728276cf9af6c3f | `AL16_hvi.inp`: 1 line (`tl.hg_alpha` 2 / 10) |
+| V5 | c58f2e6031487cfe | `AL16_0000.rad`: 4 lines (`MAT_TMELT` 1e+20) |
+
+### 63.4 Checks (`substrate_sens_runs.csv`, `substrate_sens_checks.csv`)
+
+- **M0 gate passes.** u₀ equals §61's B16 u_r in all 22 contact bins (0–21). The difference is 0.0 R in every bin,
+  n is equal, and t_rb is 23.333950 ns in both.
+- **Byte identity with §57.4 B16** (the §10 question). 2 of 55 files are identical (`tl_diag.csv`, `AL16T01.csv`).
+  The other 53 differ in three ways:
+  - the run date in the `AL16T01` header;
+  - a few bytes after "GLOBAL MODEL" in the trailer of every animation frame (not data);
+  - in `hvi_interface.bin`, only the global contact-force sums (`glob.fx/fy/fz`, both bodies), by at most
+    1.4·10⁻¹⁷ on a field maximum of 0.09.
+
+  Every per-point interface field is equal. The last item is a committed row. The first two come from inspecting
+  the files with `cmp` and are in no row.
+- **Validity (amendment 4): all eight runs are valid.**
+
+| Run | engine s | B_min | B_max | v_max/V | m/m_deck | TMELT echo |
+|---|---|---|---|---|---|---|
+| M0 | 4505 | 1.000000 | 1.001367 | 1.343 | 0.99999986 | 933 |
+| V1 | 6848 | 1.000000 | 1.001343 | 1.293 | 0.99999986 | 933 |
+| V2 | 8486 | 1.000000 | 1.000983 | 1.299 | 0.99999986 | 933 |
+| V3a | 7418 | 1.000000 | 1.001923 | 1.377 | 0.99999986 | 933 |
+| V3b | 11 892 | 1.000002 | 1.000993 | 1.458 | 0.99999986 | 933 |
+| V4a | 10 862 | 1.000000 | 1.001414 | 1.492 | 0.99999986 | 933 |
+| V4b | 9001 | 1.000000 | 1.001208 | 1.168 | 0.99999986 | 933 |
+| V5 | 4205 | 1.000000 | 1.001323 | 1.323 | 0.99999986 | 1e+20 |
+
+  Every run terminated normally with 51 frames, its last record at 1.990 D/V (flagged as reaching 2.0 D/V, as for
+  §57.4 B16).
+- **Construction and frame 0** pass on every run.
+  - The reference skin at the 96 800 bond points matches C16's `.last` to 0.0 R, and to 1.4·10⁻¹⁴ R on V1's MLS
+    skin.
+  - The rebuilt frame-0 skins stay within the float32 bound: at most 0.54 of it (V1) and 0.48 on the others.
+- **Lattice floor:** S_lat = 0.00165, so 2 S_lat = 0.0033. The class rows do not overlap.
+- **Judged bins 0–18** hold contact points in every run, so R5 did not stop the script. In V4a, bin 18 (0.925 R)
+  has only 186 of 562 points in contact by t_rb (contact W fraction 0.334). In every other run and judged bin, all
+  points are in contact (fraction 1.0).
+- **t_rb sits halfway between two frames.** The frames lie about 1.333 ns apart, and t_rb ≈ 23.334 ns is about
+  0.667 ns from both frame 18 (22.67 ns) and frame 19 (24.00 ns). The nearest-frame rule (R1, as in §61) therefore
+  picks frame 18 for M0 and V2 (t_rb 23.33395, 23.33396 ns), but frame 19 for V3a, V3b and V4b (23.33618, 23.33382,
+  23.33449 ns). The u at M0's frame (§5) removes this; see the last two columns of 63.5.
+
+### 63.5 S and T per run, class per variant (`substrate_sens_verdict.csv`)
+
+| Run | S | T | S at M0's t_rb | T at M0's t_rb |
+|---|---|---|---|---|
+| V1 | 0.524 | −0.524 | 0.513 | −0.513 |
+| V2 | 0.024 | −0.024 | 0.024 | −0.024 |
+| V3a (stfac 1.5) | 0.005 | +0.005 | 0.015 | +0.015 |
+| V3b (stfac 6) | 0.023 | −0.023 | 0.012 | −0.012 |
+| V4a (α = 2) | 1.139 | +1.139 | 1.132 | +1.132 |
+| V4b (α = 10) | 0.886 | −0.886 | 0.877 | −0.877 |
+| V5 (TMELT 10²⁰) | 0.226 | −0.226 | 0.226 | −0.226 |
+
+| Variant | Class | From | S | T | Via contact area (|Δa| > 0.05 R) |
+|---|---|---|---|---|---|
+| V1 skin MLS | **suspect** | V1 | 0.524 | −0.524 | no (Δa = +0.043 R) |
+| V2 master swap | cleared at R/16 | V2 | 0.024 | −0.024 | – |
+| V3 stfac | cleared at R/16 | V3b | 0.023 | −0.023 | – |
+| V4 hourglass α | **suspect** | V4a | 1.139 | +1.139 | no (Δa = −0.013 R) |
+| V5 softening off | **partial** | V5 | 0.226 | −0.226 | – |
+
+- |T| = S in every run except V3a (S 0.0049, T 0.0045), so in those runs every judged bin moves in one direction.
+- Fixing the time at M0's t_rb changes no class, and S by at most 0.012 (V1).
+- **V4 brackets the baseline.** α = 2 moves the surface by 1.14 steps in the direction refinement does. α = 10, the
+  engine default, moves it by 0.89 steps against.
+- **V1 holds the surface back** by half a step.
+
+Bin values of u_X/R (`substrate_sens_bins.csv`; Δ_ref is §61's B32 − B16):
+
+| Bin (r/R) | Δ_ref | M0 | V1 | V2 | V3a | V3b | V4a | V4b | V5 |
+|---|---|---|---|---|---|---|---|---|---|
+| 12 (0.625) | 0.109 | 0.309 | 0.256 | 0.307 | 0.310 | 0.307 | 0.431 | 0.220 | 0.289 |
+| 18 (0.925) | 0.070 | 0.269 | 0.235 | 0.268 | 0.269 | 0.268 | 0.346 | 0.203 | 0.244 |
+
+u_v − u₀ follows the shape of Δ_ref over the judged bins: largest in bins 9–13 for V1, V4a and V4b. V5's difference
+grows outward, from −0.001 R in bin 0 to −0.025 R in bin 18.
+
+### 63.6 Reported items (spec §5)
+
+| Run | t_rb ns | frame | e(off) | a(t_rb)/R | Δa/R vs M0 | max −g/s | ε_p S050 L1 | ε_p S075 L1 | u_Y1 bin 12 |
+|---|---|---|---|---|---|---|---|---|---|
+| M0 | 23.334 | 18 | 0.0639 | 1.2787 | 0 | 0.0153 | 1.553 | 1.485 | 0.257 |
+| V1 | 23.670 | 19 | 0.0450 | 1.3220 | +0.0433 | 0.0218 | 1.165 | 1.238 | 0.342 |
+| V2 | 23.334 | 18 | 0.0630 | 1.2778 | −0.0009 | 0.0153 | 1.521 | 1.477 | 0.261 |
+| V3a | 23.336 | 19 | 0.0655 | 1.2755 | −0.0032 | 0.0194 | 1.568 | 1.492 | 0.260 |
+| V3b | 23.334 | 19 | 0.0628 | 1.2782 | −0.0005 | 0.0112 | 1.504 | 1.479 | 0.266 |
+| V4a | 24.001 | 19 | 0.0834 | 1.2655 | −0.0132 | 0.0171 | 2.048 | 1.944 | 0.226 |
+| V4b | 23.334 | 19 | 0.0536 | 1.2617 | −0.0169 | 0.0156 | 1.107 | 1.139 | 0.282 |
+| V5 | 22.668 | 18 | 0.0821 | 1.2419 | −0.0368 | 0.0160 | 1.449 | 1.382 | 0.226 |
+
+Notes on the table:
+- The frame is the animation number at k_rb. The ε_p stations hold one outermost-layer particle each (n = 1), so mean
+  equals max.
+- u_Y1 is the particle-side partner's u_r/R at t_rb, in bin 12.
+- In V1 the substrate surface moves less (−0.054 R in bin 12) while the particle side moves more (+0.085 R). In V4a
+  the reverse holds (+0.121 / −0.031 R), and in V4b the same pattern as V1 (−0.090 / +0.024 R).
+
+**Depth profiles of u_v − u₀** (`substrate_sens_depth.csv`). These are substrate particles within ±0.025 R of r0,
+per reference layer, at the run's own t_rb frame:
+
+| Run, r0 | n per layer | L1 (0 s) | L2 | L4 | L8 | L12 | L16 | L24 | Depth where below half of L1 |
+|---|---|---|---|---|---|---|---|---|---|
+| V1, 0.7 R | 14 | −0.0469 | −0.0443 | −0.0366 | −0.0184 | −0.0060 | −0.0018 | +0.0003 | 6.05 s |
+| V1, 0.9 R | 18 | −0.0347 | −0.0344 | −0.0300 | −0.0164 | −0.0059 | −0.0019 | +0.0003 | 7.05 s |
+| V4a, 0.7 R | 14 | +0.1074 | +0.0931 | +0.0578 | +0.0062 | −0.0008 | −0.0008 | −0.0006 | 4.05 s |
+| V4a, 0.9 R | 18 | +0.0736 | +0.0710 | +0.0459 | +0.0048 | −0.0013 | −0.0011 | −0.0007 | 4.05 s |
+
+The particles match the skin reading of V1 (R2). At 0.7 R, V1's top-layer particles move by −0.047 R; the skin's bins
+13 and 14 (0.675 and 0.725 R, both inside the ±0.025 R band) read −0.052 and −0.049 R. So V1's class does not rest
+only on how its skin reads particle motion.
+
+One caveat: both the depth rows and the skin bins compare each run at its own t_rb frame, which is 19 for V1 and 18
+for M0. There is no depth row at a fixed time, so the particle difference also contains a 1.33 ns frame shift. For
+the skin, the shift changes S only from 0.524 to 0.513 (63.5). V1's difference reaches deeper (half at 6–7 s) than
+V4a's (half at 4 s). Both are below 0.002 R by layer 16.
+
+### 63.7 §6 outcome rows
+
+| Result | Applies | Next question in §6 (Peter decides) |
+|---|---|---|
+| V1 or V2 suspect | **yes (V1)** | does V1 converge at R/32? Does a particle-type skin on both bodies remove the excess? |
+| V3 or V4 suspect (skin variants not) | no: V4 is suspect, but so is a skin variant (V1) | – |
+| several suspects | **yes (V1, V4)** | report all; Peter picks the R/32 follow-up |
+| V5 suspect | no (partial) | – |
+| V5 cleared | no (partial) | – |
+| all cleared | no | – |
+
+**V5 is partial (S = 0.226), and §6 has a row only for V5 suspect or V5 cleared.** The table therefore does not say
+whether heat conduction is pursued. I leave that to Peter and the modeller.
+
+### 63.8 Spec §8 predictions against the result
+
+| Prediction (modeller) | p | Result |
+|---|---|---|
+| At least one suspect | 0.5 | **yes** (V1, V4) |
+| V1 suspect | 0.15 | **yes** (S 0.524) |
+| V2 suspect | 0.25 | no (0.024) |
+| V3 suspect | 0.3 | no (0.023) |
+| V4 suspect | 0.3 | **yes** (1.139) |
+| V5 suspect | 0.15 | no (partial, 0.226) |
+| All cleared | 0.35 | no |
+
+### 63.9 What was read
+
+- The spec, and §61's committed rows: `interface_kinematics_ur_rb.csv` and `interface_kinematics_bins.csv`
+  (Δ_ref, S_lat, W, u for the M0 gate).
+- The §57.4 I1 B16 deck and outputs (deck keys, byte identity).
+- The fork sources named in 63.2.
+- C16's `.last` (the bond points).
+- The eight new runs: T01, animation frames, `hvi_interface.bin`, the engine output (TMELT echo), and the rows above.
+
+`check_untouched.sh` is green. No measured data, no CS-20c, no unbonded-centre radius, no blind-list paper, nothing
+from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, solver-facts, hunch, spec and task files are not edited. No R/32
+run. **Stopped.**
