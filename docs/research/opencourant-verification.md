@@ -8374,3 +8374,196 @@ here.
 No other H run was started (H16a2, H16a10, HJ16, H8 and H32 were not run). No CS-20c, no unbonded-centre radius, no
 blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, solver-facts, hunch, spec and task files
 are not edited. `check_untouched.sh` is green. **Stopped.**
+
+## 66. Softening-off switch check: fail on G16 (guard) (task 2026-12-15-a; spec softoff-switch-check-2026-12-15.md, frozen as drafted in 3e5caab)
+
+Kind: check, no build. Engine `~/oc_runs/ocroot_c63b488c0` (the §65 build), unchanged. Two of the nine runs were made:
+D0 (the check run) and G16 (the first judged run). G16 fails its guard, so nothing was judged.
+- Scripts on the fork, `cs14-bondpt` e6630b92d, committed before any run: `hvi/decks/so_cs17.py` (decks, runs,
+  validity and count rows) and `hvi/scripts/so_check.py` (guard, prep, D0 check, judge). The spec §2–§3 definitions
+  and readings S1–S9 are in the `so_check.py` docstring.
+- Rows: `softoff_switch_*` in `docs/research/opencourant/results/`. All numbers below are from those rows, and the
+  commits are named where they are used.
+
+**Verdict: spec §5 row "fail" (G16 validity and guard).**
+- G16 is valid: it terminated normally at 1.99 D/V, B stayed within [0.98, 1.02], mass was kept, and the largest speed
+  was 1.48 V.
+- Its guard fails. A_hg = 0.4959 against D0's 0.0546, a ratio of 9.09, and the limit is 2.
+- The count does not flag: the smallest plastic ehg is 150.1 MPa on the substrate and 150.4 MPa on the projectile, at
+  or above A = 148.4 MPa, and no plastic particle is below 0.1 A.
+- The modeller ruled (via Peter, 2026-12-15) that §66 is written by spec §5 row "fail", and that no other run starts.
+- **Not computed:** D_E, R_α, ε_G and the lattice floor. No u of G16 was read, and no other run was started.
+
+The §5 row reads: "even with strength kept, a yield-stress spring does not hold the plastic layer; melting was not
+the reason". The next question it names is Peter's: "is a different hourglass form needed (viscous, SPEC-TL
+difference item 5)?"
+
+### 66.1 Deviations
+
+1. **The modeller's ruling replaces the rest of the task.** Task items 6–7 (the other seven runs, and the judged
+   rows) were not done. `softoff_switch_bins.csv` and `softoff_switch_verdict.csv` do not exist.
+2. **Extra row files** beyond the task's `softoff_switch_{decks,runs,guard,bins,verdict}.csv`:
+   `softoff_switch_preflight.md` and `softoff_switch_deck_diff.md`.
+3. **Columns added to the run rows.**
+   - D0's run row carries the D0 check summary (`d0_check_*`) and the frame-0 check (`frame0_*`). There is no
+     separate check file.
+   - The count from `tl_hg.csv` (spec §2) is in each run row as the maximum over records of plastic particles with
+     ehg < 0.1 A and the minimum over records of the plastic ehg, per body. The per-record counts are not in a row.
+4. **Guard baselines for J16, B8 and B32** were copied from `hg_switch_guard.csv` (f5830e0, §65.2), not recomputed
+   (reading S3, stated in the preflight). None of them was used, since only B16 runs were made.
+5. **G16's guard frame.** A_hg is read at the frame nearest t_rb (§65 reading G4). For G16, t_rb = 24.334 ns falls
+   between frames 19 (24.001 ns) and 20 (25.334 ns), so the frame is 19, 0.333 ns before t_rb. For D0 the frame
+   coincides with t_rb (22.668 ns, frame 18).
+
+### 66.2 Preflight (`softoff_switch_preflight.md`, 3c1371b, committed before any run)
+
+- **P1 engine:** `ocroot_c63b488c0`; `engine_linux64_gf` sha256 3b8b7a7c…72dd75, equal to the c63b488c0 row of
+  `hg_switch_build.csv`. The key echo on this engine is from §65 (`hg_switch_vruns_c63b488c0.csv`, 7184b73): key
+  `all` gives the listing line `hvi: tl.hg_plastic = all (…)`; with the key absent there is no line and no
+  `tl_hg.csv`.
+- **P2 decks** (66.3).
+- **P3 scripts** e6630b92d, and readings S1–S9, among them:
+  - S2: the D0 check covers every bin of §63 V5 that has contact points;
+  - S4: the guard applies to every B16 run against D0, including N16a2 and N16a10, and a missing input stops the
+    judge;
+  - S5: W_hg and W_visc are read at the last `tl_diag` record ≤ t_rb.
+- **P4 guard baselines:** D0 (computed in this check); J16 0.05803, B8 0.05459 and B32 0.05418 (softening on).
+- **P5 cost:** about 1.5 days for all nine runs, G32 alone at about 21 h on 24 threads.
+
+### 66.3 Deck diff (`softoff_switch_decks.csv`, `softoff_switch_deck_diff.md`, 3c1371b)
+
+The sources are the §57.4 I1 decks (`~/oc_runs/hvi_fi/decks/<mesh>`, the same hashes as §65's): B16
+60a0e2972b0b6c92, J16 1454a719a6874bad, B8 8a13025e4db6f2d0, B32 90b2c424b8c86b07.
+
+| Run | Mesh, key, α | deck sha256 (16) | vs §57.4 source | vs §63 V5 deck |
+|---|---|---|---|---|
+| D0 | B16, absent, 5 | c58f2e6031487cfe | `_0000.rad` 4 lines (`MAT_TMELT`) | byte-identical |
+| G16 | B16, all, 5 | ef96df6958119143 | 4 lines; `_hvi.inp` +1 (key) | `_hvi.inp` +1 |
+| N16a2 | B16, absent, 2 | baa9fc1ba0e695c0 | 4 lines; α line | α line |
+| N16a10 | B16, absent, 10 | efd2a96746ff65f1 | 4 lines; α line | α line |
+| G16a2 | B16, all, 2 | 0a02ab4793f1ee46 | 4 lines; α line, +1 | α line, +1 |
+| G16a10 | B16, all, 10 | c3ca447304e4a5cf | 4 lines; α line, +1 | α line, +1 |
+| GJ16 | J16, all, 5 | 2fe3d4f35aa1ace4 | 4 lines; +1 | – |
+| G8 | B8, all, 5 | 33939a3478c783ab | 4 lines; +1 | – |
+| G32 | B32, all, 5 | 1f1fb7eea539abec | 4 lines; +1 | – |
+
+- The 4 lines are field 4 (columns 61–80) of the 6th line after each `/MAT/LAW4/` card, `933` → `1e+20`, in the same
+  20-character field (the §48 and §63 V5 method). File sizes are unchanged.
+- `_0001.rad` and `facets.txt` are byte-identical in every deck.
+- Only D0 and G16 were run. The other seven decks exist and were not run.
+
+### 66.4 D0 check (spec §2; `softoff_switch_runs.csv`, 9977053): passes
+
+- **u per bin.** In all 22 contact bins (0–21) of §63 V5 (`substrate_sens_bins.csv`), D0's u equals V5's: the
+  largest |u_D0 − u_V5| is 0.0 R (limit 10⁻⁶ R). n_contact is equal in every bin, and the contact-bin sets are equal.
+- **t_rb** is 22.66753 ns in both.
+- **Frame-0 check** passes:
+  - the reference skin at the C16 bond points matches `.last` to 0 R;
+  - the rebuilt frame-0 skins are within 0.483 of the float32 bound.
+- The key-absent path of c63b488c0 with softening off therefore reproduces §63 V5 (engine 2bcd9546b).
+
+### 66.5 Validity and count (`softoff_switch_runs.csv`; D0 449f7e1, G16 3108fc2)
+
+| Quantity | D0 | G16 |
+|---|---|---|
+| deck | c58f2e6031487cfe | ef96df6958119143 |
+| key echo | none | `hvi: tl.hg_plastic = all (hourglass modulus = flow stress once plastic)` |
+| TMELT echo (four LAW4 cards) | 1e+20 ×4 | 1e+20 ×4 |
+| normal termination; t_last / (D/V) | yes; 1.990 | yes; 1.990 |
+| frames | 51 | 51 |
+| B min / max / end | 1.0000008 / 1.0013 / 1.0013 | 1.0000008 / 1.0025 / 1.0024 |
+| m_body / m_deck | 0.99999986 | 0.99999986 |
+| v_max / V | 1.32 | 1.48 |
+| W_hg at the end / KE0 | 0.0527 | 0.0490 |
+| dt first / min (s) | 3.677e-12 / 2.106e-12 | 3.677e-12 / 7.457e-13 |
+| engine time (8 threads, alone) | 4075 s | 13 706 s |
+| max RSS | 1.37 GB | 1.37 GB |
+| **valid** | **yes** | **yes** |
+
+**Count (spec §2, G16 only; `tl_hg.csv`, 402 records):**
+
+| Body | plastic at the end | max plastic with ehg < 0.1 A | min plastic ehg (MPa) | flag (< A = 148.4 MPa) |
+|---|---|---|---|---|
+| projectile | 4269 | 0 | 150.4 | no |
+| substrate | 144 136 | 0 | 150.1 | no |
+
+With softening off the flow stress stays above A in every plastic particle at every record. The §65 mechanism (ehg
+falling to 0 in a few substrate particles from 10 ns) is absent. G16's time step falls to 0.35 of D0's minimum, but
+it does not collapse, and the run reaches 2 D/V.
+
+### 66.6 Guard (spec §2; `softoff_switch_guard.csv`; D0 7047d5b, G16 e0013fa)
+
+A_hg is computed as in the §65 spec §4: substrate particles of the top 3 reference layers with r ≤ 1.0 R (609 particles,
+203 per layer, 10–32 neighbours), a linear fit within 2 s, and the volume-weighted mean of |u_i − a| / s at the frame
+nearest t_rb.
+
+| Run | Role | t_rb (ns) | frame (t, ns) | A_hg | layer 1 | layer 2 | layer 3 | baseline | ratio | pass (≤ 2) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| D0 | B16 baseline (softening off) | 22.668 | 18 (22.668) | 0.0546 | 0.0743 | 0.0612 | 0.0346 | – | – | – |
+| **G16** | run | 24.334 | 19 (24.001) | **0.4959** | 0.3918 | 0.7003 | 0.3880 | D0 | **9.09** | **no** |
+| J16 | §57.4 baseline (softening on), not used | 23.668 | 19 (24.001) | 0.0580 | 0.0774 | 0.0650 | 0.0380 | – | – | – |
+| B8 | §57.4 baseline (softening on), not used | 23.001 | 18 (22.670) | 0.0546 | 0.0928 | 0.0535 | 0.0285 | – | – | – |
+| B32 | §57.4 baseline (softening on), not used | 24.000 | 19 (24.000) | 0.0542 | 0.0602 | 0.0665 | 0.0390 | – | – | – |
+
+- G16's A_hg is 5.3, 11.4 and 11.2 times D0's in layers 1, 2 and 3. Layer 2 is the largest.
+- In D0 and every baseline, A_hg falls with depth (layer 3 lowest). In G16, layers 1 and 3 are equal (0.39) and layer
+  2 is highest.
+- Rebound onset is later in G16 (24.334 ns) than in D0 (22.668 ns). This is from T01 (G4), not from u.
+
+### 66.7 Judged and reported quantities: not computed
+
+- By the modeller's ruling, D_E, R_α, ε_G and the lattice floor are not computed.
+- The spec §4 reported items are not computed either:
+  - u per bin and u_G16 − u_D0;
+  - e(off), a(t_rb) and the penetration;
+  - W_hg and W_visc at t_rb;
+  - ε of G8 → G16;
+  - the depth profile;
+  - the saturation flag.
+- What is reported is only what the run and guard rows hold: validity, the count, W_hg at the end / KE0, and A_hg per
+  layer.
+- G16 was not prepared (no cast, no points), and no u of G16 exists.
+
+### 66.8 Spec §5 row
+
+| G16 validity and guard | D_E | R_α | ε_G | Meaning | Next question (Peter decides) |
+|---|---|---|---|---|---|
+| **fail** (valid; guard 9.09 > 2) | – | – | – | even with strength kept, a yield-stress spring does not hold the plastic layer; melting was not the reason | is a different hourglass form needed (viscous, SPEC-TL difference item 5)? |
+
+Spec §6 named this way to fail: "with ehg ≈ A, hourglass frequencies in the plastic layer are still only about √(A/E)
+≈ 0.05 of the elastic ones. The layer may still fill with hourglass noise. The guard catches this, and then §5's first
+row applies." The rows show the guard catching it. They do not show the mode shapes.
+
+### 66.9 Spec §7 predictions against the result
+
+| Prediction (modeller, before any run) | p | Result |
+|---|---|---|
+| G16 valid and guard pass | 0.75 | **No.** Valid, but the guard fails (ratio 9.09). |
+| D_E not small | 0.8 | Not testable (N16 runs not made). |
+| R_α ≤ 0.2, given a pass and D_E not small | 0.55 | Not testable. |
+| ε_G converged / intermediate / not converged | 0.25 / 0.25 / 0.5 | Not testable. |
+
+### 66.10 What was read
+
+- **D0:**
+  - the starter and engine listings (TMELT echo, key echo, cycle lines);
+  - T01, `tl_diag.csv` and the animation frames, through the validity row;
+  - frame 18 for A_hg;
+  - all 51 frames, T01 and C16's `.last`, through the §61 amendment 2 code (cast, points, u per bin) for the D0
+    check.
+- **G16:**
+  - the listings (TMELT echo, key echo, cycle lines, read during the run for progress and a stall check);
+  - T01, `tl_diag.csv` and the animation frames, through the validity row;
+  - `tl_hg.csv` (the count, also read during the run for progress);
+  - frame 19 and T01 (t_rb) for A_hg.
+- No G16 interface file and no G16 u.
+- **Committed rows:** `substrate_sens_bins.csv` (V5, for the D0 check); `hg_switch_guard.csv`,
+  `hg_switch_build.csv`, `hg_switch_vruns_c63b488c0.csv` and `hg_switch_decks.csv` (baselines, engine hash, key
+  echo, source hashes); `facet_impact_i1_runs.csv` (costs).
+- **Other files:** the spec, solver-facts, §63 and §65 of this log, and the scripts `hs_cs16.py`, `hs_check.py`,
+  `ss_cs15.py`, `ss_check.py` and `ik_check.py` on the fork.
+
+No other run was started: N16a2, N16a10, G16a2, G16a10, GJ16, G8 and G32 were not run. No CS-20c, no unbonded-centre
+radius, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, solver-facts, hunch, spec and
+task files are not edited. `check_untouched.sh` is green. Task 2026-12-15-a is done by the modeller's ruling.
+**Stopped.**
