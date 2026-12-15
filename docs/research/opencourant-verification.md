@@ -8143,3 +8143,234 @@ As the spec notes (§ "Why"), the verdict covers the substrate surface flow only
 No frame, no run, no build. No measured data, no CS-20c, no unbonded-centre radius, no blind-list paper, nothing from
 `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, solver-facts, hunch, spec and task files are not edited.
 `check_untouched.sh` is green. **Stopped.**
+
+## 65. Hourglass yield-stress switch check: fail on H16 (task 2026-12-14-d; spec hourglass-yield-switch-check-2026-12-14.md, frozen as drafted in f7826f1, amendment 1 in 84e1099)
+
+Kind: two engine builds (the key, then the amendment 1 count), verification runs B0–B3 twice, and one run meant for
+judging (H16), which is invalid. Of the H runs only H16 ran, so nothing was judged.
+- Engine: fork branch `cs15-hgplastic`, b066e5aa5 (the key), then c63b488c0 (amendment 1 count). Both are pushed to
+  origin and installed as `~/oc_runs/ocroot_<sha>`.
+- Scripts: `hvi/decks/hs_cs16.py` and `hvi/scripts/hs_check.py` on `cs14-bondpt`: cfea9812d, 51b1543cd, c244b3946
+  and 81de8acc8.
+- Rows: `hg_switch_*.csv` in `docs/research/opencourant/results/`. All numbers below are from those rows, with the
+  commits named where they are used.
+
+**Verdict: spec §7 row "fail on H16".** With `tl.hg_plastic = all`, H16 (I1, B16, α 5) did not complete:
+- At t = 13.81 ns (0.41 D/V) the time step collapsed from 2.5e-14 s to 5.4e-22 s, and later to 2.7e-31 s. Simulation
+  time then stopped advancing.
+- Validity fails: no normal termination, 2 D/V not reached, energy balance B outside [0.98, 1.02] (1.048 at the
+  last `tl_diag` record, 13.67 ns, which is before the collapse).
+- The guard was not computed, and R_α and ε_H were not computed (§65.6).
+- The modeller ruled (via Peter, 2026-12-15) that this run is recorded by spec §7 row "fail on H16", and that no
+  other H run starts.
+
+The §7 row reads: "with a yield-stress spring the plastic layer is not held together on this host". The rows show
+the collapse and, before it, substrate plastic particles at ehg = 0 (§65.7). They do not show which one caused the
+other. The next question is Peter's: "is a different hourglass form needed (the LAMMPS viscous form, SPEC-TL
+difference item 5), or a floor on ehg?"
+
+### 65.1 Deviations
+
+1. **Restart files in B1 and B2.**
+   - On b066e5aa5, B1 and B2 failed the check as my script read "identical output". The restart files differed in
+     their last 6–15 bytes. The same trailer differs between the identical M0 and B0 decks run on the same starter
+     (`hg_switch_verify.csv`, `hg_switch_rst_diag.csv`, 58bdb7a).
+   - I stopped and asked. Amendment 1 item 1 (84e1099, adopted by Peter) defines "identical output": every result
+     file byte-identical, and restart files identical except a trailer of at most 16 bytes that also differs
+     between two runs of an identical deck.
+   - Under that reading B0–B3 pass as committed in 58bdb7a. They pass again on c63b488c0 (§65.4).
+2. **A second engine commit, c63b488c0.**
+   - Amendment 1 item 2 replaced the reported count "ehg < 0.01 E" with "plastic particles with ehg < 0.1 A", plus
+     the minimum ehg. The b066e5aa5 output could not give that count, and the frames carry no flow stress.
+   - Peter chose "Rebuild". c63b488c0 adds two columns to `tl_hg.csv`, written only under `all`:
+     `n_plastic_ehg_lt_0p1A` (A = the material's LAW4 PM(38), 148.4 MPa for P-HG-Al) and `ehg_min_plastic` (Pa).
+   - B0–B3 were re-run on it (7184b73). H16 ran on c63b488c0.
+3. **Output beyond "one key, one condition".** Both builds also write `tl_hg.csv` and keep a copy of E per particle
+   (and, on c63b488c0, A per particle), only under `all`. This covers the spec §1 count and the B3 method without a
+   second code change (preflight P1 item 3, reading R1).
+4. **B1 and B2 ran on 1 thread.** On 8 threads, global sums differ in the last bit between identical runs.
+5. **Where things live.** The scripts are on `cs14-bondpt`; the engine is on `cs15-hgplastic`. The commits on
+   cs14-bondpt after 2bcd9546b touch only `hvi/`.
+6. **Extra row files** beyond the spec's `hg_switch_{build,verify,runs,bins,verdict}.csv`:
+   - `hg_switch_preflight.md`, `hg_switch_decks.csv`, `hg_switch_deck_diff.md`;
+   - `hg_switch_vruns.csv`, `hg_switch_guard.csv` (baselines only), `hg_switch_rst_diag.csv`;
+   - `hg_switch_vruns_c63b488c0.csv`, `hg_switch_verify_c63b488c0.csv`;
+   - `hg_switch_h16_stop.csv`, `hg_switch_tl_hg_H16.csv` (a copy of the run's `tl_hg.csv`).
+
+   `hg_switch_bins.csv` and `hg_switch_verdict.csv` do not exist: nothing was judged.
+7. **I stopped the H16 engine.** At 08:13 (2026-12-15) the simulation time had been frozen at 13.81 ns for about
+   5 h, and the run would have waited out its 96 h timeout. I sent SIGTERM to the engine (engine_rc 3). The listing
+   then ends with "ERROR TERMINATION". The run script wrote the validity row as usual.
+8. **A corrected stop row.** In 20a4fcd, `hg_switch_h16_stop.csv` gave the first record with substrate ehg = 0 as
+   13.33 ns. The count file shows 10.00 ns (cycle 5438). This was corrected in 1c71ca4, before this write-up. My
+   message to Peter at the stop gave 13.33 ns as the time ehg was "already" 0, without the earlier records. STATUS
+   (5356a53) still carries "from 13.33 ns" and "melt cut-off"; the temperature was not read (§65.7). That is for the
+   modeller to correct; I do not edit STATUS.
+9. **The guard script raised an error on H16** ("ValueError: t_rb NaN", `hg_switch_h16_stop.csv`). It wrote no guard row for H16. The modeller
+   ruled "no guard" (§65.6).
+
+### 65.2 Preflight (`hg_switch_preflight.md`, c751275, committed before the build)
+
+- **P1:** branch and diff, as in §65.3.
+- **P2:** the B1 deck is I0P-A05 (LAW2, stays elastic, ε_p = 0; deck cf21ff13d7e6fa3d).
+- **P3:** the B2 deck is D-3, LAW2 TL (c49681798252981d). It has prescribed motion, so the test is `tl_diag.csv`
+  (w_hourglass depends on ehg); the other outputs are compared as well.
+- **P4:** the B3 method is the key-gated `tl_hg.csv`.
+- **P5:** the A_hg script and its readings, committed before any run was read.
+- **P6:** deck hashes, and a byte diff against §57.4 and §63 (`hg_switch_decks.csv`, `hg_switch_deck_diff.md`). The
+  source decks match §57.4.
+- **P7:** cost and run plan.
+- **P8:** readings R1–R4 for the modeller.
+
+The guard baselines are A_hg at the run's own t_rb, from the existing runs (`hg_switch_guard.csv`, f5830e0): M0
+0.0583, J16 0.0580, B8 0.0546, B32 0.0542. They were not used.
+
+### 65.3 Build (`hg_switch_build.csv`, d6f7c0d and f94b111)
+
+| Commit | Parent | Diff (vs 2bcd9546b) | Engine sha256 | check_untouched |
+|---|---|---|---|---|
+| b066e5aa5 | 2bcd9546b | 2 files, +65 −5 (`hvi_mod.F90`, `tl_mod.F90`) | 08eb0344bd0f861a… | green |
+| c63b488c0 | b066e5aa5 | 2 files, +75 −5; this commit 1 file, +18 −8 (`tl_mod.F90`) | 3b8b7a7cda1bd066… | green |
+
+- **The key.** `tl.hg_plastic = law2 | all`, default `law2`. Any other value is fatal. The key needs `tl.bodies`. A
+  listing line is written only under `all`.
+- **The condition** (`tl_sethg`):
+  - before: `if (mtn == 2 .and. eps_p(i) > 0.0d0) ehg(n) = sigy(i)`
+  - after: `if ((mtn == 2 .or. tl_hg_all) .and. eps_p(i) > 0.0d0) ehg(n) = sigy(i)`
+- **For LAW4, sigy** is the Johnson–Cook flow stress with its rate and temperature factors. It is 0 at or above T_melt
+  (`m4law.F`), and the spec sets no floor.
+- **Output under `all` only:** `tl_hg.csv` per body at every `tl.out_interval`. On c63b488c0 it also has
+  `n_plastic_ehg_lt_0p1A` and `ehg_min_plastic`.
+
+### 65.4 Verification (spec §2; under amendment 1 item 1)
+
+Rows on b066e5aa5: `hg_switch_vruns.csv` (6c49e86) and `hg_switch_verify.csv` (58bdb7a). Rows on c63b488c0:
+`hg_switch_vruns_c63b488c0.csv` and `hg_switch_verify_c63b488c0.csv` (7184b73).
+
+| Item | b066e5aa5 (58bdb7a) | c63b488c0 (7184b73) | What was compared |
+|---|---|---|---|
+| B0 default = §63 M0 | pass | pass | `tl_diag.csv` and T01 byte-identical, per-point interface fields identical. Only the global force sums differ (≤ 1.39e-17, 8 threads; reported only). No `tl_hg.csv` written. |
+| B1 elastic, key absent vs `all` | pass under amendment 1 (the script row says FAIL; only the restart trailer differs) | pass | 4 of 6 files byte-identical, and the 2 restart files identical except their last 16 bytes. `tl_hg.csv` only under `all`; n_plastic max 0. |
+| B2 D-3 LAW2, `law2` vs `all` | pass under amendment 1 (same as B1) | pass | The same; n_plastic max 144. |
+| B3 switch acts (short I1 B16) | pass | pass | ehg = sigy on every plastic particle and E on every elastic one, at all 10 records. At the last record (1.336 ns) the projectile has 649 plastic particles and the substrate 950. |
+
+The restart control row (`hg_switch_rst_diag.csv`): the starter restarts of M0 and B0 differ in 5 bytes, starting
+7 bytes from the end, and are identical without the last 16 bytes.
+
+On c63b488c0, B3 at 1.336 ns: no plastic particle with ehg < 0.1 A on either body. The smallest ehg on a plastic
+particle is 1.5017e8 Pa on the projectile and 1.5016e8 Pa on the substrate.
+
+### 65.5 H16 validity (`hg_switch_runs.csv`, `hg_switch_h16_stop.csv`; 20a4fcd, corrected 1c71ca4)
+
+H16 ran on deck 209fbc699c3e87f4 with `ocroot_c63b488c0`, 8 threads and VMEM 20 GB. The key echo was present.
+
+| Quantity | Value |
+|---|---|
+| normal termination | 0 (engine_rc 3 after my SIGTERM; listing ends "ERROR TERMINATION") |
+| t_last / (D/V) | 0.41 (2 D/V not reached) |
+| energy balance B, min / end | 1.0000 / 1.0482 (allowed range [0.98, 1.02]); the end value is the last `tl_diag` record, 13.67 ns, cycle 12 339, before the collapse |
+| W_hg at the end / KE0 | 0.0636 |
+| mass, body / deck | 0.99999986 (passes) |
+| v_max / V | 2.38 (passes) |
+| frames | 11 (the last, A011, written 03:09) |
+| dt, first / min | 3.677e-12 s / 2.711e-31 s |
+| engine time | 19 909 s (including about 5 h with simulation time frozen) |
+| valid | 0: "no normal termination; 2.0 D/V not reached; B outside [0.98, 1.02] or not read" |
+
+Stop diagnostics (`hg_switch_h16_stop.csv`, from the listing's cycle lines):
+- cycle 12 800, t = 13.81 ns: dt 2.544e-14 s.
+- cycle 13 000, t = 13.81 ns: dt 5.436e-22 s, energy error 99.9 %.
+- From then on simulation time stays at 13.81 ns and the listing's internal energy is negative at every cycle line
+  (−0.037 at cycle 13 000, −88.6 at 13 200, −50.6 at 111 000). dt is 1.35e-28 s at 13 200 and 7.07e-31 s at 13 800,
+  and falls to 2.711e-31 s (dt_min) by 111 000 (stop rows added in the write-up commit, source the listing).
+
+### 65.6 Guard and judged quantities: not computed
+
+- **The guard (spec §4) needs A_hg in the frame nearest t_rb.** t_rb is the first T01 record with particle
+  z-momentum ≥ 0. H16 stopped at 0.41 D/V, with no such record. The M0 baseline has t_rb = 23.33 ns, against 13.81 ns
+  reached here.
+- **The energy balance failed before the collapse.** The last `tl_diag` record (13.67 ns, cycle 12 339) precedes the
+  collapse (cycles 12 800 to 13 000), and B there is already 1.048. B per record is not in a committed row.
+- **Without t_rb there is no guard, no u(b), no R_α and no ε_H.** Spec §4 makes a run that fails validity invalid
+  for judging, and spec §2's order stops at the first H16 failure.
+- **Not computed:** the spec §6 reported items tied to t_rb or to u. These are the u level against the E runs, e(off),
+  a(t_rb), t_rb, the largest penetration, A_hg per layer, H8's u and ε of H8 → H16, and the depth profile.
+- **Not reported:** substrate W_hg and W_visc from `tl_diag` (spec §6). They exist up to 13.67 ns, but the judge step
+  that writes them per run did not run on an invalid run, and no row was made. The run row has only the total W_hg
+  at the end over KE0, 0.0636. The
+  replaced count of amendment 1 is in §65.7.
+
+### 65.7 Reported count over time (amendment 1 item 2; `hg_switch_tl_hg_H16.csv`, 20a4fcd)
+
+Records every 0.333 ns. Below: every third record, every record from 7.33 to 10.00 ns (where the substrate minimum
+falls), and the last two. ehg_min is over plastic particles, in MPa.
+
+| t (ns) | cycle | proj. n_plastic | proj. < 0.1 A | proj. ehg_min | sub. n_plastic | sub. < 0.1 A | sub. ehg_min |
+|---|---|---|---|---|---|---|---|
+| 1.001 | 292 | 337 | 0 | 150.2 | 473 | 0 | 150.3 |
+| 2.002 | 632 | 1520 | 0 | 150.1 | 2575 | 0 | 150.1 |
+| 3.001 | 1012 | 2732 | 0 | 162.9 | 6512 | 0 | 150.0 |
+| 4.001 | 1426 | 3209 | 0 | 150.5 | 10950 | 0 | 150.2 |
+| 5.001 | 1866 | 3521 | 0 | 162.6 | 15116 | 0 | 150.1 |
+| 6.001 | 2351 | 3978 | 0 | 164.5 | 22160 | 0 | 150.1 |
+| 7.001 | 2936 | 4144 | 0 | 163.2 | 29525 | 0 | 150.0 |
+| 7.333 | 3154 | 4164 | 0 | 162.4 | 31994 | 0 | 149.8 |
+| 7.667 | 3385 | 4168 | 0 | 164.4 | 34527 | 0 | 130.2 |
+| 8.001 | 3627 | 4179 | 0 | 162.5 | 36639 | 0 | 103.6 |
+| 8.334 | 3879 | 4184 | 0 | 163.7 | 38464 | 0 | 84.5 |
+| 8.667 | 4149 | 4192 | 0 | 163.8 | 40361 | 0 | 67.7 |
+| 9.000 | 4441 | 4210 | 0 | 164.1 | 42401 | 0 | 49.5 |
+| 9.333 | 4751 | 4212 | 0 | 170.0 | 44946 | 0 | 35.8 |
+| 9.667 | 5079 | 4216 | 0 | 160.2 | 48010 | 0 | 32.8 |
+| 10.000 | 5438 | 4223 | 0 | 168.1 | 51403 | 4 | 0.0 |
+| 11.000 | 6856 | 4225 | 0 | 168.4 | 59812 | 4 | 0.0 |
+| 12.000 | 8547 | 4232 | 0 | 170.2 | 69242 | 5 | 0.0 |
+| 13.000 | 10579 | 4254 | 0 | 167.5 | 78417 | 10 | 0.0 |
+| 13.333 | 11410 | 4256 | 0 | 167.3 | 81687 | 10 | 0.0 |
+| 13.667 | 12339 | 4256 | 0 | 167.1 | 87046 | 14 | 0.0 |
+
+- **Projectile (4269 particles):** no particle below 0.1 A at any record. Its smallest ehg over the run is 150.0 MPa.
+- **Substrate (150 528 particles):**
+  - from 7.67 ns, the smallest ehg falls from about 150 MPa to 32.8 MPa at 9.67 ns;
+  - from 10.00 ns, it is 0 at every record, with 4 to 14 plastic particles below 0.1 A (14.84 MPa);
+  - the last record is at 13.67 ns, and the time step collapsed between cycles 12 800 and 13 000 (13.81 ns).
+
+ehg = 0 means flow stress 0, which LAW4 gives at or above T_melt; the temperature itself was not read. A count of
+particles at exactly 0 is not in the file. The spec §1 count "ehg < 0.01 E" is in `hg_switch_runs.csv`: every
+plastic particle on both bodies, for example 87 046 on the substrate at the end. This is why amendment 1 replaced it.
+
+### 65.8 Spec §7 row
+
+| Guard and validity | R_α | ε_H | Meaning | Next question (Peter decides) |
+|---|---|---|---|---|
+| **fail on H16** (validity; guard not computable) | – | – | with a yield-stress spring the plastic layer is not held together on this host | is a different hourglass form needed (the LAMMPS viscous form, SPEC-TL difference item 5), or a floor on ehg? |
+
+### 65.9 Spec §9 predictions against the result
+
+| Prediction (modeller, before the build) | p | Result |
+|---|---|---|
+| Guard and validity pass on H16 | 0.7 | **No.** Validity fails; the guard was not computable. |
+| R_α ≤ 0.2 given a pass | 0.6 | Not testable (no pass). |
+| ε_H converged / intermediate / not converged, given a pass | 0.2 / 0.25 / 0.55 | Not testable (no pass). |
+
+Spec §8 named this risk ("the current flow stress near T_m can drop to near zero and switch the spring off locally").
+§65.7 shows that it happened in the substrate before the collapse. Whether it caused the collapse is not tested
+here.
+
+### 65.10 What was read
+
+- **H16:**
+  - the listing's cycle lines (time step, energy error, energies) and its termination line;
+  - `tl_hg.csv`;
+  - T01, through the run script's validity row and the guard script's t_rb search (which found no t_rb).
+- No H16 frame, no interface file and no u.
+- **Verification runs:** the files the verify script compares, the restart bytes for the control row, and one B3 frame
+  header (to list its per-particle fields: plastic strain and pressure only).
+- **Existing runs:** M0, J16, B8 and B32, for the guard baselines (A_hg only).
+- Committed §61 rows: only to check that the guard baseline frames match §61's rebound frames. No u or bin row.
+- **Other files:** the spec with amendment 1, the preflight, `m4law.F` (lines 72–85, 125–151 and 220) and the fork's
+  `tl_mod.F90`.
+
+No other H run was started (H16a2, H16a10, HJ16, H8 and H32 were not run). No CS-20c, no unbonded-centre radius, no
+blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, solver-facts, hunch, spec and task files
+are not edited. `check_untouched.sh` is green. **Stopped.**

@@ -8,3 +8,6 @@ engine_stopped_by,WSL A (SIGTERM) at 08:13 after about 5 h with simulation time 
 tl_hg_last_record,t = 1.3667e-8 s cycle 12339: body 2 n_plastic 87046; n_plastic_ehg_lt_0p1A 14; ehg_min_plastic 0.0 Pa; body 1 n_plastic_ehg_lt_0p1A 0; ehg_min_plastic 1.671e8 Pa,runs/H16/tl_hg.csv
 tl_hg_first_zero,body 2 ehg_min_plastic first 0.0 Pa at t = 1.0000e-8 s cycle 5438 (4 particles < 0.1 A); 0.0 at every later record (corrected: 20a4fcd said 1.3333e-8 s),runs/H16/tl_hg.csv = hg_switch_tl_hg_H16.csv
 guard,not computable: no t_rb (no record with particle z-momentum >= 0 before the run stopped at 0.41 D/V),hs_check.py guard H16 (ValueError: t_rb NaN)
+dt_after_collapse,1.346e-28 s at cycle 13200; 7.071e-31 s at 13800; falls to dt_min 2.711e-31 s by cycle 111000; simulation time 1.381e-8 s at every cycle line from 12800 on,AL16_0001.out cycle lines
+internal_energy_after_collapse,I-ENERGY negative at every cycle line from 13000 on (-0.03725 at 13000; -88.56 at 13200; -50.57 at 111000),AL16_0001.out cycle lines
+last_tl_diag_record,t = 1.366678892e-8 s cycle 12339 (before the collapse); B_end in hg_switch_runs.csv is from this record,runs/H16/tl_diag.csv
