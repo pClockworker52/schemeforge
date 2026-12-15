@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-14-d (open; spec frozen 2026-12-14): hourglass yield-stress switch (build + six I1 runs)
+## Task 2026-12-14-d (closed 2026-12-15, §65: fail on H16; spec frozen 2026-12-14, amendment 1): hourglass yield-stress switch (build + six I1 runs)
 
 **Basis:** spec [../hourglass-yield-switch-check-2026-12-14.md](../hourglass-yield-switch-check-2026-12-14.md) (frozen
 as drafted in f7826f1). The spec holds over the task. Never edit the spec.

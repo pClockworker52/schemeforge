@@ -182,3 +182,28 @@ The spec's "identical output" did not say whether restart files count. This was 
    with **ehg < 0.1 A** (A = 148.4 MPa, the JC initial yield of P-HG-Al), with its minimum ehg. This is reported only.
 
 Nothing judged changes. No H run had started.
+
+## Results (§65, WSL A; merged and checked by the modeller 2026-12-15)
+
+**§7 row "fail on H16".**
+- **Build and verification pass:** b066e5aa5, then c63b488c0 for the amendment 1 count; B0–B3 pass under
+  amendment 1.
+- **H16 is invalid** (`hg_switch_runs.csv`, `hg_switch_h16_stop.csv`):
+  - the time step collapsed at 13.81 ns (0.41 D/V), and simulation time stopped advancing;
+  - B was already 1.048 at the last record before the collapse (13.67 ns);
+  - the engine was stopped by WSL A.
+- **Nothing was judged:** no t_rb, so no guard, R_α or ε_H. No other H run was started.
+- **Before the collapse** (`hg_switch_tl_hg_H16.csv`; the modeller checked the first zero):
+  - the smallest substrate flow stress on plastic particles falls from about 150 MPa at 7.33 ns to 33 MPa at
+    9.67 ns, and is **0 from 10.00 ns on** (4 particles below 0.1 A, rising to 14 at 13.67 ns);
+  - the projectile never drops below 150 MPa.
+
+  Flow stress 0 is what LAW4 gives at or above T_melt; the temperature was not read.
+- **Prediction** (pass 0.7) missed. The others are not testable.
+- **Modeller's reading (not tested):**
+  - With the switch on, substrate particles near or at melting lose all hourglass resistance, and the run breaks
+    down within 4 ns.
+  - In the E runs, those same particles are held only by the Young's-modulus spring, a numerical stiffness. This
+    fits §63–§64 (α·s controls the surface flow) and V5 (softening off moved it by 0.23 of a step).
+  - The underlying gap may be that the host has no physical resistance for near-molten material (no viscosity, no
+    conduction), rather than the hourglass form itself.
