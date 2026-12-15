@@ -161,7 +161,7 @@ u(b): the §61 / §63 definition (substrate skin point X, u_r/R at the run's own
 - The skin route (§63 V1).
 - An upstream pull request (a later step, Peter's call).
 
-## Amendment 1 (2026-12-14, modeller; PROPOSED, awaiting Peter; answers WSL A's stop at B1/B2, before any judged run)
+## Amendment 1 (2026-12-14, modeller; ADOPTED 2026-12-15, Peter: "Adopt #1"; answers WSL A's stop at B1/B2, before any judged run)
 
 WSL A stopped after B0–B3 (`hg_switch_verify.csv`, `hg_switch_rst_diag.csv`, 58bdb7a):
 - B0 passes (the §63.4 rule; only the global force sums differ, at 10⁻¹⁷).
