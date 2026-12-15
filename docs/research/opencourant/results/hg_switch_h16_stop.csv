@@ -6,5 +6,5 @@ t_last_over_D_V,0.41,hg_switch_runs.csv H16
 last_frame,AL16A011 written 03:09; no frame after,run dir listing
 engine_stopped_by,WSL A (SIGTERM) at 08:13 after about 5 h with simulation time frozen at 1.381e-8 s; engine_rc 3,session
 tl_hg_last_record,t = 1.3667e-8 s cycle 12339: body 2 n_plastic 87046; n_plastic_ehg_lt_0p1A 14; ehg_min_plastic 0.0 Pa; body 1 n_plastic_ehg_lt_0p1A 0; ehg_min_plastic 1.671e8 Pa,runs/H16/tl_hg.csv
-tl_hg_first_zero,body 2 ehg_min_plastic 0.0 Pa already at t = 1.3333e-8 s cycle 11410 (10 particles < 0.1 A),runs/H16/tl_hg.csv
+tl_hg_first_zero,body 2 ehg_min_plastic first 0.0 Pa at t = 1.0000e-8 s cycle 5438 (4 particles < 0.1 A); 0.0 at every later record (corrected: 20a4fcd said 1.3333e-8 s),runs/H16/tl_hg.csv = hg_switch_tl_hg_H16.csv
 guard,not computable: no t_rb (no record with particle z-momentum >= 0 before the run stopped at 0.41 D/V),hs_check.py guard H16 (ValueError: t_rb NaN)
