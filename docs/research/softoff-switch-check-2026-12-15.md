@@ -1,7 +1,7 @@
-# Softening-off switch check, 2026-12-15: with melting taken out, does a yield-stress hourglass modulus remove the α sensitivity and converge the substrate surface flow? (DRAFT, not frozen)
+# Softening-off switch check, 2026-12-15: with melting taken out, does a yield-stress hourglass modulus remove the α sensitivity and converge the substrate surface flow? (frozen)
 
-Status: **draft 2026-12-15 (Peter: "Draft the softening-off switch check"); not frozen.** `kind = check`, no build
-(the §65 engine), deck changes only. No hunch, no budget slot. Nothing below has been run or read.
+Status: **frozen 2026-12-15 (Peter: "Freeze softoff spec"), as drafted in 3e5caab.** `kind = check`, no build
+(the §65 engine), deck changes only. No hunch, no budget slot. Nothing below had been run or read at the freeze.
 
 ## Why
 

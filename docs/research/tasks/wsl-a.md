@@ -5,6 +5,25 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-15-a (open; spec frozen 2026-12-15): softening-off switch check (nine I1 runs, no build)
+
+**Basis:** spec [../softoff-switch-check-2026-12-15.md](../softoff-switch-check-2026-12-15.md) (frozen as drafted in
+3e5caab). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight** (spec §8), committed before any run: engine `ocroot_c63b488c0` and the key echo; the nine decks
+   with their byte diff (`MAT_TMELT`, key, α only); the cost.
+3. **Script** (reusing `hs_check.py`) with spec §2–§3 definitions in its docstring, committed before any run is
+   read.
+4. **D0 first:** commit its row; if u differs from §63 V5 by more than 10⁻⁶ R, stop and ask.
+5. **G16 next:** commit its validity, guard and count row before reading any u; if it fails, stop and ask.
+6. Then N16a2, N16a10, G16a2, G16a10, GJ16, G8 and G32; commit each row before reading any u.
+7. **Rows:** `softoff_switch_{decks,runs,guard,bins,verdict}.csv` under `docs/research/opencourant/results/`. Commit
+   the judged rows before any reading.
+8. **Write-up §66:** deviations first, preflight, deck diff, checks, validity and guard, D_E, R_α and ε_G with
+   classes, the reported items, the §5 row, the §7 predictions against the result, and what was read. Push and
+   stop.
+
 ## Task 2026-12-14-d (closed 2026-12-15, §65: fail on H16; spec frozen 2026-12-14, amendment 1): hourglass yield-stress switch (build + six I1 runs)
 
 **Basis:** spec [../hourglass-yield-switch-check-2026-12-14.md](../hourglass-yield-switch-check-2026-12-14.md) (frozen
