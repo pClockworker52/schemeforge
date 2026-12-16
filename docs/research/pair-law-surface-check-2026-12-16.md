@@ -1,6 +1,7 @@
 # Pair-law surface check, 2026-12-16: does the substrate surface excess predate the facet contact? (frozen)
 
-Status: **frozen 2026-12-16 (Peter: "Freeze pair-law check"), as drafted in 6fc378a.** `kind = check`, post-processing only:
+Status: **frozen 2026-12-16 (Peter: "Freeze pair-law check"), as drafted in 6fc378a; amendment 1 adopted 2026-12-16 (modeller, pre-data
+definition fix, see the end).** `kind = check`, post-processing only:
 existing frames of existing runs. No build, no engine run, no hunch, no budget slot. Nothing below has been computed.
 
 ## Why
@@ -109,3 +110,20 @@ WSL A, in order, stopping at the first failure:
    the result, what was read. Push and stop.
 
 Blind rules hold: simulation output only, no measured data, nothing from `~/.schemeforge/`, CS-20c sealed.
+
+## Amendment 1 (2026-12-16, modeller; ADOPTED as a pre-data definition fix, reported to Peter; answers WSL A's stop)
+
+**What WSL A found** (checks 9341edb, from column positions only; no displacement read): on the R/8 lattice the
+innermost column sits at r = 0.088 R, so bins 0, 2 and 4 hold no column. R/16 and R/32 have columns in every bin
+0–18. The spec did not say what an empty bin does.
+
+**Fix:** any step or level that involves R/8 (the reported 8 → 16 step, for u_s and layer 1 alone, and the PJ 8 → 16
+values) is summed over the bins where every run in it has a column (for R/8: bins 1, 3, 5–18), with the F16 weights
+unchanged. The excluded bins are named in the row. Nothing judged changes: ρ and T on 16 → 32 use bins 0–18 as
+frozen.
+
+**Why the modeller may adopt it:** it touches a reported quantity only, and no displacement had been read.
+
+**Also noted (WSL A's script, not the spec):** the frame-time tolerance was widened to 5 % of the frame interval
+(cf33d7702), because R/8 frames are written up to 10 ps late. A frame selection check, not a definition; listed as a
+deviation in §68.
