@@ -5,6 +5,19 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-16-a (open; spec frozen 2026-12-16): guard-meaning check (existing D0 and G16 frames)
+
+**Basis:** spec [../guard-meaning-check-2026-12-16.md](../guard-meaning-check-2026-12-16.md) (frozen as drafted in
+1074c39). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Script**, with spec §2–§3 definitions in its docstring, committed before any new quantity is computed. Reuse
+   `so_check.py`'s particle set, layers and fit. No run.
+3. **Rows** `guard_meaning_{pairs,verdict,growth}.csv` and the layer-2 figure; commit them before any reading.
+4. **Write-up §67:** deviations first, inputs, C_in and C_cross for G16 and D0 (per layer and band), direction
+   shares, growth, the class (including the "fit bias" rule), the §5 row, the §6 prediction against the result, and
+   what was read. Push and stop.
+
 ## Task 2026-12-15-a (closed 2026-12-16, §66: fail on G16 (guard); spec frozen 2026-12-15): softening-off switch check (nine I1 runs, no build)
 
 **Basis:** spec [../softoff-switch-check-2026-12-15.md](../softoff-switch-check-2026-12-15.md) (frozen as drafted in

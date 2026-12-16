@@ -1,6 +1,6 @@
-# Guard-meaning check, 2026-12-16: is G16's surface disorder hourglass noise or a sharp layered shear? (DRAFT, not frozen)
+# Guard-meaning check, 2026-12-16: is G16's surface disorder hourglass noise or a sharp layered shear? (frozen)
 
-Status: **draft 2026-12-16 (Peter: "Draft guard check"); not frozen.** `kind = check`, zero compute: existing frames
+Status: **frozen 2026-12-16 (Peter: "Freeze guard check"), as drafted in 1074c39.** `kind = check`, zero compute: existing frames
 of D0 and G16 only. No run, no build, no hunch, no budget slot. **Post hoc**: designed after §66's guard values were
 seen.
 
