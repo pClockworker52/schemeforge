@@ -5,10 +5,10 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-17-a (prepared; start only after the spec is frozen): viscous hourglass check (build + I1 runs)
+## Task 2026-12-17-a (open; spec frozen 2026-12-16): viscous hourglass check (build + I1 runs)
 
-**Basis:** spec [../viscous-hourglass-check-2026-12-16.md](../viscous-hourglass-check-2026-12-16.md) (frozen commit to
-be named here). The spec holds over the task. Never edit the spec.
+**Basis:** spec [../viscous-hourglass-check-2026-12-16.md](../viscous-hourglass-check-2026-12-16.md) (frozen as drafted in
+4c37bdc). The spec holds over the task. Never edit the spec.
 
 1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
 2. **Preflight** (spec §9.1), committed before any code.

@@ -1,6 +1,6 @@
-# Viscous hourglass check, 2026-12-16: does the LAMMPS viscous hourglass form hold the plastic substrate layer without setting its flow? (DRAFT, not frozen)
+# Viscous hourglass check, 2026-12-16: does the LAMMPS viscous hourglass form hold the plastic substrate layer without setting its flow? (frozen)
 
-Status: **draft 2026-12-16 (Peter: "Draft the viscous hourglass spec").** `kind = check`, a fork build plus I1 runs. No
+Status: **frozen 2026-12-16 (Peter: "Freeze viscous check"), as drafted in 4c37bdc.** `kind = check`, a fork build plus I1 runs. No
 hunch, no budget slot. Nothing below has been built or run.
 
 ## Why
