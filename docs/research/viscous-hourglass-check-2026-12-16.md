@@ -174,3 +174,41 @@ the modeller's choice; the miss is the modeller's.
   frame 20 is nearer by 0.4 ps. A_hg grew monotonically in G16 (§67), so a later frame would not lower the ratio
   of 4.76 below 2; not re-read.
 - Prediction (§8): build checks 0.85, met; V16 valid and guard 0.45, guard not met.
+
+## Amendment 2 (2026-12-17, Peter: "With correlations, and I want to try the two runs you proposed"; a rule changed after V16's guard was seen)
+
+The frozen §6 row "fail" said no more hourglass variants. Peter reopens one question: **does a stronger viscous
+amplitude hold the layer, and if so, does the surface flow then depend on the amplitude?**
+
+**Runs** (B16, I1 no-bond, softening on, `tl.hg_form = viscous`, spring α 5; decks as V16 except the α_v line):
+
+| Run | α_v |
+|---|---|
+| V16v10 | 10 |
+| V16v20 | 20 |
+
+They replace V16v2, V16v10 of §3 (V16v2 is dropped: α_v 5 already fails). VJ16, V8 and V32 stay unrun.
+
+**Checks per run:** validity and guard as §4 (A_hg ≤ 2 × the B16 E-spring baseline 0.0583), cap flag; rows committed
+before any u is read. u is read only for runs that pass the guard.
+
+**Judged (only if both pass):** one doubling of the amplitude against one doubling of the E-spring α:
+R_2 = Σ W |u_V16v20 − u_V16v10| / Σ W |u_α10 − u_α5|, where u_α5 is the §63 M0 run (B16, E spring, α 5) and u_α10 the
+§63 V4 α 10 run (existing rows). **≤ 0.2:** removed; **> 0.5:** remains; between: reduced.
+
+| Guards | Meaning | Next (Peter) |
+|---|---|---|
+| both fail | no viscous amplitude up to 20 holds the layer | the hourglass route is closed |
+| only V16v20 passes | holding needs α_v ≈ 20; dependence not judgeable with one passing value | report u_V16v20 − u_B16; Peter |
+| both pass, R_2 > 0.5 | the amplitude sets the flow, as the spring did: a tuning knob, not a fix | the hourglass route is closed |
+| both pass, R_2 ≤ 0.2 | the amplitude no longer sets the flow | V32 at the passing α_v (convergence), then §61 kinematics |
+| both pass, between | reduced | Peter |
+| only V16v10 passes | unexpected (non-monotone) | stop and ask |
+
+**Reported:** A_hg per layer, the §67 correlations C_in and C_cross (1.06 s pairs) for V16, V16v10 and V16v20, e(off),
+t_rb, W_hg, the viscous-mode, gated and capped counts; for runs that pass the guard, u per bin and u − u_B16.
+
+**Prediction (modeller):** V16v10 passes the guard 0.3, V16v20 0.5; given both pass, R_2 ≤ 0.2: 0.2 (the expectation is
+"remains").
+
+**§69** covers the original check (V16 fail) and this amendment, original first.

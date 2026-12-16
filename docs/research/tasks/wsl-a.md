@@ -17,6 +17,8 @@ files or this file. Blind-list papers stay closed.
 4. **V16** first: validity and guard rows committed before any u is read; stop and ask if it fails. Then V16v2,
    V16v10, VJ16, V8, V32, each row committed before reading.
 5. **Write-up §69** (spec §9.4). Push and stop.
+6. **Amendment 2 (2026-12-17, Peter):** V16 failed its guard. Compute the §67 correlations for V16; run V16v10 and
+   V16v20 (spec amendment 2), guards before any u; judge R_2 only if both pass. §69 covers both, original first.
 
 ## Task 2026-12-16-b (closed 2026-12-16, §68: host; spec frozen 2026-12-16): pair-law surface check (existing frames)
 
