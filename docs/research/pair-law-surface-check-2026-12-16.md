@@ -1,6 +1,6 @@
-# Pair-law surface check, 2026-12-16: does the substrate surface excess predate the facet contact? (DRAFT, not frozen)
+# Pair-law surface check, 2026-12-16: does the substrate surface excess predate the facet contact? (frozen)
 
-Status: **draft 2026-12-16 (Peter: "Draft the pair-law check for wsl").** `kind = check`, post-processing only:
+Status: **frozen 2026-12-16 (Peter: "Freeze pair-law check"), as drafted in 6fc378a.** `kind = check`, post-processing only:
 existing frames of existing runs. No build, no engine run, no hunch, no budget slot. Nothing below has been computed.
 
 ## Why

@@ -5,10 +5,10 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-16-b (prepared; start only after the spec is frozen): pair-law surface check (existing frames)
+## Task 2026-12-16-b (open; spec frozen 2026-12-16): pair-law surface check (existing frames)
 
-**Basis:** spec [../pair-law-surface-check-2026-12-16.md](../pair-law-surface-check-2026-12-16.md) (frozen commit to be
-named here). The spec holds over the task. Never edit the spec.
+**Basis:** spec [../pair-law-surface-check-2026-12-16.md](../pair-law-surface-check-2026-12-16.md) (frozen as drafted in
+6fc378a). The spec holds over the task. Never edit the spec.
 
 1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
 2. **Preflight** (spec §7.1), committed before any frame is read.
