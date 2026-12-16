@@ -8748,3 +8748,189 @@ The literal (1.05 s) reading gives the same class.
 No run, no build. No CS-20c, no unbonded-centre radius, no blind-list paper, nothing from `~/.schemeforge/`. STATUS,
 HANDOFF, DECISIONS, solver-facts, hunch, spec and task files are not edited. `check_untouched.sh` is green.
 **Stopped.**
+
+## 68. Pair-law surface check: host (task 2026-12-16-b; spec pair-law-surface-check-2026-12-16.md, frozen as drafted in 6fc378a, amendment 1 in 0a2a484)
+
+Kind: check, post-processing of existing frames. No build, no engine run.
+- Script `hvi/scripts/ps_check.py` on the fork, `cs14-bondpt`:
+  - c8d76f126, committed before any new quantity was computed. The spec §2–§4 definitions and readings P1–P9 are in
+    its docstring.
+  - cf33d7702: the frame-time tolerance (deviation 2).
+  - 790916856: amendment 1.
+- Rows in `docs/research/opencourant/results/`:
+  - the preflight `pair_surface_preflight.md` (93e9cbd, before any frame was read);
+  - `pair_surface_checks.csv` (9341edb);
+  - `pair_surface_{bins,verdict}.csv` (8afb6a7, committed before any reading).
+- All numbers below are from those rows.
+
+**A reported variant that differs from the judged class comes first (spec §4).** The 8 → 16 step on layer 1 alone,
+without the extrapolation, gives ρ 0.698 and T 0.698: **mixed** by the same rule, 0.002 below the host bound ρ ≥ 0.7.
+Every other reported step gives host: 8 → 16 u_s, the J lattice, layer 1 alone on 16 → 32, and the 1.474 variant.
+
+**Class: host (judged, 16 → 32, B lattice).** ρ = 0.725, T = 0.723. Spec §4 row "host": the pair law grows the surface
+the same way, so **the excess is the substrate's.** The next question is Peter's: "hourglass form (viscous) or step
+back; contact changes will not fix it". ρ is 0.025 above the host bound of 0.7.
+
+### 68.1 Deviations
+
+1. **Empty-bin stop, and amendment 1.**
+   - The first full `judge` pass stopped before writing any row: "P8: bin 0 has no column; stop and ask".
+   - From the column positions alone (no displacement read): on R/8 the innermost column is at r = 0.088 R, so bins 0,
+     2 and 4 hold no column. R/16 and R/32 have columns in every bin 0–18. The spec did not say what an empty bin does.
+   - Amendment 1 (modeller, 2026-12-16, pre-data, 0a2a484): any step or level that involves R/8 is summed over the bins
+     where every run in it has a column (R/8: bins 1, 3, 5–18), with the F16 weights unchanged, and the excluded bins
+     are named in the row. This covers the 8 → 16 step for u_s and for layer 1 alone, and the PJ 8 → 16 values. The
+     judged ρ and T (16 → 32, bins 0–18) are unchanged.
+2. **Frame-time tolerance** (cf33d7702; a script-level frame-selection check, not a spec definition).
+   - Reading P4 checks that every frame read lies at its nominal time (k − 1) · 1.333 ns. The tolerance was first
+     5·10⁻¹² s.
+   - The first `judge` pass stopped on P8 frame 17, at 21.3433 ns against 21.3333 ns: R/8's larger engine step writes
+     frames up to 10 ps late.
+   - The tolerance became 5 % of the frame interval (67 ps). No judged row had been written.
+3. **Two script commits after the first.** Both were committed before the judged rows were computed. The checks rows
+   (9341edb) come from c8d76f126, the judged rows from 790916856.
+4. **The pair-law t_rb is new.** No committed row held it (preflight §2). It is computed from T01 by the §61
+   definition. For the facet runs it equals §61's to the printed digits (M1 rows).
+5. **PJ 8 → 16** has no facet counterpart (there is no FJ8). It is reported as Σ W |u_PJ16 − u_PJ8| with its ratio to
+   the B steps (reading in the amendment docstring).
+
+### 68.2 Preflight (`pair_surface_preflight.md`, 93e9cbd)
+
+- **Runs:**
+  - P8, P16 and P32: §30 off, engine 27e53d5f0;
+  - PJ8, PJ16 and PJ32: §55 J runs, engine 38639859c. **They have animations.**
+  - F8, F16, F32 (attempt 2), FJ16 and FJ32 (attempt 3): §57.4 I1, engine a9d2b18b4.
+- **Frames:** all at 1.333 ns intervals, with normal termination. P8 and PJ8 have 50 frames (to 65.33 ns), the others
+  51. The frames hold node coordinates and ids.
+- **Deck diff, P against F:** `_0000.rad` and `_0001.rad` are byte-identical on all three meshes. `_hvi.inp` adds only
+  `contact.mode = facet` and `contact.facets = facets.txt`.
+- **Deck diff, PJ against P:** only the particle `/NODE` lines and the sidecar comment differ (§55 rows).
+- **Code between the builds outside contact:** only `hvi_bond.F90` (bond model, off here), `hvi_mod.F90` (sidecar
+  keys), `hvi_out.F90` (output) and the root `CLAUDE.md`. **No TLSPH, material, kernel or time-step file differs.**
+- **Disk:** 615 GB free on WSL; `/mnt/c` is at 98 % (nothing written there).
+
+### 68.3 Checks (`pair_surface_checks.csv`, 9341edb): all pass
+
+| Check | Result |
+|---|---|
+| **M0** e(off) from T01 against the committed values | difference 0.0 on all six pair-law runs: P8 0.0936299, P16 0.0649272, P32 0.0571209 (`tl_cs22_runs.csv`); PJ8 0.0966316, PJ16 0.0619323, PJ32 0.0573740 (`align_quantities.csv`) |
+| **M0** deck diff P16 against F16 (also P8/F8 and P32/F32, reported) | 0 non-contact lines; the only lines are `+contact.mode = facet`, `+contact.facets = facets.txt` |
+| **M1** bridge E_br | F16 0.0217, F32 0.0118 (limit 0.25). t_rb equals §61's (23.33395 and 24.00031 ns), frames 18 and 19 |
+| **M1** Σ W \|Δ_F\| / Σ W \|Δ_F,skin\| | 0.993 (0.8–1.25); Σ W \|Δ_F,skin\| = 15.962 |
+| **M2** columns | every layer-1 particle in bins 0–18 has a layer-2 partner at zero offset, on all 11 runs: 45, 183 and 723 columns at R/8, R/16 and R/32. Layers at z/s = −0.5000 and −1.5539 |
+
+The particle measure tracks §61's skin-point u closely. For example, bin 12: F16 0.3105 against skin 0.3094, F32
+0.4198 against 0.4188 (`pair_surface_bins.csv`).
+
+### 68.4 Judged and reported ratios (`pair_surface_verdict.csv`)
+
+| Step | Item | ρ | T | Class by §4 rule | Σ W \|Δ_F\| | Σ W \|Δ_P\| | Excluded bins |
+|---|---|---|---|---|---|---|---|
+| **16 → 32, B, u_s (1.5 / −0.5)** | **judged** | **0.725** | **0.723** | **host** | 15.846 | 11.487 | none |
+| 8 → 16, B, u_s | reported | 0.730 | 0.730 | host | 17.067 | 12.459 | 0, 2, 4 |
+| 16 → 32, B, layer 1 alone | reported | 0.705 | 0.704 | host | 16.331 | 11.510 | none |
+| 8 → 16, B, layer 1 alone | reported | 0.698 | 0.698 | **mixed** | 17.411 | 12.159 | 0, 2, 4 |
+| 16 → 32, B, u_s variant 1.474 / −0.474 | reported | 0.724 | 0.722 | host | 15.871 | 11.488 | none |
+| 16 → 32, J (PJ against FJ), u_s | reported | 0.767 | 0.766 | host | 15.801 | 12.125 | none |
+
+- **ρ and T differ by at most 0.002 in every row** (equal on the two 8 → 16 rows). So the pair-law step has the facet
+  step's sign in all but a small share of the weight. The pair law grows the surface by about 0.7 of the facet growth,
+  in the same direction, on both steps and both lattices.
+- **Bin values of u_s/R** (`pair_surface_bins.csv`):
+
+| Bin (r/R) | W | P8 | P16 | P32 | F8 | F16 | F32 | PJ16 | PJ32 |
+|---|---|---|---|---|---|---|---|---|---|
+| 6 (0.325) | 5 | 0.0926 | 0.1417 | 0.1644 | 0.1354 | 0.2267 | 0.2903 | 0.1372 | 0.1631 |
+| 12 (0.625) | 12 | 0.1415 | 0.2197 | 0.2992 | 0.1997 | 0.3105 | 0.4198 | 0.2046 | 0.2861 |
+| 18 (0.925) | 21 | 0.1367 | 0.2073 | 0.2751 | 0.1890 | 0.2702 | 0.3396 | 0.1902 | 0.2624 |
+
+  In bin 12 the pair law steps +0.078 and +0.080 R (8 → 16, 16 → 32), and the facet host +0.111 and +0.109 R.
+
+**Other reported values:**
+- **L16** = Σ W |u_P16 − u_F16| / Σ W |Δ_F| = **0.914**. At R/16 the pair-law surface sits below the facet surface by
+  about one facet refinement step: the two contacts load the surface differently (spec §6.2).
+- **Pair-law lattice floor** Σ W |u_PJ16 − u_P16| = 2.590:
+  - 0.226 of Σ W |Δ_P| and 0.163 of Σ W |Δ_F|;
+  - the facet lattice floor Σ W |u_FJ16 − u_F16| is 0.0289 (0.0018 of Σ W |Δ_F|).
+
+  The pair-law registration (§55) moves the R/16 surface by about a quarter of a pair-law step.
+- **PJ 8 → 16** Σ W |u_PJ16 − u_PJ8| = 11.179 (bins 0, 2, 4 excluded): 0.897 of P's 8 → 16 (12.459) and 0.655 of
+  F's (17.067).
+
+### 68.5 Depth profile at bins 8–12 (reported; spec §2, as §62 item D)
+
+Δu_r between meshes at the coarse layer depths. d½ is the depth where Δ falls to half its surface value, in units of
+the finer mesh's s:
+
+| Pair | Surface Δ/R | d½ / s (finer) |
+|---|---|---|
+| P8 → P16 | 0.0661 | 3.51 |
+| P16 → P32 | 0.0649 | 4.37 |
+| F8 → F16 | 0.1086 | 4.06 |
+| F16 → F32 | 0.1065 | 5.04 |
+| PJ16 → PJ32 | 0.0673 | 4.60 |
+| FJ16 → FJ32 | 0.1061 | 5.07 |
+
+- On both hosts the excess is a layer a few finer spacings thick, and it deepens in s from 8 → 16 to 16 → 32.
+- The pair-law excess is about 0.6 of the facet excess at the surface (0.065 against 0.107 R on 16 → 32), and somewhat
+  shallower.
+- The profiles per layer 1–8 of every run are in the verdict rows (item "depth profile"). For example, at the surface
+  (layer 1): P16 0.194, P32 0.259, F16 0.280, F32 0.387 R.
+
+### 68.6 e(off) and t_rb (verdict rows, item "run")
+
+| Run | t_rb (ns) | frame (t, ns) | e(off) | u_s bin 12 / R |
+|---|---|---|---|---|
+| P8 | 22.676 | 18 (22.676) | 0.0936 | 0.1415 |
+| P16 | 23.335 | 18 (22.668) | 0.0649 | 0.2197 |
+| P32 | 23.334 | 18 (22.669) | 0.0571 | 0.2992 |
+| PJ8 | 23.004 | 18 (22.670) | 0.0966 | 0.1365 |
+| PJ16 | 23.336 | 18 (22.667) | 0.0619 | 0.2046 |
+| PJ32 | 23.668 | 19 (24.000) | 0.0574 | 0.2861 |
+| F8 | 23.001 | 18 (22.670) | 0.0766 | 0.1997 |
+| F16 | 23.334 | 18 (22.668) | 0.0639 | 0.3105 |
+| F32 | 24.000 | 19 (24.000) | 0.0692 | 0.4198 |
+| FJ16 | 23.668 | 19 (24.001) | 0.0634 | 0.3105 |
+| FJ32 | 24.000 | 19 (24.000) | 0.0683 | 0.4193 |
+
+- e(off) equals the committed values (M0; F from `facet_impact_i1_judged.csv`).
+- **The frame is chosen by actual frame time.** P16 and P32 have t_rb ≈ 23.33 ns, almost halfway between frames 18
+  and 19 (as §63.4); the nearer frame by actual frame time is 18. The pair-law 16 → 32 step therefore compares the same
+  frame (18), while the facet step compares frames 18 and 19 (as §61).
+- Each run is read at its own t_rb as the spec says. How much this frame difference contributes to ρ is not computed
+  here.
+
+### 68.7 Spec §4 row
+
+| Class | ρ | T | Meaning | Next question (Peter decides) |
+|---|---|---|---|---|
+| **host** | 0.725 | 0.723 | the pair law grows the surface the same way: the excess is the substrate's | hourglass form (viscous) or step back; contact changes will not fix it |
+
+**Limits:**
+- ρ is 0.025 above the host bound, and one reported variant (8 → 16, layer 1 alone, ρ 0.698) falls on the mixed side.
+- The pair-law growth is about 0.7 of the facet growth, not all of it.
+- The two contacts load the surface differently (L16 0.91). The pair-law registration moves the R/16 surface by 0.23
+  of a pair-law step.
+
+### 68.8 Spec §5 prediction against the result
+
+| Prediction (modeller; informed by §41 and §45) | p | Result |
+|---|---|---|
+| **host** | 0.6 | **yes** (ρ 0.725, T 0.723) |
+| mixed | 0.3 | no (one reported variant is mixed) |
+| contact-driven | 0.1 | no |
+
+### 68.9 What was read
+
+- **Every run:** decks (`_0000.rad`, `_0001.rad`, `_hvi.inp`), T01 (t_rb, e(off)), the listing termination line, and
+  the animation frames near t_rb (the candidates around round(t_rb / 1.333 ns), node positions and ids).
+- No interface file, `tl_diag.csv` or listing beyond termination.
+- **Committed rows:** `tl_cs22_runs.csv`, `align_quantities.csv`, `align_decks.csv`, `facet_impact_i1_judged.csv`,
+  `facet_impact_i1_runs.csv` and `interface_kinematics_ur_rb.csv` (§61 skin u and t_rb for M1).
+- **Other files:** the fork's git log and diff stat (file names), the spec with amendment 1, §55, §61 and §62 of this
+  log, and `rl_check.py` (d½).
+- **Read between the stop and amendment 1:** the column count per bin from the cached geometry (no displacement).
+
+No build, no engine run. No measured data, no CS-20c, no unbonded-centre radius, no blind-list paper, nothing from
+`~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, solver-facts, hunch, spec and task files are not edited.
+`check_untouched.sh` is green. **Stopped.**
