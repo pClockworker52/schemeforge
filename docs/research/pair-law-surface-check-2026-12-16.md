@@ -127,3 +127,30 @@ frozen.
 **Also noted (WSL A's script, not the spec):** the frame-time tolerance was widened to 5 % of the frame interval
 (cf33d7702), because R/8 frames are written up to 10 ps late. A frame selection check, not a definition; listed as a
 deviation in §68.
+
+## Results (§68, merged 2026-12-16; recomputed by the modeller from the committed rows)
+
+Rows `pair_surface_{checks,bins,verdict}.csv` (9341edb, 8afb6a7), script `ps_check.py` on `cs14-bondpt`. Checks M0–M2
+pass (bridge E_br 0.022 / 0.012, step ratio 0.993).
+
+| Comparison | ρ | T | Class |
+|---|---|---|---|
+| **16 → 32, B, u_s (judged)** | **0.725** | **0.723** | **host** |
+| 16 → 32, B, layer 1 alone | 0.705 | 0.704 | host |
+| 16 → 32, B, u_s with 1.474 / −0.474 | 0.724 | 0.722 | host |
+| 16 → 32, J | 0.767 | 0.766 | host |
+| 8 → 16, B, u_s (bins 1, 3, 5–18) | 0.730 | 0.730 | host |
+| 8 → 16, B, layer 1 alone (same bins) | 0.698 | 0.698 | mixed (0.002 under the line) |
+
+- **Class: host**, with a thin margin on size: ρ 0.725 against the 0.7 line. T ≈ ρ, so the pair-law step goes the same
+  way as the facet step in every bin.
+- Bin 12 u_s at t_rb: pair law 0.142 / 0.220 / 0.299 R, facet 0.200 / 0.310 / 0.420 R (R/8 / R/16 / R/32). The pair
+  law grows about 0.08 R per refinement, the facet contact about 0.11 R.
+- Level at R/16: L16 = 0.91 of a facet step (the pair law sits lower). Depth of the step: d½ 3.5 / 4.4 (pair, 8→16 /
+  16→32) against 4.1 / 5.0 finer spacings (facet).
+- Lattice floors: pair law 0.23 of its own step (registration), facet 0.002.
+- Prediction (§5): host 0.6, met.
+- **Reading:** most of the excess (about 0.7 of the step) belongs to the TLSPH substrate and is there with either
+  contact; the facet contact adds about 0.3 on top and raises the level. A contact change alone will not remove it.
+- Verification: ρ and T of all six comparisons recomputed from the bin rows with F16 weights (sum 183); every value
+  matches; the excluded R/8 bins are 0, 2, 4.
