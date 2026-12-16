@@ -1,6 +1,7 @@
 # Viscous hourglass check, 2026-12-16: does the LAMMPS viscous hourglass form hold the plastic substrate layer without setting its flow? (frozen)
 
-Status: **frozen 2026-12-16 (Peter: "Freeze viscous check"), as drafted in 4c37bdc.** `kind = check`, a fork build plus I1 runs. No
+Status: **frozen 2026-12-16 (Peter: "Freeze viscous check"), as drafted in 4c37bdc; amendment 1 adopted 2026-12-16 (modeller, pre-data
+definition fix of a build check, see the end).** `kind = check`, a fork build plus I1 runs. No
 hunch, no budget slot. Nothing below has been built or run.
 
 ## Why
@@ -137,3 +138,22 @@ WSL A, in order, stopping at the first failure:
    the §6 row, the §8 prediction against the result, what was read. Push and stop.
 
 Blind rules hold: simulation output only, no measured data, nothing from `~/.schemeforge/`, CS-20c sealed.
+
+## Amendment 1 (2026-12-16, modeller; ADOPTED as a pre-data definition fix, reported to Peter; answers WSL A's stop before any V run)
+
+**What WSL A found** (preflight 2d1ad9c, rows 7e6461b): B1, B2 and the pair-power half of B3 pass. B is undefined on
+the B2/B3 coupon: it starts at rest (KE₀ = 0, B divides by it), and its `/IMPVEL` drive work is not booked in
+`tl_diag.csv`. B2 also exercised neither the ṙ cap (no pair reached it) nor the symmetry-image path. The coupon was
+the modeller's choice; the miss is the modeller's.
+
+**Fix (WSL A's option (a), extended):**
+1. **B3′:** run the B0 deck (I1 B16 to 0.5 D/V) with `tl.hg_form = viscous`. B within 0.98–1.02 at every record is
+   the energy half of B3. No u, A_hg or interface quantity is read from this run.
+2. **B2′:** in the same run, a pair dump (`tl.hg_dump`) at one cycle near the end of compression, chosen by cycle
+   number before the run. Python against Fortran as B2 (relative 10⁻¹⁰, gate and cap decisions identical), reported
+   separately for capped pairs and for pairs with a symmetry image. If either set is empty at that cycle, say so; it
+   is not a failure.
+3. The output-only additions `tl_hg_pp.bin` (per-particle counts, needed for the cap flag) and `tl.hg_dump` are
+   accepted as deviations, listed in §69.
+
+**Why the modeller may adopt it:** it fixes the definition of a build check; no V run exists and nothing judged changes.
