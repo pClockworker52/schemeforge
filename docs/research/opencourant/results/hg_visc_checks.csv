@@ -1,0 +1,8 @@
+item,check,passed,normal_termination,n_compared,n_identical,differ,only_a,only_b,rst_trailer_only,tl_hg_records,n_visc_pairs_max,n_plastic_gt_1em3_max,note,cycle,n_rows,n_code0,n_gated,n_capped,n_flag_mismatch,n_force_above_1em10,n_ungated_nonzero,n_pla_not_above_1em3,rel_force_max,n_power_positive,power_max_over_f_dv,dev_dX,dev_dx,dev_dv,dev_Fj,dev_X_deck,pass_B2,pass_B3_power,n_visc_pairs_max_body1,n_visc_pairs_max_body2,e_kin_first_record_J
+B1,"elastic coupon I0P-A05: spring (B1a, key absent) vs viscous (B1b)",1,1,6,4,none,none,tl_hg.csv tl_hg_pp.bin,CWFA05tlb_0000_0001.rst CWFA05tlb_0001_0001.rst,1410,0,0,threads 1,,,,,,,,,,,,,,,,,,,,,,
+B2,"I0-A05 viscous, dump at cycle 100: Fortran force vs Python spec 1",1,1,,,,,,,,,,,100,99888,99888,46120,0,0,0,0,0,0.0,0,-0.4536135113076787,0.0,0.0,0.0,0.0,0.0,1,1,,,
+B2,"I0-A05 viscous, dump at cycle 200: Fortran force vs Python spec 1",1,1,,,,,,,,,,,200,99888,99888,49626,0,0,0,0,0,0.0,0,-0.45982345005301334,0.0,2.9947137044597153e-16,0.0,0.0,0.0,1,1,,,
+B2,"I0-A05 viscous, dump at cycle 300: Fortran force vs Python spec 1",1,1,,,,,,,,,,,300,99888,99888,42560,0,0,0,0,0,0.0,0,-0.4658731280233914,0.0,2.9947137044597153e-16,0.0,0.0,0.0,1,1,,,
+B2,I0-A05 viscous: all three dumps,1,1,,,,,,,80,,,,,,,,,,,,,,,,,,,,,,,49944,49944,
+B3,I0-A05 viscous: every dumped viscous-mode pair power <= 0 (to round-off),1,1,,,,,,,,,,,,299664,,,,,,,,,0,-0.4536135113076787,,,,,,,,,,
+B3,I0-A05 viscous: B within 0.98-1.02,,,,,,,,,,,,"undetermined: B divides by e_kin(0) = 0 and the coupon's /IMPVEL work is not booked (preflight R2); question to the modeller, not judged",,,,,,,,,,,,,,,,,,,,,,0.0
