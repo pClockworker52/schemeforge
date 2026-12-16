@@ -5,6 +5,19 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-16-b (prepared; start only after the spec is frozen): pair-law surface check (existing frames)
+
+**Basis:** spec [../pair-law-surface-check-2026-12-16.md](../pair-law-surface-check-2026-12-16.md) (frozen commit to be
+named here). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight** (spec §7.1), committed before any frame is read.
+3. **Script** with spec §2–§4 definitions in its docstring, committed before any new quantity is computed. No run.
+4. **Checks M0–M2**, rows committed; stop and ask on a failure.
+5. **Rows** `pair_surface_{checks,bins,verdict}.csv`, committed before any reading.
+6. **Write-up §68:** deviations first, preflight, checks, judged table, class, the §4 row, the §5 prediction against
+   the result, what was read. Push and stop.
+
 ## Task 2026-12-16-a (closed 2026-12-16, §67: mixed; spec frozen 2026-12-16): guard-meaning check (existing D0 and G16 frames)
 
 **Basis:** spec [../guard-meaning-check-2026-12-16.md](../guard-meaning-check-2026-12-16.md) (frozen as drafted in
