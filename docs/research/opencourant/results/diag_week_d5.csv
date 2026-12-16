@@ -1,0 +1,3 @@
+item,case,dir,deck_sha256,base,base_sha256,tl_visc_q1,diff_AL16_0000.rad,diff_AL16_0001.rad,diff_AL16_hvi.inp,diff_facets.txt
+deck,D5a,/home/peter/oc_runs/hvi_dw/decks/D5a,f4a4893642a9f55c,/home/peter/oc_runs/hvi_fi/decks/B16,60a0e2972b0b6c92,0.05,identical,identical,-tl.visc_q1 = 0.1 ; +tl.visc_q1 = 0.05,identical
+deck,D5b,/home/peter/oc_runs/hvi_dw/decks/D5b,3a9122d4a62ef01f,/home/peter/oc_runs/hvi_fi/decks/B16,60a0e2972b0b6c92,0.2,identical,identical,-tl.visc_q1 = 0.1 ; +tl.visc_q1 = 0.2,identical
