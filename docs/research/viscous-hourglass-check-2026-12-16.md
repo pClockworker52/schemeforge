@@ -157,3 +157,20 @@ the modeller's choice; the miss is the modeller's.
    accepted as deviations, listed in §69.
 
 **Why the modeller may adopt it:** it fixes the definition of a build check; no V run exists and nothing judged changes.
+
+## Results so far (rows merged 2026-12-17; checked by the modeller; §69 not yet written)
+
+- **Build:** B0 (keys absent, identical to c63b488c0 except restart trailers), B1, B2 (299 664 pairs exact), B2′ at
+  cycle 6000 of the I1 viscous run (2 994 476 pairs, max rel 2.8·10⁻¹²; 172 capped, 86 796 with an image; gate and cap
+  identical), B3 pair power ≤ 0, B3′ (B 1.0000–1.0016): **all pass** (rows 83bec79, c2609a1).
+- **V16** (c83f8f7, 77b3adc): **valid** (normal termination at 2 D/V, B 1.0000–1.0017, v ≤ 1.41 V, mass ok;
+  W_hg/KE₀ 0.125 at the end). **Guard fails:** A_hg 0.2776 against the B16 E-spring baseline 0.0583, ratio 4.76 > 2
+  (recomputed from the rows). Layers 0.212 / 0.388 / 0.226 s (layer 2 the largest, as G16). Cap flag 0: no capped
+  evaluation in layers 1–3 at t_rb, so the cap is not the reason. No u read.
+- **§6 row: "fail"** — none of the three hourglass forms (E spring, yield spring, viscous) holds the plastic layer
+  without setting it. Next question (Peter): step back on the host, or a stabilisation of another kind; no more
+  hourglass variants.
+- Minor: V16's t_rb (24.667 ns) lies almost midway between frames 19 (24.000) and 20 (25.334); frame 19 was used,
+  frame 20 is nearer by 0.4 ps. A_hg grew monotonically in G16 (§67), so a later frame would not lower the ratio
+  of 4.76 below 2; not re-read.
+- Prediction (§8): build checks 0.85, met; V16 valid and guard 0.45, guard not met.
