@@ -1,7 +1,9 @@
-item,key,case,value,reference,rel_diff,frame,frame_row,passed,source
-D1,B16: A_hg recomputed equals the guard row,B16,0.058322024774786665,0.058322024774786665,0.0,18,18,1,hg_visc_guard.csv
-D1,D0: A_hg recomputed equals the guard row,D0,0.05458465012436699,0.05458465012436699,0.0,18,18,1,softoff_switch_guard.csv
-D1,G16: A_hg recomputed equals the guard row,G16,0.49593362202745545,0.49593362202745545,0.0,19,19,1,softoff_switch_guard.csv
-D1,V16: A_hg recomputed equals the guard row,V16,0.27761027442085157,0.27761027442085157,0.0,19,19,1,hg_visc_guard.csv
-D1,V16v10: A_hg recomputed equals the guard row,V16v10,0.1924529904127721,0.1924529904127721,0.0,19,19,1,hg_visc_guard.csv
-D1,V16v20: A_hg recomputed equals the guard row,V16v20,0.12772350221641132,0.12772350221641132,0.0,19,19,1,hg_visc_guard.csv
+item,key,case,value,reference,rel_diff,frame,frame_row,passed,source,dir,deck_sha256,base,base_sha256,diff_AL16_0000.rad,diff_AL16_0001.rad,diff_AL16_hvi.inp,diff_facets.txt
+D1,B16: A_hg recomputed equals the guard row,B16,0.058322024774786665,0.058322024774786665,0.0,18,18,1,hg_visc_guard.csv,,,,,,,,
+D1,D0: A_hg recomputed equals the guard row,D0,0.05458465012436699,0.05458465012436699,0.0,18,18,1,softoff_switch_guard.csv,,,,,,,,
+D1,G16: A_hg recomputed equals the guard row,G16,0.49593362202745545,0.49593362202745545,0.0,19,19,1,softoff_switch_guard.csv,,,,,,,,
+D1,V16: A_hg recomputed equals the guard row,V16,0.27761027442085157,0.27761027442085157,0.0,19,19,1,hg_visc_guard.csv,,,,,,,,
+D1,V16v10: A_hg recomputed equals the guard row,V16v10,0.1924529904127721,0.1924529904127721,0.0,19,19,1,hg_visc_guard.csv,,,,,,,,
+D1,V16v20: A_hg recomputed equals the guard row,V16v20,0.12772350221641132,0.12772350221641132,0.0,19,19,1,hg_visc_guard.csv,,,,,,,,
+N0 deck,N0 deck vs section 69 B0 deck,N0,,,,,,,,/home/peter/oc_runs/hvi_dw/decks/N0,fc7f6ad0453b79e4,/home/peter/oc_runs/hvi_vh/decks/B0,fc7f6ad0453b79e4,identical,identical,identical,identical
+N1 deck,N1 deck vs section 69 B0 deck,N1,,,,,,,,/home/peter/oc_runs/hvi_dw/decks/N1,e0a35d81ef21d66d,/home/peter/oc_runs/hvi_vh/decks/B0,fc7f6ad0453b79e4,identical,identical,+tl.force_dump = 6000 6000 6000,identical
