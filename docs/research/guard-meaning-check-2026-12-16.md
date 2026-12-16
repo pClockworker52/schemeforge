@@ -100,3 +100,25 @@ WSL A, with a script committed before any new quantity is computed.
 - Rows: `guard_meaning_{pairs,verdict,growth}.csv` and the figure, under `docs/research/opencourant/results/`.
 - Write-up: §67.
 - The modeller recomputes the verdict from the committed rows.
+
+## Amendment 1 (2026-12-16, modeller; PROPOSED, awaiting Peter; answers WSL A's stop before §67)
+
+**What WSL A found** (rows d08c886, script 31c8470b9; the set and fit reproduce §66's A_hg):
+- The B16 substrate layers sit at depths 0.5 s, 1.554 s and 2.554 s (the F2 surface layers, solver-facts row 57).
+- The layer 1–2 gap is 1.054 s, just over the spec's 1.05 s cutoff, so no layer 1–2 pair was counted. C_cross covers
+  layers 2–3 only, and says nothing about the surface layer sliding on layer 2, which is the interface the
+  layered-shear reading is about.
+- This is the modeller's miss: row 57 was in the facts checked.
+
+**Literal values already seen** (reported, and kept as such):
+- G16: C_in 0.689, C_cross (2–3 only) 0.163 → class "mixed".
+- D0: 0.980 and 0.997, so no fit bias.
+
+**Proposed:**
+1. The cutoff becomes 1.06 s for all pairs. It admits exactly the vertical layer 1–2 pairs (1.054 s) and nothing
+   else: in-layer second neighbours are at 1.41 s, cross-layer diagonals at 1.45 s.
+2. The judged class uses the 1.06 s pairs. The 1.05 s values above stay in the record as the literal reading.
+3. C_cross is also reported separately for layers 1–2 and 2–3.
+4. **This is a rule changed after data were seen**, so it is Peter's decision. The 1.06 s values are not yet
+   computed. The literal C_in (0.689) already excludes the noise class whichever cutoff is used, because in-layer
+   pairs do not change.
