@@ -212,3 +212,25 @@ t_rb, W_hg, the viscous-mode, gated and capped counts; for runs that pass the gu
 "remains").
 
 **§69** covers the original check (V16 fail) and this amendment, original first.
+
+## Results of amendment 2 and §69 (merged 2026-12-17; recomputed by the modeller from the committed rows)
+
+Rows bf56bf8–74c3be4; write-up §69 (72cd08d). All three runs valid; none cap-limited (cap fraction 0 in layers 1–3).
+
+| Run | α_v | A_hg | ratio to 0.0583 | layers 1 / 2 / 3 | guard | C_in | C_cross (1–2 / 2–3) | e(off) |
+|---|---|---|---|---|---|---|---|---|
+| V16 | 5 | 0.278 | 4.76 | 0.21 / 0.39 / 0.23 | fail | 0.89 | 0.13 / 0.28 | 0.0915 |
+| V16v10 | 10 | 0.192 | 3.30 | 0.17 / 0.27 / 0.13 | fail | 0.93 | 0.24 / 0.38 | 0.0903 |
+| V16v20 | 20 | 0.128 | 2.19 | 0.14 / 0.18 / 0.07 | fail | 0.95 | 0.34 / 0.42 | 0.0906 |
+
+- **Amendment 2 row: both fail** → the hourglass route is closed. No u read; R_2 not judged.
+- Each doubling of α_v lowers the guard ratio by a factor of about 0.68 (4.76 → 3.30 → 2.19). Extrapolated (not
+  measured), α_v of roughly 30–40 would pass; that is 6–8 × the amplitude, and whether the flow then depends on it is
+  untested. The pre-set row closes the route regardless.
+- The disorder is coherent in every run (C_in 0.89–0.95, more coherent as α_v rises), with layers moving partly
+  together (C_cross 0.13–0.42); no zig-zag noise.
+- e(off) is 0.090–0.092 with the viscous form against 0.064 with the E spring (B16, §57.4): the hourglass form changes
+  the rebound by about 40 %. Reported only.
+- Predictions: guard pass 0.3 (α_v 10) / 0.5 (α_v 20), both not met.
+- Verification: the three guard ratios recomputed from A_hg / 0.058322; all 21 correlation values recomputed from
+  sum_dot / sum_abs (difference < 10⁻¹²).
