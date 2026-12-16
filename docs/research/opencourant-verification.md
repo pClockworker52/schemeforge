@@ -8567,3 +8567,184 @@ No other run was started: N16a2, N16a10, G16a2, G16a10, GJ16, G8 and G32 were no
 radius, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, solver-facts, hunch, spec and
 task files are not edited. `check_untouched.sh` is green. Task 2026-12-15-a is done by the modeller's ruling.
 **Stopped.**
+
+## 67. Guard-meaning check: mixed (task 2026-12-16-a; spec guard-meaning-check-2026-12-16.md, frozen as drafted in 1074c39, amendment 1 in f61822e)
+
+Kind: check, zero compute (post-processing of the §66 D0 and G16 frames), no run, no build. **Post hoc**: designed
+after §66's guard values were seen.
+- Script `hvi/scripts/gm_check.py` on the fork, `cs14-bondpt`:
+  - 31c8470b9, committed before any new quantity was computed. The spec §2–§3 definitions and readings M1–M9 are in
+    its docstring.
+  - a400f9b33 (amendment 1): the cutoff becomes a parameter, with mode `rows_a1`. Committed before the amendment rows
+    were computed.
+- Rows in `docs/research/opencourant/results/`, each set committed before it was read:
+  - literal reading (cutoff 1.05 s): `guard_meaning_{pairs,verdict,growth}.csv` and the figure
+    `guard_meaning_layer2_G16.png` (d08c886);
+  - amendment 1 (cutoff 1.06 s): `guard_meaning_a1_{pairs,verdict}.csv` (9a6428c).
+- All numbers below are from those rows.
+
+**Class: mixed (judged on the 1.06 s pairs, amendment 1). Spec §5 row "mixed": no clear reading.**
+
+G16 at its guard frame:
+
+| Reading | C_in | C_cross | Fit bias (D0 C_in ≤ −0.2) | Class |
+|---|---|---|---|---|
+| 1.06 s (judged) | 0.689 | 0.036 | no (D0 0.980) | mixed |
+| 1.05 s (literal) | 0.689 | 0.163 (layers 2–3 only) | no | mixed |
+
+- **Not noise:** C_in is +0.689, far from −0.2, so neighbours within a layer move alike, not against each other.
+- **Not layered shear:** C_in ≥ +0.3 holds, but C_cross is +0.036, above the required ≤ 0.
+- **The two interfaces differ.** Layers 1–2 are slightly opposed (C_cross −0.061); layers 2–3 slightly alike
+  (+0.163). Neither is close to the ≤ 0 needed for a clear "layered shear".
+
+### 67.1 Deviations
+
+1. **Stop at the cutoff, and amendment 1.**
+   - The B16 substrate's reference layers sit at z = −0.5 s, −1.5539 s and −2.5539 s. The layer 1–2 gap is 1.0539 s,
+     just over the spec's 1.05 s cutoff.
+   - The literal rows (d08c886) therefore hold no layer 1–2 pair: all 203 cross pairs were layers 2–3.
+   - I stopped before writing the class. The layer spacing above was read from the deck geometry only, after the
+     literal rows were read. No new quantity was computed before the ruling.
+   - Amendment 1 (Peter, 2026-12-16, f61822e): the cutoff is 1.06 s for all pairs and the class is judged on those
+     pairs. The 1.05 s rows stay as the literal reading, and C_cross is reported for layers 1–2 and 2–3 separately.
+   - This is a rule changed after data were seen. The literal C_in (0.689) and the literal class ("mixed") were known
+     when it was adopted.
+2. **Amendment rows without growth or figure.** The `a1` mode writes pairs and verdict only. Growth and the figure
+   are unchanged from the literal run: the residuals do not depend on the cutoff, and the growth rows' C_cross is the
+   1.05 s (layers 2–3) value.
+3. **Readings fixed in the script (M1–M9).** The ones a reader may want to check:
+   - M3: directions at the particle's reference position;
+   - M4: per-layer C_cross is per layer pair;
+   - M5: a pair's band is the mean of its two reference radii;
+   - M6: the growth frames are 2, 5, 8, … plus the guard frame. First contact = frame 2, the first frame after t = 0,
+     because the particle starts in contact (§65 P4).
+   - M8: under fit bias, only "layered shear" or "fit bias" can result. It did not apply.
+4. **An extra verdict row** in the amendment file: "pair cutoff (s)" = 1.06.
+
+### 67.2 Inputs and checks
+
+- **Frames:** `~/oc_runs/hvi_so/runs/{D0,G16}`. The main frames are the §66 guard frames: D0 frame 18 (22.6675 ns),
+  G16 frame 19 (24.0006 ns).
+- **The set and fit reproduce §66** (check rows in both verdict files). A_hg is 0.0546 (D0) and 0.4959 (G16), equal
+  to `softoff_switch_guard.csv` to within 10⁻¹² relative.
+- **The set:** 609 particles, 203 per layer, none on the axis.
+- **Pairs:**
+
+| Cutoff | in-layer | cross 1–2 | cross 2–3 | layer distance 2 |
+|---|---|---|---|---|
+| 1.05 s (literal) | 1122 | 0 | 203 | 0 |
+| 1.06 s (amendment 1) | 1122 | 203 | 203 | 0 |
+
+- **Added-pair check** (`guard_meaning_a1_verdict.csv`, both runs): the 1.06 s set adds 203 pairs, all layer 1–2,
+  each at 1.053944 s with horizontal offset 0. No added pair is anything other than a vertical layer 1–2 pair (count
+  0). The total goes from 1325 to 1528.
+
+### 67.3 C per layer and per band (main frame)
+
+**Per layer** (`guard_meaning_a1_pairs.csv`; the in-layer values and cross 2–3 are equal in the literal file):
+
+| Pairs | D0 | G16 |
+|---|---|---|
+| in-layer, layer 1 | 0.972 | 0.342 |
+| in-layer, layer 2 | 0.991 | 0.788 |
+| in-layer, layer 3 | 0.986 | 0.832 |
+| in-layer, all (C_in) | 0.980 | **0.689** |
+| cross, layers 1–2 | 0.931 | −0.061 |
+| cross, layers 2–3 | 0.997 | 0.163 |
+| cross, combined (C_cross, 1.06 s) | 0.952 | **0.036** |
+| cross, literal (1.05 s, = layers 2–3) | 0.997 | 0.163 |
+
+**Per 0.2 R band** (amendment 1; cross pairs include layers 1–2):
+
+| Band (r/R) | D0 C_in | D0 C_cross | G16 C_in | G16 C_cross | n in / cross |
+|---|---|---|---|---|---|
+| 0.0–0.2 | 0.886 | 0.972 | 0.430 | 0.063 | 36 / 16 |
+| 0.2–0.4 | 0.986 | 0.997 | 0.494 | 0.215 | 138 / 46 |
+| 0.4–0.6 | 0.991 | 0.995 | 0.857 | −0.125 | 228 / 80 |
+| 0.6–0.8 | 0.994 | 0.989 | 0.968 | 0.348 | 330 / 120 |
+| 0.8–1.0 | 0.963 | 0.867 | 0.939 | 0.611 | 390 / 144 |
+
+- In G16, C_in is lowest at the surface (layer 1, 0.342) and near the axis (0.43–0.49 inside 0.4 R). It is above
+  0.85 from 0.4 R outward.
+- C_cross is negative only in the 0.4–0.6 R band (−0.125). It is clearly positive at 0.6–1.0 R (0.35, 0.61).
+- In D0 every C is ≥ 0.867: the stiff-spring residual is smooth across neighbours and layers.
+
+### 67.4 Direction shares (fraction of Σ|ρ|²; `guard_meaning_verdict.csv`)
+
+| Group | D0 radial / hoop / z | G16 radial / hoop / z |
+|---|---|---|
+| layers 1–3 | 0.659 / 0.004 / 0.336 | 0.353 / 0.126 / 0.521 |
+| layer 1 | 0.628 / 0.006 / 0.366 | 0.411 / 0.331 / 0.258 |
+| layer 2 | 0.707 / 0.001 / 0.292 | 0.304 / 0.058 / 0.638 |
+| layer 3 | 0.657 / 0.005 / 0.337 | 0.440 / 0.025 / 0.535 |
+| band 0.0–0.2 R | 0.159 / 0.040 / 0.801 | 0.171 / 0.304 / 0.525 |
+| band 0.2–0.4 R | 0.373 / 0.010 / 0.617 | 0.541 / 0.161 / 0.298 |
+| band 0.4–0.6 R | 0.600 / 0.004 / 0.396 | 0.358 / 0.029 / 0.613 |
+| band 0.6–0.8 R | 0.759 / 0.002 / 0.239 | 0.253 / 0.025 / 0.722 |
+| band 0.8–1.0 R | 0.783 / 0.001 / 0.216 | 0.328 / 0.044 / 0.628 |
+
+- D0's residual is mostly radial with almost no hoop part, as for an axisymmetric field.
+- G16's residual is mostly normal (z) in layers 2 and 3 and at 0.4–1.0 R. Layer 1 and the band inside 0.2 R carry a
+  hoop share of 0.30–0.33, which is not axisymmetric.
+
+### 67.5 Growth (`guard_meaning_growth.csv`; literal pairs, so C_cross is layers 2–3)
+
+| Frame | t (ns) | D0 A_hg | D0 C_in | D0 C_cross | G16 A_hg | G16 C_in | G16 C_cross |
+|---|---|---|---|---|---|---|---|
+| 2 | 1.33 | 0.0093 | 0.633 | 0.477 | 0.0111 | 0.705 | 0.301 |
+| 5 | 5.33 | 0.0378 | 0.895 | 0.845 | 0.2270 | 0.836 | −0.073 |
+| 8 | 9.33 | 0.0488 | 0.960 | 0.990 | 0.3318 | 0.753 | 0.224 |
+| 11 | 13.33 | 0.0537 | 0.970 | 0.995 | 0.4002 | 0.727 | 0.157 |
+| 14 | 17.33 | 0.0549 | 0.977 | 0.996 | 0.4638 | 0.708 | 0.142 |
+| 17 | 21.33 | 0.0547 | 0.980 | 0.997 | 0.4913 | 0.694 | 0.157 |
+| 18 (D0) / 19 (G16) | 22.67 / 24.00 | 0.0546 | 0.980 | 0.997 | 0.4959 | 0.689 | 0.163 |
+
+- G16's A_hg grows steadily (20-fold from frame 2 to frame 5, then a slower rise to 0.496), with no sign flip.
+- G16's C_in stays positive (0.69–0.84) at every frame. C_cross (2–3) is negative only at frame 5 (−0.073).
+- From frame 17 (21.33 ns) to the guard frame, A_hg changes by 0.005 and C_in by 0.005. Spec §7's concern that the
+  guard frame is 0.333 ns before t_rb does not move these values much on this evidence.
+- D0's A_hg levels off at about 0.055 from frame 11.
+
+### 67.6 The figure (`guard_meaning_layer2_G16.png`)
+
+The figure shows layer 2 of G16 at frame 19 in plan view: in-plane residual arrows, with colour = ρ_z/s. The colour
+range (±1) and the arrow scale were fixed in the code. What it shows, qualitatively (no number is read from it):
+- over most of the layer, neighbouring arrows point alike;
+- the residuals are small beyond about 0.7 R;
+- the normal component is mostly negative (blue);
+- near (0.12, 0.12) R there is a small cluster with arrows in opposed directions and positive ρ_z.
+
+### 67.7 Spec §5 row
+
+| Class | Meaning | Next question (Peter decides) |
+|---|---|---|
+| **mixed** (C_in 0.689, C_cross 0.036 at 1.06 s; no fit bias) | no clear reading | report; Peter decides |
+
+The class is mixed, so the §66 "fail" is not re-read by this check.
+
+### 67.8 Spec §6 prediction against the result
+
+| Prediction (modeller, informed by the layer-2 peak) | p | Result |
+|---|---|---|
+| noise | 0.6 | no (C_in +0.689) |
+| layered shear | 0.2 | no (C_cross +0.036 > 0) |
+| **mixed** | 0.2 | **yes** |
+
+The literal (1.05 s) reading gives the same class.
+
+### 67.9 What was read
+
+- **D0 and G16:**
+  - the deck geometry (`_0000.rad`, `fi_meta.json`);
+  - frame 1 (reference) and the main frames (18; 19);
+  - frames 2, 5, 8, 11, 14 and 17 for the growth rows.
+  No T01, interface file, listing or u(b) was read.
+- **Committed rows:** `softoff_switch_guard.csv` (§66 A_hg and the frames, for the reproduction check).
+- **Other files:** the spec with amendment 1, the task file, and `hs_check.py`, `so_check.py` and `gm_check.py` on
+  the fork.
+- **Read after the literal rows, before amendment 1:** the reference layer z values and the nearest layer 1–2
+  distance, from the deck geometry (no frame).
+
+No run, no build. No CS-20c, no unbonded-centre radius, no blind-list paper, nothing from `~/.schemeforge/`. STATUS,
+HANDOFF, DECISIONS, solver-facts, hunch, spec and task files are not edited. `check_untouched.sh` is green.
+**Stopped.**
