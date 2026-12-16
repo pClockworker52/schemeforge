@@ -29,6 +29,34 @@
 +tl.hg_visc_alpha = 10
 ```
 
+### V16v10 against V16's deck
+
+`AL16_hvi.inp`: 0 lines removed, 1 added; bytes 363 -> 385
+
+```
+@@ -15,0 +16 @@
++tl.hg_visc_alpha = 10
+```
+
+## V16v20 (against `~/oc_runs/hvi_fi/decks/B16`)
+
+`AL16_hvi.inp`: 0 lines removed, 2 added; bytes 342 -> 385
+
+```
+@@ -14,0 +15,2 @@
++tl.hg_form = viscous
++tl.hg_visc_alpha = 20
+```
+
+### V16v20 against V16's deck
+
+`AL16_hvi.inp`: 0 lines removed, 1 added; bytes 363 -> 385
+
+```
+@@ -15,0 +16 @@
++tl.hg_visc_alpha = 20
+```
+
 ## VJ16 (against `~/oc_runs/hvi_fi/decks/J16`)
 
 `AL16_hvi.inp`: 0 lines removed, 1 added; bytes 334 -> 355
