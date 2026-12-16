@@ -97,3 +97,21 @@ byte-identical to the source in all files
 +tl.hg_dump = 100 200 300
 ```
 
+## B3v (against `~/oc_runs/hvi_fi/decks/B16`)
+
+`AL16_0001.rad`: 1 lines removed, 1 added; bytes 240 -> 240
+
+```
+@@ -3 +3 @@
+-   6.66666666667e-08
++   1.66666666667e-08
+```
+
+`AL16_hvi.inp`: 0 lines removed, 2 added; bytes 342 -> 391
+
+```
+@@ -14,0 +15,2 @@
++tl.hg_form = viscous
++tl.hg_dump = 6000 6000 6000
+```
+
