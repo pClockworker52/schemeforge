@@ -8934,3 +8934,215 @@ the finer mesh's s:
 No build, no engine run. No measured data, no CS-20c, no unbonded-centre radius, no blind-list paper, nothing from
 `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, solver-facts, hunch, spec and task files are not edited.
 `check_untouched.sh` is green. **Stopped.**
+
+## 69. Viscous hourglass check: fail on V16, and no viscous amplitude up to 20 holds the layer (task 2026-12-17-a; spec viscous-hourglass-check-2026-12-16.md, frozen as drafted in 4c37bdc, amendment 1 in f4c455e, amendment 2 in a98e7c5)
+
+Kind: one engine build, build verification B0–B3 (with B2′ and B3′ of amendment 1), and three I1 runs (V16, then
+V16v10 and V16v20 of amendment 2). No u was read for any run: none passed the guard.
+- **Engine:** fork branch `cs16-hgvisc`, 310545917 (from `cs15-hgplastic` c63b488c0). Pushed and installed as
+  `~/oc_runs/ocroot_310545917`.
+- **Scripts:** `hvi/decks/vh_cs18.py` and `hvi/scripts/vh_check.py` on `cs14-bondpt`, 29b8299c4 to 9340148a1.
+- **Rows:** `hg_visc_*.csv` in `docs/research/opencourant/results/`. All numbers below are from those rows, with
+  their commits.
+
+**Outcome.**
+- **Original check (spec §6):** row "fail". V16 is valid, but its guard fails: A_hg 0.278 against the B16 E-spring
+  baseline 0.0583, ratio 4.76 (limit 2).
+- **Amendment 2:** row **"both fail"**. V16v10 (α_v 10) and V16v20 (α_v 20) are valid, and both fail the guard: ratio
+  3.30 and 2.19. Its meaning: "no viscous amplitude up to 20 holds the layer". Next (Peter): "the hourglass route is
+  closed".
+- **The trend.** A_hg falls with the amplitude: 0.278, 0.192 and 0.128 at α_v 5, 10 and 20. The disorder is coherent
+  at every amplitude (in-layer correlation 0.89–0.95, §69.4). V16v20 misses the limit by 10 % (2.19 against 2.0); a
+  larger α_v was not run.
+
+### 69.1 Deviations
+
+1. **Amendment 1** (modeller, pre-data, f4c455e).
+   - **The problem.** B was undefined on the B2/B3 coupon (§57.2 I0-A05). The coupon starts at rest (e_kin(0) = 0),
+     and its `/IMPVEL` drive work is not booked (preflight reading R2, 2d1ad9c). I stopped and asked.
+   - **The fix.** B3′ judges B on the B0 deck (I1 B16 to 0.5 D/V) run with `viscous` (case B3v). B2′ adds one pair
+     dump in that run, at cycle 6000, named in a committed deck row before the run (ee51447). B2′ is reported
+     separately for capped pairs and for pairs with a symmetry image.
+   - **Outcome.** B3's energy half on the coupon stays "undetermined" in `hg_visc_checks.csv`; B3′ replaces it.
+2. **Amendment 2** (Peter, 2026-12-17, a98e7c5). This changes a rule after V16's guard was seen.
+   - **Runs:** V16v10 and V16v20 replace V16v2 and V16v10 of spec §3. VJ16, V8 and V32 stay unrun.
+   - **Judged quantity:** R_2 = Σ W |u_V16v20 − u_V16v10| / Σ W |u_V4b − u_M0|, judged only if both runs pass.
+   - **Reported:** the §67 correlations for all three runs.
+   - **R_v and ε_V** of the original spec were never computed.
+3. **Output-only additions, accepted in amendment 1 item 3:**
+   - `tl_hg_pp.bin`: per-particle viscous-mode, gated and capped counts. The spec §4 cap flag needs layers 1–3,
+     which the per-body totals in `tl_hg.csv` cannot give.
+   - The key `tl.hg_dump`: the per-pair dump for B2 and B2′. It takes three cycle numbers, so B3v lists 6000 three
+     times; one file is written.
+   - Under `viscous`, `tl_hg.csv` has its own columns (`n_plastic_gt_1e-3`, the three counts and `w_hg_visc`). It is
+     not the `tl.hg_plastic = all` format.
+   - `tl.hg_form = viscous` together with `tl.hg_plastic = all` is fatal (preflight R4).
+4. **Extra row files** beyond `hg_visc_{decks,checks,runs,verdict}.csv`:
+   - `hg_visc_preflight.md`, `hg_visc_deck_diff.md`, `hg_visc_vruns.csv`, `hg_visc_guard.csv`;
+   - for amendment 2: `hg_visc_a2_corr.csv` and `hg_visc_a2_verdict.csv`.
+
+   `hg_visc_verdict.csv` and any bins file do not exist: nothing was judged on u.
+5. **Guard baseline for B16** (preflight R7). A_hg is computed on the §57.4 B16 run itself, as spec §4 names
+   (9d3695f). It equals the §65 M0 value (0.058322). J16, B8 and B32 are copied from `hg_switch_guard.csv`.
+6. **Script fixes after the first commit** (each before the rows it affects were read):
+   - 6f1ed7615: the B3 power maximum started at 0 and hid the negative maximum. Reporting only; I fixed it after I had
+     seen the first B3 row.
+   - 9340148a1: a duplicate row key in B2′.
+   - The corr check-row key (commit after 2f04e7d). 2f04e7d says it holds the amendment-2 correlation rows, but the
+     corr mode had stopped on that error first. That commit holds only the guard and cap rows. The correlation rows
+     are in ddce5f4, committed before reading.
+7. **B0 and B1 ran on 1 thread** so that the outputs compare byte for byte. B0 took 5460 s, B0c 5362 s.
+
+### 69.2 Build (preflight `hg_visc_preflight.md` 2d1ad9c; design `hvi/CS16-DESIGN.md` 4876dab1b)
+
+| Commit | Parent | Diff | Engine sha256 | check_untouched |
+|---|---|---|---|---|
+| 310545917 | c63b488c0 (via the design-note commit 4876dab1b) | 2 code files (`hvi_mod.F90`, `tl_mod.F90`), +168 −10; the note +68 | 98a070790c8a6de5… | green |
+
+- **Keys:**
+  - `tl.hg_form = spring | viscous`, default `spring`;
+  - `tl.hg_visc_alpha`, default `tl.hg_alpha`, only with `viscous`;
+  - `tl.hg_dump`, output only.
+- **Force.** A pair with max(ε_p,i, ε_p,j) > 10⁻³ uses the LAMMPS form of spec §1. Every other pair keeps the
+  c63b488c0 spring line for line.
+  - h, c₀, ρ₀ and W′ are taken as the `tl_visc_form == 1` branch: c₀ is the mean of the two particles' current
+    material sound speeds, 6399 m/s at reference, so the cap is 64.0 m/s (preflight P6).
+  - The work goes into `tl_whg`, which enters B (preflight P4).
+- **Preflight facts:** all I1 decks use `tl.visc = lammps` (q1 0.1, q2 0) and α 5. The LAMMPS source read is sha256
+  `30a9dc923d9e86ed…`, the file SPEC-TL read.
+
+### 69.3 Build verification (`hg_visc_checks.csv`: 7e6461b, 83bec79, c2609a1; run facts `hg_visc_vruns.csv`)
+
+| Item | Result | What was compared |
+|---|---|---|
+| **B0** (keys absent, B16 to 0.5 D/V, B0 on the new build vs B0c on c63b488c0) | pass | 20 output files: 18 byte-identical (frames through `anim_to_vtk`, interface file field by field), 2 restart files identical except their 16-byte trailer |
+| **B1** (I0P-A05 elastic press, key absent vs `viscous`) | pass | 6 files: 4 identical, 2 restart files trailer-only. `tl_hg.csv` and `tl_hg_pp.bin` only in the viscous run, n_visc_pairs 0 at all 1410 records |
+| **B2** (I0-A05, LAW2, to 2.0 ns, dump at cycles 100, 200, 300) | pass | 99 888 viscous-mode rows per dump (gated 46 120 / 49 626 / 42 560). The Python evaluation of spec §1 equals the Fortran force exactly (max relative difference 0.0); gate and cap identical. Every row has max ε_p > 10⁻³. **No row was capped and no row had an image** (the coupon has no symmetry plane). The dumped X equals the deck node coordinates of the same id |
+| **B3** pair power | pass | power ≤ 0 on all 299 664 rows. The largest normalised power p / (\|f\|\|dv\|) over gated rows is −0.454: every gated pair strictly dissipates |
+| B3 energy, on the coupon | undetermined | replaced by B3′ (amendment 1) |
+| **B3′** (B0 deck with `viscous`, B3v) | pass | B 1.0000008–1.0016157 at all 51 records to 16.67 ns |
+| **B2′** (B3v, cycle 6000) | pass | all 2 994 476 viscous-mode rows: max relative 2.8·10⁻¹²; **capped 172** rows: 1.4·10⁻¹⁵; **image 86 796** rows: 2.8·10⁻¹³. Gate and cap identical everywhere; no positive pair power. Neither set is empty |
+
+### 69.4 V16 (run row c83f8f7, committed before the guard; guard and cap 77b3adc; correlations ddce5f4)
+
+**Validity: pass.**
+- Normal termination at 1.99 D/V (t_last ≥ 0.995 T_END).
+- Mass 0.99999986 of the deck.
+- B 1.0000–1.0017 at every record.
+- v max 1.41 V.
+- W_hg at the end is 0.125 KE₀.
+- dt first 3.68·10⁻¹² s, dt min 1.68·10⁻¹² s; engine 6757 s on 8 threads.
+
+**Guard: fail.**
+
+| Run | t_rb (ns) | Frame (t, ns) | A_hg | Layer 1 | Layer 2 | Layer 3 | Ratio to 0.0583 |
+|---|---|---|---|---|---|---|---|
+| B16 baseline (§57.4) | 23.334 | 18 (22.668) | 0.0583 | 0.0777 | 0.0653 | 0.0383 | 1 |
+| **V16** (α_v 5) | 24.667 | 19 (24.000) | **0.278** | 0.212 | 0.388 | 0.226 | **4.76** |
+
+**Cap flag: 0.** At the `tl_hg_pp.bin` record nearest t_rb (24.667 ns), layers 1–3 have 331 214 viscous-mode
+evaluations (187 671 gated). **None is at the ṙ cap.** The run reaches at most 4.97 M viscous-mode evaluations per
+cycle in the substrate (10 008 capped at most), and 0.21 M in the particle.
+
+### 69.5 Amendment 2: V16v10 and V16v20
+
+**Decks** (bf56bf8): V16's deck plus one line, `tl.hg_visc_alpha = 10` (2d5c98f81fd271ef) or `= 20`
+(453eb68a30f8288a). V16 carries the default and has no such line.
+
+**Rows:**
+- validity 1bec833;
+- guard and cap 2f04e7d;
+- correlations ddce5f4;
+- run facts and outcome 74c3be4 (`hg_visc_a2_verdict.csv`).
+
+| Run | α_v | Valid | B max | v max / V | W_hg end / KE₀ | A_hg | L1 / L2 / L3 | Ratio | Guard | Cap flag (capped in L1–3) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| V16 | 5 | yes | 1.0017 | 1.41 | 0.125 | 0.278 | 0.212 / 0.388 / 0.226 | 4.76 | fail | 0 (0 of 331 214) |
+| V16v10 | 10 | yes | 1.0014 | 1.37 | 0.154 | 0.192 | 0.173 / 0.274 / 0.134 | 3.30 | fail | 0 (0 of 333 369) |
+| V16v20 | 20 | yes | 1.0013 | 1.26 | 0.204 | 0.128 | 0.142 / 0.178 / 0.073 | 2.19 | fail | 0 (0 of 335 364) |
+
+**Run facts** (`hg_visc_a2_verdict.csv`; e(off) from T01; W from `tl_diag` body 2 at the last record ≤ t_rb):
+
+| Run | t_rb (ns) | e(off) | W_hg sub. at t_rb (J) | of which viscous form (J) | W_visc sub. at t_rb (J) |
+|---|---|---|---|---|---|
+| V16 | 24.667 | 0.0915 | −4.800·10⁻⁸ | −4.800·10⁻⁸ | −1.603·10⁻⁸ |
+| V16v10 | 24.335 | 0.0903 | −5.601·10⁻⁸ | −5.600·10⁻⁸ | −1.322·10⁻⁸ |
+| V16v20 | 23.668 | 0.0906 | −6.854·10⁻⁸ | −6.854·10⁻⁸ | −1.026·10⁻⁸ |
+
+In the substrate, almost all of the hourglass work is done by the viscous form: the spring of elastic pairs does
+4–5·10⁻¹² J.
+
+**§67 correlations** (`hg_visc_a2_corr.csv`; gm_check logic, 1.06 s pairs, at the guard frame). Every A_hg recomputed
+there equals the guard row (rel. difference 0). §67's committed values (`guard_meaning_a1_pairs.csv`) are shown for
+reference.
+
+| Run | C_in, layers 1–3 | C_in L1 / L2 / L3 | C_cross, adjacent | C_cross 1–2 | C_cross 2–3 |
+|---|---|---|---|---|---|
+| V16 | 0.892 | 0.802 / 0.933 / 0.839 | 0.201 | 0.132 | 0.276 |
+| V16v10 | 0.934 | 0.898 / 0.960 / 0.875 | 0.294 | 0.236 | 0.380 |
+| V16v20 | 0.953 | 0.924 / 0.976 / 0.913 | 0.364 | 0.336 | 0.422 |
+| §67 G16 (yield spring, softening off) | 0.689 | 0.342 / 0.788 / 0.832 | 0.036 | −0.061 | 0.163 |
+| §67 D0 (E spring, softening off) | 0.980 | 0.972 / 0.991 / 0.986 | 0.952 | 0.931 | 0.996 |
+
+1122 in-layer and 406 cross-layer pairs (203 per adjacent layer pair) in every run.
+
+**What the numbers show:**
+- The viscous form's residuals are smooth within a layer, more so than G16's (C_in 0.89–0.95 against 0.69). Layer 1
+  in particular is far more ordered (0.80–0.92 against 0.34).
+- Between layers they stay weakly correlated (C_cross 0.20–0.36), far from D0's 0.95. As in G16, the layers slide
+  against each other more than they deform as one.
+- A larger α_v raises both correlations and lowers A_hg. It does not bring C_cross near the E spring's.
+
+**Judged: nothing.** R_2 needs both runs to pass, so it was not computed and no u was read. Its denominator,
+Σ W |u_V4b − u_M0| = 5.49, is in the outcome row.
+
+### 69.6 Outcome rows
+
+| Rule | Row | Meaning | Next question (Peter decides) |
+|---|---|---|---|
+| Spec §6 | **V16 validity and guard: fail** | none of the three hourglass forms (E spring, yield spring, viscous) holds the plastic layer without setting it | step back on the host, or a stabilisation of another kind; no more hourglass variants |
+| Amendment 2 | **both fail** | no viscous amplitude up to 20 holds the layer | the hourglass route is closed |
+
+**Limits:**
+- The guard is one number against a fixed factor 2. V16v20 misses it by 10 %, and A_hg falls by about a third per
+  doubling of α_v (0.69 then 0.66 of the previous value). A_hg's meaning as an "error" is itself only partly settled
+  (§67: mixed).
+- The viscous form is not cap-limited at t_rb in any run. In the substrate, the largest capped count of any record
+  is about 0.2 % of the largest viscous-mode count (V16: 10 008 against 4.97 M).
+- e(off) is 0.090–0.092 for the three runs, against 0.0639 for the §57.4 B16 run (`facet_impact_i1_judged.csv`).
+  The rebound grows with the viscous form; this is reported, not judged.
+
+### 69.7 Predictions against the results
+
+| Prediction (modeller) | p | Result |
+|---|---|---|
+| Build verification B0–B3 passes | 0.85 | yes (B3's energy half by B3′ of amendment 1) |
+| V16 valid and guard passes | 0.45 | no (valid; guard 4.76) |
+| Given a pass: R_v ≤ 0.2 | 0.5 | not testable |
+| Given a pass: ε_V converged | 0.2 | not testable |
+| Overall "pass, ≤ 0.2, converged" | 0.05 | no |
+| Amendment 2: V16v10 passes the guard | 0.3 | no (3.30) |
+| Amendment 2: V16v20 passes the guard | 0.5 | no (2.19) |
+| Given both pass, R_2 ≤ 0.2 | 0.2 | not testable |
+
+### 69.8 What was read
+
+- **Sources:** the fork source at c63b488c0 (`tl_mod.F90`, `hvi_mod.F90`, `spstres.F`, `spback3.F`, `forintp.F`,
+  `resol.F`, `m4law.F`), the local LAMMPS `pair_smd_tlsph.cpp`, SPEC-TL §3.10, and the hs/so/gm scripts.
+- **Decks and committed rows:**
+  - the §57.2–§57.4 decks;
+  - `facet_impact_runs.csv`, `facet_impact_i1_runs.csv`, `facet_impact_i1_judged.csv`;
+  - `hg_switch_guard.csv`, `softoff_switch_runs.csv`, `substrate_sens_decks.csv`, `substrate_sens_deck_diff.md`,
+    `guard_meaning_a1_pairs.csv`.
+- **Earlier runs:** the §57.2 I0-A05 `tl_diag.csv` (when ε_p passes 10⁻³; e_kin at t = 0), and the §57.4 B16
+  `tl_diag.csv` (cycle numbers near 15–16.7 ns).
+- **Build runs:** all outputs of B0, B0c, B1a, B1b and B2 (compared); the dumps and `tl_diag.csv` of B3v.
+- **V runs:**
+  - T01, listings, `tl_diag.csv`, `tl_hg.csv`, `tl_hg_pp.bin`;
+  - the frames near t_rb for the substrate top layers (guard and correlations);
+  - the deck node coordinates.
+- **Not read:** no u(b), skin point, interface file or a(t_rb) of any V run. The §63 u rows were not read (only the
+  R_2 denominator, inside the script).
+
+No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS,
+solver-facts, specs and task files are not edited. `check_untouched.sh` is green. **Stopped.**
