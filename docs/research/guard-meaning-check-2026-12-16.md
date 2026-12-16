@@ -1,6 +1,7 @@
 # Guard-meaning check, 2026-12-16: is G16's surface disorder hourglass noise or a sharp layered shear? (frozen)
 
-Status: **frozen 2026-12-16 (Peter: "Freeze guard check"), as drafted in 1074c39.** `kind = check`, zero compute: existing frames
+Status: **frozen 2026-12-16 (Peter: "Freeze guard check"), as drafted in 1074c39; amendment 1 adopted 2026-12-16
+(Peter; post-data rule change, see the end).** `kind = check`, zero compute: existing frames
 of D0 and G16 only. No run, no build, no hunch, no budget slot. **Post hoc**: designed after §66's guard values were
 seen.
 
@@ -101,7 +102,7 @@ WSL A, with a script committed before any new quantity is computed.
 - Write-up: §67.
 - The modeller recomputes the verdict from the committed rows.
 
-## Amendment 1 (2026-12-16, modeller; PROPOSED, awaiting Peter; answers WSL A's stop before §67)
+## Amendment 1 (2026-12-16, modeller; ADOPTED 2026-12-16, Peter: "Adopt amendment 1"; answers WSL A's stop before §67)
 
 **What WSL A found** (rows d08c886, script 31c8470b9; the set and fit reproduce §66's A_hg):
 - The B16 substrate layers sit at depths 0.5 s, 1.554 s and 2.554 s (the F2 surface layers, solver-facts row 57).

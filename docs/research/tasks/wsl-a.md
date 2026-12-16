@@ -8,7 +8,8 @@ files or this file. Blind-list papers stay closed.
 ## Task 2026-12-16-a (open; spec frozen 2026-12-16): guard-meaning check (existing D0 and G16 frames)
 
 **Basis:** spec [../guard-meaning-check-2026-12-16.md](../guard-meaning-check-2026-12-16.md) (frozen as drafted in
-1074c39). The spec holds over the task. Never edit the spec.
+1074c39; **amendment 1 adopted 2026-12-16**: cutoff 1.06 s, judged on it, C_cross per layer pair). The spec holds
+over the task. Never edit the spec.
 
 1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
 2. **Script**, with spec §2–§3 definitions in its docstring, committed before any new quantity is computed. Reuse
@@ -17,6 +18,9 @@ files or this file. Blind-list papers stay closed.
 4. **Write-up §67:** deviations first, inputs, C_in and C_cross for G16 and D0 (per layer and band), direction
    shares, growth, the class (including the "fit bias" rule), the §5 row, the §6 prediction against the result, and
    what was read. Push and stop.
+5. **After amendment 1** (rows d08c886 are the literal 1.05 s reading and stay): amendment rows
+   `guard_meaning_a1_{pairs,verdict}.csv` with the 1.06 s pairs, committed separately before reading; C_cross for
+   layers 1–2 and 2–3 separately; the class judged on them; §67 reports both readings, literal first.
 
 ## Task 2026-12-15-a (closed 2026-12-16, §66: fail on G16 (guard); spec frozen 2026-12-15): softening-off switch check (nine I1 runs, no build)
 
