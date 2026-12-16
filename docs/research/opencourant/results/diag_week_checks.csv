@@ -1,13 +1,18 @@
-item,key,case,value,reference,rel_diff,frame,frame_row,passed,source,dir,deck_sha256,base,base_sha256,diff_AL16_0000.rad,diff_AL16_0001.rad,diff_AL16_hvi.inp,diff_facets.txt,oc_root,threads,engine_rc,starter_rc,engine_s,max_rss_children_kB,normal_termination,key_echo,a,b,n_compared,n_identical,differ,only_a,only_b,rst_trailer_only
-D1,B16: A_hg recomputed equals the guard row,B16,0.058322024774786665,0.058322024774786665,0.0,18,18,1,hg_visc_guard.csv,,,,,,,,,,,,,,,,,,,,,,,,
-D1,D0: A_hg recomputed equals the guard row,D0,0.05458465012436699,0.05458465012436699,0.0,18,18,1,softoff_switch_guard.csv,,,,,,,,,,,,,,,,,,,,,,,,
-D1,G16: A_hg recomputed equals the guard row,G16,0.49593362202745545,0.49593362202745545,0.0,19,19,1,softoff_switch_guard.csv,,,,,,,,,,,,,,,,,,,,,,,,
-D1,V16: A_hg recomputed equals the guard row,V16,0.27761027442085157,0.27761027442085157,0.0,19,19,1,hg_visc_guard.csv,,,,,,,,,,,,,,,,,,,,,,,,
-D1,V16v10: A_hg recomputed equals the guard row,V16v10,0.1924529904127721,0.1924529904127721,0.0,19,19,1,hg_visc_guard.csv,,,,,,,,,,,,,,,,,,,,,,,,
-D1,V16v20: A_hg recomputed equals the guard row,V16v20,0.12772350221641132,0.12772350221641132,0.0,19,19,1,hg_visc_guard.csv,,,,,,,,,,,,,,,,,,,,,,,,
-N0 deck,N0 deck vs section 69 B0 deck,N0,,,,,,,,/home/peter/oc_runs/hvi_dw/decks/N0,fc7f6ad0453b79e4,/home/peter/oc_runs/hvi_vh/decks/B0,fc7f6ad0453b79e4,identical,identical,identical,identical,,,,,,,,,,,,,,,,
-N1 deck,N1 deck vs section 69 B0 deck,N1,,,,,,,,/home/peter/oc_runs/hvi_dw/decks/N1,e0a35d81ef21d66d,/home/peter/oc_runs/hvi_vh/decks/B0,fc7f6ad0453b79e4,identical,identical,+tl.force_dump = 6000 6000 6000,identical,,,,,,,,,,,,,,,,
-N0 run,N0 run facts,N0,,,,,,,,/home/peter/oc_runs/hvi_dw/runs/N0,,,,,,,,/home/peter/oc_runs/ocroot_1b25ed8ab,1,0,0,4720.174664852,1174232,1,,,,,,,,,
-N1 run,N1 run facts,N1,,,,,,,,/home/peter/oc_runs/hvi_dw/runs/N1,,,,,,,,/home/peter/oc_runs/ocroot_1b25ed8ab,1,0,0,4819.178958369999,1240028,1,hvi: tl.force_dump at cycles      6000      6000      6000,,,,,,,,
-N0,N0: outputs equal section 69 B0 (310545917),N0,,,,,,1,,,,,,,,,,,,,,,,,,/home/peter/oc_runs/hvi_vh/runs/B0,/home/peter/oc_runs/hvi_dw/runs/N0,20,18,none,none,none,AL16_0000_0001.rst AL16_0001_0001.rst
-N1,N1: outputs equal section 69 B0 (310545917),N1,,,,,,1,,,,,,,,,,,,,,,,,,/home/peter/oc_runs/hvi_vh/runs/B0,/home/peter/oc_runs/hvi_dw/runs/N1,20,18,none,none,tl_force_parts_6000.csv,AL16_0000_0001.rst AL16_0001_0001.rst
+item,key,case,value,reference,rel_diff,frame,frame_row,passed,source,dir,deck_sha256,base,base_sha256,diff_AL16_0000.rad,diff_AL16_0001.rad,diff_AL16_hvi.inp,diff_facets.txt,oc_root,threads,engine_rc,starter_rc,engine_s,max_rss_children_kB,normal_termination,key_echo,a,b,n_compared,n_identical,differ,only_a,only_b,rst_trailer_only,limit,n,e_max_image_particles,n_image_particles,e_max_substrate_top3,n_substrate_top3,uid_at_max,dump,entries,image_entries,note
+D1,B16: A_hg recomputed equals the guard row,B16,0.058322024774786665,0.058322024774786665,0.0,18,18,1,hg_visc_guard.csv,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+D1,D0: A_hg recomputed equals the guard row,D0,0.05458465012436699,0.05458465012436699,0.0,18,18,1,softoff_switch_guard.csv,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+D1,G16: A_hg recomputed equals the guard row,G16,0.49593362202745545,0.49593362202745545,0.0,19,19,1,softoff_switch_guard.csv,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+D1,V16: A_hg recomputed equals the guard row,V16,0.27761027442085157,0.27761027442085157,0.0,19,19,1,hg_visc_guard.csv,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+D1,V16v10: A_hg recomputed equals the guard row,V16v10,0.1924529904127721,0.1924529904127721,0.0,19,19,1,hg_visc_guard.csv,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+D1,V16v20: A_hg recomputed equals the guard row,V16v20,0.12772350221641132,0.12772350221641132,0.0,19,19,1,hg_visc_guard.csv,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+N0 deck,N0 deck vs section 69 B0 deck,N0,,,,,,,,/home/peter/oc_runs/hvi_dw/decks/N0,fc7f6ad0453b79e4,/home/peter/oc_runs/hvi_vh/decks/B0,fc7f6ad0453b79e4,identical,identical,identical,identical,,,,,,,,,,,,,,,,,,,,,,,,,,,
+N1 deck,N1 deck vs section 69 B0 deck,N1,,,,,,,,/home/peter/oc_runs/hvi_dw/decks/N1,e0a35d81ef21d66d,/home/peter/oc_runs/hvi_vh/decks/B0,fc7f6ad0453b79e4,identical,identical,+tl.force_dump = 6000 6000 6000,identical,,,,,,,,,,,,,,,,,,,,,,,,,,,
+N0 run,N0 run facts,N0,,,,,,,,/home/peter/oc_runs/hvi_dw/runs/N0,,,,,,,,/home/peter/oc_runs/ocroot_1b25ed8ab,1,0,0,4720.174664852,1174232,1,,,,,,,,,,,,,,,,,,,,
+N1 run,N1 run facts,N1,,,,,,,,/home/peter/oc_runs/hvi_dw/runs/N1,,,,,,,,/home/peter/oc_runs/ocroot_1b25ed8ab,1,0,0,4819.178958369999,1240028,1,hvi: tl.force_dump at cycles      6000      6000      6000,,,,,,,,,,,,,,,,,,,
+N0,N0: outputs equal section 69 B0 (310545917),N0,,,,,,1,,,,,,,,,,,,,,,,,,/home/peter/oc_runs/hvi_vh/runs/B0,/home/peter/oc_runs/hvi_dw/runs/N0,20,18,none,none,none,AL16_0000_0001.rst AL16_0001_0001.rst,,,,,,,,,,,
+N1,N1: outputs equal section 69 B0 (310545917),N1,,,,,,1,,,,,,,,,,,,,,,,,,/home/peter/oc_runs/hvi_vh/runs/B0,/home/peter/oc_runs/hvi_dw/runs/N1,20,18,none,none,tl_force_parts_6000.csv,AL16_0000_0001.rst AL16_0001_0001.rst,,,,,,,,,,,
+V0,V0 f_stress: max e over all TL particles,,0.0,,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,1e-10,154797,0.0,12021,0.0,9408,1,/home/peter/oc_runs/hvi_dw/runs/N1/tl_force_parts_6000.csv,8325924,137152,
+V0,V0 f_hg: max e over all TL particles,,2.9261645321187936e-14,,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,1e-10,154797,2.9261645321187936e-14,12021,3.094876041937851e-15,9408,6919,/home/peter/oc_runs/hvi_dw/runs/N1/tl_force_parts_6000.csv,8325924,137152,
+V0,V0 F: max e over all TL particles,,0.0,,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,1e-10,154797,0.0,12021,0.0,9408,1,/home/peter/oc_runs/hvi_dw/runs/N1/tl_force_parts_6000.csv,8325924,137152,
+V0,V0 K^-1: max e over all TL particles,,0.0,,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,1e-10,154797,0.0,12021,0.0,9408,1,/home/peter/oc_runs/hvi_dw/runs/N1/tl_force_parts_6000.csv,8325924,137152,
+V0,V0 overall,,,,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,154797,,,,,,,8325924,,"pass if max e <= 1e-10 for f_stress, f_hg, F and K^-1 (preflight P2)"
