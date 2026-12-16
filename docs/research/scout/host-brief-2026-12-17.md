@@ -1,4 +1,4 @@
-# Host brief: the substrate surface layer in TLSPH (2026-12-17; DRAFT for Peter)
+# Host brief: the substrate surface layer in TLSPH (2026-12-17; final, Peter: "Send as drafted")
 
 For Peter. Two prompts for Gemini and Astra, in the two-pass form of `scout-brief-2026-12-02.md`:
 1. Paste **PASS 1** into a fresh conversation and wait for the answer.
