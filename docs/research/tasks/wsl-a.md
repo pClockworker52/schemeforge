@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-15-a (open; spec frozen 2026-12-15): softening-off switch check (nine I1 runs, no build)
+## Task 2026-12-15-a (closed 2026-12-16, §66: fail on G16 (guard); spec frozen 2026-12-15): softening-off switch check (nine I1 runs, no build)
 
 **Basis:** spec [../softoff-switch-check-2026-12-15.md](../softoff-switch-check-2026-12-15.md) (frozen as drafted in
 3e5caab). The spec holds over the task. Never edit the spec.

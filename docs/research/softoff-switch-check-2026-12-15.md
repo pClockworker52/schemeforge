@@ -144,3 +144,22 @@ u(b) is as in §61 and §63: the substrate skin point X, u_r/R at the run's own 
 - R/32 runs at other α, and J32.
 - Bonding.
 - An upstream pull request.
+
+## Results (§66, WSL A; merged and checked by the modeller 2026-12-16)
+
+**§5 row "fail".**
+- **D0** reproduces §63 V5 (0.0 R in all 22 bins).
+- **G16** (yield-stress spring, softening off) is **valid**: normal termination at 1.99 D/V, B ≤ 1.0025, v ≤ 1.48 V,
+  plastic ehg ≥ 150.1 MPa, no flag.
+- **Its guard fails:** A_hg 0.4959 against D0's 0.0546, a ratio of 9.09 (recomputed). Per layer: 0.39 / 0.70 / 0.39
+  spacings, against D0's 0.074 / 0.061 / 0.035. In G16 layer 2 is the highest; in every baseline A_hg falls with
+  depth.
+- No u of G16 was read, and no other run started (modeller's ruling). D_E, R_α and ε_G are not computed.
+- **Predictions:** "G16 passes 0.75" missed; the others are not testable.
+- **Modeller's reading:**
+  - With strength kept, the physically scaled spring does not keep the surface layer ordered; melting was not the
+    reason.
+  - With §63–§65: at R/16 this TLSPH host has a stiff spring that sets the surface flow (α·s) and a physically
+    scaled spring that lets the layer disorder. Neither gives a surface layer free of the numerical setting.
+  - **Caveat:** A_hg cannot tell hourglass noise from a genuinely sharp shear layer about one spacing thick. Layer
+    2 peaking hints at disorder; that is weak evidence, and checking it would be a post-hoc check (Peter's call).
