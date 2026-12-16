@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-16-a (open; spec frozen 2026-12-16): guard-meaning check (existing D0 and G16 frames)
+## Task 2026-12-16-a (closed 2026-12-16, §67: mixed; spec frozen 2026-12-16): guard-meaning check (existing D0 and G16 frames)
 
 **Basis:** spec [../guard-meaning-check-2026-12-16.md](../guard-meaning-check-2026-12-16.md) (frozen as drafted in
 1074c39; **amendment 1 adopted 2026-12-16**: cutoff 1.06 s, judged on it, C_cross per layer pair). The spec holds

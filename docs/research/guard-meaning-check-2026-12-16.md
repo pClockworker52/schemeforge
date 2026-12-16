@@ -123,3 +123,26 @@ WSL A, with a script committed before any new quantity is computed.
 4. **This is a rule changed after data were seen**, so it is Peter's decision. The 1.06 s values are not yet
    computed. The literal C_in (0.689) already excludes the noise class whichever cutoff is used, because in-layer
    pairs do not change.
+
+## Results (§67, merged 2026-12-16; recomputed by the modeller from the committed rows)
+
+Rows: literal `guard_meaning_{pairs,verdict,growth}.csv` (d08c886); amendment `guard_meaning_a1_{pairs,verdict}.csv`
+(9a6428c), script `gm_check.py` a400f9b33 on `cs14-bondpt`. The set and fit reproduce §66's A_hg exactly (D0 0.0546,
+G16 0.4959). The 1.06 s cutoff adds 203 pairs per run, all vertical layer 1–2 pairs at 1.053944 s, none other.
+
+| G16, frame 19 (24.00 ns) | C_in | C_cross all | layers 1–2 | layers 2–3 |
+|---|---|---|---|---|
+| 1.06 s (judged) | 0.689 | 0.036 | −0.061 | 0.163 |
+| 1.05 s (literal) | 0.689 | 0.163 (2–3 only) | — | 0.163 |
+| D0, 1.06 s | 0.980 | 0.952 | 0.931 | 0.997 |
+
+- **Class: mixed** (C_in ≥ 0.3 but C_cross 0.036 > 0; no fit bias, D0 C_in 0.980). §5 row: "mixed: no clear
+  reading"; Peter decides. The literal reading is also mixed.
+- Not noise: neighbours within a layer move alike. The surface layer moves slightly against layer 2 (−0.061), and is
+  itself the least coherent layer (C_in 0.342 against 0.788 / 0.832). C_cross is negative only in the 0.4–0.6 R band
+  (−0.125).
+- G16's residual is mostly normal (z) in layers 2–3; layer 1 carries a hoop share of 0.33 (not axisymmetric). D0's is
+  mostly radial.
+- Prediction (§6): noise 0.6 not met; mixed had 0.2.
+- Verification: all 34 C values in the amendment pair rows recomputed from sum_dot / sum_abs (difference < 10⁻¹²);
+  totals equal the sums of their layer rows; the class recomputed by §3 is "mixed".
