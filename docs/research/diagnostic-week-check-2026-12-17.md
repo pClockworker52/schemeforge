@@ -1,6 +1,6 @@
-# Diagnostic week, 2026-12-17: is the substrate surface excess a boundary defect of the hourglass spring, and was our disorder guard misleading? (DRAFT, not frozen)
+# Diagnostic week, 2026-12-17: is the substrate surface excess a boundary defect of the hourglass spring, and was our disorder guard misleading? (frozen)
 
-Status: **draft 2026-12-17 (Peter: "Draft diagnostic week").** `kind = check`. Post-processing of existing frames,
+Status: **frozen 2026-12-17 (Peter: "Freeze with D5"), as drafted in c91345a; D5 is kept.** `kind = check`. Post-processing of existing frames,
 offline evaluation of the solver's own force operator on static configurations, and two optional R/16 runs. No new
 method is built. No hunch, no budget slot. Nothing below has been computed.
 

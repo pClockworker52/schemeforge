@@ -5,16 +5,16 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-18-a (prepared; start only after the spec is frozen): diagnostic week (post-processing, offline operator, optional runs)
+## Task 2026-12-18-a (open; spec frozen 2026-12-17): diagnostic week (post-processing, offline operator, optional runs)
 
-**Basis:** spec [../diagnostic-week-check-2026-12-17.md](../diagnostic-week-check-2026-12-17.md) (frozen commit to be
-named here). The spec holds over the task. Never edit the spec.
+**Basis:** spec [../diagnostic-week-check-2026-12-17.md](../diagnostic-week-check-2026-12-17.md) (frozen as drafted in
+c91345a; D5 kept). The spec holds over the task. Never edit the spec.
 
 1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
 2. **Preflight**, committed before any computation: frames per run, the dump's contents, the slab construction, the
    viscosity key.
 3. **D4**, then **D1** (rows committed before reading), then **V0**, then **D2** and **D3** (operator script committed
-   before any evaluation; rows before reading), then **D5** if kept.
+   before any evaluation; rows before reading), then **D5** (kept by Peter).
 4. **Write-up §70.** Push and stop.
 
 ## Task 2026-12-17-a (closed 2026-12-17, §69: fail; amendment 2 both fail; spec frozen 2026-12-16): viscous hourglass check (build + I1 runs)
