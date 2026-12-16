@@ -1,0 +1,139 @@
+# Viscous hourglass check, 2026-12-16: does the LAMMPS viscous hourglass form hold the plastic substrate layer without setting its flow? (DRAFT, not frozen)
+
+Status: **draft 2026-12-16 (Peter: "Draft the viscous hourglass spec").** `kind = check`, a fork build plus I1 runs. No
+hunch, no budget slot. Nothing below has been built or run.
+
+## Why
+
+- §63–§64: on our LAW4 decks the hourglass spring keeps Young's modulus in plastic material, and the substrate surface
+  flow scales with α·s: the stiff spring sets it.
+- §65–§67: the same spring with the yield stress collapses when particles melt (§65), and with softening off lets the
+  layer fill with a coherent, growing disorder (§66, §67 "mixed").
+- §68: the excess belongs mainly to the TLSPH substrate, not to the contact (pair law 0.725 of the facet step).
+
+The author's own TLSPH code (LAMMPS SMD, Ganzenmüller) does neither: once either particle of a pair has plastic
+strain above 10⁻³, it replaces the spring by a **viscous hourglass force** (SPEC-TL §3.10 difference item 5). It has
+no stiffness, so it cannot hold a plastic flow back permanently, and it does not use the yield stress, so it does not
+vanish when a particle melts. It is the one hourglass form named in our own sources that we have not tried.
+
+## 1. The form (source: LAMMPS `src/MACHDYN/pair_smd_tlsph.cpp`, branch `develop`, sha256 `30a9dc92…`, the file SPEC-TL read; l. 516–558, reread 2026-12-16)
+
+Per reference pair (i, j), with dx = x_j − x_i, dX = X_j − X_i, dv = v_j − v_i, r = |dx|, r₀ = |dX|,
+h = h_i + h_j (sum of kernel radii), c₀ the signal speed, ρ₀ the reference density:
+
+- γ = ½ (F_i + F_j) dX − dx; hg_err = |γ| / r₀.
+- ṙ = dx·dv / (r + 0.1 h), limited to |ṙ| ≤ 0.01 c₀; μ = h ṙ / (r + 0.1 h).
+- **Gate:** active only while ṙ · (γ·dx) < 0 (the relative motion is increasing the error); otherwise zero.
+- hg_mag = −max(hg_err, 0.05) · α_v · c₀ · μ / ρ₀.
+- f_i = m_i m_j hg_mag W′ dx / (r + 0.01 h), and f_j = −f_i, with W′ the reference kernel derivative (negative).
+
+The pair power f_i·(v_i − v_j) is ≤ 0 for every pair (it is ∝ W′ (dx·dv)² ≤ 0): the force only dissipates.
+
+**What we build** (fork branch `cs16-hgvisc` from `cs15-hgplastic` c63b488c0):
+- Key `tl.hg_form = spring | viscous`, default `spring` (byte-identical to c63b488c0).
+- With `viscous`: a pair with max(ε_p,i, ε_p,j) > 10⁻³ uses the form above; every other pair keeps the existing
+  spring (preprint eq. 32, Young's modulus, `tl.hg_alpha`) unchanged. This is LAMMPS's switch with our elastic
+  spring; only the plastic-pair branch is new.
+- Key `tl.hg_visc_alpha` (α_v), default = `tl.hg_alpha`.
+- The quantities W′, h, c₀ and ρ₀ are taken exactly as the fork's existing LAMMPS pair viscosity
+  (`tl_visc_form == 1`, `tl_mod.F90` ~l. 927–940 at c63b488c0), so the two LAMMPS terms share one convention. F is
+  the total deformation gradient (the fork never updates the reference, so LAMMPS's Fincr equals F).
+- The work goes into the existing hourglass accumulator `tl_whg`, so the energy balance B stays closed.
+- Output only, in `tl_hg.csv`: per body and output step, the number of pair evaluations in viscous mode, the number
+  gated on, and the number at the ṙ cap.
+- `hvi/scripts/check_untouched.sh` green; a design note before code (`hvi/CS16-DESIGN.md`).
+
+## 2. Build verification (before any I1 run; stop on a failure)
+
+- **B0:** key absent, I1 B16 to 0.5 D/V: output identical to c63b488c0 (restart trailer read as §65 amendment 1).
+- **B1:** `viscous` on an elastic coupon with no plastic particle (the §57.3 I0′ press): identical to `spring`.
+- **B2:** a small plastic coupon (the §57.2 I0 block at one load, a few hundred cycles) with a per-pair dump at three
+  cycles: the Fortran force equals a Python evaluation of §1 from the dumped x, X, v, F, ε_p, h, c₀, ρ₀ and W′ to
+  relative 10⁻¹⁰ on every viscous-mode pair; gate and cap decisions identical.
+- **B3:** on the same coupon every viscous-mode pair power is ≤ 0 (to round-off), and B stays within 0.98–1.02.
+
+## 3. Runs (I1 no-bond deck, facet contact, P-HG-Al 600 m/s, to 2.0 D/V, **thermal softening on**)
+
+| Run | Mesh, lattice | `tl.hg_form` | α (spring) | α_v | Role |
+|---|---|---|---|---|---|
+| **V16** | B16 | viscous | 5 | 5 | first; validity and guard; convergence |
+| V16v2, V16v10 | B16 | viscous | 5 | 2, 10 | amplitude sensitivity |
+| VJ16 | J16 | viscous | 5 | 5 | lattice floor |
+| V8 | B8 | viscous | 5 | 5 | reported |
+| V32 | B32 | viscous | 5 | 5 | convergence |
+
+Each deck differs from its §57.4 source only in the key lines. The preflight gives the byte diff. Softening stays on:
+unlike §65, the viscous branch does not use the yield stress, so melting does not remove it.
+
+**Order:** V16 first; judge its validity and guard before any other run starts. If V16 fails, stop and ask. Then the
+other R/16 runs, then V8, then V32.
+
+## 4. Checks and validity (before any u is read)
+
+- **Validity per run:** the I1 limits of the facet-impact check, amendment 4 (normal termination at 2.0 D/V, mass, B
+  within 0.98–1.02 at every record, no particle above 3 V). An engine stop is invalid.
+- **Guard:** A_hg as in the §65 spec §4 (top 3 substrate layers, r ≤ 1.0 R, linear fit within 2 s, at t_rb),
+  computed with the §66 script. It passes if A_hg ≤ 2 × the E-spring baseline of the same mesh and lattice (the
+  existing §57.4 runs, softening on).
+- **Cap flag (reported):** if more than half of the viscous-mode pair evaluations in substrate layers 1–3 at t_rb are
+  at the ṙ cap, the run is flagged "cap-limited".
+
+## 5. Quantities and judged items
+
+u(b) as in §61 and §63: the substrate skin point X, u_r/R at the run's own t_rb, 0.05 R bins 0–18, B16 weights.
+
+- **Amplitude sensitivity:** R_v = Σ W |u_V16v2 − u_V16v10| / Σ W |u_V4a − u_V4b|, the denominator being §63's E-spring
+  α 2 / 10 pair (existing rows). **≤ 0.2:** removed; **> 0.5:** remains; between: reduced.
+- **Convergence:** ε_V = Σ W |u_V32 − u_V16| / Σ W |u_V16|. **≤ 0.05:** converged; **> 0.10:** not converged;
+  between: intermediate.
+- **Reported:** the E-spring ε of the same pair (§61 B16, B32) beside ε_V; the step ratio
+  Q = Σ W |u_V32 − u_V16| / Σ W |u_B32 − u_B16|; the lattice floor Σ W |u_VJ16 − u_V16| / Σ W |u_V16|; ε of V8 → V16;
+  u per bin of every run and u_V16 − u_B16; A_hg per layer; the §67 correlations C_in and C_cross (1.06 s pairs) for
+  V16; e(off), a(t_rb), t_rb; substrate W_hg and W_visc up to t_rb; the viscous-mode, gated and capped counts.
+
+## 6. Outcome rule (names the next question, not a fix)
+
+| V16 validity and guard | R_v | ε_V | Meaning | Next question (Peter decides) |
+|---|---|---|---|---|
+| fail | – | – | none of the three hourglass forms (E spring, yield spring, viscous) holds the plastic layer without setting it | step back on the host (reduced-order route), or a stabilisation of another kind (stress points); no more hourglass variants |
+| pass | ≤ 0.2 | converged | the hourglass spring was the mechanism, and the viscous form removes it | repeat the §61 interface kinematics on this form; candidate upstream contribution |
+| pass | ≤ 0.2 | intermediate or not | the amplitude no longer controls the surface, but another error remains | what is left: the contact share (§68, about 0.3), the skin (§63 V1), or kernel truncation at the free surface |
+| pass | > 0.2 | any | the viscous amplitude controls the surface flow as the spring did | why? a source and theory question, no more runs |
+
+## 7. How this check could mislead (self-attack)
+
+**Could pass trivially:**
+- Over-damping could freeze the surface (small u, small differences). Flag "frozen" if Σ W |u_V16| is below
+  Σ W |u_B8| (the coarsest E-spring run); R_v and ε_V are then reported with the flag.
+- The ṙ cap (0.01 c₀; the preflight states c₀ from the deck) may make the term almost inactive in a 600 m/s impact; then a pass says
+  little. The cap flag (§4) catches this.
+
+**Could fail for unrelated reasons:**
+- The 10⁻³ switch is a jump in the pair force (once per pair, since ε_p does not decrease).
+- A viscous force does not resist a slow drift. The coherent growth seen in G16 (§67) could return; the guard and the
+  §67 correlations show it.
+- Our elastic branch is the preprint spring, LAMMPS's is half of it (SPEC-TL difference item 4). The elastic branch is
+  the same as in every earlier run, so a difference to them comes from the plastic branch only.
+- V32 costs about a day; a late crash costs a day.
+
+**Not blind:** the §57.4, §61 and §63 values are known; no measured data are involved.
+
+## 8. Prediction (modeller, before any build)
+
+- Build verification B0–B3 passes: 0.85.
+- V16 valid and guard passes: 0.45 (the viscous form has no restoring force; §66's disorder may return).
+- Given a pass: R_v ≤ 0.2: 0.5; ε_V converged: 0.2.
+- Overall row "pass, ≤ 0.2, converged": about 0.05.
+
+## 9. Who computes
+
+WSL A, in order, stopping at the first failure:
+1. **Preflight** (committed before any code): source lines of the spring and the LAMMPS pair viscosity at c63b488c0;
+   whether `tl_whg` enters B; whether the I1 decks use `tl_visc_form = 1` (reported); c₀ and the cap value; the deck diffs.
+2. **Design note and code** on `cs16-hgvisc`, committed before any run; B0–B3 rows committed.
+3. **V16**, validity and guard rows committed before any u is read; then the other runs in §3's order, each row
+   committed before reading.
+4. Rows `hg_visc_{decks,checks,runs,verdict}.csv`; write-up **§69**: deviations first, build, checks, judged table,
+   the §6 row, the §8 prediction against the result, what was read. Push and stop.
+
+Blind rules hold: simulation output only, no measured data, nothing from `~/.schemeforge/`, CS-20c sealed.

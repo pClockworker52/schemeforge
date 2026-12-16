@@ -5,6 +5,19 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-17-a (prepared; start only after the spec is frozen): viscous hourglass check (build + I1 runs)
+
+**Basis:** spec [../viscous-hourglass-check-2026-12-16.md](../viscous-hourglass-check-2026-12-16.md) (frozen commit to
+be named here). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight** (spec §9.1), committed before any code.
+3. **Design note and code** on fork branch `cs16-hgvisc` from c63b488c0; build verification B0–B3, rows committed;
+   stop on a failure.
+4. **V16** first: validity and guard rows committed before any u is read; stop and ask if it fails. Then V16v2,
+   V16v10, VJ16, V8, V32, each row committed before reading.
+5. **Write-up §69** (spec §9.4). Push and stop.
+
 ## Task 2026-12-16-b (closed 2026-12-16, §68: host; spec frozen 2026-12-16): pair-law surface check (existing frames)
 
 **Basis:** spec [../pair-law-surface-check-2026-12-16.md](../pair-law-surface-check-2026-12-16.md) (frozen as drafted in
