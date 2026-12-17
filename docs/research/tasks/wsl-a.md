@@ -5,6 +5,20 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-18-b (open; spec frozen 2026-12-17): skin-weight check (K skin, I1 B8 / B16 / B32)
+
+**Basis:** spec [../skin-weight-check-2026-12-17.md](../skin-weight-check-2026-12-17.md) (frozen as drafted in
+df85ba6). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight**, committed before any code or run: the `facets.txt` format; how K is realised, (a) deck only or (b)
+   engine key, with the reason; that nothing else in the deck depends on absolute z (for (a)); the u formula applied
+   to the M0 rows (within 10⁻⁶ R of `interface_kinematics_ur_rb.csv`).
+3. **(b) only:** code on a new fork branch, committed and pushed before building; neutrality with the key off.
+4. **K1, K0, K2**, rows committed; stop on a failure and ask.
+5. **K8, K16, K32**: validity rows committed before any u is read.
+6. u, S_K, T_K, D_K, class. **Write-up §71.** Push and stop.
+
 ## Task 2026-12-18-a (closed 2026-12-17, §70: D3 defect, D2 not confirmed; spec frozen 2026-12-17): diagnostic week (post-processing, offline operator, optional runs)
 
 **Basis:** spec [../diagnostic-week-check-2026-12-17.md](../diagnostic-week-check-2026-12-17.md) (frozen as drafted in

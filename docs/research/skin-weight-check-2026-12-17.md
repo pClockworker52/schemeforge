@@ -1,6 +1,6 @@
-# Skin-weight check, 2026-12-17: does the F2 skin–operator mismatch (§70 D3) drive the substrate surface excess? (DRAFT, not frozen)
+# Skin-weight check, 2026-12-17: does the F2 skin–operator mismatch (§70 D3) drive the substrate surface excess? (frozen)
 
-Status: **DRAFT 2026-12-17, not frozen.** `kind = check`. No hunch, no budget slot. One skin construction changed on
+Status: **frozen 2026-12-17 (Peter: "Freeze"), as drafted in df85ba6.** `kind = check`. No hunch, no budget slot. One skin construction changed on
 the I1 no-bond decks, three runs (B8, B16, B32), plus a static model check. Nothing below has been computed.
 
 ## Why
