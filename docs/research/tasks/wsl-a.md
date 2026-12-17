@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-18-a (open; spec frozen 2026-12-17): diagnostic week (post-processing, offline operator, optional runs)
+## Task 2026-12-18-a (closed 2026-12-17, §70: D3 defect, D2 not confirmed; spec frozen 2026-12-17): diagnostic week (post-processing, offline operator, optional runs)
 
 **Basis:** spec [../diagnostic-week-check-2026-12-17.md](../diagnostic-week-check-2026-12-17.md) (frozen as drafted in
 c91345a; D5 kept). The spec holds over the task. Never edit the spec.

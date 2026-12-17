@@ -123,3 +123,29 @@ keeps it. Rows `diag_week_{d1,d2,d3,d4,d5,checks}.csv`; write-up **§70**: devia
 class, the outcome rows that apply, predictions against results, what was read. Push and stop.
 
 Blind rules hold: simulation output only, nothing from `~/.schemeforge/`, CS-20c sealed.
+
+## Results (2026-12-17, §70; rows to d351341, verified by the modeller)
+
+Recomputed from the committed rows: D1 X and ratios, the D2 criteria, D3 E_vw (0.4756 deck weights, 0.4890 spec
+weights, plain 0.0218) from the layer forces, D5 S (0.0626 / 0.1286 from the 19 judged bins). All classes match.
+
+| Item | Class | Key number |
+|---|---|---|
+| D1 | G16 scattered; V16, V16v10, V16v20 mixed | A_ax 4.18 × D0; 2.08 / 1.65 / 1.30 × B16; X < 0 on every run |
+| D2 | **not confirmed** | \|Q(α 5)\| 0.0036 < 0.1 (criterion iii) |
+| D3 | **defect** (F2, all three spacings); plain cubic marginal | E_vw 0.476 (deck 1.474 / −0.474), 0.489 (1.5 / −0.5); E_col 3·10⁻¹⁴; interior 0.033 |
+| D4 | facts | 0.454 s missing per column (14.9 % to the 3/4 midplane, 22.1 % to the 2/3 midplane); mass follows volume |
+| D5 | neither | S 0.063 (×0.5), 0.129 (×2) |
+| V0 | pass | stress, F, K⁻¹ bitwise; spring 2.9·10⁻¹⁴ |
+
+**Outcome row: "D3 defect".** Under a uniform stress the F2 layers carry the surface traction 1.011 / −0.011 on
+layers 1 / 2; the F2 skin hands a contact load to them as 1.474 / −0.474. The difference is a couple of 0.46 P·n s²
+per column between layers 1 and 2. The plain cubic surface matches its own skin within 0.022.
+
+**What it does not say:** D2 and D3 are static and elastic. How much of the impact's surface excess the D3 mismatch
+causes is not measured. The reviewers' leading mechanism (the spring's surface curvature drag) is not confirmed: the
+spring turns the layer-1 gradient error into a self-equilibrated couple, 10⁻³ of the stress force. D1 could not say
+"smooth" (0.05 R bins are 0.8 s wide at R/16; X < 0 even for the E-spring runs), a design flaw of D1 (modeller).
+
+Predictions: D1 smooth 0.35 (no), scattered 0.35 (G16 only), D2 confirmed 0.55 (no), D3 defect 0.3 (yes), D5 suspect
+0.25 (no), none 0.2 (no).
