@@ -9146,3 +9146,224 @@ reference.
 
 No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS,
 solver-facts, specs and task files are not edited. `check_untouched.sh` is green. **Stopped.**
+
+## 70. Diagnostic week: D3 defect (F2 surface integration against its skin), D2 not confirmed, D1 viscous mixed, D5 neither (task 2026-12-18-a; spec diagnostic-week-check-2026-12-17.md, frozen in 5fa0b1b as drafted in c91345a, D5 kept)
+
+Kind: post-processing (D1), a deck audit (D4), an offline evaluation of the solver's own force operator in Python
+(V0, D2, D3), one output-only engine key with two neutrality runs (N0, N1), and two R/16 runs (D5).
+- **Engines:** `cs16-hgvisc` 1b25ed8ab (= 310545917 + the output-only key `tl.force_dump`, installed as
+  `~/oc_runs/ocroot_1b25ed8ab`, engine sha256 a76f9bf00c95693d) for N0 and N1; `2bcd9546b` for D5, as §63.
+- **Scripts** (fork, `cs14-bondpt`): `hvi/scripts/dw_check.py` (D4, D1, D5 judgement), `hvi/scripts/dw_operator.py`
+  (operator, V0, D2, D3), `hvi/decks/dw_cs19.py` (N and D5 decks and runs); 48aaf9265 to 343f049e1.
+- **Rows:** `diag_week_{preflight.md,d1,d2,d3,d4,d5,checks}.csv` in `docs/research/opencourant/results/`. Every number
+  below is from those rows.
+
+**Outcome.**
+- **D3: defect** on the F2 surface at R/8, R/16 and R/32. Under a uniform stress the operator puts the surface
+  traction almost entirely on layer 1 (1.011 of P·n s², layer 2 −0.011). The F2 skin distributes a traction as
+  1.474 / −0.474. E_vw is 0.476, and 0.489 with the spec's literal 1.5 / −0.5. The interior residual is 0.033 and the
+  column balance is exact (E_col ≤ 3·10⁻¹⁴). The plain cubic surface is **marginal** (0.022): its layer forces (1.485
+  / −0.471) almost match its own skin.
+- **D2: not confirmed.** |Q| at α 5 is 0.0036 against the threshold 0.1. The interior sum is at round-off
+  (6.9·10⁻¹¹ of the surface sum).
+- **D1:** G16 **scattered** (A_ax 4.18 × D0). V16, V16v10, V16v20 **mixed** (2.08, 1.65, 1.30 × B16). The class
+  "smooth" is not reachable on these rows: X is negative for every run, the E-spring references included (B16
+  −1.19, D0 −1.22).
+- **D5: neither** (S 0.063 at ×0.5, 0.129 at ×2; not suspect, not cleared).
+- **D4:** each column holds 0.454 s less material than a full slab (14.9 % to the layer 3/4 midplane, 22.1 % to the
+  2/3 midplane) on B8, B16 and B32. Mass follows volume.
+- **Outcome row that applies:** "D3 defect": the surface integration is inconsistent, and a boundary-consistent
+  integration (a Hillman et al. 2014 relative) is a candidate. The other three named rows do not apply.
+
+### 70.1 Deviations
+
+1. **Output-only engine key** (spec V0 allows it). `tl.hg_dump` covers only viscous-mode pairs, only under
+   `tl.hg_form = viscous`, and has no stress force (preflight P2). New key `tl.force_dump = c1 c2 c3` on
+   `cs16-hgvisc` (1b25ed8ab, +54 −4 in `hvi_mod.F90` and `tl_mod.F90`). At the listed cycles it writes per TL
+   particle the force-stage x, X, v, F, P, K⁻¹, ehg, V₀, h₀, m and the stress, hourglass, viscosity, VCI and total
+   forces. The parts are summed separately; the force sum itself is untouched. Committed, built and pushed before use;
+   `check_untouched.sh` green. The build was made in the main fork checkout switched to `cs16-hgvisc` for the build
+   and switched back to `cs14-bondpt`.
+2. **Neutrality checks N0 and N1** (preflight P2). The §69 B0 deck (I1 B16 to 0.5 D/V), 1 thread, against §69 B0
+   on 310545917. Key absent (N0) and key on (N1): 18 of 20 outputs byte-identical, the two restart files identical
+   except their 16-byte trailer (as §69); N1's only extra file is the dump. Both pass (5fae948).
+3. **Script fix after the first commit:** the operator's self-test used a linear field with lateral gradients, which
+   is not periodic on the slab. The self-test was wrong, not the operator; it was changed to z-gradients only
+   (dec7cd9c1) before any D2 or D3 evaluation.
+4. **Readings the spec left open, fixed in the preflight** (97ed0f2, before any computation):
+   - D1: A_ax volume-weighted like A_hg (within a layer, a plain mean); one bin grouping for layers 1–6 (bins 0–3 and
+     4–5 and 6–7 merged to reach 6 particles); J with the deck's layer spacings (1.054 s, 1.0 s) and the §61 B16 bin
+     weights; harmonics of the mirror-symmetric field (only even m on the full circle).
+   - Slab: laterally periodic (L = 8 s, 64 columns), 16 layers, free plain-cubic bottom. The D3 interior residual is
+     taken over layers 4–13 (the bottom three belong to the bottom face). E_col sums the top eight layers.
+   - D3 skin weights: the decks' F2 skin uses 1.4744 / −0.4744 (`fi_meta.json`), the spec quotes 1.5 / −0.5. Both were
+     computed. The class is the same (defect) at every spacing, so no question was needed.
+5. **The D2 construction cannot fail criteria (i) and (ii).** With κ s fixed by the |∇u| rule the slab is the same in
+   units of s at every spacing, and the spring is linear in α. Stated in the preflight before evaluation. The rows
+   confirm it: spread over s 0.0, over α 1.7·10⁻¹⁵.
+6. **What D2's Q measures.** The spring force is pairwise antisymmetric, so a column's hourglass forces sum to zero
+   over its full depth. Q (layers 1–3) is the part not cancelled within the top three layers, not a net surface
+   traction. Noted here; the frozen rule was applied as written.
+7. **D1's "smooth" class is not reachable on these runs.** A 0.05 R bin is 0.8 s wide at R/16; its mean leaves the
+   within-bin gradient of the profile. So A_ax exceeds the guard's local-fit A_hg even for the E-spring runs (X < 0).
+   The frozen rule was applied as written.
+
+### 70.2 Preflight (`diag_week_preflight.md`, 97ed0f2)
+
+Frames per run (each at its own guard frame, all 51 frames present), the dump's contents (P2 above), the slab, and the
+viscosity key: all I1 decks carry `tl.visc = lammps`, `tl.visc_q1 = 0.1`, `tl.visc_q2 = 0`. D5 changes `tl.visc_q1`
+only.
+
+### 70.3 D4: volume and mass audit (`diag_week_d4.csv`, 6339341)
+
+| Layer | Depth (s) | V (s³) | Part |
+|---|---|---|---|
+| 1 | 0.500 | 0.71 | L1 |
+| 2 | 1.554 | 0.89 | L2 |
+| 3 | 2.554 | 1.00 | bulk |
+| 4 | 3.554 | 1.00 | bulk |
+
+- The same on B8, B16 and B32 (R/32: 1.5539 s) and in every column (spread 0). The skin plane is z = 0, 0.5 s above
+  layer 1. h = 1.1225 s on every particle.
+- **Deficit per column:** to the layer 3/4 midplane (3.054 s), 2.60 s³ held, 0.454 s missing (14.9 %). To the 2/3
+  midplane (2.054 s), 1.60 s³ held, 0.454 s missing (22.1 %).
+- **Mass follows volume:** m = ρV to 2.2·10⁻¹⁶ on every particle. The deficit is in the mass too.
+
+### 70.4 D1: disorder against the axisymmetric mean (`diag_week_d1.csv`, 675ec86)
+
+Check first: A_hg recomputed at each run's guard frame equals the guard row (relative difference 0, frames 18 / 18 /
+19 / 19 / 19 / 19). Every group holds at least 8 particles per layer.
+
+| Run | A_hg | A_ax | X | A_ax L1 / L2 / L3 | Σ W\|J\| / (s Σ W) | Ratio to E-spring A_ax | Class |
+|---|---|---|---|---|---|---|---|
+| B16 (E, soft. on) | 0.0583 | 0.1279 | −1.19 | 0.148 / 0.129 / 0.113 | 0.045 | 1 | reference |
+| D0 (E, soft. off) | 0.0546 | 0.1212 | −1.22 | 0.141 / 0.122 / 0.106 | 0.039 | 1 | reference |
+| G16 (yield, soft. off) | 0.4959 | 0.5065 | −0.02 | 0.606 / 0.557 / 0.391 | 0.900 | 4.18 (D0) | **scattered** |
+| V16 (α_v 5) | 0.2776 | 0.2666 | 0.04 | 0.349 / 0.265 / 0.209 | 0.525 | 2.08 | **mixed** |
+| V16v10 | 0.1925 | 0.2113 | −0.10 | 0.277 / 0.212 / 0.164 | 0.407 | 1.65 | **mixed** |
+| V16v20 | 0.1277 | 0.1665 | −0.30 | 0.213 / 0.169 / 0.131 | 0.268 | 1.30 | **mixed** |
+
+Unweighted A_ax differs from the weighted value by ≤ 0.012 and changes no class.
+
+- **Layer slip:**
+  - B16: |J| stays below 0.09 s in every group.
+  - V16: J runs from +1.02 s (bin 8) to −0.88 s (bin 13). Layers 1–2 slide against the line through layers 2–3, outward
+    inside about 0.5 R and inward beyond.
+  - G16: up to +3.18 s (bin 8).
+- **Harmonics** (a₄ and a₈ of ρ_r / s, layer 1; m = 2 and 6 at round-off):
+  - B16: −0.008 / −0.011.
+  - V16: 0.069 / 0.021; V16v10: 0.063 / 0.005; V16v20: 0.030 / −0.002.
+  - G16: −0.096 / 0.148, and a₈ is 0.21 in layer 2.
+
+  The viscous forms carry an m = 4 (lattice) pattern that falls with α_v. G16 carries m = 8.
+- **Profiles:** layer-1 ū_r peaks at 0.298 R (B16, bin 13), 0.540 R (V16, bin 11) and 0.583 R (G16, bin 10). These are
+  particle displacements in D1's frame, reported as the spec asks; they are not §63's u(b).
+
+### 70.5 V0: Python operator against the engine (`diag_week_checks.csv`, 5341ba5)
+
+N1's dump at cycle 6000: 154 797 TL particles, 8 325 924 list entries (the engine listing's count), 137 152 image
+entries.
+
+| Quantity | max e, all | Particles with an image entry (12 021) | Substrate top 3 layers |
+|---|---|---|---|
+| f_stress | 0.0 | 0.0 | 0.0 |
+| f_hg | 2.9·10⁻¹⁴ | 2.9·10⁻¹⁴ | 3.1·10⁻¹⁵ |
+| F | 0.0 | 0.0 | 0.0 |
+| K⁻¹ | 0.0 | 0.0 | 0.0 |
+
+**Pass** (limit 10⁻¹⁰). The Python operator reproduces the engine's stress force, F and K⁻¹ bit for bit, in the
+engine's summation order.
+
+### 70.6 D2: manufactured curvature (`diag_week_d2.csv`, ef81817)
+
+u_x = κ Z²/2 on the periodic slab, κ = 10⁻³ / Z_max. Every value below is the same at R/8, R/16 and R/32 (column
+spread ≤ 10⁻¹⁴ on F2, ≤ 7·10⁻⁸ on plain).
+
+| Surface | α | Q (layers 1–3) | Q_int | Layer-1 / 2 / 3 / 4 f_x,hg / (G κ s³) | Q of the stress force, layers 1–3 |
+|---|---|---|---|---|---|
+| F2 | 2 | −0.00143 | −1·10⁻¹³ | −0.0122 / 0.0078 / 0.0029 / 0.0014 | 3.158 |
+| F2 | 5 | **−0.00358** | −2·10⁻¹³ | −0.0304 / 0.0196 / 0.0073 / 0.0034 | 3.158 |
+| F2 | 10 | −0.00716 | −5·10⁻¹³ | −0.0608 / 0.0391 / 0.0145 / 0.0069 | 3.158 |
+| plain | 5 | −4.4·10⁻¹⁰ | −5·10⁻¹⁸ | −0.0493 / 0.0479 / 0.0014 / 4·10⁻¹⁰ | 3.000 |
+
+- **Criteria (F2):** (i) spread over s 0.0, pass; (ii) Q/α spread 1.7·10⁻¹⁵, pass; (iii) min |Q(α 5)| 0.0036 < 0.1,
+  **fail**; (iv) interior / surface 6.9·10⁻¹¹, pass. **Class: not confirmed.** Plain (reported): not confirmed.
+- The corrected gradient at layer 1 is off by 0.54 κ s (F2) and 0.51 κ s (plain), exactly 0 in the interior, as the
+  diagnosis assumed. But the spring turns that error into a self-equilibrated couple between layers 1 and 2. Its
+  uncancelled part over layers 1–3 is 0.0036 G κ s at α 5, three orders below the stress force's 3.16 G κ s there.
+
+### 70.7 D3: constant-stress patch test (`diag_week_d3.csv`, ef81817)
+
+ε = 10⁻³. Every value is the same at R/8, R/16 and R/32, and in shear and uniaxial (the hourglass part is ≤ 5·10⁻¹⁴ of
+P·n s²; F exact to 2·10⁻¹⁵ ε).
+
+| Surface | Interior residual | E_col (max over columns) | E_vw, deck weights | E_vw, 1.5 / −0.5 | f_int layers 1 / 2 / 3 / 4, along P·n, / (P·n s²) | Class |
+|---|---|---|---|---|---|---|
+| F2 | 0.0328 | 3.1·10⁻¹⁴ | 0.476 | 0.489 | −1.011 / +0.011 / −0.032 / +0.031 | **defect** |
+| plain | 0.00021 | 7.9·10⁻¹⁵ | 0.0218 | 0.0218 | −1.485 / +0.471 / +0.014 / +0.0001 | marginal (reported) |
+
+- The F2 layers balance the column exactly, but not in the skin's proportions. An external traction applied through
+  the F2 skin (1.474 on layer 1, −0.474 on layer 2) is not what the interior stress delivers there. The
+  difference, 0.46 P·n s² per column, is a couple between layers 1 and 2.
+- A further ±0.03 P·n s² stands at layers 3 and 4: the first bulk layers see the shifted, lighter F2 layers.
+- On the plain cubic surface the operator's own distribution is close to its skin (1.485 / −0.471 against 1.5 / −0.5).
+
+### 70.8 D5: artificial viscosity pair (`diag_week_d5.csv`; decks 6fa07e4, validity 945dffd, S 917cdfd)
+
+| Run | tl.visc_q1 | Valid | B max | v max / V | W_visc end / KE₀ | W_hg end / KE₀ | t_rb (ns) | e(off) | S | T |
+|---|---|---|---|---|---|---|---|---|---|---|
+| D5a | 0.05 (×0.5) | yes | 1.0015 | 1.36 | 0.024 | 0.065 | 23.667 | 0.0613 | **0.063** | +0.063 |
+| D5b | 0.2 (×2) | yes | 1.0012 | 1.32 | 0.079 | 0.057 | 23.334 | 0.0688 | **0.129** | −0.129 |
+
+- Denominator Σ W|Δ_ref| = 6.20 (§61 rows). Frame-0 checks pass. Engine 7407 s / 7173 s on 8 threads.
+- **Class: neither** (suspect needs S ≥ 0.3 for either run, cleared needs S ≤ 0.1 for both).
+- Less viscosity moves u the way refinement does (T > 0), more viscosity the other way. The effect is about a tenth of
+  the hourglass α's (§63: S 1.14 / 0.89).
+
+### 70.9 Outcome rows
+
+| Result | Applies | Next question (Peter decides) |
+|---|---|---|
+| D1 smooth for the viscous runs | no (mixed ×3) | — |
+| D2 confirmed and D3 consistent | no (D2 not confirmed, D3 defect) | — |
+| **D3 defect** | **yes** | the surface integration is inconsistent: a boundary-consistent integration (Hillman et al. 2014 relative) is a candidate |
+| D5 suspect | no (neither) | — |
+| none of the above | no | — |
+
+**Limits:**
+- D2 and D3 are static and elastic. D3 shows the F2 layers and the F2 skin disagree under uniform stress. How much of
+  the impact's surface excess this causes is not measured: that needs signed force accounting, not in this week.
+- The D3 defect is a mismatch between the operator and the skin's weights, and the skin carries the contact load. A
+  skin whose weights followed the operator's layer distribution is one obvious relative; so is a consistent
+  integration.
+- D1 cannot say "smooth" with 0.05 R bins (70.1 item 7). Its scattered and mixed classes still rest on A_ax ratios
+  against the E-spring runs.
+- D2's Q is the uncancelled part of a pairwise couple (70.1 item 6). The spring's layer-1 force itself is reported in
+  70.6.
+
+### 70.10 Predictions against the results
+
+| Prediction (modeller) | p | Result |
+|---|---|---|
+| D1 smooth for at least one viscous run | 0.35 | no (all mixed) |
+| D1 scattered | 0.35 | not for any viscous run; G16 scattered |
+| D2 confirmed | 0.55 | no (\|Q\| 0.0036) |
+| D3 defect | 0.3 | yes (F2, E_vw 0.48) |
+| D5 suspect | 0.25 | no (neither; S 0.063 / 0.129) |
+| none of the above | 0.2 | no |
+
+### 70.11 What was read
+
+- **Sources:** `tl_mod.F90` and `hvi_mod.F90` at 310545917 (and its diff from c63b488c0), `fi_cs13.py`,
+  `tl_cal5_flatface.py`, `ss_cs15.py`, `ss_check.py`, `hs_check.py`, `so_check.py`, `vh_check.py`, `bf_parta.py`.
+- **Decks:** the I1 B8 / B16 / B32 decks, `fi_meta.json`, the §69 B0 deck.
+- **Committed rows:** `softoff_switch_guard.csv`, `hg_visc_guard.csv`, `interface_kinematics_bins.csv` and
+  `interface_kinematics_ur_rb.csv` (W, Δ_ref), `substrate_sens_bins.csv` (M0 u, inside the script).
+- **Runs:**
+  - the guard frames of B16, D0, G16, V16, V16v10 and V16v20 (substrate layers 1–6);
+  - all outputs of N0, N1 and §69 B0 (compared), and N1's dump;
+  - D5a and D5b: T01, listing, `tl_diag.csv`, frames, interface file and skin points (u at t_rb).
+- **Engine listing** of §69 B0 (TL reference data).
+
+No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS,
+solver-facts, specs and task files are not edited. `check_untouched.sh` is green. **Stopped.**
