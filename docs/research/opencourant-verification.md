@@ -9367,3 +9367,165 @@ P·n s²; F exact to 2·10⁻¹⁵ ε).
 
 No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS,
 solver-facts, specs and task files are not edited. `check_untouched.sh` is green. **Stopped.**
+
+## 71. Skin-weight check: moves only (S_K 0.82 against refinement, D_K 0.94) (task 2026-12-18-b; spec skin-weight-check-2026-12-17.md, frozen as drafted in df85ba6)
+
+Kind: three I1 impact runs (K8, K16, K32), each with the substrate skin on layer 1 only: normal weights 1 / 0 instead
+of 1.474 / −0.474, plus the constant reference offset. K was realised in the deck alone. The checks are a static
+check (K0), a kinematic deck check (K1) and the thirteen §56 coupons with the K lower skin (K2).
+- **Engines:** `2bcd9546b` (`~/oc_runs/ocroot_2bcd9546b`, as §63) for K8, K16, K32; `f3d4feb90` (`cs13-facet`, §56's
+  build) for the K2 coupons.
+- **Scripts** (fork, `cs14-bondpt`): `hvi/scripts/kw_check.py` (M0, K0, K2, kprep, kjudge), `hvi/decks/kw_cs20.py`
+  (K decks, K1, K runs, K2 decks and runs); 63dee21b0 to 3bda80510.
+- **Rows:** `skin_weight_{preflight.md,checks,runs,bins,verdict}.csv` in `docs/research/opencourant/results/`. Every
+  number below is from those rows.
+
+**Outcome.**
+- **Class: moves only.** S_K = 0.818 (≥ 0.3) and D_K = 0.938 (> 0.8). Σ W |Δ_ref| = 6.1999.
+- **Direction:** T_K = −0.818 = −S_K. In every judged bin u_K16 is below u_B16, so the K skin moves u **against** the
+  way refinement moves it. It does not move u toward B32.
+- **The step stays.** u_K32 − u_K16 has the sign of Δ_ref in every bin (T_D = D_K = 0.938). K16 − K8 gives 0.924
+  (reported). On the K skin, u rises with refinement by about as much as on the F2 skin. At each mesh u is lower:
+  K / B is 0.68–0.69 at R/8, 0.73–0.74 at R/16 and 0.76–0.79 at R/32 (bins 9–13).
+- **Outcome row that applies:** "moves only or partial": the mismatch is a real but not the main cause. Peter
+  chooses between 1(b) and the step back.
+
+### 71.1 Deviations
+
+1. **u-formula script before the preflight.** The preflight item "the u formula on the M0 rows" needs the script, so
+   `kw_check.py` m0 (63dee21b0) was committed and run before the preflight. Its rows went in with the preflight
+   (ea3eb7f), and the preflight says so.
+2. **M0 script fix.** The first M0 comparison compared the frame time at k_rb with §61's t_rb (the T01 rebound onset)
+   and failed all 65 rows. The script was wrong, not the formula: it now compares `ik.rebound_onset` (c9dc6b58b).
+   After the fix u is equal in all 65 bins (difference 0.0 R), and so is t_rb.
+3. **K2 has thirteen coupons, not twelve.** Preflight P4 says "all twelve §56 C1 and C2 decks", but its list holds
+   thirteen: FA, FO and FR at 1, 0.5 and 0.25 µm (nine C1) and FC and FU at 0.5 and 0.25 µm (four C2). All thirteen
+   were run and judged (ρ_A on all thirteen, ρ_W on the nine C1).
+4. **Realisation (a), no fork branch.** The task's step 3 (a new fork branch and neutrality checks) applies to option
+   (b) only. K was realised as (a), deck only (preflight P2), so no engine was built and no neutrality run was made.
+   K1 checks the realisation.
+5. **K32 ran on 24 threads**, K8 and K16 on 8 (preflight P3). The thread count changes only the summation order.
+6. **"2.0 D/V reached"** is the I1 code's test t_last ≥ 0.995 T_END (`dw_cs19.d5run`, copied into `kw_cs20.krun`).
+   The last T01 record is at 1.990 D/V on K8, K16 and K32.
+7. **`SF` for kjudge.** The first `kjudge` call stopped at an import before writing anything (`SF` was unset). It was
+   rerun with the `SF` default of `kw_cs20.py` (the scripts path that the runs used).
+8. **Skin p_n sign (reported only).** As first committed, `kjudge` summed fcz with its sign. The substrate's contact
+   force points down under the particle, so the "maximum over records" was 0. After the first `kjudge` output it
+   was changed to compression positive (−Σ fcz), and the particle count in the disc was added (fork 3bda80510,
+   `check_untouched.sh` green). `kjudge` was rerun. `skin_weight_bins.csv` is byte-identical to the first output, and
+   S_K, T_K, D_K and the class are unchanged. Only the rerun's rows are committed.
+9. **The B penetration beside the K one** (preflight R8) was not computed. Only the K values are in the rows.
+
+### 71.2 Checks (`skin_weight_checks.csv`)
+
+- **M0 (u formula):** equal to `interface_kinematics_ur_rb.csv` (γ 0.2) in all 65 bins (B8 23, B16 22, B32 20):
+  difference 0.0 R against the 1e-6 R limit, and t_rb equal (23.00082, 23.33395, 24.00031 ns).
+- **K1 (kinematics):** pass, 21/21 on the impact decks (max 8.7e-14 s) and 65/65 on the coupon decks; d = (0, 0, 0.5 s).
+  Deck sha256: K8 0eb2e07a14df56be, K16 18a09b6a0f3786c4, K32 a7018f83b4b2998a. Max Σ|w| per substrate vertex: 4.0
+  (F2: 7.80).
+- **K0 (static):** pass. E_vw = 0.0219 at R/8, R/16 and R/32, shear and uniaxial (limit 0.025). The F2 deck weights
+  give 0.476 on the same slab (§70 D3).
+- **K2 (coupons):** pass, all 13 valid. |Δρ_A| ≤ 5.2e-14. |Δρ_W| ≤ 5.3e-4 (FR1) against the 1e-3 limit. τ is
+  reported: FU05 1.000047 (§56: 0.999993), FU025 0.999972 (§56: 0.999997).
+- **K frame 0:**
+  - The F2-formula skin at the bond points equals the `.last` construction (0.0 R).
+  - K skin + d equals it to ≤ 2.0e-15 R.
+  - The rebuilt frame-0 skins are within the float32 bound (ratio ≤ 0.85) on K8, K16 and K32.
+
+### 71.3 Runs (`skin_weight_runs.csv`; I1 limits; rows committed before any u was read)
+
+| Run | Valid | Threads | Engine s | B max | v max / V | dt min | W_hg / KE₀ |
+|---|---|---|---|---|---|---|---|
+| K8 | yes | 8 | 728 | 1.00276 | 1.064 | 8.18e-12 | 0.0750 |
+| K16 | yes | 8 | 8 838 | 1.00208 | 1.302 | 3.50e-12 | 0.0527 |
+| K32 | yes | 24 | 50 592 | 1.00163 | 1.879 | 1.60e-12 | 0.0329 |
+
+Mass is unchanged to 1.4e-7 on all three. t_rb is 23.33542, 23.33606 and 23.66696 ns (frames 18, 19, 19). Every
+judged bin is fully in contact by t_rb on every K run, as on the B runs (contact W fraction 1.0). Point counts per
+bin: K8 2–132, K16 6–562, K32 26–2 338.
+
+### 71.4 Judged table (`skin_weight_bins.csv`; u_r / R at t_rb, F2-formula skin; W = B16 weights in µm²)
+
+| bin | W | u_B8 | u_K8 | u_B16 | u_K16 | u_K32 | u_B32 | Δ_ref |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.16 | 0.019 | 0.012 | 0.025 | 0.017 | 0.022 | 0.031 | 0.006 |
+| 1 | 0.55 | 0.036 | 0.023 | 0.058 | 0.040 | 0.053 | 0.075 | 0.017 |
+| 2 | 1.03 | 0.056 | 0.037 | 0.096 | 0.066 | 0.087 | 0.122 | 0.026 |
+| 3 | 1.42 | 0.078 | 0.051 | 0.133 | 0.093 | 0.119 | 0.167 | 0.034 |
+| 4 | 1.76 | 0.098 | 0.065 | 0.167 | 0.117 | 0.152 | 0.211 | 0.044 |
+| 5 | 2.17 | 0.117 | 0.078 | 0.197 | 0.139 | 0.184 | 0.253 | 0.056 |
+| 6 | 2.54 | 0.134 | 0.090 | 0.224 | 0.159 | 0.214 | 0.291 | 0.067 |
+| 7 | 2.92 | 0.149 | 0.101 | 0.248 | 0.177 | 0.242 | 0.326 | 0.079 |
+| 8 | 3.36 | 0.163 | 0.111 | 0.268 | 0.193 | 0.267 | 0.357 | 0.089 |
+| 9 | 3.74 | 0.174 | 0.119 | 0.284 | 0.206 | 0.289 | 0.382 | 0.098 |
+| 10 | 4.09 | 0.183 | 0.126 | 0.296 | 0.216 | 0.307 | 0.401 | 0.105 |
+| 11 | 4.58 | 0.191 | 0.131 | 0.305 | 0.224 | 0.320 | 0.413 | 0.108 |
+| 12 | 4.86 | 0.197 | 0.136 | 0.309 | 0.229 | 0.328 | 0.419 | 0.109 |
+| 13 | 5.33 | 0.200 | 0.138 | 0.311 | 0.231 | 0.331 | 0.418 | 0.108 |
+| 14 | 5.64 | 0.202 | 0.139 | 0.308 | 0.230 | 0.329 | 0.412 | 0.104 |
+| 15 | 6.15 | 0.202 | 0.139 | 0.303 | 0.227 | 0.323 | 0.400 | 0.097 |
+| 16 | 6.40 | 0.199 | 0.138 | 0.294 | 0.221 | 0.312 | 0.384 | 0.089 |
+| 17 | 6.98 | 0.195 | 0.135 | 0.283 | 0.213 | 0.298 | 0.364 | 0.080 |
+| 18 | 7.19 | 0.188 | 0.130 | 0.269 | 0.203 | 0.281 | 0.339 | 0.070 |
+
+The layer-1-only u (`u_layer1_over_R`) is 0.0007–0.009 R below the F2-formula u in every bin and run.
+
+### 71.5 Class and outcome row (`skin_weight_verdict.csv`)
+
+| Quantity | Value | Rule |
+|---|---|---|
+| S_K | 0.818 | ≥ 0.3 |
+| T_K | −0.818 | (direction; positive = the way refinement moves) |
+| D_K | 0.938 | > 0.8 |
+| D_K (K16 − K8), reported | 0.924 | |
+
+**Class: moves only.** **Outcome row:** "moves only or partial: the mismatch is a real but not the main cause; Peter
+chooses between 1(b) and the step back." The spec adds that the step-back preparation can run in parallel whatever the
+result.
+
+Read against the spec's self-attack, three points:
+- The shift is against refinement, so K does not reproduce the finer mesh's u at a coarser one. It lowers u at every
+  mesh, and less as s shrinks (K / B about 0.69, 0.74, 0.78). That is the behaviour expected of an offset that scales with
+  s, either from the load path or from K's cruder kinematics (0.5 s offset, fixed direction).
+- The step K32 − K16 is 0.94 of the F2 step, with the same sign in every bin.
+- The runs cannot tell which of the two causes gives the shift. The reported quantities do not separate them: the
+  K penetration falls with s, and the contact radius differs by less than 0.02 R between meshes (71.7).
+
+### 71.6 Predictions against results
+
+| Class | Modeller's prior | Result |
+|---|---|---|
+| no effect | 0.4 | |
+| partial | 0.25 | |
+| moves only | 0.15 | **this** |
+| converges | 0.2 | |
+
+The result is the class the modeller rated least likely (0.15).
+
+### 71.7 Reported only (R8; `skin_weight_verdict.csv`)
+
+| Run | e(off) | §57.4 | a(t_rb) / R | max penetration / s | guard A_hg (frame) | A_hg base |
+|---|---|---|---|---|---|---|
+| K8 | 0.0717 | 0.0766 | 1.280 | 0.0193 | 0.0490 (18) | 0.0546 (B8) |
+| K16 | 0.0441 | 0.0639 | 1.264 | 0.0143 | 0.0461 (19) | 0.0583 (M0) |
+| K32 | 0.0453 | 0.0692 | 1.279 | 0.0131 | 0.0392 (19) | 0.0542 (B32) |
+
+- The contact radius is read at the interface record nearest t_rb (K32: 23.335 ns, against t_rb 23.667 ns).
+- A_hg is qualified by the triage, not judged.
+- **Skin p_n near the axis** (r ≤ 0.05 R, compression positive): not usable. The disc holds 0 substrate particles at
+  R/8, at most 1 at R/16 and at most 3 at R/32. The values are:
+  - K8: 0 throughout;
+  - K16: 0 at t_rb, peak 6.27 GPa at 1.34 ns (one particle);
+  - K32: 0.73 GPa at t_rb (1 particle), peak 1.12 GPa at 3.33 ns.
+
+### 71.8 What was read
+
+- The spec, the task and this check's preflight.
+- §56 (coupon rows), §57.4 (e(off)), §59 (bond points), §61 (`interface_kinematics_ur_rb.csv`, point sets), §63 (M0
+  rerun, validity code) and §70 (D3 slab and operator).
+- `hg_switch_guard.csv`.
+- Fork sources as cited in the preflight.
+- The K runs' T01, listing, `tl_diag.csv`, frames and interface files.
+
+No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS,
+solver-facts, specs and task files are not edited. `check_untouched.sh` is green. **Stopped.**
