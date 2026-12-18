@@ -9761,3 +9761,192 @@ about half of the surface load sits on layer 2.
 
 No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS,
 solver-facts, specs and task files are not edited. `check_untouched.sh` is green before every fork commit. **Stopped.**
+
+## 73. VCI rung check: Stage 2 fails at R1 (S0 passes; 3 of 13 coupons within 10⁻³ of §56; R2–R4 not run) (task 2026-12-19-a; spec vci-rung-check-2026-12-18.md, frozen as drafted in a9ee3d8, amendment 1 in 30ef47a)
+
+Kind: route 1(b) Stage 2. S0 closes the ½ s strip of the contact facets at the symmetry planes (§72.1 item 6). R1
+then runs the thirteen §56 coupons with the S0 skins and VCI on, and R2–R4 were to test the host in motion.
+- **Engine:** `cs22-facetplane` e78eb43c1 (`~/oc_runs/ocroot_e78eb43c1`), branched from `cs21-vciskin` 66a438cb6.
+  It adds one key, `contact.facet_plane = on`: a mask m ∈ 0..3 at the end of each facets.txt vertex line,
+  x_v = W_v Σ w x + d_v with W_v = diag(1 − b₁, 1 − b₂, 1), and the masked force components not applied
+  (preflight P1.2).
+- **Scripts** (fork, `cs14-bondpt`):
+  - `hvi/decks/vr_cs22.py`: S0 skins, decks, S0a / S0b, the N runs, the R1–R3 decks and the run harness;
+  - `hvi/scripts/vc_operator.py`: S0c (with `VC_WORK` / `VC_PATCH` / `VC_CHECKS`);
+  - `hvi/scripts/vr_eval.py`: R1–R3 evaluation (R1 as §71 K2);
+  - `hvi/scripts/vr_a0_rows.py`: T-A0 rows; `hvi/scripts/vr_verdict.py`: the verdict;
+  - `hvi/scripts/disk_gate.sh`: start check for every runner (deviation 2);
+  - commits 4c0404fac to 99cd39779.
+- **Rows:** `vci_rung_{preflight.md,s0,coupons,press,impact,verdict}.csv` in `docs/research/opencourant/results/`.
+  `vci_rung_press.csv` and `vci_rung_impact.csv` hold deck rows only; `vci_rung_smoke.csv` was not written (R4 not
+  run). Every number below comes from those rows.
+
+**Outcome.**
+- **S0 passes:** S0a 12/12, S0b 21/21, S0c 51/51 (42 T2/T3 cells consistent, worst measure 2.7·10⁻¹¹; C0 9/9),
+  S0d 3/3 (N0″, N1″, T-A0 55/55).
+- **R1 fails:** all 13 runs valid, 3 of 13 within 10⁻³ of §56 (FA025, FC05, FC025). The worst are FO1
+  (|Δρ_A| 0.0151, |Δρ_W| 0.0136) and FU05 / FU025 (|Δρ_A| 0.0062 / 0.0060).
+- **R2, R3, the selection and R4 were not run:** the order stops at the first failure.
+- **Stage 2 fails** by the spec's rule ("Stage 2 passes if S0 and R1 pass and at least one form passes R2 and R3").
+- **Outcome row:** the spec's table has no row for an R1 failure (it names pass, S0 fails, and R2 or R3 failing for
+  both forms). Peter decides.
+
+### 73.1 Deviations
+
+1. **Spec amendment 1 (30ef47a, pre-data).** The preflight (a4f0e8f, P8) asked Q1–Q4; the modeller adopted all four
+   as proposed, before anything in S0b, R2 or R3 was evaluated:
+   - **Q1:** S0b judges x_v = W_v (F X_p) + d_v within 10⁻¹² s and every plane vertex on its plane within 10⁻¹² s;
+     max |x_v − F X_v| / (ε s) is reported (the frozen "x_v = F X_v" cannot hold with constant offsets);
+   - **Q2:** S0b on the quarter uses uniaxial, hydrostatic and the §72 amendment-1 deviatoric state; simple shear runs
+     on the full body (four copies);
+   - **Q3:** the R3 momentum rule per body (not reached);
+   - **Q4:** the VCI work in the R2 residual (not reached).
+2. **The 2026-12-18 crash and the reruns.** At 16:50 the Windows C: drive filled up. The WSL disk image (`ext4.vhdx`,
+   396 GB on C:) could not grow, and the WSL processes died with SIGBUS; Peter restarted Windows at 17:01. No
+   committed row was lost (git fsck clean, the CSVs intact). This task's runners had no free-disk start check; the
+   earlier runners did. Since then every runner calls `disk_gate.sh` (7f44ee57f: WSL used + estimate ≤ 390 GB, else
+   not started). Disk space was freed before the restart: duplicate decks hard-linked, `.rst` files of finished tasks
+   deleted (except the N0′ / N1′ bases), finished task folders xz-compressed (lists in `~/oc_runs`). Rerun because the
+   crash cut them off:
+   - **S0c T2 at R/32** (alone; the other S0c rows, db7db69, were written before the crash);
+   - **N0″ and N1″** (named N0pp / N1pp in the rows; the killed first attempt was deleted);
+   - **T-A0** (the whole suite).
+3. **One log line read before its rows were committed.** Before the crash, the S0c runner log showed "C0 pass" before
+   the C0 rows were committed. The rows (db7db69) were committed unread right after, and no other log was read before
+   its rows. The C0 values in 73.2 are from the rows.
+4. **The pre-amendment S0b rows were replaced.** The S0b "construction" rows of ec8941a compared the construction
+   formula with itself, so they were 0 by construction. They were dropped and replaced, before any S0b row was
+   judged, by rows that build x_v from the written `facets.txt` and compare it with the builder's data (3cf6b39d2,
+   42efc68ea; rows 5e2d1f0).
+5. **The face-match limit of the 9.6° coupon blocks** (FU05, FU025) is 10⁻¹⁰ s, not 10⁻¹² s: the §56 `/NODE` cards
+   carry 12 significant digits, about 2·10⁻¹¹ s on a rotated block (9dc1a1a23, before any deck). The limit is
+   recorded per deck row; the FU rows give 2.0·10⁻¹¹ and 2.4·10⁻¹¹ s.
+6. **S0c's case labels follow §72.** The spec lists the deviatoric state among S0c's quarter cases; the rows carry it
+   as "(reported)", as in §72, and T2 has no hydrostatic case, as in §72. All cells, the deviatoric ones included,
+   are consistent with at most 3.1·10⁻¹² (deviatoric), so the labels do not change the result. S0c is judged on all
+   of them.
+7. **The T-A0 rows are written by `vr_a0_rows.py`** (4ac25f768), which applies `a0_compare.py`'s rule and adds the
+   string compare with `hvi_rec/a0`, without printing values before the rows were committed.
+8. **The logged rc.** As in §72.1 item 9, the runners log `rc=$?` after a `$(date)` substitution, so the logged rc is
+   not the run's. Validity is taken from the run rows (engine and starter rc, normal termination) and the judged rows.
+9. **The `vci_rung_s0.csv` header grew** as rows with new columns were merged; the earlier rows gained empty fields,
+   no value changed (`git diff --ignore-cr-at-eol` shows only the header and the new rows).
+
+### 73.2 Checks (`vci_rung_s0.csv`)
+
+- **Decks:** P8 / P16 / P32 (19 350 / 154 797 / 1 238 463 particles). Sphere vertices 220 / 832 / 3215 with 21 / 48 /
+  92 plane vertices per plane and two poles, no hull facet crossing a plane; substrate vertices 2936 / 11 696 /
+  46 688.
+- **S0a (area):** pass, 12/12. Substrate faces within 4.4·10⁻¹⁶ of the physical areas. Sphere area / πR², reported:
+  0.99529 / 0.99885 / 0.99972 (polygon deficit).
+- **S0b (kinematics, amendment 1):** pass, 21/21 (per mesh: construction and plane distance for three quarter
+  states, and the full-body shear construction), all 0. Reported:
+
+  | max \|x_v − F X_v\| / (ε s) | P8 | P16 | P32 |
+  |---|---|---|---|
+  | uniaxial | 0.537 | 0.517 | 0.508 |
+  | hydrostatic | 0.866 | 0.866 | 0.866 |
+  | deviatoric | 0.707 | 0.707 | 0.707 |
+  | shear (full body) | 0.537 | 0.517 | 0.508 |
+
+  Shear plane vertices' distance from their plane / s: 0.0235 / 0.0475 / 0.0955 (mirror-orbit means, reported). The
+  four-copy skin is closed for both bodies at all meshes: every edge in exactly two facets, consistently oriented.
+- **S0c (static):** pass. All 42 VCI / VCIMR cells consistent (rows db7db69, 84759e1):
+
+  | Test | Cases | worst R/8 | R/16 | R/32 |
+  |---|---|---|---|---|
+  | T3 | uniaxial, hydrostatic, shear (full body), deviatoric | 8.8e-13 | 2.7e-11 | 4.8e-12 |
+  | T2 | uniaxial, shear (full body), deviatoric | 7.3e-13 | 1.5e-12 | 3.1e-12 |
+
+  With VCI off all 21 cells stay defects (worst ≥ 0.49), as in §72. C0: 9/9, at most 1.9·10⁻¹⁶ against 10⁻¹² (sphere, substrate, slab
+  at R/8–R/32).
+- **S0d (neutrality):** pass.
+  - **Branch:** `cs22-facetplane` committed and pushed before building.
+  - **N0″ / N1″ (491ad43, fa60557):** both ran 3.4 h on 1 thread and terminated normally. Against N0′ / N1′, 18 of
+    20 outputs are byte-identical; the other two are the restart files, which differ in the trailer only. None
+    missing on either side.
+  - **T-A0 (f863854):** 55/55, max relative difference 0; every non-timing column string-identical to `hvi_rec/a0`
+    (sph_s0 22, sph_s0p 8, sph_s1 16, sph_twopart 9).
+
+### 73.3 Judged table: R1 (`vci_rung_coupons.csv`; run rows a0271f0 and judged rows 05dd019, each committed before reading)
+
+Decks (fa1df83): each differs from §56 only in `facets.txt` (the closed box skin of both blocks, one weight with
+offset, mask 0), `vci.txt` and three sidecar keys (`contact.facet_offset`, `contact.facet_plane`, `tl.vci`); the
+`.rad` files are identical. The facing-face vertices equal §56's reference positions (≤ 1.6·10⁻¹⁴ s; FU 2.4·10⁻¹¹ s,
+deviation 5).
+
+| Coupon | valid | ρ_A | ρ_A §56 | \|Δρ_A\| | ρ_W | ρ_W §56 | \|Δρ_W\| | pass |
+|---|---|---|---|---|---|---|---|---|
+| FA1 | 1 | 1.000000 | 1.000000 | 0 | 1.001402 | 1.000188 | 1.21e-3 | 0 |
+| FA05 | 1 | 1.000000 | 1.000000 | 2e-16 | 1.000863 | 0.999708 | 1.15e-3 | 0 |
+| FA025 | 1 | 1.000000 | 1.000000 | 2e-14 | 0.999154 | 0.999977 | 8.2e-4 | **1** |
+| FO1 | 1 | 0.984906 | 1.000000 | 1.51e-2 | 0.986329 | 0.999976 | 1.36e-2 | 0 |
+| FO05 | 1 | 0.992767 | 1.000000 | 7.2e-3 | 0.993632 | 0.999946 | 6.3e-3 | 0 |
+| FO025 | 1 | 0.996457 | 1.000000 | 3.5e-3 | 0.995612 | 0.999973 | 4.4e-3 | 0 |
+| FR1 | 1 | 0.993564 | 1.000000 | 6.4e-3 | 0.994978 | 1.000000 | 5.0e-3 | 0 |
+| FR05 | 1 | 0.996844 | 1.000000 | 3.2e-3 | 0.997708 | 0.999995 | 2.3e-3 | 0 |
+| FR025 | 1 | 0.998437 | 1.000000 | 1.6e-3 | 0.997591 | 0.999921 | 2.3e-3 | 0 |
+| FC05 | 1 | 1.000000 | 1.000000 | 2e-16 | | | | **1** |
+| FC025 | 1 | 1.000000 | 1.000000 | 2e-14 | | | | **1** |
+| FU05 | 1 | 0.993817 | 1.000000 | 6.2e-3 | | | | 0 |
+| FU025 | 1 | 0.994016 | 1.000000 | 6.0e-3 | | | | 0 |
+
+Limit 10⁻³ on |Δρ_A| for all thirteen and on |Δρ_W| for the nine C1 coupons, as §71 K2. **3 of 13 pass: R1 fails.**
+
+**Reported (same rows):**
+- dt ratio facet / pair 1.0 on every coupon; R_pre / (G_c A_cap) 0.003–0.006.
+- **Patch counts change:** FA1 186 (§56: 327), FA05 861 (1326), FA025 3993 (5100), FC05 / FC025 as FA05 / FA025,
+  FO1 957 (960), FO05 5103 (5400), FO025 24 873 (24 972), FR unchanged, FU05 5676 (5700), FU025 25 500 (25 788).
+- **C2 mean traction** about 4 % lower than §56: FC05 1.897 GPa (1.972), FC025 3.868 GPa (3.943), FU05 1.897 GPa,
+  FU025 3.868 GPa. τ: FU05 1.0000000 (§56: 0.999993), FU025 1.0000000 (0.999997).
+- **Pattern:** on the aligned blocks (FA, FC) ρ_A is unchanged to 2·10⁻¹⁴ and only ρ_W moves, by ≤ 1.2·10⁻³. On the
+  offset and rotated-lattice blocks (FO, FR) both fall, and halving s roughly halves |Δρ_A| (FO 1.51 → 0.72 → 0.35 %,
+  FR 0.64 → 0.32 → 0.16 %): first order in s. FU loses 0.6 % at both resolutions.
+- **What R1 does not separate:** the R1 decks change two things against §56 at once, the skin kinematics (one weight
+  with a constant offset instead of §56's 1.5 / −0.5) and VCI. The spec runs R1 with VCI on only, so the rows cannot
+  say which of the two moves ρ. (§71 K2's lower skin with weights 1 / 0 and VCI off kept |Δρ_A| ≤ 5.2·10⁻¹⁴ and
+  |Δρ_W| ≤ 5.3·10⁻⁴; that deck differs from this one in the upper block and in the offset.) No run outside the spec
+  was made to separate them.
+
+### 73.4 Selection, class and outcome row (`vci_rung_verdict.csv`, 19ae6b6)
+
+| Item | Judged | Passed | Result |
+|---|---|---|---|
+| S0a | 12 | 12 | pass |
+| S0b | 21 | 21 | pass |
+| S0c | 51 | 51 | pass |
+| S0d | 3 | 3 | pass |
+| **S0** | | | **pass** |
+| **R1** | 13 | 3 | **fail** |
+| R2, R3, selection, R4 | | | not run (stop at the first failure) |
+| **Stage 2** | | | **fail** |
+
+**Selection:** none (R2 and R3 not run, so neither form was tested in motion).
+
+**Outcome row:** the spec's outcome table has no R1 row. The nearest rows are "S0 fails → stop and ask" and "R2 or R3
+fails for both forms → VCI-DESIGN §7 stop criteria; Peter decides between a repair, the step back, or closing 1(b) as
+a static methods result". Peter decides.
+
+### 73.5 Predictions against results
+
+| Prediction (modeller, before any computation) | Result |
+|---|---|
+| S0 passes, 0.8 | **pass** |
+| R1 passes, 0.9 | **fail** (3 / 13) |
+| R2 passes, 0.85 | not run |
+| R3: plain VCI 0.45, VCIMR 0.6 | not run |
+| Stage 2 passes, 0.6 | **fail** (at R1) |
+| chosen form given a pass: VCIMR 0.55, VCI 0.45 | not applicable |
+
+### 73.6 What was read
+
+- **Instructions and spec:** CLAUDE.md, `wsl-a.md`, `coldspray-procedure.md`, `solver-facts.md`, the boundary-fix
+  plan, the spec with amendment 1, and the preflight.
+- **Fork:** `hvi/VCI-DESIGN.md` and the sources cited in the preflight (`hvi_facet.F90`, `tl_mod.F90`,
+  `vc_cs21.py`, `vc_operator.py`, `facet_coupon.py`, `fi_cs13.py`, `a0_compare.py`, `tl_cal5_skin.py`).
+- **This document:** §23, §56, §57.3, §71 (K2 and the format) and §72.
+- **Run output:** the S0c operator output, the N0″ / N1″ outputs (byte compare), the T-A0 CSVs, the thirteen R1 run
+  directories (through `facet_coupon.run_row`), and the S0c log line of deviation 3.
+
+No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS,
+solver-facts, specs and task files are not edited. `check_untouched.sh` is green before every fork commit. **Stopped.**
