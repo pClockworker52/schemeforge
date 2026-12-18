@@ -5,10 +5,10 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-19-b (prepared; start only after the spec is frozen): VCI R1 separation check
+## Task 2026-12-19-b (open; spec frozen 2026-12-18): VCI R1 separation check
 
-**Basis:** spec [../vci-r1-separation-check-2026-12-18.md](../vci-r1-separation-check-2026-12-18.md) (frozen commit to
-be named here). The spec holds over the task. Never edit the spec.
+**Basis:** spec [../vci-r1-separation-check-2026-12-18.md](../vci-r1-separation-check-2026-12-18.md) (frozen as drafted
+in 5dd16df). The spec holds over the task. Never edit the spec.
 
 1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
 2. **Preflight**, committed before any run: X1 / X2 decks and byte diff against the §73 R1 decks; whether `vci.txt` is

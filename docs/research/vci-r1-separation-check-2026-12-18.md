@@ -1,6 +1,6 @@
-# VCI R1 separation check, 2026-12-18: is the §73 coupon loss caused by the new skin or by VCI? (DRAFT, not frozen)
+# VCI R1 separation check, 2026-12-18: is the §73 coupon loss caused by the new skin or by VCI? (frozen)
 
-Status: **draft 2026-12-18 (modeller; Peter: "Draft the separating check").** `kind = check`. A diagnostic after the
+Status: **frozen 2026-12-18 (Peter: "Freeze"), as drafted in 5dd16df.** `kind = check`. A diagnostic after the
 §73 R1 failure. It does not change §73's verdict (Stage 2 failed at R1) and has no hunch and no budget slot. Nothing
 below has been run or computed.
 
