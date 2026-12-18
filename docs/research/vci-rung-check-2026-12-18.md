@@ -1,0 +1,122 @@
+# VCI rung check, 2026-12-18: does the boundary-consistent host stay stable, conservative and correct in motion, and which form goes to the impact? (DRAFT, not frozen)
+
+Status: **DRAFT 2026-12-18, not frozen.** `kind = check`. Stage 2 of the route 1(b) plan
+(`docs/plans/2026-12-18-boundary-fix.md`). Stage 1 passed (§72). No hunch, no budget slot. Nothing below has been
+computed.
+
+## Why
+
+§72 showed that with VCI and one facet set per body a uniform stress is exact, statically. Three things are untested:
+1. **The contact facets miss a ½ s strip along the symmetry planes** (§72.1 item 6), right through the impact axis.
+2. **Motion.** VCI's operator is unsymmetric (VCI-DESIGN §5) and loses momentum away from uniform stress (§6). The
+   earlier boundary fix, BCT, was exact statically and failed in motion: on small or changing patches and by feeding
+   energy (§20–§21; inventory).
+3. **VCI or VCIMR.** Both are exact on closed bodies (§72), so only a dynamic test can choose.
+
+Engine: `cs21-vciskin` 66a438cb6 (§72), or a successor that adds only what S0 needs.
+
+## S0. Close the strip at the symmetry planes
+
+**Requirement (the realisation is the preflight's):**
+- the contact facets of each quarter body cover its physical surface up to the planes x = 0 and y = 0;
+- a vertex on a plane stays on that plane under any motion: its plane-normal coordinate is 0, its other coordinates
+  follow its particle (the mirror-pair mean of the particle and its image);
+- the plane-normal component of the contact force at a plane vertex is not applied (it is the symmetry reaction);
+- S_I is recomputed from exactly these contact facets, a plane vertex's share going to its particle.
+
+**Checks (stop on a failure):**
+- **S0a, area:** the contact facets' reference area equals the quarter's physical face areas (substrate within 10⁻¹²;
+  sphere reported against πR², a polygon deficit).
+- **S0b, kinematics:** under a general uniform deformation x = F X (the §72 shear, uniaxial and hydrostatic F), every
+  plane vertex stays on its plane (10⁻¹² s) and every vertex equals F X_v within 10⁻¹² s.
+- **S0c, static:** the §72 T2 and T3 quarter cases (uniaxial, hydrostatic, the amendment-1 deviatoric state) and C0,
+  rerun with the new S_I, at R/8, R/16, R/32: consistent by §72's rule (all three measures ≤ 0.01). Shear stays on the
+  full body as amendment 1.
+- **S0d, neutrality:** if S0 needs engine code, a new branch, committed and pushed before building; T-A0 55 / 55 and
+  N0′-type neutrality with the keys off.
+
+## R1. Coupons
+
+The thirteen §56 coupons (as §71 K2), each block a plain lattice with the S0 skin and VCI on. Judged: every run valid,
+ρ_A and ρ_W within 10⁻³ of §56.
+
+## R2. Elastic free press (the §57.3 I0′ decks)
+
+A05 and U05, plain-lattice blocks, S0 skins on both, in three modes: VCI, VCIMR, VCI off. Loads, ramp, hold and
+constraints as §57.3 (amendment 3 of the facet-impact check).
+
+**Judged per run (as §57.3):** dt ≥ 0.2 of the initial dt; energy residual ≤ 0.02 W_in; mean total facet normal force
+over the last 20 % of the hold within 5 % of F₁′.
+
+**Reported:** ε_p,max; the layer forces in the centre columns over the hold against P·S_I (the dynamic analogue of
+§72); the net VCI force.
+
+## R3. Elastic impact (the patch that grows and shrinks)
+
+**Deck:** the I1 geometry (quarter, R = 10 µm, B lattice for the sphere, plain lattice for the substrate, S0 skins),
+both bodies **elastic** (the I1 cards with yield raised so that ε_p stays 0; the preflight names the cards),
+**V = 50 m/s**, to separation plus 10 ns or 2.5 t_H, whichever is later (Hertz: t_H ≈ 32 ns, a_max ≈ 0.23 R, p₀ ≈
+5.8 GPa, about 0.08 E; a_max is about 3.7 s at R/16). R/8, R/16, R/32; modes VCI and VCIMR (judged), off (reported).
+
+**Judged per run (a form passes R3 only if every run of that form passes):**
+- **validity:** normal termination; mass unchanged; no particle above 3 V; dt min ≥ 0.2 of the initial dt;
+- **energy:** |B − 1| ≤ 0.02 at every record, B including the VCI work;
+- **momentum (plain VCI):** the net VCI impulse in z, |∫ Σ_I f_vci,z dt|, ≤ 2 % of the contact impulse at R/16 and at
+  R/32, and its R/32 value ≤ 0.6 × its R/16 value (VCI-DESIGN §7 item 3, moved one mesh coarser). For VCIMR this is
+  round-off by construction and is reported.
+
+**Reported:**
+- against Hertz (sphere on a half-space; the substrate is finite, 3.5 R × 3.5 R × 3 R, so wave reflections enter):
+  contact time, peak contact force, a_max, e;
+- the same from the VCI-off runs and from the current host (F2 substrate and its skin, MLS sphere skin) at R/16;
+- the counts of particles where `tl.cond_max` or `tl.smin_min` act (inventory item);
+- the contact force on particles without S_I (zero by construction; checked).
+
+## R4. Plastic smoke run (validity only)
+
+The I1 B16 deck at 600 m/s with the plain substrate lattice, S0 skins and each form that passed R2 and R3, to 0.5 D/V.
+Reported: the I1 validity quantities and the guard A_hg. **No u is read.** It is there to catch a failure before
+Stage 3, not to judge anything.
+
+## Selection rule (fixed now)
+
+- A form passes Stage 2 if it passes R2 and R3.
+- **Both pass → plain VCI** (local; VCIMR adds a non-local body force).
+- One passes → that one.
+- None passes → Stage 2 fails.
+
+**Stage 2 passes** if S0 and R1 pass and at least one form passes R2 and R3.
+
+## Outcome (Peter decides)
+
+| Result | Next |
+|---|---|
+| pass | Stage 3 spec (judged I1 impact, R/8–R/32) with the chosen form |
+| S0 fails | the strip construction needs another realisation: stop and ask |
+| R2 or R3 fails for both forms | VCI-DESIGN §7 stop criteria apply; Peter decides between a repair, the step back, or closing 1(b) as a static methods result |
+
+## Self-attack
+
+- **50 m/s elastic is not the impact.** It tests a growing and shrinking patch, energy and momentum under a non-uniform
+  stress, which is where BCT failed. It does not test plasticity, jetting or large surface rotation; R4 only smoke-tests
+  those.
+- **Hertz is reported, not judged.** The finite block and both bodies' deformability move the numbers; using them as a
+  limit would judge the geometry, not VCI.
+- **The constant facet offsets** do not rotate with the surface. At 50 m/s the surface rotation is small; in the impact it
+  is not. Reported in Stage 3.
+- **The momentum rule is moved from R/32 → R/64 to R/16 → R/32** because R/64 is out of reach. Plain VCI failed the
+  R/64 rule in §23 (drift grew 2.4 ×), so a fail here is plausible; VCIMR is the fallback built for exactly that.
+
+## Prediction (modeller, before any computation)
+
+S0 passes 0.8; R1 0.9; R2 0.85; R3: plain VCI passes 0.45, VCIMR 0.6. Stage 2 passes 0.6 (as the plan). Chosen form,
+given a pass: VCIMR 0.55, plain VCI 0.45.
+
+## Who computes
+
+WSL A, in order: preflight (S0 realisation, R2 and R3 decks and the elastic cards, the B and momentum bookkeeping
+with VCI work, run costs), committed before any code or run → S0 (code if needed, then S0a–S0d) → R1 → R2 → R3 (each run
+row committed before its quantities are read) → selection → R4 → write-up **§73**: deviations first, checks, judged
+tables, selection, outcome row, predictions against results, what was read. Push and stop.
+
+Blind rules hold: simulation output only, nothing from `~/.schemeforge/`, CS-20c sealed.
