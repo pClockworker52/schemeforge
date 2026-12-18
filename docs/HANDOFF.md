@@ -36,8 +36,8 @@ WSL A: no open task.
 
 **Update (2026-12-18, §72, verified):** route 1(b) Stage 1 passes: with VCI and one facet set per body, a uniform
 stress is exact on slab, substrate block and sphere (21 / 21 cells). For Stage 2: the contact facets must reach the
-symmetry planes (½ s strip missing); engine `cs21-vciskin` 66a438cb6. Next: Stage 2 spec (Peter freezes). WSL A: no
-open task.
+symmetry planes (½ s strip missing); engine `cs21-vciskin` 66a438cb6. Stage 2 (VCI rung check) frozen as drafted in a9ee3d8;
+WSL A task 2026-12-19-a open (§73).
 
 **Before (2026-12-18, later):** Peter chose route 1(b) (plan `docs/plans/2026-12-18-boundary-fix.md`; Q1–Q4
 accepted). Stage 1, the VCI static check, is frozen (as drafted in dda2f23); WSL A task 2026-12-18-c open (§72).

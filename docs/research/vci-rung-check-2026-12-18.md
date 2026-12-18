@@ -1,6 +1,6 @@
-# VCI rung check, 2026-12-18: does the boundary-consistent host stay stable, conservative and correct in motion, and which form goes to the impact? (DRAFT, not frozen)
+# VCI rung check, 2026-12-18: does the boundary-consistent host stay stable, conservative and correct in motion, and which form goes to the impact? (frozen)
 
-Status: **DRAFT 2026-12-18, not frozen.** `kind = check`. Stage 2 of the route 1(b) plan
+Status: **frozen 2026-12-18 (Peter: "Freeze"), as drafted in a9ee3d8.** `kind = check`. Stage 2 of the route 1(b) plan
 (`docs/plans/2026-12-18-boundary-fix.md`). Stage 1 passed (§72). No hunch, no budget slot. Nothing below has been
 computed.
 

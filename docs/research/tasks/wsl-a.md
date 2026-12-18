@@ -5,6 +5,20 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-19-a (open; spec frozen 2026-12-18): VCI rung check (route 1(b) Stage 2)
+
+**Basis:** spec [../vci-rung-check-2026-12-18.md](../vci-rung-check-2026-12-18.md) (frozen as drafted in a9ee3d8).
+The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight**, committed before any code or run: the S0 realisation; the R2 and R3 decks and the elastic cards;
+   B and the momentum bookkeeping with the VCI work; run costs.
+3. **S0** (code on a new fork branch if needed, pushed before building; T-A0 and N-type neutrality), then S0a–S0d.
+   Stop on a failure.
+4. **R1**, **R2**, **R3**: each run row committed before its quantities are read.
+5. **Selection** by the spec's rule, then **R4** (validity only; no u read).
+6. **Write-up §73.** Push and stop.
+
 ## Task 2026-12-18-c (closed 2026-12-18, §72: Stage 1 passes; spec frozen 2026-12-18, amendment 1): VCI static check (route 1(b) Stage 1)
 
 **Basis:** spec [../vci-static-check-2026-12-18.md](../vci-static-check-2026-12-18.md) (frozen as drafted in dda2f23).
