@@ -216,6 +216,7 @@ Index: docs/research/coldspray-hunches.md.
 | What | Where |
 |---|---|
 | Solver facts (read first) | docs/research/solver-facts.md |
+| What is already built, parked or dropped (search before proposing a method) | docs/research/built-inventory-2026-12-18.md |
 | Decisions | docs/DECISIONS.md (index: `python scripts/decisions_index.py`) |
 | Solver log §1–§48 (§49 next) | docs/research/opencourant-verification.md; rows in docs/research/opencourant/results/ |
 | Hunches | coldspray-hunches.md (index); recent: cs20c (open), cs20b (retired, not testable) |

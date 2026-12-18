@@ -97,6 +97,12 @@ back becomes the physics route. No effect → the same, and the boundary fix sta
   form at the I1 meshes;
 - contact load on particles without S_I (> 1 %).
 
+## 4b. Lesson from the earlier boundary fix (BCT, §20–§21; added 2026-12-18 from the inventory)
+
+BCT, the boundary-consistent *traction*, was exact on a uniform flat load and failed on small or changing patches
+(rim loads 2–3×) and fed energy with the kinematic wall (B 1.135 / 20.4). The Stage 2 spec should test VCI on exactly
+these: a contact patch that grows and shrinks, and the energy balance through it.
+
 ## 5. Not in this plan
 
 - Bonding: no bond law runs until Stage 3 is judged.
