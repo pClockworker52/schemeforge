@@ -1,0 +1,12 @@
+item,judged,passed,result,note
+S0a,12,12,pass,substrate face areas within 1e-12; sphere area / (pi R^2) reported
+S0b,21,21,pass,amendment 1: construction and plane vertices within 1e-12 s
+S0c,51,51,pass,"T2/T3 cells VCI and VCIMR incl. deviatoric (all consistent), C0; worst measure 2.68e-11 <= 0.01"
+S0d,3,3,pass,"N0'' = N0', N1'' = N1' (restart trailers only); T-A0 55/55"
+S0,,,pass,
+R1,13,3,fail,"all 13 valid; passing: FA025 FC05 FC025; max |d rho_A| 0.0151, max |d rho_W| 0.0136 (limit 1e-3)"
+R2,,,not run (stop at the first failure: R1),
+R3,,,not run (stop at the first failure: R1),
+selection,,,not run (stop at the first failure: R1),
+R4,,,not run (stop at the first failure: R1),
+Stage 2,,,fail,Stage 2 passes only if S0 and R1 pass and a form passes R2 and R3
