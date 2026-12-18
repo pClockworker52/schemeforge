@@ -1,0 +1,48 @@
+item,key,case,n_r,dir,base,base_sha256,deck_sha256,particles,sphere_vertices,sphere_plane_vertices,sphere_poles,sphere_facets,sphere_crossing_hull_facets,sphere_plane_rows,sphere_plane_vertices_dropped,substrate_vertices,substrate_plane_vertices,substrate_facets,vci_entries,sidecar,value,limit,passed,note
+deck,deck P8,P8,8,/home/peter/oc_runs/hvi_vr/decks/P8,/home/peter/oc_runs/hvi_vc/decks/P8,9ae89fc99428d839,8390fe260e62cc9e,19350,220,21 / 21,2,394,0,21 / 21,0,2936,78 / 78 / 2,5712,2954,# AL08 plain: VCI static check (task 2026-12-18-c) | bodies = 1:part 1 ; 2:part 2 | contact.stfac = 3 | surface.normal = colour | out.interval = 6.666667e-10 | out.file = hvi_interface.bin | contact.mode = facet | contact.facets = facets.txt | contact.facet_offset = on | contact.facet_plane = on | tl.bodies = all | tl.out_interval = 3.333333e-10 | tl.visc = lammps | tl.visc_q1 = 0.1 | tl.visc_q2 = 0 | tl.hg_alpha = 5 | tl.vci = vci.txt | tl.bct = off,,,,
+S0a,S0a P8 substrate top,P8,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,facets 1568; all facets on one face 1
+S0a,S0a P8 substrate bottom,P8,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,facets 1568; all facets on one face 1
+S0a,S0a P8 substrate x = Lx,P8,,,,,,,,,,,,,,,,,,,4.440892098500626e-16,1e-12,1,facets 1288; all facets on one face 1
+S0a,S0a P8 substrate y = Ly,P8,,,,,,,,,,,,,,,,,,,4.440892098500626e-16,1e-12,1,facets 1288; all facets on one face 1
+S0a,S0a P8 sphere area / (pi R^2) (reported),P8,,,,,,,,,,,,,,,,,,,0.9952931465124815,,,polygon deficit
+S0b,"S0b P8 uniaxial: plane vertices on their plane, max / s",P8,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,plane vertices 202
+S0b,S0b P8 uniaxial: |x_v - F X_v| / (eps s) max (reported),P8,,,,,,,,,,,,,,,,,,,0.5371800180917945,,,constant offsets: (F - I) d_v (Q1)
+S0b,S0b P8 uniaxial: x_v = W (F X_p) + d_v (construction),P8,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,pending Q1: judged form not yet confirmed
+S0b,"S0b P8 hydrostatic: plane vertices on their plane, max / s",P8,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,plane vertices 202
+S0b,S0b P8 hydrostatic: |x_v - F X_v| / (eps s) max (reported),P8,,,,,,,,,,,,,,,,,,,0.8660254037886849,,,constant offsets: (F - I) d_v (Q1)
+S0b,S0b P8 hydrostatic: x_v = W (F X_p) + d_v (construction),P8,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,pending Q1: judged form not yet confirmed
+S0b,"S0b P8 deviatoric: plane vertices on their plane, max / s",P8,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,plane vertices 202
+S0b,S0b P8 deviatoric: |x_v - F X_v| / (eps s) max (reported),P8,,,,,,,,,,,,,,,,,,,0.7071067811861814,,,constant offsets: (F - I) d_v (Q1)
+S0b,S0b P8 deviatoric: x_v = W (F X_p) + d_v (construction),P8,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,pending Q1: judged form not yet confirmed
+deck,deck P16,P16,16,/home/peter/oc_runs/hvi_vr/decks/P16,/home/peter/oc_runs/hvi_vc/decks/P16,9ccd9e5f5a128aa1,b0f27aa1c60de2b6,154797,832,48 / 48,2,1564,0,48 / 48,0,11696,158 / 158 / 2,23072,12112,# AL16 plain: VCI static check (task 2026-12-18-c) | bodies = 1:part 1 ; 2:part 2 | contact.stfac = 3 | surface.normal = colour | out.interval = 6.666667e-10 | out.file = hvi_interface.bin | contact.mode = facet | contact.facets = facets.txt | contact.facet_offset = on | contact.facet_plane = on | tl.bodies = all | tl.out_interval = 3.333333e-10 | tl.visc = lammps | tl.visc_q1 = 0.1 | tl.visc_q2 = 0 | tl.hg_alpha = 5 | tl.vci = vci.txt | tl.bct = off,,,,
+S0a,S0a P16 substrate top,P16,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,facets 6272; all facets on one face 1
+S0a,S0a P16 substrate bottom,P16,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,facets 6272; all facets on one face 1
+S0a,S0a P16 substrate x = Lx,P16,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,facets 5264; all facets on one face 1
+S0a,S0a P16 substrate y = Ly,P16,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,facets 5264; all facets on one face 1
+S0a,S0a P16 sphere area / (pi R^2) (reported),P16,,,,,,,,,,,,,,,,,,,0.9988468876482179,,,polygon deficit
+S0b,"S0b P16 uniaxial: plane vertices on their plane, max / s",P16,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,plane vertices 416
+S0b,S0b P16 uniaxial: |x_v - F X_v| / (eps s) max (reported),P16,,,,,,,,,,,,,,,,,,,0.5171080668211255,,,constant offsets: (F - I) d_v (Q1)
+S0b,S0b P16 uniaxial: x_v = W (F X_p) + d_v (construction),P16,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,pending Q1: judged form not yet confirmed
+S0b,"S0b P16 hydrostatic: plane vertices on their plane, max / s",P16,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,plane vertices 416
+S0b,S0b P16 hydrostatic: |x_v - F X_v| / (eps s) max (reported),P16,,,,,,,,,,,,,,,,,,,0.8660254037949446,,,constant offsets: (F - I) d_v (Q1)
+S0b,S0b P16 hydrostatic: x_v = W (F X_p) + d_v (construction),P16,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,pending Q1: judged form not yet confirmed
+S0b,"S0b P16 deviatoric: plane vertices on their plane, max / s",P16,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,plane vertices 416
+S0b,S0b P16 deviatoric: |x_v - F X_v| / (eps s) max (reported),P16,,,,,,,,,,,,,,,,,,,0.7071067811861814,,,constant offsets: (F - I) d_v (Q1)
+S0b,S0b P16 deviatoric: x_v = W (F X_p) + d_v (construction),P16,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,pending Q1: judged form not yet confirmed
+deck,deck P32,P32,32,/home/peter/oc_runs/hvi_vr/decks/P32,/home/peter/oc_runs/hvi_vc/decks/P32,2d7532a9edc17f0e,5fdc7bccd50f5635,1238463,3215,92 / 92,2,6242,0,92 / 92,0,46688,318 / 318 / 2,92736,49079,# AL32 plain: VCI static check (task 2026-12-18-c) | bodies = 1:part 1 ; 2:part 2 | contact.stfac = 3 | surface.normal = colour | out.interval = 6.666667e-10 | out.file = hvi_interface.bin | contact.mode = facet | contact.facets = facets.txt | contact.facet_offset = on | contact.facet_plane = on | tl.bodies = all | tl.out_interval = 3.333333e-10 | tl.visc = lammps | tl.visc_q1 = 0.1 | tl.visc_q2 = 0 | tl.hg_alpha = 5 | tl.vci = vci.txt | tl.bct = off,,,,
+S0a,S0a P32 substrate top,P32,,,,,,,,,,,,,,,,,,,2.220446049250313e-16,1e-12,1,facets 25088; all facets on one face 1
+S0a,S0a P32 substrate bottom,P32,,,,,,,,,,,,,,,,,,,2.220446049250313e-16,1e-12,1,facets 25088; all facets on one face 1
+S0a,S0a P32 substrate x = Lx,P32,,,,,,,,,,,,,,,,,,,2.220446049250313e-16,1e-12,1,facets 21280; all facets on one face 1
+S0a,S0a P32 substrate y = Ly,P32,,,,,,,,,,,,,,,,,,,2.220446049250313e-16,1e-12,1,facets 21280; all facets on one face 1
+S0a,S0a P32 sphere area / (pi R^2) (reported),P32,,,,,,,,,,,,,,,,,,,0.9997168910766502,,,polygon deficit
+S0b,"S0b P32 uniaxial: plane vertices on their plane, max / s",P32,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,plane vertices 824
+S0b,S0b P32 uniaxial: |x_v - F X_v| / (eps s) max (reported),P32,,,,,,,,,,,,,,,,,,,0.5081814964170462,,,constant offsets: (F - I) d_v (Q1)
+S0b,S0b P32 uniaxial: x_v = W (F X_p) + d_v (construction),P32,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,pending Q1: judged form not yet confirmed
+S0b,"S0b P32 hydrostatic: plane vertices on their plane, max / s",P32,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,plane vertices 824
+S0b,S0b P32 hydrostatic: |x_v - F X_v| / (eps s) max (reported),P32,,,,,,,,,,,,,,,,,,,0.8660254037855551,,,constant offsets: (F - I) d_v (Q1)
+S0b,S0b P32 hydrostatic: x_v = W (F X_p) + d_v (construction),P32,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,pending Q1: judged form not yet confirmed
+S0b,"S0b P32 deviatoric: plane vertices on their plane, max / s",P32,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,plane vertices 824
+S0b,S0b P32 deviatoric: |x_v - F X_v| / (eps s) max (reported),P32,,,,,,,,,,,,,,,,,,,0.7071067811900146,,,constant offsets: (F - I) d_v (Q1)
+S0b,S0b P32 deviatoric: x_v = W (F X_p) + d_v (construction),P32,,,,,,,,,,,,,,,,,,,0.0,1e-12,1,pending Q1: judged form not yet confirmed
+N deck,N0pp deck,N0pp,,/home/peter/oc_runs/hvi_vr/decks/N0pp,/home/peter/oc_runs/hvi_vc/decks/N0p,fc7f6ad0453b79e4,fc7f6ad0453b79e4,,,,,,,,,,,,,,,,,
+N deck,N1pp deck,N1pp,,/home/peter/oc_runs/hvi_vr/decks/N1pp,/home/peter/oc_runs/hvi_vc/decks/N1p,4154c2d7438fd6fe,fe872d5d53f15875,,,,,,,,,,,,,,,,,
