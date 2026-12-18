@@ -34,7 +34,13 @@ not measured. **Next (Peter):** a skin/integration repair at the F2 surface (Hil
 that follow the operator), or the step back (reduced-order route); the step-back preparation may start in parallel.
 WSL A: no open task.
 
-**Update (2026-12-18, §72, verified):** route 1(b) Stage 1 passes: with VCI and one facet set per body, a uniform
+**Update (2026-12-18, §73, verified):** route 1(b) Stage 2 **fails at R1**. The strip closure (S0) passes. On the
+§56 bond coupons, 3 of 13 stay within 10⁻³: blocks with offset or rotated lattices lose bonded area first order in s
+(1.5 % at s = 1 µm), FU 0.6 %. The skin change and VCI were switched on together, so the cause is not separated.
+R2–R4 not run. The spec has no outcome row for this: **Peter decides** (separating diagnostic, continue to R2–R3
+with R1 on record as failed, or the step back). WSL A: no open task.
+
+**Before (2026-12-18, §72, verified):** route 1(b) Stage 1 passes: with VCI and one facet set per body, a uniform
 stress is exact on slab, substrate block and sphere (21 / 21 cells). For Stage 2: the contact facets must reach the
 symmetry planes (½ s strip missing); engine `cs21-vciskin` 66a438cb6. Stage 2 (VCI rung check) frozen as drafted in a9ee3d8;
 WSL A task 2026-12-19-a open (§73).

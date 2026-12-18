@@ -137,3 +137,23 @@ evaluated.
    value ≤ 0.6 × the R/16 value. This is stricter than the frozen wording (net, end value) and replaces it.
 4. **R2 residual (Q4).** The VCI work enters the §57.3 energy residual as it enters B (preflight P5). The residual
    without it is reported.
+
+## Results (2026-12-18, §73; rows to 19ae6b6, verified by the modeller)
+
+Verified from the committed rows: the 43 S0 rows with a numeric limit recompute with no mismatch (worst 4.4·10⁻¹⁶
+against 10⁻¹²); the 15 judged S0c patch cells are consistent (worst 2.7·10⁻¹¹); R1 recomputes as 3 of 13 (pass =
+valid and |Δρ_A| ≤ 10⁻³, and |Δρ_W| ≤ 10⁻³ for the C1 coupons).
+
+**Stage 2 fails at R1** (prediction: Stage 2 passes 0.6, R1 passes 0.9). R2, R3, the selection and R4 were not run.
+
+- **S0 passes:** the strip is closed (sphere facet area 0.9953 / 0.9988 / 0.9997 of πR² at R/8 / R/16 / R/32, against
+  0.865 / 0.935 / 0.968 in §72); the construction, plane vertices, static recheck and neutrality all hold.
+- **R1 fails:**
+  - aligned blocks (FA, FC): ρ_A unchanged to 2·10⁻¹⁴; ρ_W moves by 1.2 / 1.2 / 0.8·10⁻³ (FA1 / FA05 / FA025), so FA1 and FA05 fail on ρ_W;
+  - offset and rotated-lattice blocks (FO, FR): ρ_A and ρ_W fall, first order in s (FO |Δρ_A| 1.51 / 0.72 / 0.35 %, FR 0.64 / 0.32 / 0.16 %);
+  - FU: ρ_A falls 0.62 / 0.60 % at both resolutions (not shrinking);
+  - reported: bond patch counts change (FA1 186 against 327); C2 mean traction 3.8 % lower than §56.
+- **Not separated:** R1 changes the skin (one weight with a constant offset instead of §56's 1.5 / −0.5) and turns
+  VCI on at the same time. The rows cannot say which moves ρ. §71 K2 (one-weight lower skin, no offset, VCI off) kept
+  |Δρ_A| ≤ 5·10⁻¹⁴.
+- **Outcome row:** the table has no row for an R1 failure (modeller's omission). Peter decides.

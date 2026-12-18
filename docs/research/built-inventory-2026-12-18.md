@@ -14,10 +14,11 @@ Status words: **in use**, **parked** (can be picked up), **closed** (tested, neg
 
 | What | Where | Status | Why it matters now |
 |---|---|---|---|
-| VCI and VCIMR (`tl.vci`, `tl.vci_mr`) | §23.2, §24; solver-facts §3; fork `hvi/VCI-DESIGN.md` | in use (route 1(b); Stage 1 passed, §72) | the fix itself |
+| VCI and VCIMR (`tl.vci`, `tl.vci_mr`) | §23.2, §24; solver-facts §3; fork `hvi/VCI-DESIGN.md` | route 1(b): Stage 1 passed (§72), Stage 2 failed at R1 (§73); Peter decides | the fix itself |
 | BCT, boundary-consistent traction (`tl.bct`, `tl.bct_guard`, `tl.bct_rule`) | §20–§21, §23.1; solver-facts §3 | closed | the earlier boundary fix; its failure modes (changing patches, energy) are what Stage 2 must test |
 | F1 / F2 fitted faces | §23.2; solver-facts §3; §70 D3–D4 | F2 in use until 1(b) replaces it; F1 closed | |
 | Facet vertex offset key (`contact.facet_offset`) | §72; branch `cs21-vciskin` | in use | needed for the sphere's radial offsets |
+| Facet plane mask (`contact.facet_plane`) | §73; branch `cs22-facetplane` | built, S0 passed | closes the contact strip at the symmetry planes |
 | Skin load on layer 1 only (K skin) | §71; solver-facts §3 | closed (moves only) | the deck-only realisation is reused by Stage 1 |
 | Kernel completion across a TL contact | §43; solver-facts §3 | closed | a contact-side alternative |
 | Pair-era surface detection (`surface.analytic`, `surface.normal`, `surface.area`, `surface.detect`, `contact.gap`) | fork `hvi/CHANGELOG.md` | closed (superseded by the facet skin) | |
