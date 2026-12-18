@@ -9529,3 +9529,235 @@ The result is the class the modeller rated least likely (0.15).
 
 No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS,
 solver-facts, specs and task files are not edited. `check_untouched.sh` is green. **Stopped.**
+
+## 72. VCI static check: Stage 1 passes (21/21 judged cells consistent; V0′, K1′, C0 pass) (task 2026-12-18-c; spec vci-static-check-2026-12-18.md, frozen as drafted in dda2f23, amendment 1 in 0a66c1a)
+
+Kind: route 1(b) Stage 1, static only. Each body gets one facet set on its physical surface: the substrate is a plain
+lattice with full-volume layers, and the I1 particle sphere is the same. There is one skin vertex per layer-1 particle,
+with a constant reference offset and weight 1.0 on its own particle. The same facets give S_I, written to the
+`tl.vci` file. The checks test whether a uniform stress is an exact discrete equilibrium:
+- **T1:** the §70 periodic slab;
+- **T2:** the I1 substrate block, all faces;
+- **T3:** the quarter sphere.
+
+Each test runs at R/8, R/16 and R/32, with VCI, VCIMR and VCI off.
+- **Engine:** `cs21-vciskin` 66a438cb6 (`~/oc_runs/ocroot_66a438cb6`), which adds the option (b) key
+  `contact.facet_offset` and the dump's `fr` columns.
+- **Scripts** (fork, `cs14-bondpt`):
+  - `hvi/decks/vc_cs21.py`: decks, skins, S_I, K1′, the N and V runs;
+  - `hvi/scripts/vc_operator.py`: the Python operator with VCI, V0′, C0, OpC, T1–T3, ξ and the verdict;
+  - `hvi/scripts/tl_cal5_vci_sphere.py`: the reported case 5;
+  - commits 695f1bfd2 to 8a9a77756.
+- **Rows:** `vci_static_{preflight.md,decks,checks,patch,verdict}.csv` in `docs/research/opencourant/results/`. Every
+  number below comes from those rows.
+
+**Outcome.**
+- **Stage 1 passes.**
+  - V0′: Python equals the engine; max e is 1.4·10⁻¹² against the 1·10⁻¹⁰ limit.
+  - K1′ and C0 pass.
+  - All 21 judged cells (T1 2, T2 2 and T3 3 deformations, times 3 meshes) are consistent.
+  - The worst judged measure in any cell is 2.7·10⁻¹¹ (T3 R/16 uniaxial, E_int), against the 0.01 limit.
+- **Outcome row:** "pass → Stage 2 spec (dynamic rungs: free press, elastic impact, coupons; VCI or VCIMR rule)".
+  Peter decides.
+- **What the pass means:** in line with the spec's self-attack, the pass shows the implementation is right: the engine,
+  the images, the bottom face and the sphere's skin rule. It does not show that impacts improve.
+
+### 72.1 Deviations
+
+1. **Spec amendment 1 (0a66c1a, before any T evaluation).** Simple shear on T2 and T3 is incompatible with the slide
+   planes x = 0 and y = 0, so the preflight asked the modeller (82c1e1c). Option (i) was adopted:
+   - **Judged:** T2 and T3 simple shear on the full body without images: the four mirror copies, no slide planes, the
+     same S_I mirrored, and the VCIMR projector I instead of diag(0, 0, 1).
+   - **Reported only:** F = I + ε(e_x⊗e_x − e_z⊗e_z) on the quarter with images.
+   - **Unchanged:** uniaxial and hydrostatic stay on the quarter with images; T1 is unchanged.
+   - **Code:** implemented in c75f29225, committed before any T evaluation. OpC = Op was checked for the full body
+     without planes as well (57f6d3b1d): deviation 0.0.
+2. **Option (b) realisation and an output-only addition.**
+   - **The key:** the sphere's radial offsets differ per vertex, so neither a body translation nor one-weight vertices
+     can realise them (preflight P0b). The engine key `contact.facet_offset = on` reads `dx dy dz` at the end of each
+     facets.txt vertex line, with x_v = Σ w x + d_v.
+   - **The dump columns:** with `tl.vci_mr`, `tl.force_dump` gains three columns `fr1 fr2 fr3`, needed by V0′.
+   - **Neutrality** is in 72.2.
+3. **V0′ runs rerun to reach the dump cycle.**
+   - **What happened:** preflight R4 had the V and VM runs end at 0.5 D/V (as the §69 B0 deck). The plain-lattice
+     deck reaches that end at cycle 2315: its time step is 1.22·10⁻¹¹ s, against 3.68·10⁻¹² s on B0, which has split
+     face layers. So the spec's dump at cycle 6000 never fired. Both runs terminated normally and wrote no dump. Their
+     rows are kept (V, VM).
+   - **The fix:** the spec fixes the cycle, not the end time, and the spec holds. V2 and VM2 are the same decks with
+     the I1 end 2.0 D/V, which is the base deck's own end (`AL16_0001.rad` identical to P16). They dump at cycle 6000
+     on the way. The code (c0354d9ac) and the deck rows (454ff83) were committed before the runs.
+4. **The viscosity part of the V0′ total comes from the dump.** The LAMMPS viscosity needs the sound speed (`wa(8)`),
+   which is not dumped. So the total is checked as Python (stress + hourglass + VCI) + the dump's `fv` (preflight
+   P0c).
+5. **Both S_I files are one `vci.txt`.** The spec's "both S_I files" are written as one file, with sphere and substrate
+   uids together. The engine reads one `tl.vci` file.
+6. **Contact-facet strip.** The contact facets are only those whose three vertices are real particles. The strip of
+   facets along the symmetry planes is therefore missing: real-facet area is 0.973 / 0.986 / 0.993 of the substrate
+   quarter and 0.865 / 0.935 / 0.968 of πR² on the sphere.
+   - **Effect on Stage 1:** none on the judged quantities. S_I comes from the full mirrored surface (hull or face
+     grids), and the static operator uses S_I, not the contact facets.
+   - **Flag for Stage 2:** the strip matters in Stage 2.
+7. **Row-script fixes, before the rows they affect.**
+   - **Area reference:** the substrate full-surface area reference counted the sides twice; it was fixed
+     (1145ccec6). The decks are unchanged, with the same hashes.
+   - **Merge lock:** a file lock was added to the row merge because N0′ and N1′ ran concurrently (752146e89).
+8. **Reported ξ measure.** The spec's "max |ξ_I| s / V_I" is not dimensionless: ξ = (S + B)/⟨R⟩ is in 1/m
+   (VCI-DESIGN §3), so that column of the patch rows is in 1/m³. Two dimensionless forms are reported instead
+   (8a9a77756): |ξ| s and the engine listing's |ξ|⟨R⟩/V^(2/3).
+9. **Case 5 (reported) with the new skin.**
+   - **The variant:** `tl_cal5_vci_sphere.py` gained `VCI_SKIN=surface` (29a064e2f). The default is unchanged.
+     With it, the hull vertices are the outer-layer particles projected radially to R about the centre. §24's skin
+     used the moved layer at R − s/2.
+   - **A rerun:** the first R/32 a = 10 s solve segfaulted (signal 11, under `ulimit -v`) and was rerun alone, with a
+     looser cap and 4 threads.
+   - **A logging error:** the runner scripts logged `rc=$?` after a `$(date)` substitution, so the logged rc is
+     date's, not the run's. Every run was checked from its outputs instead: the rows, normal termination and the
+     dumps.
+10. **T1 VCIMR on uniaxial** is classed defect (0.81) and is not judged. The slab's bottom is open and carries no S, so
+    the net VCI force there is nonzero under P_zz (net f_vci,z 1.19·10⁻⁶ N at R/8). The restoring term spreads it over
+    the slab. The spec's self-attack line ("VCIMR's restoring term is zero under uniform stress") holds for closed
+    bodies: on T2 and T3, VCIMR is consistent, as VCI is.
+
+### 72.2 Checks (`vci_static_checks.csv`, `vci_static_decks.csv`)
+
+| Check | Result |
+|---|---|
+| Preflight P0a–P0d, readings R1–R5 | committed 82c1e1c before any computation |
+| T-A0 (66a438cb6, keys absent) | 55/55 identical: `a0_compare.py` max rel diff 0 (sph_s0 22, sph_s0p 8, sph_s1 16, sph_twopart 9); non-timing columns string-identical to `hvi_rec/a0` |
+| N0′ (§69 B0 deck, 1 thread) against §70 N0 | 20 files, 18 byte-identical, 2 restart files differ only in the 16-byte trailer |
+| N1′ (`contact.facet_offset = on`, d = 0) against N0′ | same: 18 identical, 2 trailer only |
+| Decks P8 / P16 / P32 | sha 9ae89fc99428d839 / 9ccd9e5f5a128aa1 / 2d7532a9edc17f0e; 19350 / 154797 / 1238463 particles; sphere skin 176 / 734 / 3029, substrate skin 2778 / 11378 / 46050 |
+| K1′ (vertices on the sphere / faces, rigid translation, facets.txt = construction, one weight) | pass; max 1.1·10⁻¹⁴ (≤ 10⁻⁹ m, ≤ 10⁻¹²) |
+| C0, \|Σ_real(S_z + B_z)\| / Σ\|S\| | pass: sphere 7.7·10⁻¹⁸ / 2.1·10⁻¹⁷ / 3.8·10⁻¹⁷, substrate 1.5·10⁻¹⁷ / 2.0·10⁻¹⁷ / 1.1·10⁻¹⁶, slab 1.9·10⁻¹⁶ (limit 10⁻¹²) |
+| OpC (chunked) = Op | 0.0 on T2 R/16 quarter with planes and on T2 R/8 full body without planes |
+| V2, VM2 runs (8 threads, to 2.0 D/V) | normal termination, dump at cycle 6000 (sha 7f188dbc7dff8649 / d6e54d4c2bfce11e); rows 07b7a38 before reading |
+| **V0′ V2** (f_stress, f_hg, f_vci, F, K⁻¹, total) | max e: 0, 5.0·10⁻¹⁴, 0, 0, 0, 1.2·10⁻¹²: **pass** |
+| **V0′ VM2** (as V2, plus f_r) | 0, 3.4·10⁻¹⁴, 0, 0, 0, 1.4·10⁻¹², f_r 1.5·10⁻¹³: **pass** |
+
+C0, reported: the sphere's real-only x sum over Σ|S| is 0.0026 / −0.0030 / 0.00017. That is the slide-plane reaction,
+as the engine listing says. The substrate's is about 10⁻¹⁵.
+
+### 72.3 Judged table (`vci_static_patch.csv`, mode VCI; rows b9d8b86 before reading)
+
+ε = 10⁻³. Each cell gives E_int / E_skin / E_net. T1 excludes the bottom 3 layers.
+
+| Test | Deformation | Body | R/8 | R/16 | R/32 | Class |
+|---|---|---|---|---|---|---|
+| T1 | shear | periodic slab | 5.1e-15 / 3.2e-16 / 9.2e-17 | same | same | consistent |
+| T1 | uniaxial | periodic slab | 4.8e-13 / 5.4e-14 / 3.2e-16 | same | same | consistent |
+| T2 | uniaxial | quarter, images | 3.1e-13 / 6.0e-14 / 5.7e-16 | 6.6e-13 / 4.1e-14 / 2.0e-14 | 1.4e-12 / 5.9e-14 / 1.9e-14 | consistent |
+| T2 | shear | full, no images | 2.4e-14 / 2.1e-15 / 2.0e-16 | 1.0e-13 / 2.0e-15 / 1.5e-15 | 3.1e-13 / 2.3e-15 / 1.7e-14 | consistent |
+| T3 | uniaxial | quarter, images | 8.1e-13 / 2.9e-14 / 1.4e-13 | 2.7e-11 / 3.2e-14 / 3.0e-13 | 4.5e-12 / 2.8e-14 / 4.4e-16 | consistent |
+| T3 | hydrostatic | quarter, images | 5.3e-13 / 1.9e-14 / 1.0e-13 | 1.9e-11 / 2.3e-14 / 2.1e-13 | 3.0e-12 / 2.2e-14 / 2.1e-14 | consistent |
+| T3 | shear | full, no images | 6.7e-13 / 9.6e-14 / 1.2e-13 | 2.4e-11 / 1.1e-13 / 2.6e-13 | 3.8e-12 / 1.1e-13 / 1.5e-14 | consistent |
+
+- **T1 is identical at the three meshes.** As in §70.7, the slab is the same NC × NC × NL lattice with spacing s, so
+  the normalised measures cannot depend on s. N scales as s², from 0.0112 to 0.00070 N in uniaxial.
+- **Body sizes:**
+  - T2: 18816 / 150528 / 1204224 particles on the quarter and 75264 / 602112 / 4816896 on the full body;
+  - T3: 534 / 4269 / 34239 on the quarter.
+- **F** is exact to 1.3·10⁻¹⁵ ε (T1).
+- **Hourglass:** the force is at most 7.4·10⁻¹³ of the mean |P·S|.
+
+**Reported, the same measures (judged = 0):**
+
+| Test | Deformation | Mode | R/8 worst | R/16 | R/32 | Class |
+|---|---|---|---|---|---|---|
+| T1 | shear, uniaxial | off | 0.486 | 0.486 | 0.486 | defect |
+| T1 | shear | VCIMR | 5.1e-15 | 5.1e-15 | 5.1e-15 | consistent |
+| T1 | uniaxial | VCIMR | 0.812 | 0.812 | 0.812 | defect (open bottom, 72.1 item 10) |
+| T2 | uniaxial / shear / deviatoric | off | 0.502 / 0.51 / 0.51 | 0.494 / 0.498 / 0.498 | 0.49 / 0.492 / 0.492 | defect |
+| T2 | uniaxial / shear | VCIMR | 3.1e-13 / 2.4e-14 | 6.6e-13 / 1.0e-13 | 1.4e-12 / 3.1e-13 | consistent |
+| T2 | deviatoric, quarter (amendment 1, item 2) | VCI, VCIMR | 7.3e-13 | 1.5e-12 | 3.1e-12 | consistent |
+| T3 | uniaxial / hydrostatic / shear / deviatoric | off | 0.54 / 0.545 / 0.541 / 0.541 | 0.529 / 0.533 / 0.528 / 0.528 | 0.548 / 0.548 / 0.55 / 0.55 | defect |
+| T3 | uniaxial / hydrostatic / shear | VCIMR | 8.3e-13 / 5.8e-13 / 7.5e-13 | 2.7e-11 / 1.9e-11 / 2.4e-11 | 4.5e-12 / 3.0e-12 / 3.8e-12 | consistent |
+| T3 | deviatoric, quarter (amendment 1, item 2) | VCI, VCIMR | 8.8e-13 | 2.5e-11 | 4.8e-12 | consistent |
+
+### 72.4 Class and outcome row (`vci_static_verdict.csv`, 3131241)
+
+| Item | Value |
+|---|---|
+| V0′ | pass |
+| K1′ | pass |
+| C0 | pass |
+| Judged cells consistent | 21 / 21, none missing |
+| **Stage 1** | **pass** |
+
+**Outcome row:** "pass → Stage 2 spec (dynamic rungs: free press, elastic impact, coupons; VCI or VCIMR rule)". Stage
+1 cannot choose between VCI and VCIMR: both are consistent on the closed bodies, which is the spec's self-attack
+point. The restoring term is not zero on a body with an open face (T1).
+
+### 72.5 Predictions against results
+
+| Prediction (modeller, before any computation) | Result |
+|---|---|
+| Stage 1 passes, 0.75 | **pass** |
+| if it fails: T3 0.15, V0′ / implementation 0.07, T2 0.03 | not applicable |
+| control (VCI off) E_skin about 0.02 on the slab "by §70"; sphere unknown | slab **0.485**; substrate 0.49–0.51; sphere 0.53–0.55 |
+
+**The control figure.** The 0.02 is §70's E_vw, the plain lattice against the 1.5 / −0.5 skin weights. The spec's
+measures with the new one-weight skin give something else. §70.7's plain-lattice layer forces are −1.485 / +0.471 /
++0.014 P·n s². With weight 1 on layer 1, they give:
+- E_skin = 0.485 (layer 1);
+- E_int = 0.471 + 0.014 = 0.486 (layers 2 and 3).
+
+That is what the rows show. So the control is the §70 operator unchanged; only the measure differs. Without VCI,
+about half of the surface load sits on layer 2.
+
+### 72.6 Reported only (spec §5)
+
+- **Layer forces with VCI (R/16)**, as mean |f| per layer over mean |P·S|:
+  - T1: L1 1, L2–L4 ≤ 6·10⁻¹⁴, exactly the skin load on layer 1;
+  - VCI off: 1.485 / 0.471 / 0.014 / 0.0001.
+  - **T3 shells:** L1 0.67–0.79 and L2+ ≤ 9·10⁻¹⁴, because shell 1 also holds non-skin particles.
+  - **T2 depth layers:** L1 1.25–1.28 and L2–L4 0.023–0.030, because the side faces' skin particles sit in every
+    layer.
+- **ξ per layer** (`xi (reported)` rows), as max |ξ| s / max |ξ|⟨R⟩/V^(2/3):
+
+  | Body | L1 | L2 | L3 | L4 | L5 |
+  |---|---|---|---|---|---|
+  | T1 slab (same at all meshes) | 0.0125 / 0.485 | 0.0091 / 0.471 | 2.5e-4 / 0.014 | 1.9e-6 / 1.1e-4 | 0 |
+  | T2 (same at all meshes; L4+ are side and bottom faces) | 0.057 / 0.97 | 0.038 / 0.86 | 0.029 / 0.75 | 0.028 / 0.74 | 0.028 / 0.74 |
+  | T3 R/8 | 0.044 / 1.19 | 0.032 / 1.31 | 0.0079 / 0.41 | 6.1e-4 / 0.034 | 4.1e-5 / 0.0024 |
+  | T3 R/16 | 0.047 / 1.34 | 0.036 / 1.27 | 0.0088 / 0.46 | 8.9e-4 / 0.049 | 4.3e-5 / 0.0025 |
+  | T3 R/32 | 0.049 / 1.42 | 0.037 / 1.30 | 0.0093 / 0.48 | 0.0011 / 0.061 | 4.8e-5 / 0.0027 |
+
+  - **Depth:** the correction reaches about three layers.
+  - **On the slab,** |ξ|⟨R⟩/V^(2/3) per layer equals the VCI-off layer force, as it must.
+  - **Engine listing at B16:** max |ξ|⟨R⟩/V^(2/3) = 1.344, and 45355 particles with ξ ≠ 0.
+- **S_I count and the number of particles with ξ ≠ 0:**
+
+  | Body | R/8 | R/16 | R/32 |
+  |---|---|---|---|
+  | sphere quarter, S_I / ξ ≠ 0 | 176 / 516 | 734 / 2987 | 3029 / 15350 |
+  | substrate quarter, S_I / ξ ≠ 0 | 2778 / 9600 | 11378 / 42368 | 46050 / 177792 |
+  | slab, S_I / ξ ≠ 0 | 64 / 512 | 64 / 512 | 64 / 512 |
+
+  On the slab, the 256 with ξ ≠ 0 below layer 4 are the open bottom's 4 layers (13–16), from B alone.
+- **Case 5, conforming sphere, new skin** (`case 5 (reported)` rows; α 5; layers 1–2 on the axis over the half-space
+  value):
+
+  | Mesh | a | lattice L1 / L2 | VCI L1 / L2 | §24 VCI L1 / L2 (moved skin) |
+  |---|---|---|---|---|
+  | R/16 | 5 s | 0.768 / 0.668 | 1.128 / **0.912** | 1.123 / 0.910 |
+  | R/16 | 10 s | 0.658 / 0.637 | 1.021 / **0.944** | 1.020 / 0.944 |
+  | R/32 | 5 s | 0.769 / 0.656 | 1.132 / **0.903** | 1.129 / 0.901 |
+  | R/32 | 10 s | 0.708 / 0.651 | 1.069 / **0.952** | 1.069 / 0.952 |
+
+  - **Against §24:** layer 2 with VCI is 0.90–0.95, as §24 found. The new skin changes layer 2 by at most 0.002
+    and layer 1 by at most 0.006. The §24 values are from the fork's `hvi/results/tl_cal5_vci.csv` (a88ea941f).
+  - **Solves:** GMRES converged, info 0, relative residual ≤ 3.6·10⁻¹¹.
+  - **Net VCI force over the load:** 0.014–0.025.
+
+### 72.7 What was read
+
+- **Instructions and spec:** CLAUDE.md, `wsl-a.md`, `coldspray-procedure.md`, `solver-facts.md`, the boundary-fix plan,
+  the spec with amendment 1, and the preflight.
+- **Fork:** `hvi/VCI-DESIGN.md` and the fork sources cited in the preflight (`tl_mod.F90`, `hvi_facet.F90`,
+  `hvi_mod.F90`, `dw_operator.py`, `tl_bct_sphere.py`).
+- **This document:** §24 (case 5), §69 (B0 deck), §70 (N0, V0, D3 slab and operator) and §71's format.
+- **Run output:** the N, V and V2 runs' listings and outputs, the V2 / VM2 force dumps at cycle 6000, and the T-A0
+  CSVs.
+
+No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS,
+solver-facts, specs and task files are not edited. `check_untouched.sh` is green before every fork commit. **Stopped.**
