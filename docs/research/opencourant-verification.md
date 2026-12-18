@@ -9950,3 +9950,153 @@ a static methods result". Peter decides.
 
 No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS,
 solver-facts, specs and task files are not edited. `check_untouched.sh` is green before every fork commit. **Stopped.**
+
+## 74. VCI R1 separation check: class skin (q = 1 exactly on all 16 measures; the coupons are fully kinematic, so VCI cannot act on them) (task 2026-12-19-b; spec vci-r1-separation-check-2026-12-18.md, frozen as drafted in 5dd16df)
+
+Kind: diagnostic after the §73 R1 failure; it does not change §73's verdict. The thirteen §56 coupons from the §73 R1
+decks:
+- **X1:** the §73 skin with VCI off (judged);
+- **X2:** the same skin with VCIMR (reported);
+- **X0:** the §73 rows, reused.
+
+- **Engine:** `cs22-facetplane` e78eb43c1, as §73; no code change.
+- **Scripts** (fork, `cs14-bondpt`):
+  - `hvi/decks/vs_cs23.py`: decks, runs, M0, M1, reported kinematics rows;
+  - `hvi/scripts/vs_eval.py`: arm rows, q, class and the reported items, committed before any X1 or X2 ρ;
+  - commits 8a3bacfd3, e8b851059, 237122a3c.
+- **Rows:** `vci_r1sep_{preflight.md,decks,runs,verdict}.csv` in `docs/research/opencourant/results/`. Every number
+  below comes from those rows.
+
+**Outcome.**
+- **Class: skin.** X1 is valid on all 13 coupons, M0 and M1 pass, and q = 1.0 on all 16 failing measures. X1
+  reproduces X0 exactly: ρ_A, ρ_W, ρ_B, the patch counts and the C2 traction are equal to the last digit, and all 13
+  X1 interface files are byte-identical to the §73 runs'. X2 (VCIMR) is identical too: 13 / 13 interface files.
+- **Why it is exact:** in every coupon deck every node has a prescribed velocity in x, y and z (`/IMPVEL`; 13 / 13
+  decks, all nodes). The blocks move kinematically, so no internal force, VCI included, changes a position, a gap, a
+  contact or a bond. The coupons cannot see VCI at all, so the "skin" class here is a pass by construction (the
+  procedure's standing rigor rule: a metric that can pass trivially). The spec's self-attack did not list this.
+- **What it does say:** §73's R1 failure comes from the S0 skin alone, i.e. one weight per vertex with a constant
+  offset; the separation stops there, as the spec's self-attack says. The bonded area missing against §56 lies
+  entirely within 1 s of the patch edge (edge share 1.0 on all 8 coupons with a failing ρ_A).
+- **What it does not say:** that VCI leaves a bond response in a deforming body unchanged. The coupons do not test
+  that; R2 and R3 would.
+- **Outcome row (spec):** "skin → VCI cleared on the coupons. Peter decides: continue R2–R3 with R1 recorded as failed
+  (bond skin fix as separate work), or repair the skin first and rerun R1." Given the above, "cleared" means "the
+  coupons cannot implicate VCI", not "VCI is shown neutral for bonds". Peter decides.
+
+### 74.1 Deviations
+
+1. **The kinematics rows were added after the class** (`vs_cs23.py kin`, 237122a3c; rows bb078b6). After the X1 rows
+   showed X1 = X0 to the last digit, the interface files were compared and the decks' `/IMPVEL` coverage counted. Both
+   are reported only; the class was computed before them, by the committed rule.
+2. **Validity "dt ratio".** The spec lists the dt ratio among §73's validity items. §73 R1 reported the dt ratio
+   (facet / pair) without a limit, and validity was `facet_coupon.run_row`'s (normal termination, t_end, separated,
+   R_pre, press per step). This check uses the same validity (preflight P3); the ratio is 1.0 on every X1 and X2 run,
+   so no limit would change it.
+3. **The §73 traction drop.** The spec quotes §73's C2 traction as 3.8 % below §56. That holds at s = 0.5 µm (FC05,
+   FU05: −3.77 %); at 0.25 µm the drop is −1.91 % (FC025, FU025). §73.3's "about 4 % lower" covered only the 0.5 µm
+   coupons. Both sizes are in 74.4.
+4. **The edge share** is the preflight's reading (P4): a patch is located at its lower facet's reference centroid, and
+   the edge is the boundary of the reference overlap of the two facing faces.
+
+### 74.2 Model checks
+
+- **Disk gate** before any run: 147 GB used + 25 GB ≤ 390 GB.
+- **M1 (deck diff; `vci_r1sep_decks.csv`, d68be27):** pass, 26 / 26.
+  - **X1:** each of the 13 decks differs from its §73 R1 deck only by `17d16 < tl.vci = vci.txt` in the sidecar and the
+    removed `vci.txt`. The engine opens the file only with the key: `tl_mod.F90` line 413, `hvi_mod.F90` line 347
+    (preflight P2).
+  - **X2:** only by `17a18 > tl.vci_mr = on`.
+  - **Everything else** is byte-identical (per-file sha256 in the rows).
+- **M0 (reproduction; `vci_r1sep_runs.csv`, c28cd8a):** pass. FA1 and FO1 rerun with their §73 decks give ρ_A, ρ_W
+  and ρ_B equal to the §73 rows (difference 0.0) and equal patch counts (186, 957).
+- **Run listings:** the X1 runs list no VCI line (`vci_listed` 0 on 13 / 13). The X2 runs list both `tl.vci` and
+  `tl.vci_mr = on` (13 / 13). The M0 runs list `tl.vci` only.
+- **Validity:** X1 13 / 13 valid. R_pre / (G_c A_cap) 0.0031–0.0059; dt ratio facet / pair 1.0; X2 13 / 13 valid.
+
+### 74.3 The q table (`vci_r1sep_verdict.csv`, ef8c41f; X1 rows 8070db5, X2 rows efdff09, each committed before reading)
+
+| Coupon | Measure | ρ_56 | ρ_X0 (§73) | ρ_X1 | q (X1) | q (X2, reported) |
+|---|---|---|---|---|---|---|
+| FA1 | ρ_W | 1.000188 | 1.001402 | 1.001402 | 1.0 | 1.0 |
+| FA05 | ρ_W | 0.999708 | 1.000863 | 1.000863 | 1.0 | 1.0 |
+| FO1 | ρ_A | 1.000000 | 0.984906 | 0.984906 | 1.0 | 1.0 |
+| FO1 | ρ_W | 0.999976 | 0.986329 | 0.986329 | 1.0 | 1.0 |
+| FO05 | ρ_A | 1.000000 | 0.992767 | 0.992767 | 1.0 | 1.0 |
+| FO05 | ρ_W | 0.999946 | 0.993632 | 0.993632 | 1.0 | 1.0 |
+| FO025 | ρ_A | 1.000000 | 0.996457 | 0.996457 | 1.0 | 1.0 |
+| FO025 | ρ_W | 0.999973 | 0.995612 | 0.995612 | 1.0 | 1.0 |
+| FR1 | ρ_A | 1.000000 | 0.993564 | 0.993564 | 1.0 | 1.0 |
+| FR1 | ρ_W | 1.000000 | 0.994978 | 0.994978 | 1.0 | 1.0 |
+| FR05 | ρ_A | 1.000000 | 0.996844 | 0.996844 | 1.0 | 1.0 |
+| FR05 | ρ_W | 0.999995 | 0.997708 | 0.997708 | 1.0 | 1.0 |
+| FR025 | ρ_A | 1.000000 | 0.998437 | 0.998437 | 1.0 | 1.0 |
+| FR025 | ρ_W | 0.999921 | 0.997591 | 0.997591 | 1.0 | 1.0 |
+| FU05 | ρ_A | 1.000000 | 0.993817 | 0.993817 | 1.0 | 1.0 |
+| FU025 | ρ_A | 1.000000 | 0.994016 | 0.994016 | 1.0 | 1.0 |
+
+The script took the 16 failing measures from the §73 rows (|ρ_X0 − ρ_56| > 10⁻³) and checked them against the spec's
+list: equal. The ρ_X1 and ρ_X0 strings in the rows are identical.
+
+**Class (first that applies):**
+- invalid: no (X1 13 / 13 valid, M0 and M1 pass);
+- **skin: yes**, 16 / 16 q in [0.9, 1.1] (min = max = 1.0);
+- for the record: X1 passes the §73 R1 rule on 3 / 13 coupons (FA025, FC05, FC025, as X0), and X2 on the same 3.
+
+### 74.4 Reported
+
+- **X1 and X2 against X0:**
+  - all ρ_A, ρ_W, ρ_B, patch counts and C2 tractions are equal to X0 (`vci_r1sep_runs.csv`);
+  - τ (FU) as X0: FU05 0.9999999995, FU025 1.0000000080;
+  - all 26 interface files (13 X1, 13 X2) are byte-identical to the §73 R1 runs'.
+- **Kinematics (rows bb078b6):** every node of every coupon deck is in an `/IMPVEL` group in x, y and z (288 to
+  18 432 nodes; 14 to 1202 cards).
+- **C2 traction against §56:** X1 and X2 keep §73's values exactly.
+
+  | Coupon | q_56 (GPa) | X0 = X1 = X2 (GPa) | change |
+  |---|---|---|---|
+  | FC05 | 1.9718 | 1.8974 | −3.77 % |
+  | FC025 | 3.9433 | 3.8681 | −1.91 % |
+  | FU05 | 1.9717 | 1.8974 | −3.77 % |
+  | FU025 | 3.9433 | 3.8681 | −1.91 % |
+
+- **Edge share** (preflight P4; the 8 coupons with a failing ρ_A). A is the summed reference area of the bonded patches
+  at the ρ_A record. It equals A_b to within 1·10⁻¹³ relative on every run (§56, X0 and X1).
+
+  | Coupon | P area (µm²) | A_56 | A_X0 = A_X1 | missing (µm²) | in the 1 s band | edge share X0 = X1 |
+  |---|---|---|---|---|---|---|
+  | FO1 | 30.250 | 30.250 | 29.793 | 0.4566 | 0.4566 | 1.000 |
+  | FO05 | 33.063 | 33.063 | 32.823 | 0.2392 | 0.2392 | 1.000 |
+  | FO025 | 34.516 | 34.516 | 34.393 | 0.1223 | 0.1223 | 1.000 |
+  | FR1 | 33.371 | 33.371 | 33.157 | 0.2148 | 0.2148 | 1.000 |
+  | FR05 | 34.674 | 34.674 | 34.564 | 0.1094 | 0.1094 | 1.000 |
+  | FR025 | 35.334 | 35.334 | 35.279 | 0.0552 | 0.0552 | 1.000 |
+  | FU05 | 33.445 | 33.445 | 33.239 | 0.2068 | 0.2068 | 1.000 |
+  | FU025 | 33.445 | 33.445 | 33.245 | 0.2001 | 0.2001 | 1.000 |
+
+  - **Where the loss is:** §56 bonds the whole overlap (A_56 = P area). The S0 skin loses area only along the overlap
+    edge. On FO and FR the missing area halves with s, a strip of fixed width in s along the edge (the first-order
+    loss of §73). On FU it does not halve (0.207 / 0.200 µm²).
+  - **The band:** at s = 1 µm the 1 s band is a large share of P (FO1: 21.25 of 30.25 µm² in §56), so "within 1 s"
+    is a coarse location there.
+
+### 74.5 Prediction against result
+
+| Prediction (modeller, before any computation) | Result |
+|---|---|
+| skin 0.7 | **skin** (q = 1.0 exactly, by construction: kinematic coupons) |
+| mixed 0.2, VCI 0.05, invalid 0.05 | no |
+| C2 traction drop kept in X1, 0.75 | **kept** (exactly: −3.77 % at 0.5 µm, −1.91 % at 0.25 µm) |
+
+### 74.6 What was read
+
+- **Instructions and spec:** CLAUDE.md, `wsl-a.md`, `coldspray-procedure.md`, `solver-facts.md`, and the spec.
+- **Fork:** `tl_mod.F90` and `hvi_mod.F90` of e78eb43c1 (the `tl.vci` read), `facet_coupon.py`, `cohesive_work.py`,
+  `read_interface.py` (patch records), `vr_cs22.py` (R1 decks, run harness).
+- **This document:** §73 (and §56 / §71 through the §73 rows).
+- **Run output:** the M0, X1 and X2 run directories (through `facet_coupon`), the §73 R1 run directories and the §56
+  run directories (interface files decompressed to a scratch copy, originals untouched) for the edge share, and the
+  interface files for the byte comparison.
+
+No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch
+files, specs and task files are not edited. `check_untouched.sh` is green before every fork commit. **Stopped.**
