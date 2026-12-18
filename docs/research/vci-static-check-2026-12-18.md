@@ -1,6 +1,6 @@
-# VCI static check, 2026-12-18: does the boundary-consistent operator balance a uniform stress on both bodies, with the skin and the operator sharing one set of facets? (DRAFT, not frozen)
+# VCI static check, 2026-12-18: does the boundary-consistent operator balance a uniform stress on both bodies, with the skin and the operator sharing one set of facets? (frozen)
 
-Status: **DRAFT 2026-12-18, not frozen.** `kind = check`. Stage 1 of the route 1(b) plan
+Status: **frozen 2026-12-18 (Peter: "Freeze"), as drafted in dda2f23.** `kind = check`. Stage 1 of the route 1(b) plan
 (`docs/plans/2026-12-18-boundary-fix.md`; Q1–Q4 accepted by Peter 2026-12-18). Static and offline, plus one short
 engine run for the operator check. No impact is judged. No hunch, no budget slot. Nothing below has been computed.
 

@@ -34,7 +34,10 @@ not measured. **Next (Peter):** a skin/integration repair at the F2 surface (Hil
 that follow the operator), or the step back (reduced-order route); the step-back preparation may start in parallel.
 WSL A: no open task.
 
-**Update (2026-12-18, §71, verified):** skin-weight check **moves only**. The K skin lowers the substrate surface
+**Update (2026-12-18, later):** Peter chose route 1(b) (plan `docs/plans/2026-12-18-boundary-fix.md`; Q1–Q4
+accepted). Stage 1, the VCI static check, is frozen (as drafted in dda2f23); WSL A task 2026-12-18-c open (§72).
+
+**Before (2026-12-18, §71, verified):** skin-weight check **moves only**. The K skin lowers the substrate surface
 displacement at every mesh (K / B 0.69 / 0.74 / 0.78), but the R/16 → R/32 step stays (D_K 0.94). The mismatch is real,
 not the drift's cause. Reported post hoc: e(off) with K 0.0717 / 0.0441 / 0.0453. Next (Peter): 1(b) or step back.
 WSL A: no open task.

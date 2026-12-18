@@ -5,6 +5,21 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-18-c (open; spec frozen 2026-12-18): VCI static check (route 1(b) Stage 1)
+
+**Basis:** spec [../vci-static-check-2026-12-18.md](../vci-static-check-2026-12-18.md) (frozen as drafted in dda2f23).
+The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight P0a–P0d**, committed before any computation (skin particle rule per body, deck realisation or key,
+   engine and `tl.vci` format, the extended Python operator).
+3. If a key is needed: code on a new fork branch, committed and pushed before building; T-A0 neutrality.
+4. Decks, skins and S_I files for B8, B16, B32 (rows committed); **K1′**, **C0**.
+5. **V0′** (one run with `tl.force_dump`, VCI and VCIMR dumps); rows before reading; nothing in spec §4 before it
+   passes.
+6. **T1, T2, T3** (script committed before evaluation; rows before reading). Stop and ask on any failure.
+7. **Write-up §72.** Push and stop.
+
 ## Task 2026-12-18-b (closed 2026-12-18, §71: moves only; spec frozen 2026-12-17): skin-weight check (K skin, I1 B8 / B16 / B32)
 
 **Basis:** spec [../skin-weight-check-2026-12-17.md](../skin-weight-check-2026-12-17.md) (frozen as drafted in
