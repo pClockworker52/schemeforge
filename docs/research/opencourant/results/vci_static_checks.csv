@@ -1,0 +1,3 @@
+item,key,case,dir,deck_sha256,base,base_sha256,diff_AL16_0000.rad,diff_AL16_0001.rad,diff_AL16_hvi.inp,diff_facets.txt
+N deck,N0p deck,N0p,/home/peter/oc_runs/hvi_vc/decks/N0p,fc7f6ad0453b79e4,/home/peter/oc_runs/hvi_vh/decks/B0,fc7f6ad0453b79e4,identical,identical,identical,identical
+N deck,N1p deck,N1p,/home/peter/oc_runs/hvi_vc/decks/N1p,4154c2d7438fd6fe,/home/peter/oc_runs/hvi_vh/decks/B0,fc7f6ad0453b79e4,identical,identical,+contact.facet_offset = on,3601 lines changed
