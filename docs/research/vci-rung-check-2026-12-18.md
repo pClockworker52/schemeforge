@@ -120,3 +120,20 @@ row committed before its quantities are read) → selection → R4 → write-up 
 tables, selection, outcome row, predictions against results, what was read. Push and stop.
 
 Blind rules hold: simulation output only, nothing from `~/.schemeforge/`, CS-20c sealed.
+
+## Amendment 1 (2026-12-18, modeller, pre-data; questions Q1–Q4 from WSL A at preflight a4f0e8f)
+
+Adopted by the modeller as pre-data definition fixes and reported to Peter. Nothing in S0b, R2 or R3 had been
+evaluated.
+
+1. **S0b with constant offsets (Q1; the modeller's error).** With x_v = W_v x_p + d_v and a constant d_v, a vertex
+   under x = F X sits at F X_v − (F − I) d_v, about ε |d_v| from F X_v. The frozen "x_v = F X_v within 10⁻¹² s"
+   cannot hold for the construction the spec itself fixed. **Judged instead:** x_v = W_v (F X_p) + d_v within
+   10⁻¹² s, and every plane vertex on its plane within 10⁻¹² s. **Reported:** max |x_v − F X_v| / (ε s).
+2. **S0b shear (Q2).** On the quarter with images, S0b uses the plane-compatible states (uniaxial, hydrostatic, the
+   §72 amendment-1 deviatoric state); simple shear runs on the full body (four copies), as for S0c.
+3. **R3 momentum rule (Q3).** Judged per body (sphere and substrate, each separately), as §23
+   (`tl_cal5_skin.vci_drift`): max_t |p_drift,z(t)| / |Δp_z − p_drift,z,end| ≤ 0.02 at R/16 and at R/32, and the R/32
+   value ≤ 0.6 × the R/16 value. This is stricter than the frozen wording (net, end value) and replaces it.
+4. **R2 residual (Q4).** The VCI work enters the §57.3 energy residual as it enters B (preflight P5). The residual
+   without it is reported.
