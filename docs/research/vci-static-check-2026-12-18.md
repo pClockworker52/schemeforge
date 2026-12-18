@@ -146,3 +146,25 @@ uniform state. Uniaxial and hydrostatic commute with both reflections; T1 has no
 3. Uniaxial and hydrostatic stay on the quarter with images, as frozen.
 
 Nothing had been evaluated for T2 or T3 when this was written.
+
+## Results (2026-12-18, §72; rows to 7d9f6dc, verified by the modeller)
+
+Verified: every class in `vci_static_patch.csv` recomputes from E_int, E_skin, E_net by the §4 thresholds (81 rows, no
+mismatch); the verdict row lists 21 / 21 judged cells consistent. Worst judged measure 2.7·10⁻¹¹ (limit 0.01). V0′
+(Python = engine with VCI, 1.4·10⁻¹²), K1′ and C0 pass.
+
+**Stage 1 passes** (prediction 0.75). Outcome row: Stage 2 spec.
+
+- **Control (VCI off):** E_skin 0.485 on the slab, 0.49–0.51 on the substrate block, 0.53–0.55 on the sphere. The
+  spec's "about 0.02" was the modeller's error: that was §70's E_vw against the 1.5 / −0.5 skin, not against the
+  one-weight layer-1 skin of this construction.
+- **VCIMR** is consistent on the closed bodies (T2, T3) and a defect on the slab's uniaxial case (0.81), whose open
+  bottom carries no S: the restoring term is zero under uniform stress only on a closed surface.
+- **For Stage 2:**
+  - the contact facets miss a strip ½ s wide along each symmetry plane (only facets with three real vertices). Real
+    facet area: substrate quarter 0.973 / 0.986 / 0.993, sphere 0.865 / 0.935 / 0.968 of πR², at R/8 / R/16 / R/32.
+    The strip runs through the impact axis. The earlier facet skins (§56–§71) had vertices on the planes, so this is
+    new with this construction;
+  - the engine is `cs21-vciskin` 66a438cb6 with the key `contact.facet_offset` (option (b); T-A0 55/55, N0′, N1′
+    neutral);
+  - the plain-lattice deck's time step is 3.3 × the F2 deck's (1.22·10⁻¹¹ against 3.68·10⁻¹² s at R/16).

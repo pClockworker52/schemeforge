@@ -34,7 +34,12 @@ not measured. **Next (Peter):** a skin/integration repair at the F2 surface (Hil
 that follow the operator), or the step back (reduced-order route); the step-back preparation may start in parallel.
 WSL A: no open task.
 
-**Update (2026-12-18, later):** Peter chose route 1(b) (plan `docs/plans/2026-12-18-boundary-fix.md`; Q1–Q4
+**Update (2026-12-18, §72, verified):** route 1(b) Stage 1 passes: with VCI and one facet set per body, a uniform
+stress is exact on slab, substrate block and sphere (21 / 21 cells). For Stage 2: the contact facets must reach the
+symmetry planes (½ s strip missing); engine `cs21-vciskin` 66a438cb6. Next: Stage 2 spec (Peter freezes). WSL A: no
+open task.
+
+**Before (2026-12-18, later):** Peter chose route 1(b) (plan `docs/plans/2026-12-18-boundary-fix.md`; Q1–Q4
 accepted). Stage 1, the VCI static check, is frozen (as drafted in dda2f23); WSL A task 2026-12-18-c open (§72).
 
 **Before (2026-12-18, §71, verified):** skin-weight check **moves only**. The K skin lowers the substrate surface

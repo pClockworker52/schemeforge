@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-18-c (open; spec frozen 2026-12-18): VCI static check (route 1(b) Stage 1)
+## Task 2026-12-18-c (closed 2026-12-18, §72: Stage 1 passes; spec frozen 2026-12-18, amendment 1): VCI static check (route 1(b) Stage 1)
 
 **Basis:** spec [../vci-static-check-2026-12-18.md](../vci-static-check-2026-12-18.md) (frozen as drafted in dda2f23).
 The spec holds over the task. Never edit the spec.

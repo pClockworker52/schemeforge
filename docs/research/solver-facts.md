@@ -82,6 +82,7 @@ the verification log, which stops at §13. **Kept current by the modeller at eve
 | **F2 substrate deficit** (D4): 0.454 s of material missing per column (layers 0.71 / 0.89 / 1.0 s³ at depths 0.5 / 1.554 / 2.554 s), mass follows volume, h = 1.1225 s everywhere | | §70.3 |
 | `tl.visc_q1` ×0.5 / ×2 at B16 moves u(b) by S 0.063 / 0.129 (about a tenth of α's effect) | | §70.8 |
 | **Substrate skin on layer 1 only** (K skin, §71; I1 B, deck-only: layer-1 weights + 0.5 s offset): u(b) at t_rb lower in every bin by K / B ≈ 0.69 / 0.74 / 0.78 at R/8 / R/16 / R/32; refinement step unchanged (D_K 0.94); e(off) 0.0717 / 0.0441 / 0.0453 | the skin load path moves the surface by an O(s) amount; it is not the source of the mesh drift | §71 |
+| **VCI with one facet set per body** (§72; `cs21-vciskin` 66a438cb6, key `contact.facet_offset`; plain lattice; one-weight vertices on the physical surface; S_I from the same facets): a uniform stress is an exact discrete equilibrium on the periodic slab, the I1 substrate block and the quarter sphere (worst 2.7·10⁻¹¹ at R/8–R/32); VCI off gives 0.49–0.55 against the layer-1 skin. VCIMR is exact on closed bodies only. Contact facets with three real vertices miss a ½ s strip along the symmetry planes (sphere 0.865 / 0.935 / 0.968 of πR² at R/8 / R/16 / R/32). Plain-lattice R/16 time step 1.22·10⁻¹¹ s (F2: 3.68·10⁻¹²) | contact facets must reach the planes before any dynamic run | §72 |
 
 ## 4. `cs12` bond model and its keys
 
