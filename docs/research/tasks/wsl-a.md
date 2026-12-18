@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-18-b (open; spec frozen 2026-12-17): skin-weight check (K skin, I1 B8 / B16 / B32)
+## Task 2026-12-18-b (closed 2026-12-18, §71: moves only; spec frozen 2026-12-17): skin-weight check (K skin, I1 B8 / B16 / B32)
 
 **Basis:** spec [../skin-weight-check-2026-12-17.md](../skin-weight-check-2026-12-17.md) (frozen as drafted in
 df85ba6). The spec holds over the task. Never edit the spec.

@@ -137,3 +137,23 @@ deviations first, checks, runs, judged table, class, outcome row, predictions ag
 stop.
 
 Blind rules hold: simulation output only, nothing from `~/.schemeforge/`, CS-20c sealed.
+
+## Results (2026-12-18, §71; rows to 19d88e8, verified by the modeller)
+
+Recomputed from `skin_weight_bins.csv` (19 judged bins, Σ W |Δ_ref| 6.1999): S_K 0.8185, T_K −0.8185, D_K 0.9385
+(K16 − K8: 0.924). All checks pass (K0 E_vw 0.0219; K1 ≤ 9·10⁻¹⁴ s; K2 13/13; M0 u formula exact on 65 bins); all
+three runs valid. K realised in the deck (option a).
+
+**Class: moves only.** The K skin lowers u at every mesh and in every bin (K / B ≈ 0.69, 0.74, 0.78 at R/8, R/16,
+R/32), i.e. against the direction of refinement. The refinement step stays (0.94 of the F2 skin's step, same sign in
+every bin). Outcome row: "moves only or partial": the mismatch is real but not the main cause of the drift; Peter
+chooses between 1(b) and the step back.
+
+**Reading (modeller):** the shift shrinks with s, as an O(s) surface effect should; both skins appear to head for the
+same limit while the drift stays. The runs cannot separate the load path from K's cruder kinematics.
+
+**Reported only, post hoc, not judged:** e(off) K 0.0717 / 0.0441 / 0.0453 against F2 0.0766 / 0.0639 / 0.0692.
+The R/16 → R/32 change is 0.0012 (F2: 0.0053; §57.4's limit 0.0047); the R/8 → R/16 change grows (0.028 against
+0.013). Two points on the fine side; no claim.
+
+Prediction: moves only had 0.15, the lowest prior.

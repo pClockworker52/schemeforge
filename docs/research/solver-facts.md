@@ -81,6 +81,7 @@ the verification log, which stops at §13. **Kept current by the modeller at eve
 | **E spring at a free surface** (D2, manufactured curvature u_x = κZ²/2): corrected gradient off by 0.54 κs at layer 1 (F2), 0 inside; the spring turns it into a couple between layers 1 and 2, uncancelled over layers 1–3 only 0.0036 G κ s at α 5 (stress force 3.16) | the spring's static curvature drag is small | §70.6 |
 | **F2 substrate deficit** (D4): 0.454 s of material missing per column (layers 0.71 / 0.89 / 1.0 s³ at depths 0.5 / 1.554 / 2.554 s), mass follows volume, h = 1.1225 s everywhere | | §70.3 |
 | `tl.visc_q1` ×0.5 / ×2 at B16 moves u(b) by S 0.063 / 0.129 (about a tenth of α's effect) | | §70.8 |
+| **Substrate skin on layer 1 only** (K skin, §71; I1 B, deck-only: layer-1 weights + 0.5 s offset): u(b) at t_rb lower in every bin by K / B ≈ 0.69 / 0.74 / 0.78 at R/8 / R/16 / R/32; refinement step unchanged (D_K 0.94); e(off) 0.0717 / 0.0441 / 0.0453 | the skin load path moves the surface by an O(s) amount; it is not the source of the mesh drift | §71 |
 
 ## 4. `cs12` bond model and its keys
 
