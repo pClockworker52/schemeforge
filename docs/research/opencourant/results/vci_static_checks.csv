@@ -1,3 +1,18 @@
-item,key,case,dir,deck_sha256,base,base_sha256,diff_AL16_0000.rad,diff_AL16_0001.rad,diff_AL16_hvi.inp,diff_facets.txt
-N deck,N0p deck,N0p,/home/peter/oc_runs/hvi_vc/decks/N0p,fc7f6ad0453b79e4,/home/peter/oc_runs/hvi_vh/decks/B0,fc7f6ad0453b79e4,identical,identical,identical,identical
-N deck,N1p deck,N1p,/home/peter/oc_runs/hvi_vc/decks/N1p,4154c2d7438fd6fe,/home/peter/oc_runs/hvi_vh/decks/B0,fc7f6ad0453b79e4,identical,identical,+contact.facet_offset = on,3601 lines changed
+item,key,case,dir,deck_sha256,base,base_sha256,diff_AL16_0000.rad,diff_AL16_0001.rad,diff_AL16_hvi.inp,diff_facets.txt,value,limit,passed,unit,note
+N deck,N0p deck,N0p,/home/peter/oc_runs/hvi_vc/decks/N0p,fc7f6ad0453b79e4,/home/peter/oc_runs/hvi_vh/decks/B0,fc7f6ad0453b79e4,identical,identical,identical,identical,,,,,
+N deck,N1p deck,N1p,/home/peter/oc_runs/hvi_vc/decks/N1p,4154c2d7438fd6fe,/home/peter/oc_runs/hvi_vh/decks/B0,fc7f6ad0453b79e4,identical,identical,+contact.facet_offset = on,3601 lines changed,,,,,
+K1',P8 sphere vertices on |x - c| = R,P8,,,,,,,,,2.7105054312137607e-15,1e-09,1,s,
+K1',P8 substrate vertices on their faces,P8,,,,,,,,,2.7105054312137607e-15,1e-09,1,s,
+K1',P8 rigid translation exact,P8,,,,,,,,,1.8634724839594607e-15,1e-12,1,s,
+K1',P8 facets.txt vertices = skin construction,P8,,,,,,,,,0.0,1e-12,1,s,
+K1',P8 one weight 1.0 per vertex,P8,,,,,,,,,1,1,1,,2954 vertices
+K1',P16 sphere vertices on |x - c| = R,P16,,,,,,,,,5.421010862427521e-15,1e-09,1,s,
+K1',P16 substrate vertices on their faces,P16,,,,,,,,,5.421010862427521e-15,1e-09,1,s,
+K1',P16 rigid translation exact,P16,,,,,,,,,4.912791094074941e-15,1e-12,1,s,
+K1',P16 facets.txt vertices = skin construction,P16,,,,,,,,,0.0,1e-12,1,s,
+K1',P16 one weight 1.0 per vertex,P16,,,,,,,,,1,1,1,,12112 vertices
+K1',P32 sphere vertices on |x - c| = R,P32,,,,,,,,,1.0842021724855043e-14,1e-09,1,s,
+K1',P32 substrate vertices on their faces,P32,,,,,,,,,1.0842021724855043e-14,1e-09,1,s,
+K1',P32 rigid translation exact,P32,,,,,,,,,1.0333801956502463e-14,1e-12,1,s,
+K1',P32 facets.txt vertices = skin construction,P32,,,,,,,,,0.0,1e-12,1,s,
+K1',P32 one weight 1.0 per vertex,P32,,,,,,,,,1,1,1,,49079 vertices
