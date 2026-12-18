@@ -129,3 +129,20 @@ reading) → write-up **§72**: deviations first, checks, the judged table, clas
 results, what was read. Push and stop.
 
 Blind rules hold: simulation output only, nothing from `~/.schemeforge/`, CS-20c sealed.
+
+## Amendment 1 (2026-12-18, modeller, pre-data; question from WSL A at preflight 82c1e1c)
+
+**Problem:** simple shear F = I + ε e_x ⊗ e_z is not compatible with the mirror plane x = 0 of the quarter models
+(T2, T3): the image displacement R u differs from (F − I) R X, so within 2h of the plane the operator does not see the
+uniform state. Uniaxial and hydrostatic commute with both reflections; T1 has no planes.
+
+**Fix (adopted by the modeller as a pre-data definition fix; reported to Peter):**
+1. **T2 and T3 shear are judged on the full body without images** (WSL A's option (i)): the four mirror copies of the
+   quarter, no slide planes, the same S_I and facets mirrored (including the strip and plane-crossing facets listed in
+   the preflight). Chunked evaluation is fine. The judged measures and limits of §4 are unchanged.
+2. **Reported only:** the plane-compatible deviatoric state F = I + ε (e_x ⊗ e_x − e_z ⊗ e_z) on the quarter with
+   images, T2 and T3, all three meshes, same measures. It checks the image handling under a deviatoric stress, which
+   is the set-up the impact runs use.
+3. Uniaxial and hydrostatic stay on the quarter with images, as frozen.
+
+Nothing had been evaluated for T2 or T3 when this was written.
