@@ -5,6 +5,19 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-19-b (prepared; start only after the spec is frozen): VCI R1 separation check
+
+**Basis:** spec [../vci-r1-separation-check-2026-12-18.md](../vci-r1-separation-check-2026-12-18.md) (frozen commit to
+be named here). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight**, committed before any run: X1 / X2 decks and byte diff against the §73 R1 decks; whether `vci.txt` is
+   read without the key; whether the bond output gives positions (edge share); run cost.
+3. **M0, M1:** rows committed.
+4. **X1, then X2:** each run row committed before its ρ is read.
+5. **Class** by the spec's rule (script committed before evaluation).
+6. **Write-up §74.** Push and stop.
+
 ## Task 2026-12-19-a (closed 2026-12-18, §73: Stage 2 fails at R1; spec frozen 2026-12-18, amendment 1): VCI rung check (route 1(b) Stage 2)
 
 **Basis:** spec [../vci-rung-check-2026-12-18.md](../vci-rung-check-2026-12-18.md) (frozen as drafted in a9ee3d8).
