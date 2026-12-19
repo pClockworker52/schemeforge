@@ -157,3 +157,19 @@ valid and |Δρ_A| ≤ 10⁻³, and |Δρ_W| ≤ 10⁻³ for the C1 coupons).
   VCI on at the same time. The rows cannot say which moves ρ. §71 K2 (one-weight lower skin, no offset, VCI off) kept
   |Δρ_A| ≤ 5·10⁻¹⁴.
 - **Outcome row:** the table has no row for an R1 failure (modeller's omission). Peter decides.
+
+## Continuation (2026-12-19, Peter: "Run R2 and R3"; after §73 and §74, before any R2 or R3 run)
+
+A rule change after data, so Peter's. §74 showed that the coupons are fully kinematic: R1 tested only the skin's
+geometry, and its failure says nothing about VCI.
+- **§73's verdict stands:** Stage 2 failed at R1. R1 stays on record as failed.
+- **R2, R3, the selection and R4 run** as written above, with amendment 1, on the §73 decks (engine `cs22-facetplane`
+  e78eb43c1). Their limits are unchanged.
+- **If a form passes R2 and R3**, it is chosen by the selection rule. Stage 3 (I1 without bonds) may then be drafted,
+  with two items open:
+  - the skin's edge loss in bonded area (§74), to be fixed before any run with bonds;
+  - the coupon traction drop (−3.8 % / −1.9 % at s = 0.5 / 0.25 µm), reported beside Stage 3.
+- **If neither form passes**, the outcome row "R2 or R3 fails for both forms" applies.
+- **Added to R3's reported items:** the peak contact force and contact time of the S0-skin runs against the VCI-off
+  runs at each mesh. VCI on against off isolates VCI; both runs carry the same skin.
+- **Write-up:** §75.
