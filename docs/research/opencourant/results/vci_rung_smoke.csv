@@ -1,0 +1,3 @@
+item,key,case,mode,dir,base,deck_sha256,base_sha256,t_end,diff_AL16_0000.rad,diff_AL16_0001.rad,diff_AL16_hvi.inp,diff_facets.txt,diff_vci.txt
+R4 deck,S16V,S16V,V,/home/peter/oc_runs/hvi_vr/decks/R4/S16V,/home/peter/oc_runs/hvi_vr/decks/P16,a6d5a8f78194a4c2,b0f27aa1c60de2b6,1.66666666667e-08,identical,-   6.66666666667e-08 ; +   1.66666666667e-08,identical,identical,identical
+R4 deck,S16M,S16M,M,/home/peter/oc_runs/hvi_vr/decks/R4/S16M,/home/peter/oc_runs/hvi_vr/decks/P16,efa1239e2fd8f890,b0f27aa1c60de2b6,1.66666666667e-08,identical,-   6.66666666667e-08 ; +   1.66666666667e-08,+tl.vci_mr = on,identical,identical
