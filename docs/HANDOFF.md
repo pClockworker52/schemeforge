@@ -34,7 +34,13 @@ not measured. **Next (Peter):** a skin/integration repair at the F2 surface (Hil
 that follow the operator), or the step back (reduced-order route); the step-back preparation may start in parallel.
 WSL A: no open task.
 
-**Update (2026-12-18, later):** the R1 separation check (skin or VCI?) is frozen as drafted in 5dd16df; WSL A task
+**Update (2026-12-19, §74, verified):** the R1 failure is the S0 skin's alone, and it is geometric: the coupons are
+fully kinematic (every node prescribed), so they could never test VCI (modeller's error in the Stage 2 spec). The
+skin loses bonded area only in a 1 s band at the overlap edge and lowers the coupon contact traction by 3.8 % / 1.9 %
+at s = 0.5 / 0.25 µm. VCI in motion is untested. **Peter decides:** R2–R3 now with R1 on record as failed (skin edge
+fix before any bonded run), or the skin fix first. WSL A: no open task.
+
+**Before (2026-12-18, later):** the R1 separation check (skin or VCI?) is frozen as drafted in 5dd16df; WSL A task
 2026-12-19-b open (§74).
 
 **Before (2026-12-18, §73, verified):** route 1(b) Stage 2 **fails at R1**. The strip closure (S0) passes. On the

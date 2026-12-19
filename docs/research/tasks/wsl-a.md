@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-19-b (open; spec frozen 2026-12-18): VCI R1 separation check
+## Task 2026-12-19-b (closed 2026-12-19, §74: class skin, by construction; spec frozen 2026-12-18): VCI R1 separation check
 
 **Basis:** spec [../vci-r1-separation-check-2026-12-18.md](../vci-r1-separation-check-2026-12-18.md) (frozen as drafted
 in 5dd16df). The spec holds over the task. Never edit the spec.

@@ -110,3 +110,21 @@ WSL A, in order:
    result, what was read. Push and stop.
 
 Blind rules hold: simulation output only, nothing from `~/.schemeforge/`, CS-20c sealed.
+
+## Results (2026-12-19, §74; rows to 0668084, verified by the modeller)
+
+Verified: the 26 X1 / X2 judged rows equal the §73 R1 rows in ρ_A, ρ_W and the patch count (no mismatch); q = 1.0 on
+all 16 failing measures.
+
+**Class: skin** (prediction 0.7), **but by construction.** Every node of every coupon deck has a prescribed velocity
+in x, y and z (`/IMPVEL`), so no internal force, VCI included, can move anything: the X1 and X2 interface files are
+byte-identical to §73's.
+
+- **Modeller's error (twice):** the Stage 2 spec put R1 in as a VCI test, and this spec's self-attack did not see that
+  kinematic coupons cannot see VCI. R1 was a test of the skin's geometry only.
+- **What it shows:** §73's R1 failure is the S0 skin's alone. The missing bonded area lies entirely in the 1 s band at
+  the overlap edge (edge share 1.000 on all 8 coupons with a failing ρ_A); on FO and FR it halves with s, on FU it
+  does not (0.207 / 0.200 µm²). The C2 mean traction drop is −3.77 % at s = 0.5 µm and −1.91 % at 0.25 µm (§73 quoted
+  only the first).
+- **What it does not show:** anything about VCI in a deforming body. R2 and R3 are untested.
+- **Outcome row:** "skin". Here "VCI cleared" means only "the coupons cannot implicate VCI". Peter decides.
