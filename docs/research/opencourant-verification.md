@@ -10100,3 +10100,252 @@ list: equal. The ρ_X1 and ρ_X0 strings in the rows are identical.
 
 No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch
 files, specs and task files are not edited. `check_untouched.sh` is green before every fork commit. **Stopped.**
+
+## 75. VCI rung check continued: R2 passes for both forms; R3 passes for VCIMR and fails for plain VCI (momentum: the sphere's R/32 ÷ R/16 is 0.76 > 0.6); VCIMR selected; R4 valid (task 2026-12-19-c; spec vci-rung-check-2026-12-18.md, frozen as drafted in a9ee3d8, amendment 1 in 30ef47a, amendment 2 in 10cd9a4)
+
+Kind: Stage 2 continued past R1 (Peter, 2026-12-19, spec section "Continuation"). §73's verdict stands: Stage 2
+failed at R1, and R1 stays failed on record. This section runs the rest as written:
+- **R2:** the free press, modes VCI (V), VCIMR (M) and off (O);
+- **R3:** the elastic I1 impact at 50 m/s at R/8, R/16 and R/32; V and M judged, O reported;
+- **the selection** by the spec's rule;
+- **R4:** the plastic smoke run, for the passing form only.
+
+- **Engine:** `cs22-facetplane` e78eb43c1, as §73; no code change.
+- **Decks:** the §73 decks (fa1df83); all 16 R2 and R3 decks re-hash equal on disk (preflight C1). Added, as the §73
+  preflight declared:
+  - R2 dump decks: output key `tl.force_dump` only;
+  - R4 decks S16V and S16M: P16 with the `/RUN` end at 0.5 D/V; S16M adds `tl.vci_mr = on`.
+- **Scripts** (fork, `cs14-bondpt`):
+  - `hvi/decks/vk_cs22.py`: dump and R4 decks, runs;
+  - `hvi/scripts/vr_eval.py`: §73's R2/R3 code, fixed before any run; layer forces, R4, verdict;
+  - commits 76dcef171 and 99b7a1ded.
+- **Rows** in `docs/research/opencourant/results/`:
+  - `vci_rung_{press,impact,smoke}.csv`, extended; §73's rows are unchanged;
+  - `vci_rung_verdict_cont.csv`, new;
+  - `vci_rung_cont_preflight.md` (b311c49).
+  Every number below comes from those rows.
+
+**Outcome.**
+- **R2: pass for both forms.** All six runs pass all three limits, the off runs included.
+- **R3: VCIMR passes, plain VCI fails.**
+  - Every run of both forms is valid and closes the energy balance; |B_VCI − 1| is at most 0.0059.
+  - Plain VCI meets the 2 % limit on both bodies at R/16 and at R/32. It misses the convergence rule on the sphere:
+    0.0160 → 0.0121, a ratio of 0.76 against the limit 0.6.
+  - The substrate passes, 0.0067 → 0.0011 (0.16).
+- **Selection: VCIMR,** the only form that passes R2 and R3.
+- **R4 (VCIMR):** valid, and within about 1 % of the §72 V0′ runs on every reported quantity, A_hg included.
+- **Outcome row (spec continuation):** "a form passes R2 and R3: Stage 3 (I1 without bonds) may be drafted with the
+  chosen form". Two items stay open: the skin's edge loss in bonded area (§74) and the coupon traction drop.
+- **Peter decides** on Stage 3.
+
+### 75.1 Deviations
+
+1. **§73's R2/R3 evaluation code had never run.**
+   - Before the first run it was exercised on two closed runs with the same formats: the §57.3 I0′ A05 run and the
+     §72 V0′ P16 run, with scratch output only.
+   - It had two faults, both fixed and committed before any run (preflight C3, b311c49):
+     - the mass check read the global `ADDED`, `INLET` and `OUTLET MASS` columns, which gave NaN; they are now
+       excluded;
+     - dt came from the coarse listing only; dt_min is now the minimum over the listing and `tl_diag`.
+   - No number from the dry runs is used here.
+2. **Q5, the substrate denominator in the momentum rule.**
+   - The substrate is held at its bottom (`/BCS`), so its own Δp_z contains the support impulse. The question was
+     asked at preflight.
+   - The answer is amendment 2 (10cd9a4, pre-data): the substrate's max |p_drift,z| is divided by the sphere's
+     contact impulse. Amendment 1's substrate ratio is reported.
+   - The verdict code was set to this in 99b7a1ded. The R3 runs had already started then, but no R3 row had been
+     evaluated.
+3. **Run label of E32M and E32O.**
+   - The runner (`run_cont.sh`) reads the fork commit once, when a queue starts. The R/32 queue therefore logs
+     76dcef171 for all three runs, although E32M and E32O started after 99b7a1ded.
+   - 99b7a1ded changes only the verdict function of `vr_eval.py`. The engine and the decks are the same.
+4. **R4 ran before E32O had finished.**
+   - The selection rests on judged rows only: R2, the V and M R3 rows, and the first verdict pass f3e0b99.
+   - E32O is VCI off and reported only.
+   - The final verdict (3b51ff3) repeats f3e0b99's judged rows and adds R4 and the on/off ratios.
+5. **A_hg (R4)** is read at the last animation frame, t = 0.5 D/V (preflight C4). The frozen t_rb frame lies after
+   the run's end.
+6. **The R2 layer forces** come from one `tl.force_dump` rerun per R2 case. The dumps are at the start, middle and end
+   of the last 20 % of the hold, and each rerun's `tl_diag.csv` is byte-identical to the judged run's (6 / 6, rows "R2
+   dump compare", 39cc23d).
+7. **The R3 contact time and F_max** are read from the interface file's fz_1 (preflight C3, item 3). The `tl_diag`
+   version is reported beside it.
+
+### 75.2 Judged: R2 (`vci_rung_press.csv`; run rows 60d3443, judged rows d5c1e07, each committed before reading)
+
+Limits: dt_min / dt_first ≥ 0.2; max |R| / W_in ≤ 0.02, with the VCI work in R (amendment 1, item 4); mean F_n / F₁′
+over the last 20 % of the hold within 1 ± 0.05.
+
+| Run | dt_min / dt_first | max \|R\| / W_in | mean F_n / F₁′ | Pass |
+|---|---|---|---|---|
+| V-A05 | 0.9995 | 0.00214 | 1.0165 | yes |
+| M-A05 | 0.9995 | 0.00054 | 1.0018 | yes |
+| O-A05 | 0.9995 | 0.00356 | 1.0075 | yes |
+| V-U05 | 0.9995 | 0.00158 | 1.0153 | yes |
+| M-U05 | 0.9995 | 0.00024 | 1.0010 | yes |
+| O-U05 | 0.9996 | 0.00297 | 1.0067 | yes |
+
+Reported in the same rows:
+
+| Run | max \|R\| / W_in without the VCI work | W_vci,end / W_in | ε_p,max |
+|---|---|---|---|
+| V-A05 | 0.140 | 0.139 | 0 |
+| M-A05 | 0.131 | 0.131 | 0 |
+| V-U05 | 0.138 | 0.137 | 0 |
+| M-U05 | 0.129 | 0.129 | 0 |
+| O-A05, O-U05 | 0.00356, 0.00297 (no VCI work) | 0 | 0 |
+
+The VCI work is 13–14 % of W_in in the press. The balance closes only because amendment 1 counts it.
+
+Net VCI force (plain VCI), max |f_vci,z| / F₁′:
+- body 1: 0.0063 (A05) and 0.0064 (U05);
+- body 2: 0.0118 and 0.0115.
+
+The end momentum drift over F₁′ × hold is about 0.011 (body 1) and −0.020 (body 2). For VCIMR these values are 0
+and at round-off.
+
+### 75.3 Judged: R3 (`vci_rung_impact.csv`; run rows bcdc2e4, b1350b4, 685cec6, d693578; judged rows 738204d, 39939e3, 00d3c32, 84ad903; each committed before reading)
+
+Validity and energy, per run. All runs terminated normally. The body mass changes by 0 on every MASS column, and the
+contact had ended before the run's end (t_sep + 10 ns ≤ t_end).
+
+| Run | Mode | Valid | dt ratio | v_max / V | max \|B_VCI − 1\| | Passed |
+|---|---|---|---|---|---|---|
+| E8V | VCI | 1 | 0.972 | 1.085 | 0.0059 | yes |
+| E16V | VCI | 1 | 0.968 | 1.052 | 0.0008 | yes |
+| E32V | VCI | 1 | 0.953 | 1.061 | 0.0004 | yes |
+| E8M | VCIMR | 1 | 0.972 | 1.081 | 0.0059 | yes |
+| E16M | VCIMR | 1 | 0.969 | 1.052 | 0.0008 | yes |
+| E32M | VCIMR | 1 | 0.953 | 1.063 | 0.0004 | yes |
+| E8O | off (reported) | 1 | 0.972 | 1.079 | 0.0059 | — |
+| E16O | off (reported) | 1 | 0.969 | 1.058 | 0.0008 | — |
+| E32O | off (reported) | 1 | 0.951 | 1.061 | 0.0004 | — |
+
+The momentum rule (plain VCI; amendment 1 item 3, amendment 2) is max_t |p_drift,z| / contact impulse, with each
+value ≤ 0.02 at R/16 and R/32 and R/32 ≤ 0.6 × R/16:
+
+| Body | Reading | R/8 (reported) | R/16 | R/32 | R/32 ÷ R/16 | Passed |
+|---|---|---|---|---|---|---|
+| sphere | over its own \|Δp_z − p_drift,z,end\| | 0.0343 | 0.0160 | 0.0121 | **0.760** | **no** |
+| substrate | over the sphere's contact impulse (amendment 2) | 0.0098 | 0.0067 | 0.0011 | 0.161 | yes |
+| substrate | amendment 1's formula (reported) | 0.349 | 0.136 | 0.0181 | 0.133 | — |
+
+**R3 per form:**
+- **V:** fails. All three runs pass; the momentum rule fails on the sphere.
+- **M:** passes. All three runs pass. Its drift is at round-off (≤ 1.5·10⁻¹⁵), by construction, and reported.
+
+### 75.4 Selection and outcome row (`vci_rung_verdict_cont.csv`; first pass f3e0b99, final 3b51ff3)
+
+| Item | V | M | O |
+|---|---|---|---|
+| R2 | pass (2 / 2) | pass (2 / 2) | pass (2 / 2; not a form) |
+| R3 | **fail** (runs 3 / 3, momentum no) | **pass** (3 / 3) | reported |
+
+- **Selection:** passing forms M → **VCIMR** (rule: both → plain VCI; one → that one; none → Stage 2 fails).
+- **Outcome row:** "a form passes R2 and R3: Stage 3 (I1 without bonds) may be drafted with the chosen form; open: the
+  skin's edge loss in bonded area (section 74), the coupon traction drop". Note in the row: "section 73's verdict
+  stands: Stage 2 failed at R1".
+
+### 75.5 R4, the smoke run (`vci_rung_smoke.csv`; run row 3205db6, row 93188b3; reported only, no u read)
+
+The table gives the S16M run (VCIMR, S0 skins, P16 at 600 m/s to 0.5 D/V) and, as context, the §72 V0′ runs (the same
+deck and end with the §72 skin; `r4ref`, 9fb3ad9):
+
+| Run | Termination | Particle mass / deck | v_max / V | dt ratio | max \|B_VCI − 1\| | W_vci / KE0 | ε_p,max | A_hg (layers 1 / 2 / 3) |
+|---|---|---|---|---|---|---|---|---|
+| **S16M** | normal | 0.99999986 | 1.367 | 0.467 | 0.0035 | 0.057 | 1.63 | 0.0428 (0.051 / 0.049 / 0.028) |
+| V0p-VM (§72) | normal | 0.99999986 | 1.362 | 0.468 | 0.0034 | 0.058 | 1.63 | 0.0433 (0.051 / 0.050 / 0.029) |
+| V0p-V (§72) | normal | 0.99999986 | 1.361 | 0.468 | 0.0034 | 0.050 | 1.62 | 0.0429 (0.051 / 0.049 / 0.028) |
+
+All the I1 validity items hold: v_max / V ≤ 3, dt ratio ≥ 0.2, mass within 1 ± 10⁻⁶. The S0 skin with VCIMR shows no
+sign of failure in the plastic run.
+
+### 75.6 Reported
+
+**R3, VCI on against off** (continuation item; `reported on/off` rows):
+
+| Mesh | F_max V / O | F_max M / O | contact time V / O | contact time M / O | (`tl_diag` contact time V / O, M / O) |
+|---|---|---|---|---|---|
+| R/8 | 0.988 | 1.009 | 0.972 | 1.000 | 0.974, 0.987 |
+| R/16 | 0.990 | 0.998 | 0.974 | 1.000 | 0.987, 1.000 |
+| R/32 | 0.992 | 1.000 | 1.000 | 1.000 | 0.987, 1.000 |
+
+- **VCIMR** changes the peak force by ≤ 0.9 % and the contact time by ≤ 0.03 % (interface).
+- **Plain VCI** lowers the peak force by 0.8–1.2 %. It shortens the interface contact time by 2.8 % at R/8 and 2.6 %
+  at R/16, and by 0.01 % at R/32.
+
+**R3 against Hertz** (sphere on a half-space; the substrate is finite, so reflected waves enter):
+
+| Run | F_max / F_H (interface) | F_max / F_H (dp/dt) | contact time (`tl_diag`) / t_H | a_max (from A_c) / a_H | e |
+|---|---|---|---|---|---|
+| E8V | 1.027 | 1.072 | 0.913 | 0.915 | 0.990 |
+| E8M | 1.048 | 1.049 | 0.925 | 0.922 | 0.991 |
+| E8O | 1.039 | 1.039 | 0.938 | 0.926 | 0.991 |
+| E16V | 1.021 | 1.043 | 0.938 | 0.938 | 0.991 |
+| E16M | 1.030 | 1.029 | 0.950 | 0.941 | 0.992 |
+| E16O | 1.031 | 1.031 | 0.950 | 0.947 | 0.992 |
+| **H16** (current host) | 1.021 | 1.022 | 0.975 | 0.970 | 0.993 |
+| E32V | 1.020 | 1.031 | 0.950 | 0.978 | 0.992 |
+| E32M | 1.028 | 1.028 | 0.963 | 0.981 | 0.992 |
+| E32O | 1.028 | 1.027 | 0.963 | 0.970 | 0.992 |
+
+**Other R3 items:**
+- **Guards:** `tl.cond_max` and `tl.smin_min` act on 0 particles in every run. The listing's max cond is 2.79 / 2.73 /
+  2.99 at R/8, R/16 and R/32 against the guard's 30; s_min / bulk is 0.252 (H16 0.185) against 0.025.
+- **Contact force on particles without S_I:** share 0 in all nine S0 runs. H16 has no S_I column.
+- **ε_p,max:** 0 in every run.
+- **Mass:** particle mass / deck mass is 1 − 1.4·10⁻⁷ in every run.
+- **Work over KE0 at the end:**
+  - W_hg: 1.4–1.6·10⁻³ (R/8), 1.3–1.7·10⁻⁴ (R/16; H16 5.3·10⁻⁵), 2.5–3.4·10⁻⁵ (R/32);
+  - W_visc: 0.009, 0.003, 0.0018 at R/8, R/16, R/32;
+  - |W_vci|: ≤ 7.4·10⁻⁴.
+- **The momentum VCIMR removes** (M rows, p_vci over the same denominators):
+  - sphere: 0.0348 / 0.0161 / 0.0121;
+  - substrate: 0.0097 / 0.0066 / 0.0010.
+
+  These equal plain VCI's drift at each mesh to within 3 %, so the drift is VCI's own net force. On the sphere it
+  falls as 0.47 from R/8 to R/16, about 1/n_r, but only as 0.76 from R/16 to R/32: not fast enough for the rule.
+
+**R2 layer forces** (C4 definition; `R2 layers` rows; means of the three dumps; lower / upper block):
+
+| Run | L₁ | L₂–L₄ (max \|·\|) | L_vci,1 |
+|---|---|---|---|
+| V-A05 | 1.104 / 1.103 | 4·10⁻⁴ | −0.526 / −0.531 |
+| M-A05 | 1.090 / 1.090 | 1.4·10⁻³ | −0.520 / −0.525 |
+| O-A05 | 1.080 / 1.080 | 6·10⁻⁴ | 0 |
+| V-U05 | 1.034 / 1.033 | 3·10⁻⁴ | −0.495 / −0.499 |
+| M-U05 | 1.021 / 1.021 | 1.3·10⁻³ | −0.489 / −0.494 |
+| O-U05 | 1.014 / 1.013 | 5·10⁻⁴ | 0 |
+
+- **What the layer forces measure.** They are not the operator split of §70 D3 / §72 (plain lattice −1.485 / +0.471;
+  with VCI L₁ = 1, L₂–L₄ ≤ 6·10⁻¹⁴, under a prescribed uniform stress). Near static equilibrium in the press, each
+  particle's total TL force balances its own external load. The measure therefore shows where the contact load sits,
+  and that holds with VCI off as well (O: L₁ 1.08 / 1.01, L₂–L₄ ≤ 6·10⁻⁴). L₁ above 1 means the centre columns carry
+  more than the mean pressure F₁′ / A_cap (1–10 %).
+- **What it does show of VCI:** its part on layer 1 is about −0.5 of the load (−0.49 to −0.53), with the same sign and
+  size as §72's static correction.
+
+### 75.7 Prediction against result
+
+| Prediction (modeller, before any computation) | Result |
+|---|---|
+| R2 passes, 0.85 | **pass** (both forms, 6 / 6 runs) |
+| R3: plain VCI passes, 0.45 | **fail** (momentum, sphere R/32 ÷ R/16 = 0.76) |
+| R3: VCIMR passes, 0.6 | **pass** |
+| Stage 2 passes, 0.6 | **fail** on record (§73, R1); in the continuation a form passes R2 and R3 |
+| Chosen form given a pass: VCIMR 0.55, VCI 0.45 | **VCIMR** |
+
+### 75.8 What was read
+
+- **Instructions and spec:** CLAUDE.md, `wsl-a.md`, `coldspray-procedure.md`, `solver-facts.md`, the spec with its
+  continuation, amendment 1 and amendment 2, and the §73 and continuation preflights.
+- **Fork:** `vr_cs22.py`, `vk_cs22.py`, `vr_eval.py` and the helpers they import. For the dump key, `tl_mod.F90`
+  (`tl_force_dump`).
+- **This document:** §57.3, §70 (D3), §72, §73 and §74.
+- **Run output:** through the scripts, after each row was committed: the R2, R2 dump, R3 and R4 run directories, and
+  the §72 V0′ run directories (`r4ref`).
+  - Before rows were committed, only the runner log and the time column of `tl_diag.csv` were read, for progress.
+  - The §57.3 I0′ A05 and §72 V0′ outputs were used for the code dry run only (75.1 item 1).
+
+No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch
+files, specs and task files are not edited. `check_untouched.sh` is green before every fork commit. **Stopped.**
