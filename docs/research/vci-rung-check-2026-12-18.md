@@ -173,3 +173,14 @@ geometry, and its failure says nothing about VCI.
 - **Added to R3's reported items:** the peak contact force and contact time of the S0-skin runs against the VCI-off
   runs at each mesh. VCI on against off isolates VCI; both runs carry the same skin.
 - **Write-up:** §75.
+
+## Amendment 2 (2026-12-19, modeller, pre-data; question Q5 from WSL A at continuation preflight b311c49)
+
+Adopted as a pre-data definition fix and reported to Peter. No R3 momentum value had been judged.
+
+**R3 momentum rule, substrate (Q5; the modeller's error in amendment 1).** The substrate is held at its bottom
+(`/BCS` in every R3 deck), so its Δp_z includes the support's impulse, and amendment 1's denominator is not its contact
+impulse. **Judged instead:** the substrate's max_t |p_drift,z(t)| is divided by the **sphere's** contact impulse
+|Δp_z − p_drift,z,end| (the sphere is free in z; the contact forces are equal and opposite). The sphere's ratio, the
+limits (≤ 0.02 at R/16 and R/32; R/32 ≤ 0.6 × R/16; each body) and everything else are unchanged. **Reported:** the
+substrate ratio by amendment 1's formula.
