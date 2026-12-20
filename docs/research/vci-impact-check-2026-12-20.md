@@ -1,6 +1,6 @@
-# VCI impact check, 2026-12-20: does the boundary-consistent host make the substrate surface flow converge? (DRAFT, not frozen)
+# VCI impact check, 2026-12-20: does the boundary-consistent host make the substrate surface flow converge? (frozen)
 
-Status: **draft 2026-12-20 (modeller; Peter: "Draft the Stage 3 spec").** `kind = check`. Stage 3 of the route 1(b)
+Status: **frozen 2026-12-20 (Peter: "Freeze"), as drafted in 1aeb741 and fdc8e3e.** `kind = check`. Stage 3 of the route 1(b)
 plan (`docs/plans/2026-12-18-boundary-fix.md`). Stage 1 passed (§72). Stage 2 failed at R1 on record (§73; skin
 geometry, §74) and was continued by Peter's decision: VCIMR passed R2 and R3 and was selected; R4 was valid (§75). No
 hunch, no budget slot. Nothing below has been run or computed.
