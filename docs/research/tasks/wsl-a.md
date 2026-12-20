@@ -5,6 +5,19 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-20-a (prepared; start only after the spec is frozen): VCI impact check (route 1(b) Stage 3)
+
+**Basis:** spec [../vci-impact-check-2026-12-20.md](../vci-impact-check-2026-12-20.md) (frozen commit to be named
+here). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight**, committed before any run: V / O decks and byte diff; the u code; costs and disk plan.
+3. **M1, M2:** rows committed.
+4. **V8, V16, V32:** run rows before any u; M0 on V16.
+5. **u, S_V, T_V, D_V, class:** script committed before evaluation.
+6. **O8, O16, O32** and the reported items.
+7. **Write-up §76.** Push and stop.
+
 ## Task 2026-12-19-c (closed 2026-12-20, §75: R2 both forms, R3 VCIMR only, VCIMR selected, R4 valid; Peter 2026-12-19): VCI rung check continued, R2, R3, selection, R4
 
 **Basis:** spec [../vci-rung-check-2026-12-18.md](../vci-rung-check-2026-12-18.md) (frozen as drafted in a9ee3d8,

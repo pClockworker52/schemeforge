@@ -88,7 +88,7 @@ be a real convergence. The plan said "classes as §71"; this change is made befo
 ## 4. Model checks (before any impact quantity is read)
 
 - **M0, reproduction:** V16's T01 records up to 0.5 D/V equal those of §75's S16M run (same deck up to the end time):
-  energies and momenta within 10⁻¹² relative.
+  energies and momenta within 10⁻¹² relative. V16 runs on S16M's thread count.
 - **M1, surface point:** at t = 0, the plain-lattice surface point of every bin column lies on z = 0 within 10⁻¹² s.
   The F2 formula applied to the §61 B16 and B32 rows reproduces u_B16 and u_B32 within 10⁻⁶ R (as §71 M0).
 - **M2, bins:** the bin assignment of the plain-lattice columns is listed (columns per bin at R/8 / R/16 / R/32). A
