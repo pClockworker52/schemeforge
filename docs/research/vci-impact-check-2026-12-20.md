@@ -152,3 +152,18 @@ WSL A, in order:
    the prediction against the result, what was read. Push and stop.
 
 Blind rules hold: simulation output only, nothing from `~/.schemeforge/`, CS-20c sealed.
+
+## Amendment 1 (2026-12-20, modeller, pre-data; questions Q1–Q3 from WSL A at preflight 9a4b337)
+
+Adopted as pre-data definition fixes, as WSL A proposed, and reported to Peter. No u had been read.
+
+1. **Empty bins (Q1; the modeller's wording).** "Dropped from every sum" is replaced by **per sum**: a bin is dropped
+   only from the sums that use a mesh where it has no column. The judged S_V, T_V and D_V (R/16, R/32) keep bins
+   0–18 and the denominator 6.1999. D_V′ and the R/8 V-against-O row drop bins 0, 2 and 4 (no plain-lattice column
+   at R/8).
+2. **Contact selection (Q2).** No selection on the V and O columns. Each bin's share of columns whose layer-1
+   particle carried contact force at an interface record with t ≤ t_rb is reported. If any judged bin of V16 or V32
+   has a share below 1, no class is written: stop and ask. (§61 and §71 selected points in contact by t_rb; every
+   judged B bin was fully in contact.)
+3. **Offset bound (Q3).** The meant form is the per-bin one: Σ_b W_b · 0.5 s sin θ_b / R / Σ W |Δ_ref|, in S / D
+   units. The θ_max form is reported as an upper bound beside it.
