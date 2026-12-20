@@ -184,3 +184,22 @@ impulse. **Judged instead:** the substrate's max_t |p_drift,z(t)| is divided by 
 |Δp_z − p_drift,z,end| (the sphere is free in z; the contact forces are equal and opposite). The sphere's ratio, the
 limits (≤ 0.02 at R/16 and R/32; R/32 ≤ 0.6 × R/16; each body) and everything else are unchanged. **Reported:** the
 substrate ratio by amendment 1's formula.
+
+## Results of the continuation (2026-12-20, §75; rows to 6d8ae91, verified by the modeller)
+
+Verified from the rows: the R2 limits recompute 6 / 6; every R3 run of V and M is valid with |B_VCI − 1| ≤ 0.0059;
+plain VCI's sphere drift is 0.0160 → 0.0121 (R/16 → R/32), a ratio of 0.760 > 0.6; the substrate (amendment 2) gives
+0.0067 → 0.0011 (0.16); VCIMR's drift is at round-off (≤ 1.5·10⁻¹⁵). Selection recomputes as VCIMR.
+
+- **R2:** both forms pass (and VCI off). The VCI work is 13–14 % of W_in in the press; the balance closes only with it
+  counted (amendment 1 item 4).
+- **R3:** VCIMR passes; plain VCI fails the momentum rule on the sphere (convergence 0.76, limit 0.6; both values
+  under 2 %).
+- **Selection: VCIMR** (prediction: VCIMR 0.55 given a pass; R3 plain VCI 0.45, VCIMR 0.6).
+- **R4 (VCIMR, P16, 0.5 D/V):** valid; within about 1 % of the §72 V0′ runs, A_hg 0.0428 against 0.0433. W_vci is
+  0.057 of KE0, as in V0′ (0.058).
+- **Reported:** VCIMR changes the R3 peak force by ≤ 0.9 % and the contact time by ≤ 0.03 % against VCI off; against
+  Hertz, the S0 runs give F_max 1.02–1.05 F_H and contact time 0.93–0.96 t_H (current host H16: 1.02, 0.975).
+- **Outcome row (continuation):** a form passes R2 and R3, so the Stage 3 spec may be drafted with VCIMR. §73's
+  verdict stands (Stage 2 failed at R1). Open: the skin's edge loss in bonded area (§74), the coupon traction drop,
+  and the VCI work (5.7 % of KE0 in the plastic run) as a reported Stage 3 quantity. Peter decides.

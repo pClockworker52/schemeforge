@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-19-c (open; Peter 2026-12-19): VCI rung check continued, R2, R3, selection, R4
+## Task 2026-12-19-c (closed 2026-12-20, §75: R2 both forms, R3 VCIMR only, VCIMR selected, R4 valid; Peter 2026-12-19): VCI rung check continued, R2, R3, selection, R4
 
 **Basis:** spec [../vci-rung-check-2026-12-18.md](../vci-rung-check-2026-12-18.md) (frozen as drafted in a9ee3d8,
 amendment 1 in 30ef47a), section "Continuation (2026-12-19)". The spec holds over the task. Never edit the spec.

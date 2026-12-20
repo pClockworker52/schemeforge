@@ -34,7 +34,13 @@ not measured. **Next (Peter):** a skin/integration repair at the F2 surface (Hil
 that follow the operator), or the step back (reduced-order route); the step-back preparation may start in parallel.
 WSL A: no open task.
 
-**Update (2026-12-19, later):** Peter: continue Stage 2 with R2, R3, the selection and R4 (spec section
+**Update (2026-12-20, §75, verified):** route 1(b) Stage 2 continued: R2 passes for both forms; in R3, plain VCI
+fails the momentum rule (sphere drift converges 0.76 per halving, limit 0.6) and VCIMR passes. **VCIMR selected**; the
+plastic smoke run is valid. §73's verdict stands. Open: the skin's edge loss in bonded area (§74), the coupon traction
+drop; the VCI work (5.7 % of KE0 in the plastic run) to be reported. **Next (Peter):** Stage 3 spec (I1 without bonds,
+VCIMR, R/8–R/32). WSL A: no open task.
+
+**Before (2026-12-19, later):** Peter: continue Stage 2 with R2, R3, the selection and R4 (spec section
 "Continuation"); R1 stays on record as failed. WSL A task 2026-12-19-c open (§75).
 
 **Before (2026-12-19, §74, verified):** the R1 failure is the S0 skin's alone, and it is geometric: the coupons are
