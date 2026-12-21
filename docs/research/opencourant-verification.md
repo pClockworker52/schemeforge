@@ -10378,8 +10378,9 @@ Runs: I1 at 600 m/s on the §73 P8 / P16 / P32 decks to 2.0 D/V. V8 / V16 / V32 
   refinement moves it, as the K skin did (§71, T_K −0.82).
 - **The step stays.** u_V32 − u_V16 has the sign of Δ_ref in every bin (T_D = D_V = 0.965), and D_V′ (R/8 → R/16) is
   0.845.
-  - In each judged bin u_V32 lies within 0.009 R of u_B16, and in most within 0.005 R (75.4's table). The new host at
-    R/32 sits where the old one was at R/16, one refinement step lower, and still moving.
+  - In the outer bins 11–18, u_V32 lies within 0.012 R of u_B16 (bin 12: 0.310 against 0.309). Nearer the axis it
+    stays lower, by up to 0.029 R (bin 5; 76.4's table). Away from the axis, the new host at R/32 sits about where
+    the old one was at R/16, and it is still moving.
 - **Outcome row (spec 6):** "moves only: the boundary is now clean (a methods result) but the drift sits in the bulk
   plastic flow; the step back (reduced-order model) becomes the physics route." Peter decides. The step-back
   preparation can start in parallel whatever the result.
@@ -10438,7 +10439,7 @@ Runs: I1 at 600 m/s on the §73 P8 / P16 / P32 decks to 2.0 D/V. V8 / V16 / V32 
 - **End time:** every run reaches t_last / 2.0 D/V = 0.995 (§71's test).
 - **Mass:** every body MASS column is unchanged (0.0); particle mass / deck mass is 0.9999998.
 - **Guards:** no guard acts.
-- **Peak RSS:** 13.5 GB (V32) and 13.4 GB (O32).
+- **Peak RSS:** 12.9 GiB (V32) and 12.7 GiB (O32).
 - **Disk:** the six runs wrote 19 GB; WSL now uses 222 GB of the 390 GB ceiling.
 
 ### 76.4 Judged table (`vci_impact_bins.csv`, 520f137; u_r / R at t_rb; W = B16 weights in µm²)
@@ -10551,8 +10552,8 @@ t_rb, and the bound in S / D units: per bin Σ_b W_b 0.5 s sin θ_b / R / Σ W |
 0.252 against 0.025. No guard acted on any run.
 
 **Layer-1-only u** (`u_layer1_over_R`; B by §71's K-deck layer-1 weights on the B frames):
-- **V and O:** 0.001–0.006 R below the judged u, in every bin.
-- **B16 and B32:** 0.001–0.011 R below §61's.
+- **V and O:** 0.001–0.008 R below the judged u, in every bin.
+- **B16 and B32:** 0.001–0.014 R below §61's.
 - **Layer-1 u shows the same step:**
   - V: 0.203 → 0.302 (bin 12, R/16 → R/32);
   - O: 0.170 → 0.270;
