@@ -10349,3 +10349,241 @@ sign of failure in the plastic run.
 
 No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch
 files, specs and task files are not edited. `check_untouched.sh` is green before every fork commit. **Stopped.**
+
+## 76. VCI impact check: moves only (S_V 0.99 against refinement, D_V 0.97) (task 2026-12-20-a; spec vci-impact-check-2026-12-20.md, frozen as drafted in 1aeb741 and fdc8e3e, amendment 1 in 912d13e)
+
+Kind: route 1(b) Stage 3. The question is whether the substrate surface flow on the boundary-consistent host converges
+with refinement. The host is:
+- a plain substrate lattice;
+- S0 skins on both bodies, `contact.facet_plane` on;
+- VCIMR (`tl.vci_mr = on`).
+
+Runs: I1 at 600 m/s on the §73 P8 / P16 / P32 decks to 2.0 D/V. V8 / V16 / V32 (VCIMR) are judged; O8 / O16 / O32
+(VCI off, the same lattice and skins) are reported.
+
+- **Engine:** `cs22-facetplane` e78eb43c1, no code change.
+- **Scripts** (fork, `cs14-bondpt`, 8da999622):
+  - `hvi/decks/vi_cs24.py`: decks and runs;
+  - `hvi/scripts/vi_eval.py`: M0, M1, M2, validity, u, judgement, reported items.
+- **Runner:** `~/oc_runs/hvi_vr/run_vi.sh`.
+- **Rows** in `docs/research/opencourant/results/`:
+  - `vci_impact_preflight.md` (9a4b337);
+  - `vci_impact_{decks,runs,bins,verdict}.csv`.
+  Every number below comes from those rows.
+
+**Outcome.**
+- **Class: moves only.** S_V = 0.990 (≥ 0.3) and D_V = 0.965 (> 0.8), with Σ W |Δ_ref| = 6.1999. All 19 judged bins
+  were fully in contact by t_rb in V16 and V32.
+- **Direction:** T_V = −0.990 = −S_V. In every judged bin u_V16 is below u_B16. The new host moves u against the way
+  refinement moves it, as the K skin did (§71, T_K −0.82).
+- **The step stays.** u_V32 − u_V16 has the sign of Δ_ref in every bin (T_D = D_V = 0.965), and D_V′ (R/8 → R/16) is
+  0.845.
+  - In each judged bin u_V32 lies within 0.009 R of u_B16, and in most within 0.005 R (75.4's table). The new host at
+    R/32 sits where the old one was at R/16, one refinement step lower, and still moving.
+- **Outcome row (spec 6):** "moves only: the boundary is now clean (a methods result) but the drift sits in the bulk
+  plastic flow; the step back (reduced-order model) becomes the physics route." Peter decides. The step-back
+  preparation can start in parallel whatever the result.
+
+### 76.1 Deviations
+
+1. **Amendment 1 (912d13e, pre-data).** The preflight raised three definition questions. They were adopted as
+   proposed before any u was read:
+   - **Q1:** empty bins are dropped per sum;
+   - **Q2:** no contact selection, with a stop if a judged bin is not fully in contact;
+   - **Q3:** the offset bound per bin, θ_max form beside it.
+   The judgement ran with `VI_BINS = per_sum`. No code change was needed; the committed code had both readings and
+   the stop.
+2. **M1's plain-point test uses the deck coordinates** (float64). The animation frames are float32, about 10⁻⁶ s at
+   R/32, so a frame-0 test could not reach the 10⁻¹² s limit (preflight P3).
+3. **The B frames were xz-compressed** in the 2026-12-18 cleanup. Frames 1 and k_rb of B8, B16 and B32 were
+   decompressed into a scratch copy (`~/oc_runs/hvi_vr/vi_work/bframes`); the originals are untouched.
+4. **Code dry run.** `prep`, `valid`, `m0` and the reported items were run once on §75's S16M output, with output
+   redirected to the scratchpad, to find code faults (preflight P7). None was found, and no number from it is used.
+5. **The judgement ran twice.**
+   - **First pass (2275f1f):** before O32 had finished.
+   - **Final pass (520f137):** adds O32 (D_O, the R/32 V-against-O row).
+   The class row is identical in both.
+6. **On the queues:** O8 and O16 ran after V8 and V16, beside V32. O32 ran after V32 (spec: "the V runs go first").
+
+### 76.2 Model checks
+
+- **Decks (`vci_impact_decks.csv`, 9a4b337):**
+  - V adds only `tl.vci_mr = on`;
+  - O removes only `tl.vci = vci.txt` and `vci.txt`;
+  - V16 differs from §75's S16M only in the `/RUN` end;
+  - the three P bases re-hash equal to their §73 rows.
+- **M1 (`vci_impact_bins.csv`, d5853c2): pass.**
+  - The plain point 1.5 x₁ − 0.5 x₂ lies on z = 0 to 8.5·10⁻¹⁷ s on all 784 / 3 136 / 12 544 columns. The O decks
+    have the same columns.
+  - §71's F2 path reproduces §61's B16 and B32 rows exactly (difference 0.0 R, equal counts, t_rb 23.33395 and
+    24.00031 ns). B8 is reported: 0.0 R as well.
+- **M2 (d5853c2):**
+  - R/8 has no column in bins 0, 2 and 4.
+  - R/16 and R/32 have at least one in every bin 0–18. R/16 has 1 column in bins 0 and 2; R/32 has 3 to 71 per bin.
+  - Per amendment 1, D_V′ and the R/8 V-against-O row drop bins 0, 2 and 4. The judged sums keep 0–18.
+- **M0 (`vci_impact_runs.csv`, e1f3780): pass.** V16's T01 equals S16M's on all 26 energy and momentum columns up to
+  0.5 D/V, with difference 0.0 and equal record times (50 records, 8 threads both).
+
+### 76.3 Runs (`vci_impact_runs.csv`; run rows 5198397, 5442950, 0c9fddd; validity rows e1f3780, e02d49b, 633161f; each committed before reading)
+
+| Run | Valid | Threads | Engine s | B_VCI range | W_vci / KE0 (end) | v_max / V | dt_min / dt_first | ε_p,max |
+|---|---|---|---|---|---|---|---|---|
+| V8 | yes | 8 | 564 | 1.0000–1.0050 | 0.118 | 1.159 | 0.485 | 1.26 |
+| V16 | yes | 8 | 6 887 | 1.0000–1.0035 | 0.068 | 1.367 | 0.419 | 1.77 |
+| V32 | yes | 24 | 43 622 | 1.0000–1.0026 | 0.027 | 1.754 | 0.393 | 2.01 |
+| O8 | yes | 8 | 522 | 1.0000–1.0054 | 0 | 1.166 | 0.548 | 1.11 |
+| O16 | yes | 8 | 6 168 | 1.0000–1.0038 | 0 | 1.392 | 0.465 | 1.73 |
+| O32 | yes | 24 | 32 707 | 1.0000–1.0032 | 0 | 1.775 | 0.411 | 2.05 |
+
+- **End time:** every run reaches t_last / 2.0 D/V = 0.995 (§71's test).
+- **Mass:** every body MASS column is unchanged (0.0); particle mass / deck mass is 0.9999998.
+- **Guards:** no guard acts.
+- **Peak RSS:** 13.5 GB (V32) and 13.4 GB (O32).
+- **Disk:** the six runs wrote 19 GB; WSL now uses 222 GB of the 390 GB ceiling.
+
+### 76.4 Judged table (`vci_impact_bins.csv`, 520f137; u_r / R at t_rb; W = B16 weights in µm²)
+
+| bin | W | u_B16 | u_B32 | Δ_ref | u_V8 | u_V16 | u_V32 | u_O16 | u_O32 |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0.16 | 0.025 | 0.031 | 0.006 | — | 0.021 | 0.025 | 0.018 | 0.022 |
+| 1 | 0.55 | 0.058 | 0.075 | 0.017 | 0.022 | 0.047 | 0.051 | 0.040 | 0.045 |
+| 2 | 1.03 | 0.096 | 0.122 | 0.026 | — | 0.063 | 0.080 | 0.053 | 0.072 |
+| 3 | 1.42 | 0.133 | 0.167 | 0.034 | 0.048 | 0.080 | 0.108 | 0.067 | 0.097 |
+| 4 | 1.76 | 0.167 | 0.211 | 0.044 | — | 0.104 | 0.139 | 0.088 | 0.125 |
+| 5 | 2.17 | 0.197 | 0.253 | 0.056 | 0.063 | 0.126 | 0.168 | 0.106 | 0.151 |
+| 6 | 2.54 | 0.224 | 0.291 | 0.067 | 0.074 | 0.143 | 0.194 | 0.121 | 0.175 |
+| 7 | 2.92 | 0.248 | 0.326 | 0.079 | 0.083 | 0.156 | 0.222 | 0.132 | 0.200 |
+| 8 | 3.36 | 0.268 | 0.357 | 0.089 | 0.096 | 0.173 | 0.246 | 0.145 | 0.222 |
+| 9 | 3.74 | 0.284 | 0.382 | 0.098 | 0.101 | 0.187 | 0.267 | 0.157 | 0.241 |
+| 10 | 4.09 | 0.296 | 0.401 | 0.105 | 0.108 | 0.198 | 0.285 | 0.166 | 0.257 |
+| 11 | 4.58 | 0.305 | 0.413 | 0.108 | 0.113 | 0.205 | 0.299 | 0.171 | 0.269 |
+| 12 | 4.86 | 0.309 | 0.419 | 0.109 | 0.117 | 0.209 | 0.310 | 0.175 | 0.277 |
+| 13 | 5.33 | 0.311 | 0.418 | 0.108 | 0.121 | 0.213 | 0.315 | 0.177 | 0.281 |
+| 14 | 5.64 | 0.308 | 0.412 | 0.104 | 0.121 | 0.214 | 0.317 | 0.177 | 0.281 |
+| 15 | 6.15 | 0.303 | 0.400 | 0.097 | 0.122 | 0.212 | 0.313 | 0.175 | 0.276 |
+| 16 | 6.40 | 0.294 | 0.384 | 0.089 | 0.122 | 0.208 | 0.306 | 0.170 | 0.268 |
+| 17 | 6.98 | 0.283 | 0.364 | 0.080 | 0.121 | 0.203 | 0.295 | 0.164 | 0.256 |
+| 18 | 7.19 | 0.269 | 0.339 | 0.070 | 0.118 | 0.195 | 0.280 | 0.156 | 0.241 |
+
+- u_B16, u_B32 and Δ_ref are §61's rows. "—" marks a bin with no column at R/8.
+- **Contact share:** 1.0 in every bin of V16 and V32.
+- **t_rb (ns) and frame:**
+
+| Run | t_rb | Frame |
+|---|---|---|
+| V8 | 23.343 | 19 |
+| V16 | 23.671 | 19 |
+| V32 | 23.668 | 19 |
+| O8 | 22.341 | 18 |
+| O16 | 23.003 | 18 |
+| O32 | 23.334 | 18 |
+
+  On the B runs t_rb was 23.001 / 23.334 / 24.000 ns.
+
+### 76.5 Class and outcome row (`vci_impact_verdict.csv`, 2275f1f; final 520f137)
+
+| Quantity | Value | Rule |
+|---|---|---|
+| S_V | 0.990 | ≥ 0.3 |
+| T_V | −0.990 | direction (positive = the way refinement moves) |
+| D_V | 0.965 | > 0.8; converges needs ≤ 0.5 |
+| T_D | +0.965 | |
+| D_V′ (R/8 → R/16; bins 0, 2, 4 dropped), reported | 0.845 | Σ W \|u_B16 − u_B8\| = 6.690 |
+
+**Class: moves only.** **Outcome row:** "the boundary is now clean (a methods result) but the drift sits in the bulk
+plastic flow; the step back (reduced-order model) becomes the physics route." Peter decides.
+
+### 76.6 Reported (spec 5; `vci_impact_verdict.csv`, `vci_impact_bins.csv`)
+
+**VCIMR against VCI off.**
+
+| Quantity | R/8 | R/16 | R/32 |
+|---|---|---|---|
+| Σ W \|u_V − u_O\| / Σ W \|Δ_ref\| | 0.230 (bins 0, 2, 4 dropped) | 0.374 | 0.356 |
+
+- **O against B:** S_O = 1.364 and T_O = −1.364; D_O = 0.983.
+- **What VCIMR does:** it raises u in every bin, by about a third of a refinement step, back toward B. It does not
+  change the step: D_V 0.965 against D_O 0.983.
+- **What the rest of the host does:** the plain lattice and the S0 skins (O against B) lower u by 1.36 steps at R/16.
+
+**Per run** (at t_rb; contact radius at the interface record nearest t_rb):
+
+| Run | e(off) | B (§57.4) | K (§71) | W_vci / KE0 at t_rb | a / R | max penetration / s | A_hg (frame) |
+|---|---|---|---|---|---|---|---|
+| V8 | 0.0573 | 0.0766 | 0.0717 | 0.118 | 1.280 | 0.0203 | 0.0464 (19) |
+| V16 | 0.0454 | 0.0639 | 0.0441 | 0.068 | 1.252 | 0.0115 | 0.0434 (19) |
+| V32 | 0.0475 | 0.0692 | 0.0453 | 0.028 | 1.273 | 0.0078 | 0.0364 (19) |
+| O8 | 0.0790 | | | 0 | 1.260 | 0.0201 | 0.0422 (18) |
+| O16 | 0.0491 | | | 0 | 1.261 | 0.0119 | 0.0390 (18) |
+| O32 | 0.0432 | | | 0 | 1.266 | 0.0073 | 0.0331 (18) |
+
+- **The VCI work** at t_rb falls with s: 11.8 / 6.8 / 2.8 % of KE0. It is not what carries the step; D_O is as large
+  as D_V.
+- **A_hg** is lower than §71's B bases (0.0546 B8, 0.0583 M0, 0.0542 B32) on every run, and falls with refinement.
+- **Near-axis skin p_n** (r ≤ 0.05 R; compression positive) is not usable, as in §71. The disc holds 0 substrate
+  particles at R/8, at most 1 at R/16 and at most 3 at R/32:
+
+| Run | At t_rb | Peak |
+|---|---|---|
+| V8, O8 | 0 | 0 |
+| V16 | 0 | 6.82 GPa at 2.01 ns, one particle |
+| O16 | 0 | 6.45 GPa at 2.00 ns, one particle |
+| V32 | 0.57 GPa (1 particle) | 2.32 GPa at 1.34 ns |
+| O32 | 0.45 GPa (1 particle) | 2.14 GPa at 1.34 ns |
+
+**Offset error** (amendment 1 item 3). The largest tilt of the substrate top-face skin facets in the judged bins at
+t_rb, and the bound in S / D units: per bin Σ_b W_b 0.5 s sin θ_b / R / Σ W |Δ_ref|, with the θ_max form beside it.
+
+| Run | θ_max (deg) | Bound per bin | θ_max form |
+|---|---|---|---|
+| V8 | 25.6 | 0.236 | 0.309 |
+| V16 | 33.7 | 0.152 | 0.198 |
+| V32 | 42.0 | 0.090 | 0.120 |
+| O8 | 23.3 | 0.214 | 0.282 |
+| O16 | 30.1 | 0.139 | 0.179 |
+| O32 | 37.6 | 0.084 | 0.109 |
+
+- The bound halves with s, although the largest tilt grows with refinement, from 34° to 42° in bin 18 between V16 and
+  V32.
+- At R/16 and R/32 the bound (0.15 and 0.09) is far below S_V and D_V, so the offsets cannot hide or make the result.
+
+**Guards:** the listing's largest condition number is 2.79 / 2.73 / 2.99 against `tl.cond_max` 30. s_min / bulk is
+0.252 against 0.025. No guard acted on any run.
+
+**Layer-1-only u** (`u_layer1_over_R`; B by §71's K-deck layer-1 weights on the B frames):
+- **V and O:** 0.001–0.006 R below the judged u, in every bin.
+- **B16 and B32:** 0.001–0.011 R below §61's.
+- **Layer-1 u shows the same step:**
+  - V: 0.203 → 0.302 (bin 12, R/16 → R/32);
+  - O: 0.170 → 0.270;
+  - B: 0.296 → 0.407.
+
+### 76.7 Prediction against result
+
+| Class | Modeller's prior | Result |
+|---|---|---|
+| converges | 0.15 | |
+| partial | 0.3 | |
+| moves only | 0.35 | **this** |
+| no effect | 0.2 | |
+| V runs valid | 0.85 | **3 / 3 valid** |
+
+The result is the class the modeller rated most likely.
+
+### 76.8 What was read
+
+- **Instructions and spec:** CLAUDE.md, `wsl-a.md`, `coldspray-procedure.md`, `solver-facts.md`, the spec with
+  amendment 1, and this check's preflight.
+- **This document:** §71, §73 and §75; §61 (`interface_kinematics_ur_rb.csv`, `interface_kinematics_bins.csv`) and §57.4
+  (e(off)) through their rows.
+- **Fork:** `kw_check.py`, `ik_check.py`, `bf_parta.py`, `bf_readings.py`, `ss_check.py`, `hs_check.py`, `vr_cs22.py`,
+  `vr_eval.py`, `edge_energy.py`.
+- **Run output:**
+  - the V and O runs' T01, listings, `tl_diag.csv`, frames 1 and k_rb (and the A_hg frame), and interface files;
+  - the B runs' T01, frames 1 and k_rb (decompressed copies), §61's point files, and the K decks' `facets.txt`;
+  - §75's S16M T01 (M0) and its output for the code dry run.
+  - Before the rows were committed, only the runner log and the time column of `tl_diag.csv` were read, for
+    progress.
+
+No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch
+files, specs and task files are not edited. `check_untouched.sh` is green before every fork commit. **Stopped.**
