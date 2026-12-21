@@ -34,12 +34,14 @@ not measured. **Next (Peter):** a skin/integration repair at the F2 surface (Hil
 that follow the operator), or the step back (reduced-order route); the step-back preparation may start in parallel.
 WSL A: no open task.
 
-**Update (2026-12-21, §76, verified):** route 1(b) Stage 3 **moves only**. The boundary-consistent host (plain
+**Update (2026-12-21, later):** α-ladder check (does u level off as the hourglass spring weakens?) frozen as drafted
+in 380efd9; WSL A task 2026-12-21-a open (§77).
+
+**Before (2026-12-21, §76, verified):** route 1(b) Stage 3 **moves only**. The boundary-consistent host (plain
 lattice, S0 skins, VCIMR) lowers u at R/16 by about one refinement step (S_V 0.99, against refinement) and keeps the
 R/16 → R/32 step (D_V 0.97; VCI off 0.98). It is the third boundary treatment that keeps the step (F2, K skin §71,
 this), so the drift is in the bulk plastic flow, not at the boundary. Route 1(b) is a methods result. **Next (Peter):**
 the step back (reduced-order model) as the physics route; whether route 1(b) goes into the methods paper or upstream.
-WSL A: no open task.
 
 **Before (2026-12-20, later):** Stage 3 (VCI impact check) frozen as drafted in 1aeb741 / fdc8e3e; WSL A task
 2026-12-20-a open (§76).

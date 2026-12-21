@@ -1,6 +1,6 @@
-# α-ladder check, 2026-12-21: does the substrate surface flow level off as the hourglass spring weakens? (DRAFT, not frozen)
+# α-ladder check, 2026-12-21: does the substrate surface flow level off as the hourglass spring weakens? (frozen)
 
-Status: **draft 2026-12-21 (modeller; Peter: "Draft the α-ladder check").** `kind = check`. No hunch, no budget slot.
+Status: **frozen 2026-12-21 (Peter: "Freeze"), as drafted in 380efd9.** `kind = check`. No hunch, no budget slot.
 Nothing below has been run or computed.
 
 ## Why
