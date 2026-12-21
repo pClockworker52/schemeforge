@@ -14,7 +14,7 @@ Status words: **in use**, **parked** (can be picked up), **closed** (tested, neg
 
 | What | Where | Status | Why it matters now |
 |---|---|---|---|
-| VCI and VCIMR (`tl.vci`, `tl.vci_mr`) | §23.2, §24; solver-facts §3; fork `hvi/VCI-DESIGN.md` | route 1(b): Stage 1 passed (§72); Stage 2 failed at R1 (§73, skin geometry, §74); continued: VCIMR selected (§75) | the fix itself |
+| VCI and VCIMR (`tl.vci`, `tl.vci_mr`) | §23.2, §24; solver-facts §3; fork `hvi/VCI-DESIGN.md` | route 1(b) done: Stage 1 passed (§72); Stage 2 failed at R1 (§73, §74), continued, VCIMR selected (§75); Stage 3 moves only (§76) | methods result; not the drift's cure |
 | BCT, boundary-consistent traction (`tl.bct`, `tl.bct_guard`, `tl.bct_rule`) | §20–§21, §23.1; solver-facts §3 | closed | the earlier boundary fix; its failure modes (changing patches, energy) are what Stage 2 must test |
 | F1 / F2 fitted faces | §23.2; solver-facts §3; §70 D3–D4 | F2 in use until 1(b) replaces it; F1 closed | |
 | Facet vertex offset key (`contact.facet_offset`) | §72; branch `cs21-vciskin` | in use | needed for the sphere's radial offsets |

@@ -167,3 +167,19 @@ Adopted as pre-data definition fixes, as WSL A proposed, and reported to Peter. 
    judged B bin was fully in contact.)
 3. **Offset bound (Q3).** The meant form is the per-bin one: Σ_b W_b · 0.5 s sin θ_b / R / Σ W |Δ_ref|, in S / D
    units. The θ_max form is reported as an upper bound beside it.
+
+## Results (2026-12-21, §76; rows to 3e367ab, verified by the modeller)
+
+Recomputed from `vci_impact_bins.csv` (19 judged bins, Σ W |Δ_ref| 6.1999, contact share 1.0 in every judged bin of
+V16 and V32): S_V 0.9896, T_V −0.9896, D_V 0.9651; O: S_O 1.3634, D_O 0.9825; V against O at R/16 0.374. All six runs
+valid; M0, M1 pass.
+
+**Class: moves only** (prediction 0.35, the likeliest class).
+- The new host lowers u at R/16 by about one refinement step in every bin, against the direction of refinement (as the
+  K skin, §71). The R/16 → R/32 step stays: 0.97 of the old host's, same sign in every bin; R/8 → R/16 0.85.
+- VCIMR itself raises u by about 0.37 step (V against O) and does not change the step (D_V 0.97, D_O 0.98).
+- The VCI work at t_rb falls with s (11.8 / 6.8 / 2.8 % of KE0); the offset bound (0.15 / 0.09 at R/16 / R/32) is
+  far below S_V and D_V.
+- e(off) V 0.0573 / 0.0454 / 0.0475, O 0.0790 / 0.0491 / 0.0432 (reported).
+- **Outcome row:** the boundary is now clean (a methods result), but the drift sits in the bulk plastic flow; the step
+  back (reduced-order model) becomes the physics route. Peter decides.
