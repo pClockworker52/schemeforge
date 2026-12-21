@@ -5,6 +5,19 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-21-a (prepared; start only after the spec is frozen): α-ladder check
+
+**Basis:** spec [../alpha-ladder-check-2026-12-21.md](../alpha-ladder-check-2026-12-21.md) (frozen commit to be named
+here). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight**, committed before any run: engine build and identity with §63's; decks and byte diff; u code with
+   M0; A_hg code and baselines; costs and disk plan.
+3. **M0:** rows committed.
+4. **Runs** (L16-2.5, L16-1.25, L16-0.625, L8-2.5, then L32-2.5): run, validity and guard rows before any u.
+5. **I_k, r_k, C₃, class:** script committed before evaluation.
+6. **Write-up §77.** Push and stop.
+
 ## Task 2026-12-20-a (closed 2026-12-21, §76: moves only; spec frozen 2026-12-20, amendment 1): VCI impact check (route 1(b) Stage 3)
 
 **Basis:** spec [../vci-impact-check-2026-12-20.md](../vci-impact-check-2026-12-20.md) (frozen as drafted in
