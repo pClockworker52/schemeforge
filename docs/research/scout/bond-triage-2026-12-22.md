@@ -155,6 +155,9 @@ our diagnosis was in pass 2. Still, neither found a bond law that avoids the unc
 
 ## 9. Proposal (nothing decided)
 
+**Spec drafted the same day at Peter's request:** [../thin-slice-check-2026-12-22.md](../thin-slice-check-2026-12-22.md). It
+replaces the figures below: three layers are enough, so R/64 costs about a third of the estimate here.
+
 **Stop inventing bond laws for now, and settle the motion on a thin slice first:** a cylinder instead of a sphere, a few
 particle layers thick, between two symmetry planes. Same solver, same contact, no bond.
 

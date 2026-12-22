@@ -1,0 +1,191 @@
+# Thin-slice check, 2026-12-22: does the substrate surface flow have a limit, and does the hourglass spring hide it? (draft)
+
+Status: **draft for Peter; not frozen, nothing run.** `kind = check`. No hunch, no budget slot. No bond anywhere in it.
+Origin: Astra's thin cylinder and Gemini's independent 2D reference (scout/bond-triage-2026-12-22.md, sections 8–9).
+
+## In plain words
+
+- **Problem:** in 3D the substrate surface under the particle flows outward by an amount that keeps growing with refinement.
+  We cannot refine beyond R/32, and the ladder in §77 was too short to tell "levels off" from "keeps growing".
+- **Idea:** replace the sphere by a cylinder and simulate a slice three particles thick. It costs about 3 % of the 3D run at the
+  same mesh, so R/64 becomes affordable and the ladder gets two steps longer.
+- **Answer it gives:** one of "levels off", "keeps growing", "the spring is not the whole story", "floor" or "unclear", plus a
+  comparison with an independent 2D mesh.
+
+## 1. Host
+
+Same solver, contact, material and spring as the 3D host B (§61, §63, §77). Only the shape changes.
+
+| Item | Setting |
+|---|---|
+| Particle | cylinder, R = 10 µm, axis along y; half model (plane x = 0); same construction as the sphere, drawn in x–z |
+| Substrate | 3.5R wide (half) × 3R deep, bottom fixed, F2 surface layers |
+| Slice | **three particle layers in y**, planes at y = 0 and y = 3 s; y motion blocked on every particle (`/BCS`): exact plane strain |
+| Speed, material | 600 m/s, P-HG-Al |
+| Numerics | `tl.visc_q1` 0.1, stfac 3, bond off, contact frictionless; all as host B |
+| End | 1.2 D/V = 40 ns; frames every 0.01 D/V |
+| Engine | `cs22-facetplane` e78eb43c1 (keys-off neutral, §73); no code change expected |
+
+**Three points checked in the source while drafting:**
+1. **Three layers is the minimum.** The engine refuses parallel symmetry planes closer than the kernel reach, 2.245 s
+   (`tl_mod.F90`, fork).
+2. **The host's edge weights would load the three layers unevenly** (1.125 / 0.75 / 1.125 instead of 1 / 1 / 1; own
+   arithmetic). So every skin vertex takes the mean over the three layers, plus a constant y offset that puts it on its
+   plane (`contact.facet_offset = on`). In x and z the weights stay those of host B.
+3. **`tl.force_dump` writes the hourglass force per particle at three chosen cycles only.** That is enough for the reported
+   work measure in section 5.
+
+## 2. Runs
+
+x = α·s in units of R/16 at α 5, as §77. "Off" means thermal softening off (`MAT_TMELT` = 10²⁰, as §48).
+
+| Mesh | α 5 | α 2.5 | α 1.25 |
+|---|---|---|---|
+| R/8 | control (x = 2) | – | – |
+| R/16 | x = 1 | 1/2 | 1/4 |
+| R/32 | 1/2 | 1/4 | 1/8 |
+| R/64 | 1/4 | 1/8 | **1/16** |
+
+The R/16–R/64 grid runs twice, softening on and off: 18 runs, plus R/8 with softening on.
+
+**Quad reference (plane strain, `N2D3D = 2`, `Isolid = 17`), softening off:** the same half cylinder and block at h = R/32, R/64
+and R/128, at 100, 200, 300 and 400 m/s. At 600 m/s these meshes tangle (§8, §25), so the reference is made at a lower speed:
+- **V_q** is the highest speed at which all three meshes reach rebound and u changes by at most 0.05 from R/64 to R/128 (ε,
+  section 4).
+- The slice then runs at V_q, softening off: R/16 and R/32 at α 5, 2.5, 1.25.
+
+**Order:** rungs → quads → control → main grid (R/16, R/32, then R/64) → slice at V_q. Each run row is committed before
+any u is read.
+
+**Cost** (scaled from B32: 1.24 million particles, 20.6 h on 24 threads; not measured):
+
+| Runs | Particles each | Time |
+|---|---|---|
+| R/8, R/16 | 2 300, 9 300 | minutes |
+| R/32 (6) | 37 000 | about 1 h each on 8 threads |
+| R/64 (6) | 148 000 | about 9 h each on 8 threads, three at a time: **about 18 h in all** |
+| slice at V_q | up to 37 000 | a few hours |
+| quads (12) | – | minutes to about an hour each |
+
+Together about one to one and a half days of machine time. R/128 is not planned (about 24 h per run on all threads).
+
+## 3. Rungs (all must pass; a failure stops the work)
+
+| Rung | Test | Limit |
+|---|---|---|
+| S1 three layers act as one | R/16: largest x or z difference between the layers of a column at t_rb | 10⁻³ s |
+| S2 thickness does not matter | R/16 with five layers against three: ε(u) | 0.005 |
+| S3 the measuring code | planted surface fields: u recovered; a planted zigzag of 0.1 s is flagged, the smooth field is not | 10⁻³ R; both right |
+| S4 the class rule | planted series: a levelling one (1/u linear in x) and a logarithmic one, through the class code | "levels off" and "keeps growing" |
+| S5 quads in plane strain | elastic cylinder at 20 m/s: contact half-width against Hertz line contact at the measured peak force | 10 % at R/64, and closer than at R/32 |
+
+Plane-strain quads have never been used in this project; S5 is their first test. Validity of every slice run is as §77:
+normal end, energy balance 0.98–1.02, no particle above 3 V, mass unchanged.
+
+## 4. Quantities and classes
+
+**u(b):** x displacement of the substrate surface points at the run's own t_rb (first record with cylinder z-momentum ≥ 0; nearest
+frame), in bins of 0.05 R, bins 0–18, equal weights. **No contact selection:** the γ selection thinned out as α fell in §77. If the
+control's contact is narrower than 0.95 R at t_rb, the last judged bin is the last one inside it, fixed from the control
+before the main grid.
+
+- **Change between two runs:** ε(a, b) = Σ|u_a − u_b| / Σ|u_b|.
+- **Step per halving of the spring, on one mesh:** J(x → x/2) = Σ|u(x/2) − u(x)|.
+- **Ratios:** q16, q32, q64 = second step / first step on R/16, R/32, R/64. A levelling flow gives falling ratios; a logarithm
+  gives 1.
+- **Collapse:** C = Σ|u_R/32 − u_R/64| / J at equal x (1/4 and 1/8), with J the R/64 step from that x to x/2. Holds if ≤ 0.25,
+  as §64. The R/16 pairs are reported. Signed sums are reported beside every absolute one.
+- **Disorder guard:** the particle-to-particle zigzag of u_x and u_z along x in layers 1–3 (fourth difference / 16, RMS over
+  the judged bins) ≤ 0.05 s. It replaces the A_hg guard, which measured against the stiff-spring result and counted real curvature
+  as disorder (host triage 2026-12-17). A_hg is reported.
+
+**Gate G (is the slice a fair stand-in?):** at α 5, softening on, ε(R/32, R/16) must be ≥ 0.12. That is half the 3D value of 0.24
+(own computation from §61's rows). If not, the slice does not show our problem: stop and ask.
+
+**Classes (first that applies), judged for softening off; the same rule for softening on is reported beside it:**
+
+| Class | Rule |
+|---|---|
+| **floor** | any run of the grid on R/32 or R/64 fails validity or the guard |
+| **not only the spring** | C > 0.25 at x = 1/4 or 1/8 |
+| **levels off** | q64 ≤ 0.75 and q32 ≤ 0.85 |
+| **keeps growing** | q64 ≥ 0.9 |
+| **unclear** | anything else |
+
+**Can this rule tell them apart?** Checked on synthetic series: the two levelling curves that fit our 3D data (ratios 0.66 / 0.59 and
+0.73 / 0.62 for q32 / q64) against a logarithm (1 / 1). With 10 % random scatter on each step the wrong one of the two comes out in
+under 1 % of trials, with 15 % in at most 5 %; the rest is "unclear". A slowly levelling curve (0.91 / 0.74) mostly gives
+"unclear".
+
+**Reference class (at V_q):** ε against the quads for each slice run.
+
+| Class | Rule |
+|---|---|
+| agrees | ε falls as x falls, and is ≤ 0.10 at x = 1/8 |
+| overshoots | at x = 1/8 the slice flows further than the quads by more than 0.10 |
+| off | anything else |
+| no reference | no speed qualifies as V_q |
+
+## 5. Reported, not judged
+
+- u at fixed α from mesh to mesh (the plain refinement test), and u at S16-5's t_rb for every run.
+- **Work of the spring against the outward flow:** hourglass force times the smoothed particle velocity (five-point mean
+  along x) in the top 0.25 R, against the plastic power there; at 0.25, 0.5 and 0.75 t_rb, on R/16 and R/32.
+- Depth profile of the displacement (whole layers sliding), contact half-width, rebound time, ε_p,max, energies, A_hg.
+- For "levels off": the extrapolated limit and how far R/64 at α 5 is from it.
+
+## 6. Outcome (Peter decides)
+
+| Result, softening off | Reading | Next |
+|---|---|---|
+| levels off, reference agrees | the flow has a limit and the spring hides it | a spring-free formulation (stress points) is worth its effort; first its zero-energy test on paper, then 3D |
+| levels off, overshoots or off | the ladder settles on the wrong value | no build; find the difference to the quads first |
+| levels off, no reference | a limit, not confirmed | as row 1, but the reference comes before any build |
+| keeps growing | no limit within reach, even without softening | **reason 2 of the proposed stopping rule is met for the slice**: my advice would be to stop bonding on this host. Converged quads at V_q would hint that another method could still work |
+| not only the spring | mesh and spring act separately | tables to Peter; removing the spring alone would not be enough |
+| floor | the spring cannot be lowered far enough | tables to Peter; R/128 at α 5 and 2.5 is the priced alternative |
+| unclear | | tables to Peter |
+
+**Softening on against off:** if "off" levels off and "on" does not, softening is the obstacle, and the closed length route gets a
+reason to be reopened. If both agree, softening is not the issue.
+
+The 3D softening-off run at R/32 (bond note, section 6) waits for this result.
+
+## 7. Self-attack
+
+- **A cylinder is not a sphere.** The flow is two-dimensional and there is no hoop stretch. A good result does not prove 3D;
+  "keeps growing" is strong evidence against 3D, not proof. Gate G checks only that the symptom is the same.
+- **Weakening the spring is not refining.** The collapse check tests that at x = 1/4 and 1/8. x = 1/16 rests on one run.
+- **The reference is at another speed.** Agreement at V_q does not carry over to 600 m/s, where the edge deforms far more. It
+  may also be too gentle to show the drift.
+- **The quads have a contact edge of their own** that can fail; hence the convergence rule for V_q.
+- **Waves decay more slowly in two dimensions,** so reflections from the block matter more. They are the same on all meshes, and
+  the quads use the same block.
+- **The guard limit of 0.05 s is a choice.** S3 shows only that it catches 0.1 s.
+- **t_rb shifts with α;** hence the reported u at a fixed time.
+
+## 8. Prediction (modeller, before any run)
+
+floor 0.20, not only the spring 0.15, levels off 0.30, keeps growing 0.15, unclear 0.20. Separately: gate G passes 0.85; V_q is
+at least 200 m/s 0.6.
+
+## 9. Facts and relatives
+
+- **Never read or used before; check the output first:** two parallel planes with TLSPH and facet contact in one deck; skin
+  weights averaged over three layers with a y offset; `N2D3D = 2` with `Isolid = 17`, LAW4 and `/INTER/TYPE5`; blocked
+  y motion on a whole TLSPH model; whether the starter's own SPH symmetry accepts planes 3 s apart; the F2 layers on a slice.
+- **Closest relatives:** §64 (collapse), §77 (α ladder, floor on R/16), §76 (three boundary treatments), §48 and §63 (softening
+  off), §8 and §25 (axisymmetric quads tangle), Gemini's 2D strip (2026-12-17, never built), outside review step 3 (quads
+  against TLSPH at low speed, not done).
+- Blind rules hold: simulation output only, nothing from `~/.schemeforge/`, CS-20c sealed.
+
+## 10. Who computes
+
+WSL A, after the freeze:
+1. **Preflight**, committed before any run: the points of section 9, the deck builder, one starter run per deck type, the u,
+   guard and class code with S3 and S4, a cost check on R/16, the disk plan. A failure here is a question to the modeller, not
+   a workaround.
+2. S1, S2, S5; then the quads and V_q.
+3. Control and gate G. **Stop and report.**
+4. Main grid, then the slice at V_q: run, validity and guard rows before any u.
+5. Classes with committed scripts, reported items, write-up as §78 (deviations first).
