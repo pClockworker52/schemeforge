@@ -3698,6 +3698,7 @@ WSL A §77, recomputed by the modeller (spec Results).
   Gemini and Astra (`scout/bond-brief-2026-12-22.md`, draft, not sent).
 - **Finding (paper analysis, no run):** no general proof of "hopeless". The adiabatic softening model we run has unstable
   wavelengths down to tens of nm, below reach. With heat conduction the growth nearly vanishes, so the argument stops
-  there. problem-formalism.md 2(c) corrected: a threshold bond does not need converged point values.
+  there. **Corrected the same day (Peter: "deja vu"):** this mechanism is CS-13 again (refuted on bricks, §13), and
+  softening off left most of the drift (§48, §63). Conduction blocks the proof; it is not a new lead (note, section 4a). problem-formalism.md 2(c) corrected: a threshold bond does not need converged point values.
 - **Open for Peter:** the stopping rule (section 6 of the note) and sending the brief.
 - **Not yet done:** the outside review (5d7e6c2) is read and its two main claims (limit fits, contact growth) recomputed; its triage is not recorded.

@@ -23,7 +23,7 @@ outside those fields are welcome. Be critical and concrete. If you think the goa
 - A metal sphere (10–30 µm across) hits a flat metal surface at several hundred m/s. Below a critical speed it bounces
   off; above it, it stays bonded. The contact lasts some tens of nanoseconds.
 - Both bodies deform strongly and plastically (local strains above 1). They heat by plastic work and soften as they
-  heat. Heat diffuses about a micrometre during the contact.
+  heat.
 - Both surfaces carry a brittle oxide film a few nanometres thick. Clean metal must meet clean metal to bond.
 - After the impact the bonded area is typically a ring: the centre of the contact stays unbonded. Near the contact edge,
   material is squeezed outwards at high speed.
@@ -95,8 +95,8 @@ R/32), slip and opening between the surfaces, and which bonds survive the reboun
 |---|---|
 | 2D axisymmetric finite elements | mesh collapses at the contact edge, earlier when refined |
 | Ordinary (updated) SPH with a cohesive bond | fails basic contact and bond tests |
-| Heat conduction, tested on 3D bricks | the edge still degraded with refinement |
-| Softening switched off | removes only a small part of the drift |
+| Heat conduction, tested on 3D bricks against a twin without it | refuted: the edge degrades with refinement either way; the runs stopped within a few ns |
+| Thermal softening switched off completely in the particle code | most of the drift stays, so conduction, which can only weaken softening, is a weak lead for us |
 | Bonding by thresholds on surface stretch and pressure | bonds the centre first; no threshold gives a ring |
 | Non-local or averaged drivers (plastic work near the edge, pressure times slip, averaged stretch) | none converges |
 | Cohesive laws of several strengths, with and without sticking | bond survival depends on the resolution |
@@ -120,7 +120,8 @@ data so far fit a curve with a finite limit and a logarithm without one about eq
 2. *Our present model cannot be fully resolved at our spacing.* We linearised simple shear with softening. Without rate
    dependence or conduction, disturbances grow without bound as the wavelength shrinks. With Johnson–Cook's weak rate
    dependence, growth is bounded but strong down to tens of nanometres and below.
-3. *But that is not a general proof.* With aluminium's conductivity the peak growth drops by a factor of about 90 to 300, to
+3. *But that is not a general proof.* (It only blocks the proof. We do not regard conduction as a cure; see the table.)
+   With aluminium's conductivity the peak growth drops by a factor of about 90 to 300, to
    roughly a 4-fold growth over the whole contact. At average strain rates (6·10⁷ per second) the strongly active
    wavelengths lie above about 0.6 µm, twice our finest spacing. At 10⁹ per second they reach down to 0.14 µm.
 4. *So* we can argue against the adiabatic model, but not against a converged local bond in general.

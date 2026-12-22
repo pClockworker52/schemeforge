@@ -6,7 +6,7 @@ Companion to [multi-particle-spec.md](multi-particle-spec.md). Use it in a secon
 | Approach | Result | Where |
 |---|---|---|
 | 2D axisymmetric Lagrangian FE (Johnson–Cook, Grüneisen) | mesh collapses at the jet root at 5–37 % of penetration, earlier when refined; edge quantities not converged | §8 |
-| Heat conduction as a regulariser of the contact edge | refuted at reachable resolution (a rediscovery) | CS-13c, §13 |
+| Heat conduction as a regulariser of the contact edge | refuted at reachable resolution (a rediscovery) on 3D bricks; never run in the TLSPH fork, where softening off already leaves most of the drift (§48, §63). Proposed again on 2026-12-14, 12-17 and 12-22: full history in bond-proof-question-2026-12-22.md section 4a | CS-13c, §13 |
 | Solver-native contact or kernel welding as the interface | inconclusive: the weld has no interface, the contact can never bond | CS-11, §10 |
 | Collocated SPH with separable contact and a cohesive bond | two-body Hertz and bonded bar fail | §14 |
 | Collocated SPH with kernel correction (S′) | rebound falls with refinement | §15 |

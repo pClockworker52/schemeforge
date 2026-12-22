@@ -84,17 +84,39 @@ are out of reach at our resolution for any method that resolves them directly. I
 end.
 
 **Where it stops:**
-1. **Conduction is a way out.** Growth falls to about 0.06 per ns, so a disturbance grows only about 4-fold over the 23 ns contact. A proof
+1. **Conduction blocks the proof** (it is not a cure; section 4a). Growth falls to about 0.06 per ns, so a disturbance grows only about 4-fold over the 23 ns contact. A proof
    for all of SPH therefore cannot come from softening.
 2. **Softening is not our main error today.** Switching it off moved the surface flow by only about 0.2 of a refinement
    step (§63). The spring moves it by more than one.
-3. **Conduction has failed once here.** On 3D bricks it did not stop the edge from degrading (§13, CS-13c refuted). That
-   test measured mesh failure on a different host, so it is a warning and not a counter-proof. At R/16 to R/48 it also
-   resolved the 0.6 µm scale poorly.
+3. **Conduction is not a new lead (corrected 2026-12-22 after Peter's challenge); see section 4a.**
 4. **Averages may still converge.** Unresolved bands do not prove that a mean over a physical distance fails, and by section 2
    a mean error is what counts.
 5. **Limits of the analysis:** one material, simple shear, no elasticity, no pressure. With conduction the growth rate is
    about as slow as the base flow itself, so frozen coefficients are only a rough guide there.
+
+## 4a. What we already knew about heat conduction
+
+The mechanism in section 4 is a **rediscovery**, in the literature and in this project. It is the hunch CS-13 of 2026-11-04,
+and `coldspray-literature-interface.md` Q2 already lists the published stability analyses. Only the numbers for our
+aluminium card are added here.
+
+| When | What | Result |
+|---|---|---|
+| 2026-11-05, CS-13 (§11) | conduction on 2D quads | not testable: OpenCourant has none there |
+| 2026-11-05, CS-13b (§12) | conductive bricks with an SPH particle | not runnable; conduction in ordinary SPH alone missed its 2 % limit (2.5 %) |
+| 2026-11-05, CS-13c (§13) | bricks on bricks, conduction on against off, R/16 to R/48 | **refuted**: the edge fails earlier with refinement either way; the twins agree within 3.5 % |
+| 2026-11-24 (§41) | does the shear band narrow with the mesh on TLSPH? | not at the resolved scale (verdict intermediate); the drift sits in the outermost layer |
+| 2026-12-01 (§48) | softening off on TLSPH, R/8 to R/32 | mixed: the last step of e(off) stays at 0.80 of the baseline in absolute terms; relative to e(off) it falls from 0.137 to 0.079 |
+| 2026-12-14 (§63) | softening off, surface flow, R/16 | 0.23 of a refinement step, "partial"; whether to pursue conduction was left to Peter |
+| 2026-12-14 and 2026-12-17 | outside reviews | Gemini proposed it both times (17 Dec: 35 % alone); Astra gave it low odds |
+| published (Ge 2026, Eulerian copper) | heat diffusion on, three meshes | runs called "almost identical" across meshes at 590 m/s, but peak strain still rises at every speed, with unrealistic melting at 1058 m/s |
+
+**What is still untested:** conduction in our TLSPH code. CS-13c also stopped at mesh failure, within the first few ns, so
+it never covered the whole contact.
+
+**Why it is a weak lead all the same (inference):** conduction can only weaken thermal softening. Switching softening off
+completely is the extreme case, and it left most of the drift. For the surface flow that was measured at R/16 only, not
+as a refinement step.
 
 ## 5. Answer today
 
