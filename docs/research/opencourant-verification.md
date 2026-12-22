@@ -10761,7 +10761,7 @@ falls was not examined.
 No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch
 files, specs and task files are not edited. `check_untouched.sh` is green before every fork commit. **Stopped.**
 
-## 78. Thin-slice check: interim, stopped at the preflight (task 2026-12-22-a; spec thin-slice-check-2026-12-22.md, frozen as drafted in d6540c1)
+## 78. Thin-slice check: interim, stopped at gate G, which is not determinable (R/32 control invalid, 3.12 V against 3 V); rungs pass, V_q = 200 m/s (task 2026-12-22-a; spec thin-slice-check-2026-12-22.md, frozen as drafted in d6540c1, amendment 1 in ada6076)
 
 **Stopped with a question, no rung or judged run made.** Two set-up points of spec section 9 cannot be built as written on
 engine e78eb43c1. Both come from one limit: the facet reader takes at most 16 weights per skin vertex
@@ -10810,4 +10810,90 @@ engine e78eb43c1. Both come from one limit: the facet reader takes at most 16 we
 The spec, the task, the procedure, solver-facts; fork sources at e78eb43c1 (`tl_mod.F90`, `hvi_facet.F90`) and the host's deck
 builders; host B's decks and `fi_meta.json`; listings, the time history and the last frame of the short runs. No measured data, no
 CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not
+edited. **Stopped.**
+
+### 78.6 After amendment 1 (ada6076): result up to gate G
+
+**Gate G is not determinable. The R/32 control (S32-5) is invalid:** its largest particle speed is 3.12 V, and the limit is 3 V. The
+rest of the run is in order (normal end, B 1.0000–1.0026, mass kept, guard 0.0005 s). **Its u has not been read,** so the
+modeller can decide without knowing it. Work stopped here, as the task asks.
+
+| Step | Result |
+|---|---|
+| Neutrality of engine 6661b34ac (`mw` 40) | pass: T-A0 55/55, every value as on e78eb43c1; host B16 to 0.10 D/V: all result files identical, only the restart trailers differ, as between two runs of the old build |
+| S1 | pass: no layer difference at frame precision (limit 10⁻³ s) |
+| S2 | pass: ε 5.0·10⁻⁶ (limit 0.005) |
+| S3, S4 | pass with 8 columns (R/8: u error 2.8·10⁻³ R, not required) |
+| S5 | pass: half-width / Hertz 1.080 at R/64, 1.191 at R/32 (limit 10 % at R/64, closer than R/32) |
+| V_q | **200 m/s**: ε(R/64, R/128) 0.038. 100 m/s 0.039; 300 m/s 0.110 (fails); 400 m/s: R/128 stops on the minimum time step at 7.3 ns |
+| Uniform quad block at V_q | ε 0.0019 (limit 0.02): the graded blocks stay |
+| Control R/8, R/16 | valid; guard 0.0008 and 0.0007 s (limit 0.05) |
+| Control R/32 | **invalid: 3.12 V** |
+| Gate G | **not determinable** |
+
+Rows: `thin_slice_{neutral,rundecks,runs,guard,u,verdict,speed,contact}.csv`. Fork: `cs23-facetmw` 6661b34ac (engine),
+`cs14-bondpt` up to 3514a402d (scripts).
+
+### 78.7 What broke the speed limit (`thin_slice_speed.csv`; speeds and positions only)
+
+| Control | Largest speed | When | Where | Largest speed after 0.1 t_rb |
+|---|---|---|---|---|
+| R/8 | 1.40 V | 2.34 ns | substrate layer 1, x 0.60 R | 1.24 V |
+| R/16 | 2.09 V | 1.33 ns | substrate layer 1, x 0.43 R | 1.32 V |
+| R/32 | **3.12 V** | 1.00 ns (0.027 t_rb) | substrate layer 1, x 0.39 R | 1.57 V |
+
+- On R/32 one column in one frame is above 3 V. It moves outward along the surface (v_x 3.05 V).
+- The peak grows by 1.49 per refinement, and comes earlier and nearer the axis.
+- **INFERENCE:** R/64 would reach about 4.6 V. Every R/64 run would then be invalid, and the class "floor" by the speed limit alone,
+  whatever u does. The limit comes from the 3D host, where B32 reached 1.98 V (§57.4).
+- INFERENCE: a line contact squeezes surface material out more strongly in its first moments than a point contact. I have not
+  checked whether the speed is a physical jet or a numerical one.
+
+### 78.8 Contact half-width at t_rb (`thin_slice_contact.csv`)
+
+| Control | t_rb (ns) | Largest half-width (at t / t_rb) | Half-width at t_rb | Force at t_rb / peak |
+|---|---|---|---|---|
+| R/8 | 33.00 | 1.28 R (0.65) | 1.26 R | 0.11 |
+| R/16 | 35.67 | 1.32 R (0.62) | 0.99 R | 0.11 |
+| R/32 | 37.00 | 1.36 R (0.50) | **0.79 R** | 0.05 |
+
+- In the slice the edge has begun to unload before t_rb, and earlier on finer meshes. In 3D the contact was still about 1.28 R wide.
+- By amendment 1 item 8 the **last judged bin would be 14** (0.70–0.75 R) instead of 18. That comes from an invalid run, so it is not
+  final.
+- t_rb rises with refinement and lies 3 ns before the 40 ns end on R/32. In 3D it also rose as α fell (§77). A grid run may
+  therefore have no t_rb by 40 ns. Amendment 1 item 6 raises the end only if a *control* has none.
+
+### 78.9 Questions to the modeller
+
+1. **Speed limit for the slice.** (a) Keep 3 V at every frame: S32-5 stays invalid, gate G cannot be judged, and R/64 will very
+   probably fail too. (b) Judge the limit from 0.1 t_rb on, and report the early peak. The controls then give 1.24 / 1.32 / 1.57 V.
+   Energy balance, mass and guard stay as they are. **I recommend (b).** It is a rule change after the validity rows were seen, but
+   before any u of S32-5.
+2. **Last judged bin.** Keep item 8 (half-width at t_rb: bin 14 if S32-5 counts), or use the largest half-width over the run (1.32 and
+   1.36 R: bin 18)? With T1 no bin is empty in either case.
+3. **End time.** Raise all slice runs from 40 ns to 1.3 × 37.0 = 48 ns before the main grid?
+
+### 78.10 Deviations since the amendment
+
+1. **End-of-run test corrected.** My first validity code asked for a last record at 0.995 t_end, as §77. A 40 ns run with
+   records every 1/3 ns ends at 0.9917, so every slice run would have failed. It now asks for one record interval, as §47. The
+   four rung rows were re-decided from their output, without a rerun and before any u. Both versions are in the history (bf70a5a,
+   2292e99).
+2. **S5's half-width** is 2 √(Σ f x² / Σ f) over the rim's nodal contact forces, exact for Hertz's half-ellipse; fixed in code before
+   the run (reading T7). The outermost loaded node lies at 1.15 a_H on both meshes. By that reading S5 would **not** pass, but it moves
+   in steps of one cell, 0.18 a_H at R/64.
+3. **The R/16 control is the S1/S2 run** (S16-5): one deck, one run.
+4. **Row-file lock** added before the first parallel queue.
+5. **Two diagnostics** (78.7, 78.8) were added after S32-5's validity row. They read speeds, positions and contact forces only.
+
+### 78.11 The reference is gentle (reported)
+
+At V_q the quad surface moves by at most about 0.03 R in the judged bins; the slice at 600 m/s and R/16 moves by 0.55 R. Agreement at
+200 m/s would say little about the regime in question, as the spec's section 7 warns.
+
+### 78.12 What was read
+
+Beyond 78.5: amendment 1; `hvi_facet.F90`; time histories, listings, frames and interface files of the runs above; u of S8-5, S16-5,
+S16-5-y5 and the ten valid quad runs up to 300 m/s, each after its run row was committed. **Not read: u of S32-5.** No measured data,
+no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not
 edited. **Stopped.**
