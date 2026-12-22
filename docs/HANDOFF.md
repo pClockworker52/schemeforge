@@ -25,6 +25,8 @@ and are merged into this branch, then verified from the committed rows.
   0–16, no limit; contact radius 1.279 → 1.217 R and e(off) 0.064 → 0.091 over the ladder. Caveat: L16-0.625's guard
   frame was a near-tie (spec Results).
 - **Review preparation:** docs/REVIEW-BRIEF.md includes §77; Peter reads it, then starts the review.
+  The reviewer prompt is docs/research/scout/review-prompt-2026-12-22.md. When the review is pushed: merge it, then
+  sort its proposals for Peter as tried / variant of a tried one / untried (ledger and inventory).
 - **Next (Peter):** the review; the reduced-order model as the physics route (needs a_f(V), G_c data and the
   CS-20c PDFs).
 
