@@ -5,6 +5,26 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-22-a (open; spec frozen 2026-12-22): thin-slice check
+
+**Basis:** spec [../thin-slice-check-2026-12-22.md](../thin-slice-check-2026-12-22.md) (frozen as drafted in d6540c1). The
+spec holds over the task. Never edit the spec. No bond in any run.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight**, committed before any run: every "never read or used before" point of spec section 9; the deck builder; one
+   starter run per deck type; the u, guard and class code with rungs S3 and S4; a cost check on R/16; the disk plan (disk gate
+   before every runner). If a set-up point fails, stop and ask; no workaround.
+3. **Rungs S1, S2, S5.** Any rung failure stops the work.
+4. **Quads** (12 runs, softening off), then V_q by the rule of spec section 2. If no speed qualifies: record "no reference",
+   leave out the slice runs at V_q, go on.
+5. **Control** (R/8, R/16, R/32 at α 5, softening on) and gate G. **Push, report and stop, whatever the result.** Go on only
+   after the modeller's answer.
+6. **Main grid:** R/16 and R/32, then R/64; then the slice at V_q. Run, validity and guard rows committed before any u is
+   read.
+7. **Classes:** scripts committed before evaluation; softening off judged, softening on reported; then the reported items.
+8. **Write-up §78:** deviations first, rungs, gate, judged tables, classes, outcome row, prediction against result, what was
+   read. Push and stop.
+
 ## Task 2026-12-21-a (closed 2026-12-22, §77: floor; spec frozen 2026-12-21, amendment 1): α-ladder check
 
 **Basis:** spec [../alpha-ladder-check-2026-12-21.md](../alpha-ladder-check-2026-12-21.md) (frozen as drafted

@@ -30,8 +30,9 @@ and are merged into this branch, then verified from the committed rows.
   docs/research/bond-proof-question-2026-12-22.md. Brief for Gemini and Astra: docs/research/scout/bond-brief-2026-12-22.md
   (released 2026-12-22; both answers in and triaged, `scout/bond-triage-2026-12-22.md`; sections 8–9: joint result and proposal). Both audited the same day against the full record (note section 7): the physical-length route is
   closed; softening off with the surface flow read at R/32 is the open half of the stopping test (no spec yet).
-- **Next (Peter):** read and freeze (or change) the thin-slice spec, docs/research/thin-slice-check-2026-12-22.md (draft; one
-  to one and a half days of WSL A time), before the 3D softening-off run at R/32; then write the WSL A task; accept or change the stopping rule; the reduced-order model
+- **Thin-slice check:** spec frozen 2026-12-22 (docs/research/thin-slice-check-2026-12-22.md); WSL A task 2026-12-22-a open. It
+  stops after the control and gate G for the modeller's answer. The 3D softening-off run at R/32 waits for the result.
+- **Next (Peter):** tell WSL A to pull and do the newest open task; accept or change the stopping rule; the reduced-order model
   as the physics route (needs a_f(V), G_c data and the
   CS-20c PDFs).
 
@@ -39,8 +40,8 @@ and are merged into this branch, then verified from the committed rows.
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | waits for Peter (freeze of the thin-slice spec) |
-| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | none open (2026-12-21-a closed, §77) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | waits for WSL A (preflight, rungs, gate G) |
+| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | **2026-12-22-a open: thin-slice check (§78)** |
 | WSL B | — | none open |
 
 ## Open for Peter

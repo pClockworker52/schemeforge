@@ -1,6 +1,6 @@
-# Thin-slice check, 2026-12-22: does the substrate surface flow have a limit, and does the hourglass spring hide it? (draft)
+# Thin-slice check, 2026-12-22: does the substrate surface flow have a limit, and does the hourglass spring hide it? (frozen)
 
-Status: **draft for Peter; not frozen, nothing run.** `kind = check`. No hunch, no budget slot. No bond anywhere in it.
+Status: **frozen 2026-12-22 (Peter: "Freeze slice spec"), as drafted in d6540c1.** Nothing below has been run. `kind = check`. No hunch, no budget slot. No bond anywhere in it.
 Origin: Astra's thin cylinder and Gemini's independent 2D reference (scout/bond-triage-2026-12-22.md, sections 8–9).
 
 ## In plain words

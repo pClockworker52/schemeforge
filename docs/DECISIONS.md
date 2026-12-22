@@ -3711,3 +3711,5 @@ WSL A §77, recomputed by the modeller (spec Results).
 - **Answers in the same day, triaged** (`scout/bond-triage-2026-12-22.md`). Both see no theorem either way, name the hourglass
   spring as main suspect and advise against new bond laws until the unbonded motion is trusted. Note corrected on their valid
   points. **Proposed, not decided:** a thin cylinder slice (R/16–R/64) with a quad reference as the first test.
+- **Thin-slice spec frozen (Peter: "Freeze slice spec"),** `thin-slice-check-2026-12-22.md` as drafted in d6540c1; WSL A task
+  2026-12-22-a. The stopping rule itself is still not accepted; this test only informs it.
