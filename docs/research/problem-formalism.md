@@ -104,6 +104,13 @@ modelling choice in cs12 to question, next to (f).
   surface, so the model may under-represent or misplace the ASI. How the tangential motion splits between slip and
   band shear is not measured.
 
+**Correction to (c), 2026-12-22:** a pointwise threshold is *not* mesh-dependent by construction. If the driver converges
+in the mean and does not sit at the threshold over a finite area, the bonded area converges, even with an integrable
+singular edge (lemma and proof: [bond-proof-question-2026-12-22.md](bond-proof-question-2026-12-22.md) section 2).
+
+**Addition to (b), 2026-12-22:** linear stability of simple shear (`scripts/bond_scale_check.py`): JC's rate term bounds the
+growth but leaves it strong down to tens of nm; conduction (k = 237 W/(m K)) cuts it to about 0.06 per ns.
+
 ## 3. Check output (`uv run python scripts/formalism_check.py`, 2026-11-22)
 
 - h_eff symbolic form as in (b); adiabat table as above; onset ε_p 0.367 (10⁶ s⁻¹), 0.365 (10⁸ s⁻¹).

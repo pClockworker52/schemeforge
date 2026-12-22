@@ -1,4 +1,4 @@
-# Handoff — 2026-12-22: α-ladder check floor (§77); review brief ready for Peter (current state only)
+# Handoff — 2026-12-22: bonding continues, target a converged local bond; brief drafted (current state only)
 
 Earlier versions: docs/handoff-archive.md (verbatim copies, the latest from 2026-12-21) and git history.
 
@@ -24,17 +24,20 @@ and are merged into this branch, then verified from the committed rows.
 - **α-ladder check (§77): floor.** L16-0.625 fails the A_hg guard (2.58); floor α 1.25. Reported: r₂ 0.90 on bins
   0–16, no limit; contact radius 1.279 → 1.217 R and e(off) 0.064 → 0.091 over the ladder. Caveat: L16-0.625's guard
   frame was a near-tie (spec Results).
-- **Review preparation:** docs/REVIEW-BRIEF.md includes §77; Peter reads it, then starts the review.
-  The reviewer prompt is docs/research/scout/review-prompt-2026-12-22.md. When the review is pushed: merge it, then
-  sort its proposals for Peter as tried / variant of a tried one / untried (ledger and inventory).
-- **Next (Peter):** the review; the reduced-order model as the physics route (needs a_f(V), G_c data and the
+- **Outside review is in** (5d7e6c2, `docs/research/scout/review-2026-12-22.md`); its limit fits and
+  contact-growth figure recomputed; triage (tried / variant / untried) not recorded yet.
+- **Bonding (Peter, 2026-12-22):** continue; target a converged local bond, any 3D method. Formal question:
+  docs/research/bond-proof-question-2026-12-22.md. Brief for Gemini and Astra: docs/research/scout/bond-brief-2026-12-22.md
+  (draft, not sent). When the answers arrive: file verbatim, triage against the ledger, check sources.
+- **Next (Peter):** send the brief; accept or change the stopping rule; the reduced-order model
+  as the physics route (needs a_f(V), G_c data and the
   CS-20c PDFs).
 
 ## Sessions and open tasks
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | waits for Peter (review start) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | waits for Peter (bond brief) |
 | WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | none open (2026-12-21-a closed, §77) |
 | WSL B | — | none open |
 

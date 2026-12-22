@@ -1,0 +1,70 @@
+"""Numbers behind docs/research/bond-proof-question-2026-12-22.md (linear reasoning aid, no solver run).
+
+Linear stability of homogeneous simple shear for the LAW4 Johnson-Cook card P-HG-Al, coefficients frozen on the
+adiabat of `formalism_check.py`. Perturbations gamma', theta ~ exp(lambda t + i k y):
+
+    momentum   rho lambda^2 gamma' = -k^2 tau'
+    stress     tau' = a gamma' + eta lambda gamma' + b theta
+    heat       rho c lambda theta = tau0 lambda gamma' + gdot0 tau' - K k^2 theta
+
+which gives (rho L^2/k^2 + a + eta L)(rho c L + K k^2) + b (tau0 L - gdot0 rho L^2/k^2) = 0, cubic in L = lambda.
+Shear quantities from the J2 equivalents: tau = sigma/sqrt(3), gamma = sqrt(3) eps. Elasticity, pressure and the
+evolution of the base state are left out, so the result gives length scales, not a prediction of the impact.
+
+Units: SI. Run: `uv run python scripts/bond_scale_check.py`.
+"""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+from formalism_check import CP, RATE0, RHO, T_M, T_R, A, B, C, M, N, adiabat
+
+K_AL = 237.0  # W/(m K), opencourant-verification.md section 11.1
+R = 10e-6  # m, particle radius
+T_CONTACT = 23e-9  # s, rebound onset at 600 m/s (section 61)
+
+
+def coefficients(eps: float, temp: float, rate: float, c: float) -> tuple[float, float, float, float, float]:
+    """Return a [Pa], eta [Pa s], b [Pa/K], tau0 [Pa], gdot0 [1/s] at a point of the adiabat."""
+    ts = (temp - T_R) / (T_M - T_R)
+    rf = 1.0 + c * math.log(rate / RATE0)
+    s0 = A + B * eps**N
+    ct = 1.0 - ts**M
+    a = B * N * eps ** (N - 1.0) * rf * ct / 3.0
+    eta = s0 * ct * c / rate / 3.0
+    b = -s0 * rf * M * ts ** (M - 1.0) / (T_M - T_R) / math.sqrt(3.0)
+    return a, eta, b, s0 * rf * ct / math.sqrt(3.0), math.sqrt(3.0) * rate
+
+
+def growth(k: float, co: tuple[float, float, float, float, float], cond: float) -> float:
+    """Largest real part of lambda [1/s] at wavenumber k [1/m]."""
+    a, eta, b, tau0, gd = co
+    p, q, h = RHO / k**2, RHO * CP, cond * k**2
+    poly = [p * q, p * h + eta * q - b * gd * p, a * q + eta * h + b * tau0, a * h]
+    return float(np.roots(poly).real.max())
+
+
+def main() -> None:
+    lam = np.logspace(-9.5, -4.5, 501)  # m, wavelengths
+    print(f"spacings: R/16 {R / 16 * 1e6:.3f} um, R/32 {R / 32 * 1e6:.4f} um, R/64 {R / 64 * 1e6:.4f} um")
+    print(f"sqrt(D t) at t_rb: {math.sqrt(K_AL / RHO / CP * T_CONTACT) * 1e6:.2f} um")
+    for rate in (6e7, 1e9):
+        states = {e: t for e, t, _, _ in adiabat(rate)}
+        for eps in (0.5, 1.0, 2.0):
+            print(f"\nrate {rate:.0e} 1/s, eps_p {eps}, T {states[eps]:.0f} K")
+            for name, c, cond in (("no rate, no conduction", 0.0, 0.0), ("rate, no conduction", C, 0.0),
+                                  ("no rate, conduction", 0.0, K_AL), ("rate and conduction", C, K_AL)):
+                co = coefficients(eps, states[eps], rate, c)
+                g = np.array([growth(2 * math.pi / x, co, cond) for x in lam])
+                i = int(g.argmax())
+                half = lam[g >= 0.5 * g[i]]
+                g32 = growth(math.pi / (R / 32), co, cond)
+                print(f"  {name:24s} max growth {g[i] * 1e-9:9.2f}/ns at wavelength {lam[i] * 1e6:8.4f} um"
+                      f" (>= half max: {half[0] * 1e6:.4f}-{half[-1] * 1e6:.3f} um);"
+                      f" at 2 s, R/32: {g32 * 1e-9:.2f}/ns")
+
+
+if __name__ == "__main__":
+    main()

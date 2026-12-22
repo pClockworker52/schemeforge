@@ -1,6 +1,7 @@
 # STATUS
 Phase: 6 — Gate 6 PASSED 2026-11-27; cold-spray track UNPAUSED 2026-11-27 (resumes with the kernel-completion probe, Stage A FAILS, §43; next for the track: Peter); Phase 7 not started  Judges: euler1d-v1.6 (2590e3e), contact-v1.0 (6eef4c9, tag)  Plan: v1.2 + docs/plans/2026-10-30-phase6.md
-Last session: 2026-12-22 (cloud) — §77 merged and verified: α-ladder check class floor (L16-0.625 guard 2.58; floor
+Last session: 2026-12-22 (cloud) — outside review read, two main claims recomputed (triage not recorded); Peter: bonding continues, target a
+converged local bond; formal question and two-pass brief drafted (DECISIONS 2026-12-22). Earlier the same day: §77 merged and verified: α-ladder check class floor (L16-0.625 guard 2.58; floor
 α 1.25; reported r₂ 0.90, no limit); amendment 1 (a797543) answered the interim question; REVIEW-BRIEF updated with
 §77. Earlier: 2026-12-21 (cloud) — review preparation: docs/REVIEW-BRIEF.md drafted (orientation for an outside
 review); STATUS and HANDOFF trimmed to the current state; earlier entries moved verbatim to docs/status-archive.md and
@@ -13,7 +14,7 @@ docs/handoff-archive.md. WSL A runs the α-ladder check (task 2026-12-21-a, §77
   with VCIMR 0.97 §76): the drift is not at the boundary. Leading lead: the hourglass spring (u scales with α·s, §64).
 - **α-ladder (§77): floor.** No limit appears before the hourglass guard stops the ladder (r₂ 0.90 reported); this
   stabiliser gives no converged surface flow. No WSL task open.
-- **Next (Peter):** read REVIEW-BRIEF and start the outside review; the reduced-order model
+- **Next (Peter):** send the bond brief (`docs/research/scout/bond-brief-2026-12-22.md`); accept the stopping rule; the reduced-order model
   (`docs/research/rom-draft-2026-12-04.md`) as the physics route.
 - **Open for Peter:** the 11 CS-20c held-out PDFs; the calibration PDFs not yet obtained; the upstream `quadtemp` fix;
   Phase 7 (Arena 2) against further cold-spray work.
