@@ -53,6 +53,20 @@ def softening_off(eps: float, rate: float) -> tuple[float, float, float, float, 
     return a, eta, 0.0, s0 * rf / math.sqrt(3.0), math.sqrt(3.0) * rate
 
 
+def viscosity_table(lam: np.ndarray, rate: float = 6e7) -> None:
+    """Print growth when a linear shear viscosity [Pa s] is added to Johnson-Cook (softening on, no conduction)."""
+    states = {e: t for e, t, _, _ in adiabat(rate)}
+    print(f"\nadded linear viscosity, rate {rate:.0e} 1/s, softening on, no conduction")
+    for visc in (0.016, 0.16, 0.5, 1.0, 2.0):
+        g = []
+        for eps in (0.5, 1.0, 2.0):
+            a, _, b, tau0, gd = coefficients(eps, states[eps], rate, C)
+            g.append(max(growth(2 * math.pi / x, (a, visc, b, tau0 + visc * gd, gd), 0.0) for x in lam) * 1e-9)
+        print(f"  {visc:5.3f} Pa s: extra von Mises stress {3.0 * visc * rate * 1e-6:4.0f} MPa, visc/(rho V)"
+              f" {visc / RHO / 600.0 * 1e6:.2f} um, sqrt(visc t/rho) {math.sqrt(visc * T_CONTACT / RHO) * 1e6:.1f} um,"
+              f" max growth {g[0]:.2f} / {g[1]:.2f} / {g[2]:.2f} per ns")
+
+
 def main() -> None:
     lam = np.logspace(-9.5, -4.5, 501)  # m, wavelengths
     print(f"spacings: R/16 {R / 16 * 1e6:.3f} um, R/32 {R / 32 * 1e6:.4f} um, R/64 {R / 64 * 1e6:.4f} um")
@@ -74,6 +88,7 @@ def main() -> None:
     worst = max(growth(2 * math.pi / x, softening_off(eps, rate), 0.0)
                 for x in lam for eps in (0.5, 1.0, 2.0) for rate in (6e7, 1e9))
     print(f"\nsoftening off, no conduction: largest growth over all states and wavelengths {worst * 1e-9:.1e}/ns")
+    viscosity_table(lam)
 
 
 if __name__ == "__main__":

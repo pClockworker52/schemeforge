@@ -28,7 +28,7 @@ and are merged into this branch, then verified from the committed rows.
   contact-growth figure recomputed; triage (tried / variant / untried) not recorded yet.
 - **Bonding (Peter, 2026-12-22):** continue; target a converged local bond, any 3D method. Formal question:
   docs/research/bond-proof-question-2026-12-22.md. Brief for Gemini and Astra: docs/research/scout/bond-brief-2026-12-22.md
-  (released 2026-12-22; Peter pastes it, answers awaited). Both audited the same day against the full record (note section 7): the physical-length route is
+  (released 2026-12-22; Gemini in and triaged, `scout/bond-triage-2026-12-22.md`; Astra awaited). Both audited the same day against the full record (note section 7): the physical-length route is
   closed; softening off with the surface flow read at R/32 is the open half of the stopping test (no spec yet).
   When the answers arrive: file verbatim, triage against the ledger, check sources.
 - **Next (Peter):** paste the brief and bring back the answers; then the softening-off R/32 spec; accept or change the stopping rule; the reduced-order model

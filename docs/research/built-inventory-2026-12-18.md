@@ -54,6 +54,9 @@ Status words: **in use**, **parked** (can be picked up), **closed** (tested, neg
 |---|---|---|
 | Partner-aware contact (Peter's idea) | fork `hvi/NOTE-2026-11-26-partner-aware-contact.md` | idea (toy probes only) |
 | Edge resultants around the contact edge (proposal B) | §42 | closed |
+| Stronger rate hardening (viscosity) at 10⁷–10⁹ s⁻¹ instead of JC's C = 0.001 | scout/bond-triage-2026-12-22.md section 3 | idea (named in passing 2026-11-15, 12-14, 12-17; paper estimate only) |
+| Friction before bonding, with bond strength growing with friction work | scout/bond-triage-2026-12-22.md; DECISIONS 2026-11-22 | idea |
+| Independent 2D reference without hourglass spring or tangling | scout/bond-triage-2026-12-22.md section 4; driver-check 2026-11-17 | idea; the 2D ALE element here fails Hertz (§5.4) |
 | Hot-spot edge metric | fork proposals 2026-11-25 / 26; DECISIONS 2026-11-26 | closed (dropped) |
 | Applied-traction twin of G1 | fork proposal 2026-11-26 | closed (not approved) |
 

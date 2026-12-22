@@ -52,6 +52,10 @@ converge where the demand sits at the threshold. The lemma only adds the exact c
   mesh-dependent "by construction". It is not.
 - Accuracy: if at most 2Mη of the area lies within η of the threshold, a mean error δ ≤ ε²/(8M) is enough. A
   uniform error up to ε/(2M) is also enough.
+- **The mean error meant here is on the surface.** Convergence in the bulk does not give it: a surface value of a gradient
+  can fail to converge although the volume mean does (point raised by Gemini, 2026-12-22; correct).
+- **It says nothing once the bond acts back on the motion** (N5). Gemini names the case that matters: a small error at the
+  rim can start an unzipping crack on rebound.
 - **It does not rescue our present results.** Our surface-flow measure Σ W|Δu| is itself a mean error, and it does not
   shrink (§61, §76).
 
@@ -102,7 +106,10 @@ end.
 3. **Conduction is not a new lead (corrected 2026-12-22 after Peter's challenge); see section 4a.**
 4. **Averages may still converge.** Unresolved bands do not prove that a mean over a physical distance fails, and by section 2
    a mean error is what counts.
-5. **Limits of the analysis:** one material, simple shear, no elasticity, no pressure. With conduction the growth rate is
+5. **The moving contact edge is not in it.** Simple shear has no edge. Frictionless squeezing past a moving edge can make steep
+   surface gradients without any softening (Gemini 2026-12-22; our own length-scale-note section 13 (B) says the same). So
+   "N1 and N2 hold" for softening off means in simple shear only.
+6. **Limits of the analysis:** one material, simple shear, no elasticity, no pressure. With conduction the growth rate is
    about as slow as the base flow itself, so frozen coefficients are only a rough guide there.
 
 ## 4a. What we already knew about heat conduction
@@ -183,9 +190,11 @@ Stop bonding on the SPH host if either holds:
   about 11–21 h for R/32.
 - **Proposed already on 2026-12-17:** Astra ("repeat the softening-off experiment at R/32") and Gemini (softening off with a
   weaker spring, "a well-posed hardening model must saturate"). We filed both and did not take them up.
-- **What it would decide:** if the flow still drifts there once the spring's contribution is separated, softening is not the
-  obstacle and the particle code itself is, which is reason 2 to stop on this host. If it settles, the particle code can
-  converge and the missing piece is the material model.
+- **What it would decide:** if the flow still drifts there once the spring's contribution is separated, this host does not
+  converge at a spacing we can afford even without softening, which is reason 2 to stop on it. **Corrected 2026-12-22 (after
+  Gemini):** it would *not* show that the particle code is at fault. The edge flow itself could still be sharpening, and only
+  an independent reference can tell the two apart. If the flow settles, the particle code can converge and the missing piece
+  is the material model.
 
 Until then the honest status is "not shown possible, not shown impossible".
 
