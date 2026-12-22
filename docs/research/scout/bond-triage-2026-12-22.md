@@ -1,6 +1,7 @@
 # Triage of the bond-brief answers, 2026-12-22 (modeller)
 
-Answers: [gemini-2026-12-22.md](gemini-2026-12-22.md). **Astra: awaited.** Do not show this file or Gemini's answer to Astra.
+Answers: [gemini-2026-12-22.md](gemini-2026-12-22.md) (sections 1–4) and [astra-2026-12-22.md](astra-2026-12-22.md) (sections
+6–7). **Joint result and proposal: sections 8–9**; section 5 was written before Astra and is superseded.
 Blind check on Gemini's text: no name or DOI from the split lists. All 27 citations were lost in the paste, so **no
 [source] claim is checked.** Searched: ledger, inventory, solver-facts, DECISIONS, hunches, both brainstorm and scout folders,
 length-scale-note, readings. "Untried" means untried in this project.
@@ -74,10 +75,106 @@ on 2026-11-17, and the outside review of today (step 3) asks for the same. As pr
    comparable. The code must support a sliding interface.
 3. **"4–6 days" assumes a working, verified tool.** We do not have one.
 
-## 5. What I would do (proposal, nothing decided)
+## 5. What I would do (before Astra; superseded by section 9)
 
 1. Wait for Astra before drafting any spec.
 2. First check on paper: find measured aluminium flow stress at 10⁶–10⁹ s⁻¹ (not cold spray). Kill the viscosity idea if the
    increase at 6·10⁷ s⁻¹ is below about 50 MPa.
 3. Keep the softening-off run at R/32 as the test for the stopping rule, with the narrower conclusion of note section 6.
 4. Look for a 2D code with frictionless sliding and no spring; without one, Gemini's best survivor cannot start.
+
+## 6. Astra: the routes
+
+Blind check: one held-out paper is cited with its conclusion, no value; already exposed, logged under B4. The other sources are
+**unchecked**, except that two abstracts match the claim made: Xiao & Belytschko (stress points and rank deficiency) and
+Bigoni et al. 2018 (sliding interfaces).
+
+| Route | Astra after pass 2 | Label | Why |
+|---|---|---|---|
+| A. contact impulse from the interior | downgraded | variant of the layer and interior measures (§42, §45) | says nothing about opening |
+| B. oxide carried and expelled at the rim | suspended | untried (hunch CS-10 has an expulsion cost, no transport) | needs the drifting surface flow |
+| C. distribution of unresolved contact states | suspended | untried | the mean itself is not converged |
+| D. bonds as pairs of material points | "largely redundant" | **built** (bond points, §57–§59) | as Astra says |
+| E. law for the moving contact edge | survives | **variant of CS-20; its key input was measured and fails**, section 7 | |
+| F. layer with its own physical thickness | downgraded | closed route | as Gemini 1 |
+| G. survival as crack growth | survives conditionally | untried (crack-front form named as an idea 2026-12-06) | opening at rebound is its input, section 7 |
+| Stress points instead of the spring | **best survivor** | untried; proposed 2026-12-17, ranked low then | |
+| Thin extruded cylinder as test bed | first step | **untried** (a 2D strip was proposed 2026-12-17) | section 9 |
+
+## 7. Astra: checks against our record
+
+**Its constructive law (bond where the contact edge has slowed below the sound speed over a distance ℓ, and enough energy
+arrives).** The algebra is right: r > R V/c + ℓ/2. But it does not avoid the surface flow, as Astra claims:
+- It uses the first-contact time T(X) of each substrate material point. **We measured exactly that, and it is not converged**
+  (§61.12: 0.18 and 0.14 from R/16 to R/32), because the drifting flow carries the material to a different place first.
+- Where the edge is *in space* does agree across meshes (§61.8). That form of the law is the switch radius of CS-20.
+- At 600 m/s, R V/c is 0.11 R. The rings used to calibrate CS-20c sit 2 to 3.5 times farther out; CS-20 explains that by
+  outward stretching, and the stretch does not converge (§49). The alternative is to fit ℓ (about 0.4 R), which is then a
+  free number.
+- Keep it away from CS-20c's sealed test.
+
+**Its cheap survival test (compare the mean opening between meshes).** Computed from the committed rows
+(`interface_kinematics_bins.csv`, γ 0.2, bins 0–18, bond off; **reported, post hoc, not judged**):
+
+| After rebound starts | Mean opening B16 → B32 | Signed change | Mean absolute change |
+|---|---|---|---|
+| 5 ns | 0.015 → 0.031 µm | +0.016 µm (52 % of B32) | 0.016 µm |
+| 10 ns | 0.143 → 0.140 µm | −0.004 µm (3 %) | 0.011 µm (8 %) |
+
+Early on, the whole surface shifts the same way, so **no averaging over area can repair it**, and 0.016 µm is close to the
+failure opening of 0.02 µm we used. Later the mean agrees. A stronger bond that fails later is therefore less exposed; a small
+shift in the rebound time could explain part of the early gap (not checked).
+
+**Its test for the spring.** Half of the kill condition is already answered: cases with equal α·s do agree, three times in 3D
+(§64: 0.199 and 0.158; §77: 0.129; limit 0.25). New is the direct measure: how much work the spring does against the outward
+flow. A spring can cost little energy and still hold the surface back.
+
+**Its "most informative missing run", R/32 with the weaker spring,** is L32-2.5, stopped at Peter's request on 2026-12-22 at
+0.35 D/V because the class was already fixed. An older relative (α 2 with low viscosity, pair contact) failed its energy
+balance (§47); on the present contact, α 2.5 at R/16 is clean (1.0014).
+
+**Its points on our argument** are all accepted, and the note is corrected: short spikes and maximum-type laws; growth is not
+yet non-convergence; two particles per wave is only the sampling limit; softening off is not a strict bound on conduction;
+elasticity does not rescue the softening model (checked, same growth).
+
+## 8. Both together
+
+| Question | Gemini | Astra |
+|---|---|---|
+| Can a theorem close it? | no | no |
+| Main suspect | the spring | the spring; then the moving edge; softening third |
+| New bond laws now? | not before the motion is trusted | suspend |
+| Material length, conduction | out | low priority |
+| Best survivor | drop the spring: 2D Eulerian or ALE | drop the spring: stress points |
+| First test | 2D ladder in another code | thin slice in our own code |
+| Odds: our present code / our code with a new integration / any 3D code | 10–15 % / – / 45–55 % | 5 % / 20 % / 35 % |
+| Goals | averages; survival may be nonlocal | same, plus three separate fields: fresh contact, ever bonded, survived |
+
+The odds are guesses, not measurements. The agreement carries less weight than it looks, because both read the same brief and
+our diagnosis was in pass 2. Still, neither found a bond law that avoids the unconverged motion.
+
+## 9. Proposal (nothing decided)
+
+**Stop inventing bond laws for now, and settle the motion on a thin slice first:** a cylinder instead of a sphere, a few
+particle layers thick, between two symmetry planes. Same solver, same contact, no bond.
+
+- **Why:** the slice needs far fewer particles, so it reaches R/64, which 3D cannot. Estimate with 8 layers and our block
+  size, scaled from B32 (1.24 million particles, 20.6 h):
+
+| Slice | Particles | Time |
+|---|---|---|
+| R/16 | 0.025 million | minutes |
+| R/32 | 0.10 million | about 2 h |
+| R/64 | 0.40 million | about 13 h |
+| R/128 | 1.6 million | over 100 h, not planned |
+
+- **Runs:** R/16, R/32, R/64; two or three spring strengths; softening on and off.
+- **Independent check:** the same slice on 2D quads (no Eulerian code needed), at a speed low enough for the quads to survive.
+  This is the reference Gemini and the outside review ask for.
+- **What it decides:** whether the surface flow has a limit at all, and whether the spring hides it. Still drifting at R/64 with
+  the spring separated: strong reason to stop on this host. Settling: remove the spring (stress points), then go to 3D.
+- **Limits:** a cylinder is not a sphere. A good slice does not prove the 3D case.
+- **To check before a spec:** two parallel symmetry planes with TLSPH and the facet contact in one deck; plane-strain quads with
+  our material card; how thin the slice may be.
+- The 3D softening-off run at R/32 (11–21 h) waits for the slice. Stress points wait too, except the paper check of
+  zero-energy modes.

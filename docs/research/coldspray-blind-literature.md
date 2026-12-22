@@ -83,6 +83,10 @@ Interfaces are open access. The rest via Peter.
 | 2026-11-08 | Panova & Schuh 2024 (Acta Mater. 276, 120105; thesis ch. 2) | **Released by Peter**, taken off the blind-list-2 candidates. Already partly exposed (Cu 540 m/s via Panova2026b; the bonded-ring pattern via the literature search). The thesis screen found no oxide-thickness series in it. | decision in chat | Its own values may be read (WSL B task b7). Values it shows from pending blind papers stay excluded (B03 on thesis pp. 56–57). Tiamiyu 2022 remains a blind-list-2 candidate. |
 | 2026-11-08 | B12, B03 | Provenance, citations only (WSL B task b6, merged). **B12-c2 (Al) reuses impacts from HG2018b and HG2019b**, both read: exposed. B12-c1 (Cu) is stated as newly launched, but B03 reproduces B12 data and has the same first author and suppliers, so B03 and B12-c1 are probably not independent. B03 cites HG2018b only for method and comparison. | WSL B b6 | B12-c2 is not a blind test; if scored at all, report it as exposed. B03 and B12-c1 are scored as one partly exposed Cu result, not as two. |
 
+- **B4 log, 2026-12-22:** Astra's answer to the bond brief (scout/astra-2026-12-22.md) cites the held-out Tiamiyu 2022 and
+  states its qualitative conclusion (cracking without successful bonding). No value, no figure; the link was not opened. The
+  conclusion was already exposed on 2026-11-05. It stays held out; its rows are reported separately, as before.
+
 ## Closure of B03, B05 and B12 without a pre-registration (Peter, 2026-11-08)
 
 No frozen model or hunch can be discriminated on these papers, so no predictions are frozen for them:

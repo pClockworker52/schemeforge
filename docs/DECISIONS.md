@@ -3708,3 +3708,6 @@ WSL A §77, recomputed by the modeller (spec Results).
   flow was never read at R/32, although both outside models proposed that on 2026-12-17. Note (sections 4–7), brief, ledger
   (six missing rows) and inventory corrected. The conclusion stands: not shown possible, not shown impossible.
 - **Brief released (Peter: "Send the brief first"),** ahead of a spec for the softening-off run at R/32.
+- **Answers in the same day, triaged** (`scout/bond-triage-2026-12-22.md`). Both see no theorem either way, name the hourglass
+  spring as main suspect and advise against new bond laws until the unbonded motion is trusted. Note corrected on their valid
+  points. **Proposed, not decided:** a thin cylinder slice (R/16–R/64) with a quad reference as the first test.

@@ -54,6 +54,9 @@ converge where the demand sits at the threshold. The lemma only adds the exact c
   uniform error up to ε/(2M) is also enough.
 - **The mean error meant here is on the surface.** Convergence in the bulk does not give it: a surface value of a gradient
   can fail to converge although the volume mean does (point raised by Gemini, 2026-12-22; correct).
+- **For a law that keeps the largest value ever reached** (as ours do), q is that maximum. A small error averaged over time is
+  then not enough: a short spike can switch the bond on. The error of the maximum itself has to shrink (Astra, 2026-12-22;
+  correct).
 - **It says nothing once the bond acts back on the motion** (N5). Gemini names the case that matters: a small error at the
   rim can start an unzipping crack on rebound.
 - **It does not rescue our present results.** Our surface-flow measure Σ W|Δu| is itself a mean error, and it does not
@@ -88,7 +91,7 @@ not a diagnosis of our runs.
 |---|---|---|---|
 | no rate dependence, no conduction | grows without bound as the wavelength shrinks | none | N1 fails: no method can converge |
 | **rate dependence, no conduction (our runs)** | 5 / 13 / 17 per ns | below 0.05–0.11 µm, down to the nm range | N1 holds; **N2 fails** (R/32 = 0.31 µm) |
-| rate dependence and conduction | 0.06 / 0.06 / 0.05 per ns | about 0.6 µm; peak at 1.4–1.5 µm | N1 holds; about 2 s at R/32, borderline but reachable |
+| rate dependence and conduction | 0.06 / 0.06 / 0.05 per ns | about 0.6 µm; peak at 1.4–1.5 µm | N1 holds; about 2 s at R/32: only the sampling limit, so not really resolved |
 | **softening off** (the model of §48) | none: every disturbance is neutral or decays | none | N1 and N2 hold without conduction and without any added length |
 
 At a local rate of 10⁹ s⁻¹ (assumed for the edge) the conductive growth stays at 0.06–0.07 per ns, but the strongly active range
@@ -109,7 +112,11 @@ end.
 5. **The moving contact edge is not in it.** Simple shear has no edge. Frictionless squeezing past a moving edge can make steep
    surface gradients without any softening (Gemini 2026-12-22; our own length-scale-note section 13 (B) says the same). So
    "N1 and N2 hold" for softening off means in simple shear only.
-6. **Limits of the analysis:** one material, simple shear, no elasticity, no pressure. With conduction the growth rate is
+6. **Elasticity does not change the result** (Astra 2026-12-22, checked with our numbers: 5.24 / 12.74 / 17.05 per ns with and
+   without it; softening off still shows no growth).
+7. **Growth is not yet non-convergence** (Astra; correct). It also takes disturbances that feed the growth and reach the surface
+   flow. So the verdict on the adiabatic model is a risk we cannot resolve, not a proof that it fails.
+8. **Limits of the analysis:** one material, simple shear, no pressure. With conduction the growth rate is
    about as slow as the base flow itself, so frozen coefficients are only a rough guide there.
 
 ## 4a. What we already knew about heat conduction
@@ -132,8 +139,8 @@ aluminium card are added here.
 **What is still untested:** conduction in our TLSPH code. CS-13c also stopped at mesh failure, within the first few ns, so
 it never covered the whole contact.
 
-**Why it is a weak lead all the same (inference):** conduction can only weaken thermal softening. Switching softening off
-completely is the extreme case, and it left most of the drift. For the surface flow that was measured at R/16 only, not
+**Why it is a weak lead all the same (inference):** conduction mainly weakens thermal softening. Switching softening off
+completely is close to the extreme case (not a strict bound, since conduction also moves heat; Astra), and it left most of the drift. For the surface flow that was measured at R/16 only, not
 as a refinement step.
 
 ## 5. Answer today
@@ -188,6 +195,8 @@ Stop bonding on the SPH host if either holds:
   R/16 only.
 - **Missing:** the surface flow at R/32 with softening off. The §48 files were deleted on 2026-12-02, so it needs new runs,
   about 11–21 h for R/32.
+- **A cheaper version (2026-12-22, from Astra):** the same test on a thin slice of a cylinder, which reaches R/64. See
+  scout/bond-triage-2026-12-22.md section 9. It would come first; the 3D run at R/32 only if the slice looks good.
 - **Proposed already on 2026-12-17:** Astra ("repeat the softening-off experiment at R/32") and Gemini (softening off with a
   weaker spring, "a well-posed hardening model must saturate"). We filed both and did not take them up.
 - **What it would decide:** if the flow still drifts there once the spring's contribution is separated, this host does not

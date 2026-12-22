@@ -53,6 +53,33 @@ def softening_off(eps: float, rate: float) -> tuple[float, float, float, float, 
     return a, eta, 0.0, s0 * rf / math.sqrt(3.0), math.sqrt(3.0) * rate
 
 
+def growth_elastic(k: float, co: tuple[float, float, float, float, float], cond: float, shear: float) -> float:
+    """As growth(), with elastic shear modulus `shear` [Pa]: strain = plastic strain + stress / shear."""
+    a, eta, b, tau0, gd = co
+    p = RHO / k**2
+    d = np.array([RHO * CP, cond * k**2])
+    num = np.polyadd(np.polymul([eta, a], d), [b * tau0, 0.0])
+    den = np.polysub(d, [b * gd])
+    poly = np.polyadd(np.polymul([p, 0.0, 0.0], np.polyadd(shear * den, num)), shear * num)
+    return float(np.roots(poly).real.max())
+
+
+def elasticity_table(lam: np.ndarray, rate: float = 6e7) -> None:
+    """Print the largest growth without and with elasticity (G = 26 GPa, P-HG-Al)."""
+    states = {e: t for e, t, _, _ in adiabat(rate)}
+    print("\nelasticity (G 26 GPa), no conduction: max growth per ns without / with; softening off with")
+    for eps in (0.5, 1.0, 2.0):
+        co = coefficients(eps, states[eps], rate, C)
+        off = (co[0], co[1], 0.0, co[3], co[4])
+        ks = 2 * math.pi / lam
+        g = [
+            max(growth(k, co, 0.0) for k in ks),
+            max(growth_elastic(k, co, 0.0, 26e9) for k in ks),
+            max(growth_elastic(k, off, 0.0, 26e9) for k in ks),
+        ]
+        print(f"  strain {eps}: {g[0] * 1e-9:.2f} / {g[1] * 1e-9:.2f}; {g[2] * 1e-9:.1e}")
+
+
 def viscosity_table(lam: np.ndarray, rate: float = 6e7) -> None:
     """Print growth when a linear shear viscosity [Pa s] is added to Johnson-Cook (softening on, no conduction)."""
     states = {e: t for e, t, _, _ in adiabat(rate)}
@@ -89,6 +116,7 @@ def main() -> None:
                 for x in lam for eps in (0.5, 1.0, 2.0) for rate in (6e7, 1e9))
     print(f"\nsoftening off, no conduction: largest growth over all states and wavelengths {worst * 1e-9:.1e}/ns")
     viscosity_table(lam)
+    elasticity_table(lam)
 
 
 if __name__ == "__main__":

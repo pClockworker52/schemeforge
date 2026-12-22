@@ -56,6 +56,9 @@ Status words: **in use**, **parked** (can be picked up), **closed** (tested, neg
 | Edge resultants around the contact edge (proposal B) | §42 | closed |
 | Stronger rate hardening (viscosity) at 10⁷–10⁹ s⁻¹ instead of JC's C = 0.001 | scout/bond-triage-2026-12-22.md section 3 | idea (named in passing 2026-11-15, 12-14, 12-17; paper estimate only) |
 | Friction before bonding, with bond strength growing with friction work | scout/bond-triage-2026-12-22.md; DECISIONS 2026-11-22 | idea |
+| Thin slice of a cylinder on a block (plane strain, our TLSPH and contact), to reach R/64 | scout/bond-triage-2026-12-22.md section 9 | idea; a 2D strip was proposed 2026-12-17, never built |
+| Stress points instead of the hourglass spring; first step: zero-energy modes of a small block with a free surface | host-brief and host-triage 2026-12-17; scout/bond-triage-2026-12-22.md | idea, never built |
+| Hourglass work against the outward surface flow (virtual work) | scout/bond-triage-2026-12-22.md section 7 | idea; `tl.force_dump` gives the forces |
 | Independent 2D reference without hourglass spring or tangling | scout/bond-triage-2026-12-22.md section 4; driver-check 2026-11-17 | idea; the 2D ALE element here fails Hertz (§5.4) |
 | Hot-spot edge metric | fork proposals 2026-11-25 / 26; DECISIONS 2026-11-26 | closed (dropped) |
 | Applied-traction twin of G1 | fork proposal 2026-11-26 | closed (not approved) |
