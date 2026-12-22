@@ -3707,3 +3707,4 @@ WSL A §77, recomputed by the modeller (spec Results).
   lean against softening as the cause (§41, §48), and the softening-off model already meets the paper test, but its surface
   flow was never read at R/32, although both outside models proposed that on 2026-12-17. Note (sections 4–7), brief, ledger
   (six missing rows) and inventory corrected. The conclusion stands: not shown possible, not shown impossible.
+- **Brief released (Peter: "Send the brief first"),** ahead of a spec for the softening-off run at R/32.

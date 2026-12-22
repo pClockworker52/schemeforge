@@ -1,4 +1,4 @@
-# Bond brief: a converged local bond in 3D (2026-12-22; draft for Peter)
+# Bond brief: a converged local bond in 3D (2026-12-22; released by Peter)
 
 Two prompts for Gemini and Astra, in the two-pass form of `host-brief-2026-12-17.md`:
 1. Paste **PASS 1** into a fresh conversation (memory off, if the tool has it) and wait for the answer.
