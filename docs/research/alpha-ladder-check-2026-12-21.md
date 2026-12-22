@@ -150,3 +150,22 @@ WSL A, in order:
    reported items, the prediction against the result, what was read. Push and stop.
 
 Blind rules hold: simulation output only, nothing from `~/.schemeforge/`, CS-20c sealed.
+
+## Amendment 1 (2026-12-22, modeller; question from WSL A at §77 interim e8ef852)
+
+Adopted as WSL A proposed (option a), with one addition, and reported to Peter. At the stop, no increment, ratio or
+collapse value had been computed or read; only validity, the guard and the per-run reported rows (§77.3–77.4) were
+known. The class does not depend on the choice below.
+
+1. **Class.** §4's first row applies: L16-0.625 fails the guard (2.58 > 2), so the class is **floor**. It uses
+   validity and the guard only, so the §3 stop rule does not block it. Floor α at R/16: 1.25 (guard ratio 1.92).
+2. **I₁** as specified, over bins 0–18 (L16-5 and L16-2.5). If either run lacks a selected point in a bin, that bin is
+   dropped from the sum and the range is stated.
+3. **I₂** over the bins that L16-5, L16-2.5 and L16-1.25 all share (0–16 by the §77.5 report), with the range and
+   bin 16's W fraction stated. It is **reported, not judged** (the class is fixed by row 1).
+4. **Addition: I₁ over the same common range**, and r₂ = I₂ / I₁ on that range, both reported, not judged, so the two
+   increments are compared on equal bins. The unit stays 6.1999 for both ranges.
+5. **Not computed:** I₃ and r₃ (L16-0.625 fails the guard and enters no sum), C₃ (L32-2.5 stopped), u_∞ (only for
+   "levels off").
+6. **Other reported items** as §3, each over the bins both of its runs share, with the range stated: C at α·s = 1
+   (L8-2.5 against L16-5), V4a against L16-2.5, and the per-bin u tables of every finished run, L16-0.625 included.
