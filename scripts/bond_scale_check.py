@@ -46,6 +46,13 @@ def growth(k: float, co: tuple[float, float, float, float, float], cond: float) 
     return float(np.roots(poly).real.max())
 
 
+def softening_off(eps: float, rate: float) -> tuple[float, float, float, float, float]:
+    """Return what `coefficients` returns, without thermal softening (section 48: T_m = 1e20, so CT = 1, b = 0)."""
+    rf, s0 = 1.0 + C * math.log(rate / RATE0), A + B * eps**N
+    a, eta = B * N * eps ** (N - 1.0) * rf / 3.0, s0 * C / rate / 3.0
+    return a, eta, 0.0, s0 * rf / math.sqrt(3.0), math.sqrt(3.0) * rate
+
+
 def main() -> None:
     lam = np.logspace(-9.5, -4.5, 501)  # m, wavelengths
     print(f"spacings: R/16 {R / 16 * 1e6:.3f} um, R/32 {R / 32 * 1e6:.4f} um, R/64 {R / 64 * 1e6:.4f} um")
@@ -64,6 +71,9 @@ def main() -> None:
                 print(f"  {name:24s} max growth {g[i] * 1e-9:9.2f}/ns at wavelength {lam[i] * 1e6:8.4f} um"
                       f" (>= half max: {half[0] * 1e6:.4f}-{half[-1] * 1e6:.3f} um);"
                       f" at 2 s, R/32: {g32 * 1e-9:.2f}/ns")
+    worst = max(growth(2 * math.pi / x, softening_off(eps, rate), 0.0)
+                for x in lam for eps in (0.5, 1.0, 2.0) for rate in (6e7, 1e9))
+    print(f"\nsoftening off, no conduction: largest growth over all states and wavelengths {worst * 1e-9:.1e}/ns")
 
 
 if __name__ == "__main__":

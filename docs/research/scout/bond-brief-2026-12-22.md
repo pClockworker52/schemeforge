@@ -12,6 +12,9 @@ solver we use, what we suspect or what we tried. Pass 2 hands over all of that, 
 **Blind check:** no cold-spray paper, author, DOI or measured value is named. The ring pattern is described
 qualitatively, as in the 2026-12-02 brief. No ring-radius rule is mentioned (CS-20c is sealed).
 
+**Audited 2026-12-22 against the full record** (bond-proof-question-2026-12-22.md section 7). Left out of the pass-2 table on
+purpose: the ring rule and its checks (sealed), and the closed-form critical-speed laws (not a local bond).
+
 ## PASS 1 — paste everything between the two lines below
 
 ---
@@ -83,11 +86,13 @@ configuration, and a penalty "hourglass" spring with Young's modulus suppresses 
 aluminium, 600 m/s, radius 10 µm. Johnson–Cook plasticity with thermal softening, **no heat conduction**. Contact
 between triangulated surfaces with exact overlap, frictionless.
 
-**What converges:** contact radius over time, contact timing, peak force, energy balance, elastic impact against Hertz.
-The area that ever touches also converges.
+**What converges with the mesh:** contact radius over time, contact timing, peak force, elastic impact against Hertz. The
+total energy is conserved. The area that ever touches also converges, but no physical criterion for *where* it bonds has. The
+contact radius still shifts by about 4 % when the spring is weakened to a quarter.
 
 **What does not:** the outward flow of the substrate surface under the particle (it grows by about a third from R/16 to
-R/32), slip and opening between the surfaces, and which bonds survive the rebound.
+R/32), slip and opening between the surfaces, the rebound speed, the energy stored in the layer next to the interface, and
+which bonds survive the rebound.
 
 **What we tried**
 
@@ -96,19 +101,26 @@ R/32), slip and opening between the surfaces, and which bonds survive the reboun
 | 2D axisymmetric finite elements | mesh collapses at the contact edge, earlier when refined |
 | Ordinary (updated) SPH with a cohesive bond | fails basic contact and bond tests |
 | Heat conduction, tested on 3D bricks against a twin without it | refuted: the edge degrades with refinement either way; the runs stopped within a few ns |
-| Thermal softening switched off completely in the particle code | most of the drift stays, so conduction, which can only weaken softening, is a weak lead for us |
+| Thermal softening switched off completely in the particle code | the rebound settles better, the substrate energy hardly; the surface flow was read at R/16 only (small change). Conduction can only weaken softening, so it is a weak lead for us |
+| A material length added to the plasticity (non-local or gradient model) | closed before a build. We see no shear band that narrows with the spacing, and softening off bounds the gain. A length we can resolve smears a band about as wide as the particle radius; one that gives a real band is far below our spacing |
 | Bonding by thresholds on surface stretch and pressure | bonds the centre first; no threshold gives a ring |
 | Non-local or averaged drivers (plastic work near the edge, pressure times slip, averaged stretch) | none converges |
+| Energy or force measures around the edge (energy of the interface layer in 3D; lever arm of the contact force in 2D, on a smooth elastic contact) | neither converges at the spacings we can reach |
+| Solver-native contact, or merging the particle kernels across the interface | the contact can never bond; the merged bodies have no interface |
+| Bonds between particle pairs | the bonded area depends on how the two lattices line up, from a few % to 4 times; solved by surface triangles with fixed bond points |
+| Particle lattice shifted, rotated or randomly disturbed | the rebound moves by 20–40 % of a refinement step; with triangulated contact this disappears, but the drift stays |
 | Cohesive laws of several strengths, with and without sticking | bond survival depends on the resolution |
 | Bond law that reads only the normal opening | the opening itself does not converge |
 | Differences between paired runs (bond on and off, target soft and hard) | errors do not cancel reliably |
-| Other hourglass forms (yield-stress based, viscous) | the surface layer becomes disordered |
-| Weaker spring at fixed spacing | the flow keeps growing, then our disorder limit stops the series |
-| Three different treatments of the free surface | each shifts the flow; none reduces the change per refinement |
+| Other hourglass forms (yield-stress based, viscous) | the surface layer becomes disordered, by our own measure, which takes the stiff spring as its reference and has been criticised for that |
+| Weaker spring at fixed spacing | the flow keeps growing, then our disorder limit stops the series. Done at R/16; a weaker spring was never completed at R/32 on this set-up |
+| Three different treatments of the free surface | each shifts the flow; none reduces the change per refinement. A fourth, which completes the kernels across the contact, failed a static test |
 | Rebound-energy model with measured rebound and a fixed contact radius | predicts bonding below a speed, not above |
 
-Never run by us: material point method, Eulerian or ALE codes, peridynamics, stress points, interface friction, and an
-impact with heat conduction in the particle code.
+Never run by us for this impact: material point method, Eulerian or ALE codes, peridynamics, stress points, friction before
+bonding (bonded points that stick were tried), heat conduction in the particle code, and the surface flow at R/32 with
+softening off. We have read published cold-spray work with the first three; none of it showed a converged interface
+state. We also have no independent reference for the plastic surface flow.
 
 **A clue.** The surface flow depends on spring stiffness times spacing: halving either has nearly the same effect. The
 data so far fit a curve with a finite limit and a logarithm without one about equally well.
@@ -119,12 +131,15 @@ data so far fit a curve with a finite limit and a logarithm without one about eq
    mean is enough, unless q sits at the threshold over a finite area or the bond changes the motion.
 2. *Our present model cannot be fully resolved at our spacing.* We linearised simple shear with softening. Without rate
    dependence or conduction, disturbances grow without bound as the wavelength shrinks. With Johnson–Cook's weak rate
-   dependence, growth is bounded but strong down to tens of nanometres and below.
+   dependence, growth is bounded but strong down to tens of nanometres and below. *Against us:* our runs show no band that
+   narrows with the spacing, so this may not be what drives the drift we see.
 3. *But that is not a general proof.* (It only blocks the proof. We do not regard conduction as a cure; see the table.)
    With aluminium's conductivity the peak growth drops by a factor of about 90 to 300, to
    roughly a 4-fold growth over the whole contact. At average strain rates (6·10⁷ per second) the strongly active
    wavelengths lie above about 0.6 µm, twice our finest spacing. At 10⁹ per second they reach down to 0.14 µm.
-4. *So* we can argue against the adiabatic model, but not against a converged local bond in general.
+4. *Without softening* the same analysis finds no growth at any wavelength, with no conduction and no added length. That
+   model is less physical, but nothing in this argument forbids it from converging.
+5. *So* we can argue against the adiabatic softening model, but not against a converged local bond in general.
 
 **Questions**
 1. **Attack the argument.** Is any step wrong or incomplete? Does the picture change with elasticity, high pressure, the

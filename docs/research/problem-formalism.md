@@ -109,7 +109,9 @@ in the mean and does not sit at the threshold over a finite area, the bonded are
 singular edge (lemma and proof: [bond-proof-question-2026-12-22.md](bond-proof-question-2026-12-22.md) section 2).
 
 **Addition to (b), 2026-12-22:** linear stability of simple shear (`scripts/bond_scale_check.py`): JC's rate term bounds the
-growth but leaves it strong down to tens of nm; conduction (k = 237 W/(m K)) cuts it to about 0.06 per ns.
+growth but leaves it strong down to tens of nm; conduction (k = 237 W/(m K)) cuts it to about 0.06 per ns; with softening
+off nothing grows at any wavelength. This is about the equations: section 5(i) stands, localisation is not the main driver
+of our drift.
 
 ## 3. Check output (`uv run python scripts/formalism_check.py`, 2026-11-22)
 

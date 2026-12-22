@@ -3702,3 +3702,8 @@ WSL A §77, recomputed by the modeller (spec Results).
   softening off left most of the drift (§48, §63). Conduction blocks the proof; it is not a new lead (note, section 4a). problem-formalism.md 2(c) corrected: a threshold bond does not need converged point values.
 - **Open for Peter:** the stopping rule (section 6 of the note) and sending the brief.
 - **Not yet done:** the outside review (5d7e6c2) is read and its two main claims (limit fits, contact growth) recomputed; its triage is not recorded.
+- **Audit the same day (Peter: "double check if there are additional similar issues"):** a second repeat found. The note and
+  its stopping rule leaned on a resolvable physical length, the route Peter closed on 2026-12-02. Also missed: our runs
+  lean against softening as the cause (§41, §48), and the softening-off model already meets the paper test, but its surface
+  flow was never read at R/32, although both outside models proposed that on 2026-12-17. Note (sections 4–7), brief, ledger
+  (six missing rows) and inventory corrected. The conclusion stands: not shown possible, not shown impossible.

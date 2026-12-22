@@ -2,7 +2,8 @@
 
 Status: **working note by the modeller, for Peter; not a spec, no run.** Peter's request of 2026-12-22: state "is it
 hopeless?" as a proof question. Numbers come from `scripts/bond_scale_check.py` unless a § is given (§ =
-opencourant-verification.md). Marks: **PROVED** (short proof here), **LINEAR** (linear stability of a simplified
+opencourant-verification.md). **Audited the same day against the full record (Peter's request); what the first version
+missed is in section 7.** Marks: **PROVED** (short proof here), **LINEAR** (linear stability of a simplified
 sub-problem), **OPEN**.
 
 ## 1. The question
@@ -40,6 +41,10 @@ motion. Let q_s be the computed quantity, and let areas be fractions of the cont
 *Proof.* If b_s ≠ b at X, then q and q_s lie on different sides of q*. So either |q − q*| ≤ η, or |q_s − q| > η. The
 area of the second set is at most ∫|q_s − q| dA / η (Markov). ∎
 
+**Relatives in our own record.** The lesson behind it is not new here: "judge finite quantities, not point values at a
+singular edge" (length-scale-note section 13, DECISIONS 2026-11-24), and §60 already says that a bonded area cannot
+converge where the demand sits at the threshold. The lemma only adds the exact condition.
+
 **Consequences:**
 - If the mean error of q goes to zero, and q does not equal q* on a set of positive area, the bonded area converges.
   Singular values at an edge do no harm as long as they are integrable.
@@ -57,16 +62,21 @@ whole class ends direct computation for that class. N3–N5 are weaker: a failur
 
 | # | Needed | If it fails | Where we stand |
 |---|---|---|---|
-| N1 | the model's equations are stable at short wavelengths | no method of any kind can converge | fails without rate dependence and conduction (section 4) |
-| N2 | the shortest active length is affordable to resolve | converges in principle, not for us | fails for the adiabatic model; not shown to fail with conduction (section 4) |
-| N3 | q is not flat at the threshold | the area flips with small errors | OPEN; §59's rim points sat at the threshold |
+| N1 | the model's equations are stable at short wavelengths | no method of any kind can converge | fails with softening but without rate dependence and conduction; **holds with softening off** (section 4) |
+| N2 | the shortest active length is affordable to resolve | converges in principle, not for us | fails for the adiabatic softening model; not shown to fail with conduction; no such length with softening off (section 4) |
+| N3 | q is not flat at the threshold | the area flips with small errors | fails for the one law we diagnosed: the R/16 rim sits at the failure opening δ_c (§59, §60); OPEN for others |
 | N4 | the method's own errors vanish, and are small at affordable s | this method fails, others may not | OPEN; the spring error follows α·s (§64), and a limit is neither shown nor excluded (outside review 2.3) |
-| N5 | feedback from the bond to the motion is stable | the result jumps between bonded and rebound | OPEN; expected close to the critical velocity |
+| N5 | feedback from the bond to the motion is stable | the result jumps between bonded and rebound | OPEN; expected close to the critical velocity. Raised before as bistability (brainstorm 2026-11-18, #5 and #9), which led to CS-22, CS-22b and CS-23: the bond response dR did not converge (§30, §31, §39) |
 
 ## 4. The strongest argument we have, and where it stops
 
 Thermal softening: beyond a plastic strain of about 0.37 our aluminium weakens as it shears (problem-formalism.md
 §2(b)). Small disturbances then grow. The growth rate depends on what else the model contains.
+
+**Read this first: our own runs lean against this mechanism as the cause of the drift.** The band check found no shear band
+that narrows with the spacing on TLSPH (§41), and softening off left most of the drift (§48, §63). problem-formalism.md
+§5(i) already says that thermal localisation is not the main driver. So this section is about what the *equations* allow,
+not a diagnosis of our runs.
 
 **LINEAR** (homogeneous shear, frozen coefficients, P-HG-Al, rate 6·10⁷ s⁻¹, strain 0.5 / 1 / 2):
 
@@ -75,6 +85,7 @@ Thermal softening: beyond a plastic strain of about 0.37 our aluminium weakens a
 | no rate dependence, no conduction | grows without bound as the wavelength shrinks | none | N1 fails: no method can converge |
 | **rate dependence, no conduction (our runs)** | 5 / 13 / 17 per ns | below 0.05–0.11 µm, down to the nm range | N1 holds; **N2 fails** (R/32 = 0.31 µm) |
 | rate dependence and conduction | 0.06 / 0.06 / 0.05 per ns | about 0.6 µm; peak at 1.4–1.5 µm | N1 holds; about 2 s at R/32, borderline but reachable |
+| **softening off** (the model of §48) | none: every disturbance is neutral or decays | none | N1 and N2 hold without conduction and without any added length |
 
 At a local rate of 10⁹ s⁻¹ (assumed for the edge) the conductive growth stays at 0.06–0.07 per ns, but the strongly active range
 reaches down to 0.14 µm, below our finest spacing.
@@ -123,17 +134,72 @@ as a refinement step.
 - **A proof that it is hopeless: no.** The strongest argument covers the adiabatic model only.
 - **A proof that it is possible: also no.** Existence and uniqueness for 3D impact with contact and finite plasticity
   are, to the modeller's knowledge, open problems.
-- **A universal "no" is probably false (reasoning, not proved).** A model with a physical length that we can resolve
-  should be able to meet C1–C3. The harder question is whether such a model still describes the real bond, where the
-  oxide film is nanometres thick. **No proof can answer that; only measurements can.**
+- **A universal "no" is probably false (reasoning, not proved).** A hardening model without softening has no unstable
+  short waves at all, so nothing in section 4 forbids a converged result for it. The harder question is whether such a
+  model still describes the real bond, where the oxide film is nanometres thick. **No proof can answer that; only
+  measurements can.**
+- **A model with a physical length is not the easy way out** that the first version of this note suggested. Section 5a.
+
+## 5a. What we already knew about a physical length
+
+Peter stopped this route on 2026-11-24 and closed it on 2026-12-02. The first version of this note rested on it without
+saying so.
+
+| When | What | Result |
+|---|---|---|
+| 2026-11-24 (§40) | does OpenCourant offer a material length? | no: `/NONLOCAL/MAT` acts on damage only and is ignored on quads and TLSPH; a build costs 7–8 task sessions on TLSPH |
+| 2026-11-24 (§41) | does a band narrow with the mesh, as a missing length would imply? | no band narrows; verdict intermediate |
+| 2026-12-02 (§48) | softening off, the most that a length against softening could achieve | most of the drift stays; Peter closed the route |
+
+**The dilemma of the length (INFERENCE; uses second-hand band and grain sizes, length-scale-note section 11):**
+- A length of one grain (about 2 µm) can be resolved at R/32, but the band it makes is several times wider, about the
+  particle radius. It would smear the ring, which C4 needs.
+- A length that gives the real band width would need a spacing near R/400, far beyond C1's "affordable".
+
+So for models that rely on such a length, C1 and C4 pull against each other. This is the nearest thing to a "no" we have
+for that class, but it is a scaling estimate for one form of the model, not a proof. **Not tested:** a length that smooths
+only the strain spike in the outermost particle layer.
+
+**Do the reasons for closing still hold (Peter's question, 2026-12-22)?** Mostly. Softening off is the upper bound of what a
+length against softening can achieve, and most of the drift stayed. The weak spot: that was measured on rebound and energy,
+on the older pair contact, never on the surface flow at R/32, which the converged-bond target depends on. So the length
+itself is not worth retrying now. The softening-off run at R/32 (section 6) comes first: if the flow still drifts with the
+spring separated, the closure holds; if it settles, reopening is justified.
 
 So a proof is the most rigorous statement about *equations*. It says nothing about whether the equations are right.
 
 ## 6. Proposed stopping rule (for Peter to accept or change)
 
 Stop bonding on the SPH host if either holds:
-1. **Proof:** N1–N5 is shown to fail for every model that has a resolvable physical length, or
+1. **Proof:** for every model that passes N1 and N2 at a length we can resolve, one of N3–N5 or C2–C5 is shown to fail, or
 2. **Test:** a model that passes N1 and N2 on paper is run, and its mean surface-flow change still does not shrink from
    R/16 to R/32, with the spring's contribution separated. That needs a frozen spec first.
 
+**The test in 2 is half done, and was proposed before.** The softening-off model passes N1 and N2.
+- **Done:** §48 ran it at R/8, R/16 and R/32 on the older contact. The rebound settles better (last step 0.079 of its value,
+  against 0.137 with softening), but the substrate energy does not (0.047 against 0.057). §63 read the surface flow at
+  R/16 only.
+- **Missing:** the surface flow at R/32 with softening off. The §48 files were deleted on 2026-12-02, so it needs new runs,
+  about 11–21 h for R/32.
+- **Proposed already on 2026-12-17:** Astra ("repeat the softening-off experiment at R/32") and Gemini (softening off with a
+  weaker spring, "a well-posed hardening model must saturate"). We filed both and did not take them up.
+- **What it would decide:** if the flow still drifts there once the spring's contribution is separated, softening is not the
+  obstacle and the particle code itself is, which is reason 2 to stop on this host. If it settles, the particle code can
+  converge and the missing piece is the material model.
+
 Until then the honest status is "not shown possible, not shown impossible".
+
+## 7. Audit of 2026-12-22: what the first version missed
+
+Peter asked for a check against the full record. Beyond heat conduction (section 4a):
+
+| Missed | Already in the record | Changed |
+|---|---|---|
+| a resolvable physical length as the way out | stopped 2026-11-24, closed 2026-12-02 (§40, §41, §48) | sections 5, 5a, 6 |
+| softening instability as "the strongest argument" | our runs lean against it as the cause (§41, §48, formalism §5(i)); length-scale-note §13 already criticised using it untested | section 4 opening |
+| softening off as a model that passes N1 and N2, and its R/32 test | run in §48 without reading the surface flow; proposed by both outside models on 2026-12-17 | sections 3, 4, 6 |
+| "judge averages, not points" | length-scale-note §13, DECISIONS 2026-11-24, §60 | section 2 |
+| feedback between bond and motion | brainstorm #5 and #9, CS-22 to CS-23 | N5 |
+
+**Holds after the audit:** the lemma and its proof, conditions C1–C5, the correction of problem-formalism.md §2(c), and the
+answer "not shown possible, not shown impossible".

@@ -5,7 +5,9 @@ An index, not a register. It says what exists, where it is recorded, its status 
 
 Why this exists: on 2026-12-18 the modeller proposed a boundary-consistent integration without first finding that
 VCI and VCIMR had been built and parked in November. **Before proposing a method, search this file, solver-facts.md,
-DECISIONS.md and the fork's `hvi/CHANGELOG.md`.**
+DECISIONS.md and the fork's `hvi/CHANGELOG.md`.** Added 2026-12-22: also search the ledger multi-particle-tried.md, the
+`scout/` triages and length-scale-note-2026-11-20.md. The same holds for ideas and arguments in notes and briefs, not only
+for specs: heat conduction and the physical length were both presented again that day as if they were open.
 
 Status words: **in use**, **parked** (can be picked up), **closed** (tested, negative or superseded), **ready**
 (built, not yet used for its purpose), **idea** (never run in the solver).
@@ -29,7 +31,7 @@ Status words: **in use**, **parked** (can be picked up), **closed** (tested, neg
 
 | What | Where | Status | Why it matters now |
 |---|---|---|---|
-| κ table (switch radius across speeds and materials) | §54; `switch2_*.csv` | ready | kinematic input; may supply the a_f(V) the on-hold spec needs |
+| κ table (switch radius across speeds and materials) | §54; `switch2_*.csv` | ready | kinematic input. It cannot supply a_f(V) (corrected 2026-12-22): these quad runs stop at 0.02–0.08 D/V, long before the contact reaches its final radius |
 | Switch radius from a fitted a(t) | switch-check-2026-11-18.md; solver-facts §1 | ready (thin margins) | same |
 | CS-20c scoring (`scripts/ring_k_fit.py`) | CS-20c spec | ready | waits on the held-out PDFs |
 | Thornton rebound law and its predictions (`scripts/e0_law_predict.py`) | DECISIONS 2026-12-05; WSL B b22 | ready | e₀(V) input |
