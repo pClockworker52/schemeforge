@@ -68,3 +68,36 @@ multiplies the weights by the number of layers.
 - Gate: `hvi/scripts/disk_gate.sh` before every runner (ceiling 390 GB). WSL uses 196 GB now.
 - C: has 20 GB free. The WSL image (396 GiB) has not been compacted, so new files reuse its free space.
 - Estimate for the whole task: below 60 GB. The numbers follow from the cost check in part 2.
+
+# Part 2: short engine checks (after part 1 was pushed in 9abcd4c)
+
+Four shortened diagnostic runs on separate decks (fork scripts `ts_smoke.py`, `ts_smoke_read.py`, 987963c80; rows `thin_slice_checks.csv`,
+item "setup"). **None is a rung, control or grid run.** Read: listings, set-up quantities and timings. No u(b), no t_rb.
+
+| Deck | Length | Result |
+|---|---|---|
+| S16-5 (three layers, 5-column cylinder skin) | 0.10 D/V | normal end, 808 cycles, 11 s on 8 threads |
+| S16-5-y5 (five layers) | – | **engine stop at set-up: "contact.facets: bad vertex line"**, as part 1 predicted |
+| S64-5 | 0.01 D/V | normal end, 297 cycles, 64 s on 8 threads |
+| Q32-100 (quads, plane strain, softening off) | 0.05 D/V | normal end, 765 cycles, 2 s |
+
+| Section 9 point | Engine check |
+|---|---|
+| Two parallel planes, TLSPH, facet contact | works: 3 slide planes, planes 2 and 3 with equal image counts; largest correction-matrix condition 2.85 (R/16), 3.23 (R/64) against the limit 30 |
+| Blocked y motion | works: largest y displacement 0, bottom row fixed (within the precision of the converted frame, about 2·10⁻⁵ s) |
+| Layer-mean skin, y offset | works with three layers: x and z of a column equal across the layers at 3.33 ns (difference 0 at that precision) |
+| Mass, energy, contact (S16-5) | cylinder mass / exact 0.99999995; B 1.0000–1.0023; cylinder z-momentum down to 0.867 of its start |
+| Plane-strain quads, LAW4, TYPE5 | run; mass / exact 0.9996 (polygon); z-momentum down to 0.581; no out-of-plane motion. The Hertz test S5 is still open |
+
+**Not covered by the engine's own checks:** its stretch check tests interior forces only on particles whose neighbourhood has no
+image. A three-layer slice has none ("0 particles"), so that line is empty here.
+
+## Cost and disk (from these runs; INFERENCE, the time step falls later in the run)
+
+| Run | Estimate | Spec |
+|---|---|---|
+| R/16 | about 2–5 min on 8 threads | minutes |
+| R/32 | about 20–40 min | about 1 h |
+| R/64 | about 2–4 h alone, longer three at a time | about 9 h |
+
+Disk: about 1 GB of frames per R/64 run, below 20 GB for the whole task.

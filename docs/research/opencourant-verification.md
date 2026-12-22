@@ -10760,3 +10760,54 @@ falls was not examined.
 
 No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch
 files, specs and task files are not edited. `check_untouched.sh` is green before every fork commit. **Stopped.**
+
+## 78. Thin-slice check: interim, stopped at the preflight (task 2026-12-22-a; spec thin-slice-check-2026-12-22.md, frozen as drafted in d6540c1)
+
+**Stopped with a question, no rung or judged run made.** Two set-up points of spec section 9 cannot be built as written on
+engine e78eb43c1. Both come from one limit: the facet reader takes at most 16 weights per skin vertex
+(`hvi_facet.F90:55`, `:617`). Averaging over the layers multiplies the weights.
+
+- Preflight: `results/thin_slice_preflight.md` (part 1 in 9abcd4c, before any engine call; part 2 after it).
+- Rows: `thin_slice_{decks,skin,checks}.csv`. Fork scripts: `ts_cs26.py`, `ts_eval.py` (e8f8ce25c), `ts_smoke*.py` (987963c80).
+
+### 78.1 What fails
+
+1. **S2 (five layers).** The substrate's plane columns need 2 columns × 2 depths × 5 layers = 20 weights. The engine stops at
+   set-up ("contact.facets: bad vertex line").
+2. **The cylinder skin.** Host B uses the 16 nearest particles. A three-layer mean leaves room for 5 columns. At R/16 the
+   weights then run from −8.4 to 14.7, with Σ|w| up to 29.8 (host B16: −0.72 to 0.96, 2.8). R/8, R/32 and R/64 are milder
+   (Σ|w| 4.0–4.6), but still above the host. R/16 carries S1, S2, gate G and a third of the grid.
+
+### 78.2 What works
+
+- **Three layers in the engine** (R/16 to 0.10 D/V, R/64 to 0.01 D/V): two parallel planes, blocked y, F2 layers, and the layer-mean
+  substrate skin with 12 weights. The layers of a column stay equal, y does not move, B is 1.0000–1.0023.
+- **Plane-strain quads** with Isolid 17, LAW4 and TYPE5 start and run. S5 has not been run.
+- **S4 passes. S3 passes on R/16, R/32 and R/64.** On R/8 the u part gives 2.8·10⁻³ R against 10⁻³ R.
+- **Cost** looks lower than the spec's: R/64 about 2–4 h alone.
+
+### 78.3 Questions to the modeller
+
+1. **How should the skins be built?**
+   - **(a) Raise the limit in the engine** (`mw` 16 → 40 on a new fork branch; `mp` follows as 6 mw). Eight columns then fit with
+     three and with five layers: Σ|w| 2.3–2.4, condition 53–88, better than host B. It is an array size, not physics. It needs a
+     build and the usual neutrality checks (T-A0, one host deck). The spec expected no code change. **I recommend (a).**
+   - **(b) No code:** drop or redefine S2, and accept 5 columns or name another stencil. The R/16 skin would then differ in quality
+     from the other meshes, which could mimic a mesh effect. I have not tested another stencil.
+2. **Number of cylinder columns,** if (a): 8 (my proposal), or another.
+3. **S3 on R/8:** must it hold? R/8 is only the x = 2 control, and gate G uses R/16 and R/32. The planted field is my choice.
+4. **Readings T1 (u as the mean over the bin along the skin), T3 (guard = largest of the six layer and component values) and the
+   graded quad block:** confirm or correct (preflight, "Readings to confirm").
+
+### 78.4 Deviations so far
+
+1. The first u code failed S3 (bin-sampling bias, up to 0.0066 R) and was replaced before any run.
+2. The short engine checks ran after a set-up point had failed in part 1. They complete the section 9 list and the cost check;
+   they judge nothing.
+
+### 78.5 What was read
+
+The spec, the task, the procedure, solver-facts; fork sources at e78eb43c1 (`tl_mod.F90`, `hvi_facet.F90`) and the host's deck
+builders; host B's decks and `fi_meta.json`; listings, the time history and the last frame of the short runs. No measured data, no
+CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not
+edited. **Stopped.**
