@@ -10668,7 +10668,7 @@ Fork scripts on `cs14-bondpt`:
   - e(off), ε_p,max and A_hg grow;
   - W_hg/KE0 falls (0.0549, 0.0501, 0.0465);
   - the contact radius a(t_rb) shrinks (1.279, 1.254, 1.232, 1.217 R);
-  - t_rb moves later by one third of a frame interval per halving.
+  - t_rb moves later: 23.334, 24.001, 24.334 and 24.668 ns.
 - C at α·s = 1, V4a against L16-2.5, and the per-bin increments are not computed: they are written by `judge`, which
   stopped.
 
@@ -10683,7 +10683,7 @@ The last bin with any selected point per run:
 | Run | Last bin with a selected point | W fraction there |
 |---|---|---|
 | L8-2.5 | 20 | 0.695 |
-| L16-5 (§63 M0) | ≥ 18 (all judged bins 1.0) | – |
+| L16-5 (§63 M0) | 21 (the M0 rows: 22 contact bins, 0–21) | – |
 | L16-2.5 | 19 | 0.135 |
 | L16-1.25 | 16 | 0.492 |
 | L16-0.625 (not judged) | 14 | – |
