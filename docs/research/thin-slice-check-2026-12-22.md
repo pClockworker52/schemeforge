@@ -1,6 +1,6 @@
 # Thin-slice check, 2026-12-22: does the substrate surface flow have a limit, and does the hourglass spring hide it? (frozen)
 
-Status: **frozen 2026-12-22 (Peter: "Freeze slice spec"), as drafted in d6540c1.** Nothing below has been run. `kind = check`. No hunch, no budget slot. No bond anywhere in it.
+Status: **frozen 2026-12-22 (Peter: "Freeze slice spec"), as drafted in d6540c1; amendment 1 at the end (2026-12-22, pre-data).** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot. No bond anywhere in it.
 Origin: Astra's thin cylinder and Gemini's independent 2D reference (scout/bond-triage-2026-12-22.md, sections 8–9).
 
 ## In plain words
@@ -189,3 +189,50 @@ WSL A, after the freeze:
 3. Control and gate G. **Stop and report.**
 4. Main grid, then the slice at V_q: run, validity and guard rows before any u.
 5. Classes with committed scripts, reported items, write-up as §78 (deviations first).
+
+## Amendment 1 (2026-12-22, modeller, pre-data; questions from WSL A at §78 interim 48bcc4f)
+
+State of knowledge: preflight only. No rung S1, S2 or S5, no quad, control or grid run exists; no u of any run has been read.
+Known were the deck and skin rows, S3, S4 and four short engine checks (set-up quantities and timings).
+
+**Answers**
+
+1. **Skins (Q1): option (a).** Raise `mw` in `hvi_facet.F90` from 16 to 40 on a new fork branch from `cs22-facetplane`
+   e78eb43c1; `mp` = 6 mw follows. Nothing else changes. Read by the modeller in that source: `mw` sizes only the weight
+   arrays, the read and the stop test, and a line of 40 weights fits the 4096-character buffer. The new build replaces
+   e78eb43c1 for **every** slice run.
+   - **Neutrality, before any rung:** T-A0, and the host B16 deck to 0.10 D/V on one thread with both builds. Every result file
+     identical, in the sense of §65's amendment 1 item 1. Otherwise stop and ask.
+   - Reason against (b): at R/16 five columns give Σ|w| 29.8 against 4.0–4.6 on the other meshes. That is a mesh effect made by
+     the skin, in a check that is about mesh effects.
+2. **Cylinder columns (Q2): 8,** on every mesh and for three and five layers. Their reach is about 2.3 s, close to the 2.0 s of
+   host B's 16 particles (half-space count, own arithmetic). Six columns would match the reach but not the conditioning (up to 778
+   against 88). The skin and deck rows are regenerated and committed before the rungs.
+3. **S3 on R/8 (Q3): not required.** The u of R/8 enters no gate and no class. The 2.8·10⁻³ R is stated beside it wherever it
+   is reported. S3 stays required on R/16, R/32 and R/64.
+4. **Readings (Q4):** T1 confirmed. T3 confirmed: the largest of the six values, which is stricter than a pooled RMS; all six
+   reported. The quad block is confirmed with item 7 below.
+
+**Corrections to the spec (errors of the modeller, found while answering)**
+
+5. **Gate G used two different denominators.** The 3D value 0.24 is Σ|u_B32 − u_B16| / Σ|u_B32| (§61 rows, γ 0.2, bins 0–18: 0.241).
+   ε(R/32, R/16) as defined in section 4 divides by the coarse mesh, which gives 0.317 for the same rows. **The gate is
+   ε(R/16, R/32) ≥ 0.12, divided by R/32,** which is half the 3D value as intended and stricter than the text. In addition the signed
+   sum must be positive (R/32 flows further out than R/16); a drift inwards is not our problem. The same rule holds everywhere:
+   divide by the finer mesh, so V_q's test is ε(R/64, R/128) ≤ 0.05, and by the quads in the reference class.
+6. **Run times were given in D/V, but the contact time is not proportional to D/V across speeds.**
+   - *Slice at 600 m/s:* 40 ns stays. If a control run has no t_rb by then, the end is raised for **all** runs to 1.3 times the
+     latest control t_rb, before the main grid, and the control is rerun.
+   - *Quads at 100–400 m/s:* end 80 ns; if a run has no rebound by then, double it. Frames every 0.333 ns, as the slice at 600 m/s,
+     so the nearest-frame error is the same.
+   - *Slice at V_q:* frames every 0.333 ns, end 1.3 times the latest quad t_rb at V_q.
+   - *S5:* its own end time, long enough for the peak force; stated in its deck row.
+7. **The graded quad block does not refine far out:** its outermost cell is about 0.3 R on all three meshes, so the convergence
+   test cannot see an error from there. **Extra run at V_q:** R/64 with uniform h over the whole block (about 43 000 quads). If it
+   differs from the graded R/64 by ε > 0.02, uniform blocks replace the graded ones at V_q on all three meshes, and V_q's test is
+   repeated on them.
+8. **Last judged bin:** "the control" in section 4 means R/16 and R/32; the smaller contact half-width of the two at t_rb decides.
+   R/8 does not.
+
+**Unchanged:** the grid, the classes and their limits, the guard limit, the outcome table, the prediction, the stop after gate G.
+WSL A's two deviations (§78.4) are accepted.

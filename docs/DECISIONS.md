@@ -3713,3 +3713,7 @@ WSL A §77, recomputed by the modeller (spec Results).
   points. **Proposed, not decided:** a thin cylinder slice (R/16–R/64) with a quad reference as the first test.
 - **Thin-slice spec frozen (Peter: "Freeze slice spec"),** `thin-slice-check-2026-12-22.md` as drafted in d6540c1; WSL A task
   2026-12-22-a. The stopping rule itself is still not accepted; this test only informs it.
+- **Thin-slice amendment 1 (modeller, pre-data; answer to §78 interim 48bcc4f):** engine weight slots 16 → 40 on a new fork
+  branch with neutrality checks, 8 columns per cylinder vertex, S3 not required on R/8. Two errors of the modeller corrected:
+  gate G mixed two denominators (now divided by R/32, limit 0.12 unchanged, drift must be outward), and end times were given in
+  D/V across speeds. One uniform-mesh quad run added.

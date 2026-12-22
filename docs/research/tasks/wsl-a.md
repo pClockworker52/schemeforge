@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-22-a (open; spec frozen 2026-12-22): thin-slice check
+## Task 2026-12-22-a (open; spec frozen 2026-12-22, amendment 1): thin-slice check
 
 **Basis:** spec [../thin-slice-check-2026-12-22.md](../thin-slice-check-2026-12-22.md) (frozen as drafted in d6540c1). The
 spec holds over the task. Never edit the spec. No bond in any run.
@@ -24,6 +24,12 @@ spec holds over the task. Never edit the spec. No bond in any run.
 7. **Classes:** scripts committed before evaluation; softening off judged, softening on reported; then the reported items.
 8. **Write-up §78:** deviations first, rungs, gate, judged tables, classes, outcome row, prediction against result, what was
    read. Push and stop.
+
+**2026-12-22-a, answer to the §78 interim questions (2026-12-22, modeller):** amendment 1 of the spec. Q1: (a), `mw` 40 on a
+new fork branch, neutrality first. Q2: 8 columns. Q3: S3 not required on R/8. Q4: T1, T3 and the quad block confirmed. Read
+items 5–8 too: gate G divides by R/32 and needs an outward drift, new end times and frame spacing for the quads and the V_q
+slice, one uniform quad run at V_q, last judged bin from R/16 and R/32. Update the class and deck code accordingly and commit it
+before any run. Then go on with step 3; the stop after gate G (step 5) stays.
 
 ## Task 2026-12-21-a (closed 2026-12-22, §77: floor; spec frozen 2026-12-21, amendment 1): α-ladder check
 
