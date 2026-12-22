@@ -10589,53 +10589,66 @@ The result is the class the modeller rated most likely.
 No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch
 files, specs and task files are not edited. `check_untouched.sh` is green before every fork commit. **Stopped.**
 
-## 77. α-ladder check: stopped before judging; one question to the modeller (L16-1.25 has no selected point in judged bins 17–18); L16-0.625 fails the guard (2.58×) (task 2026-12-21-a; spec alpha-ladder-check-2026-12-21.md, frozen as drafted in 380efd9)
+## 77. α-ladder check: floor (L16-0.625 fails the guard, 2.58×; floor α 1.25 at R/16, guard 1.92) (task 2026-12-21-a; spec alpha-ladder-check-2026-12-21.md, frozen as drafted in 380efd9; amendment 1 in a797543)
 
-Kind: check, four new runs on the §63 build 2bcd9546b and one stopped run. **Interim section: no class has been
-assigned.** The judgement script stopped on the spec's rule "a judged bin without a selected point in any judged run:
-stop and ask". The question is in 77.5.
+Kind: check, four new runs on the §63 build 2bcd9546b. A fifth run, L32-2.5, was stopped at Peter's request.
 
 All numbers come from committed rows in `docs/research/opencourant/results/`:
 - the preflight `alpha_ladder_preflight.md` and `alpha_ladder_decks.csv` (3427525);
-- the M0 rows in `alpha_ladder_bins.csv` (5e639f8);
-- the run, validity and guard rows `alpha_ladder_runs.csv` (445967b, and L32-2.5 in 3f57721), committed before any
-  u was computed;
-- the frame-0 and u rows in `alpha_ladder_bins.csv` (c937923);
-- the reported per-run rows `alpha_ladder_verdict.csv` (cbc8525).
+- the M0 rows (5e639f8);
+- the run, validity and guard rows `alpha_ladder_runs.csv`: 445967b, and L32-2.5's in 3f57721. They were committed
+  before any u was computed;
+- the frame-0 and u rows (c937923);
+- the reported per-run rows (cbc8525);
+- the judged and reported rows by amendment 1 in `alpha_ladder_{bins,verdict}.csv` (0832caa).
 
 Fork scripts on `cs14-bondpt`:
 - `hvi/decks/al_cs25.py` (875de72c8, e6763c745);
-- `hvi/scripts/al_eval.py` and `hvi/scripts/run_al.sh` (875de72c8);
-- `hvi/scripts/al_judge.py` (5d1843d4b, committed before any run; deviations 1–2 in 827753257 and 74d90dab3).
+- `hvi/scripts/al_eval.py` and `run_al.sh` (875de72c8);
+- `hvi/scripts/al_judge.py` (5d1843d4b, committed before any run). Its later changes are listed in 77.1.
+
+**Class: floor** (spec §4 row 1, amendment 1 item 1).
+- L16-0.625 is valid but fails the guard: its A_hg is 2.58 times the α 5 baseline, against a limit of 2.
+- The lowest α at R/16 that passes is **1.25**, with a guard ratio of 1.92.
+- **Outcome row "floor"** (spec §5): treat it in practice as "keeps going". The floor α and its guard ratio are
+  recorded above. The next steps are Peter's.
 
 ### 77.1 Deviations
 
-1. **L32-2.5 was stopped at Peter's request** on 2026-12-22 at 05:58.
-   - The engine stood at t = 1.17·10⁻⁸ s (0.35 D/V) of 2.0 D/V.
-   - The stop came after the guard rows showed L16-0.625 failing (77.3), which makes "floor" the first class rule
-     that applies, whatever C₃ is.
+1. **Amendment 1** (a797543, the modeller's answer to the §77 interim question e8ef852) holds over spec §3 and §4 for
+   this check.
+   - What prompted it: L16-1.25 has no γ 0.2 point in contact by its own t_rb in judged bins 17 and 18, which
+     triggered the "stop and ask" rule.
+   - The class is floor, from validity and the guard only.
+   - I₁ is computed over bins 0–18.
+   - I₁, I₂ and r₂ on the bins L16-5, L16-2.5 and L16-1.25 share are reported, not judged.
+   - I₃, r₃, C₃ and u_∞ are not computed.
+   - The other reported items use the bins both of their runs share.
+   - Implemented as mode `a1` of `al_judge.py` (600d81f15), committed before it ran.
+2. **L32-2.5 was stopped at Peter's request** on 2026-12-22 at 05:58.
+   - The engine stood at t = 1.17·10⁻⁸ s, 0.35 D/V.
+   - The stop came after the guard rows had fixed the class.
    - Its run row records the stop (valid 0, no guard row). There is no C₃.
-   - `al_judge.py`'s `reported` mode now skips a run without a points file (827753257).
-2. **`al_judge.py` fixes before its first output** (74d90dab3).
-   - The first `judge` call stopped before writing any row. §61's γ column also holds the label "frozen g<=0", which
-     the γ test had read as a number. The test now compares text, as §63's code does.
-   - The `SF` path for the shared readers is now set.
-   - No quantity or rule changed.
-3. **The u rows of the four finished runs were computed before L32-2.5 ended** (c937923). Their own run and guard
-   rows were already committed (445967b), so the rule holds per run. They were not read before the judgement call.
+   - The `reported` mode now skips a run without a points file (827753257).
+3. **`al_judge.py` fixes before its first output** (74d90dab3).
+   - The γ column of §61's rows also holds the label "frozen g<=0", so it is now compared as text, as §63 does.
+   - The `SF` path is now set.
+   - The first call stopped before writing any row. No rule changed.
+4. **The u rows of the four finished runs were computed while L32-2.5 was running** (c937923). Each run's own run and
+   guard rows were committed first (445967b).
 
 ### 77.2 Model checks
 
-- **Engine:** `~/oc_runs/ocroot_2bcd9546b`, the binary §63 used.
-  - No source change on `cs14-bondpt` since 2bcd9546b (preflight P1).
-  - Each run's listing echoes its own `tl.hg_alpha` (2.5, 1.25, 0.625, 2.5), and every echo flag is 1.
-- **Decks:** each differs from its committed B base deck (hash re-checked) in the sidecar's `tl.hg_alpha` line only.
-- **M0 passes:** L16-5, recomputed by the code from §63's M0 run, equals §61 B16 in all 22 bins. The largest
-  difference is 0.0 R, n is equal, and the contact-bin set is equal.
-- **Frame 0:** the construction check gives 0.0 R on every run. The rebuilt skins stay within 0.48 of the float32
-  bound (R/16) and 0.41 (R/8).
-- **Unit check:** no unit check exists yet. The script stopped (77.5) before it reached the line that checks
-  Σ W |Δ_ref| against 6.1999.
+- **Engine:** the binary §63 used (`~/oc_runs/ocroot_2bcd9546b`, sha256 in preflight P1).
+  - The fork has no engine source change since 2bcd9546b.
+  - Every run's listing echoes its own `tl.hg_alpha`: 2.5, 1.25, 0.625 and 2.5, with the echo flag 1 each.
+- **Decks:** each differs from its committed B base deck in the sidecar's `tl.hg_alpha` line only. The base hashes are
+  re-checked.
+- **M0 passes:** L16-5, recomputed from §63's M0 run, equals §61 B16 in all 22 bins. The difference is 0.0 R, n is
+  equal, and the bin set is equal.
+- **Frame 0:** the construction check gives 0.0 R on every run. The rebuilt skins stay within 0.48 (R/16) and 0.41
+  (R/8) of the float32 bound.
+- **Unit:** Σ W |Δ_ref| = 6.19986 from §61's rows, which matches the spec's 6.1999.
 
 ### 77.3 Runs and guard (`alpha_ladder_runs.csv`)
 
@@ -10645,14 +10658,59 @@ Fork scripts on `cs14-bondpt`:
 | L16-1.25 | 1.25 | yes | 11 687 | 1.001440 | 1.492 | 24.334 (19) | 0.1120 | 1.92, pass | 0.0501 |
 | L16-0.625 | 0.625 | yes | 12 061 | 1.001511 | 1.525 | 24.668 (20) | 0.1504 | **2.58, fail** | 0.0465 |
 | L8-2.5 | 2.5 | yes | 925 | 1.002385 | 1.080 | 23.337 (19) | 0.0779 | 1.43, pass | 0.0848 |
-| L32-2.5 | 2.5 | no (stopped, 77.1) | – | – | – | – | – | – | – |
+| L32-2.5 | 2.5 | no (stopped, 77.1 item 2) | – | – | – | – | – | – | – |
 
 - Every finished run terminated normally at 1.99 D/V, with B_min ≥ 1.000000 and m/m_deck = 0.99999986.
-- The four started together on 8 threads each, so their engine times are not comparable with §63's.
-- **By spec §2, L16-0.625 is not used in any judged sum.** The R/16 ladder stops at α 1.25. Its guard ratio, 1.92,
-  is the closest of the three to the limit.
+- The baselines (`hg_switch_guard.csv`) are M0 0.0583 (R/16) and B8 0.0546.
+- The four ran together on 8 threads each.
 
-### 77.4 Reported items so far (`alpha_ladder_verdict.csv`, item `reported_run`)
+### 77.4 Judged and reported quantities (`alpha_ladder_verdict.csv`)
+
+| Quantity | Value | Signed | Bins | Status |
+|---|---|---|---|---|
+| I₁ = Σ W \|u(2.5) − u(5)\| / 6.1999 | **0.871** | +0.871 | 0–18 (none dropped) | spec §3 quantity; the class is fixed by row 1 |
+| I₁ on common bins | 0.733 | +0.733 | 0–16 | reported (amendment 1 item 4) |
+| I₂ = Σ W \|u(1.25) − u(2.5)\| / 6.1999 on common bins | 0.660 | +0.660 | 0–16 | reported (amendment 1 item 3) |
+| r₂ = I₂ / I₁ on common bins | **0.901** | – | 0–16 | reported |
+| C at α·s = 1: L8-2.5 vs L16-5, units Σ W \|u_B16 − u_B8\| = 6.853 | 0.129 | −0.127 | 0–18 | reported |
+| V4a (α 2) vs L16-2.5 | 0.268 | +0.268 | 0–18 | reported |
+| I₃, r₃, C₃, u_∞ | not computed | | | amendment 1 item 5 |
+
+**Notes on the table:**
+- In the common range, bin 16's contact W fraction is 1.000 for L16-2.5 and 0.492 for L16-1.25. For L16-5 every
+  judged bin has a W fraction of 1.0 (§63.4).
+- I₁ and I₂ equal their signed forms (|T| = I). Every bin moves in the direction refinement moves at each halving.
+- **Halving α from 2.5 to 1.25 moves the surface by 0.90 of the step from 5 to 2.5** on the same bins. At ≥ 0.8,
+  this is the "keeps going" range of spec §4, but it is not judged here (the class is floor).
+- **C at α·s = 1 is 0.129.** L8-2.5 and L16-5 collapse within §64's 0.25. Its sign is negative: L8-2.5 lies slightly
+  on the B8 side of L16-5.
+- **V4a against L16-2.5 is 0.268 steps.** It is positive, so V4a (α 2) lies further in the refinement direction than
+  L16-2.5, as α 2 < 2.5 implies.
+
+**Per-bin u_X / R** (`alpha_ladder_bins.csv`, item `judged`; "–" = no selected point):
+
+| Bin (r/R) | Δ_ref | L16-5 | L16-2.5 | L16-1.25 | L16-0.625 (not judged) | L8-2.5 | B8 | B32 | V4a | inc₁ | inc₂ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 (0.025) | 0.006 | 0.025 | 0.035 | 0.043 | 0.044 | 0.036 | 0.019 | 0.031 | 0.038 | 0.010 | 0.008 |
+| 3 (0.175) | 0.034 | 0.133 | 0.178 | 0.212 | 0.221 | 0.131 | 0.078 | 0.167 | 0.191 | 0.045 | 0.034 |
+| 6 (0.325) | 0.067 | 0.224 | 0.296 | 0.361 | 0.415 | 0.216 | 0.134 | 0.291 | 0.318 | 0.072 | 0.065 |
+| 9 (0.475) | 0.098 | 0.284 | 0.373 | 0.462 | 0.547 | 0.270 | 0.174 | 0.382 | 0.401 | 0.089 | 0.089 |
+| 12 (0.625) | 0.109 | 0.309 | 0.401 | 0.490 | 0.556 | 0.293 | 0.197 | 0.419 | 0.431 | 0.092 | 0.088 |
+| 14 (0.725) | 0.104 | 0.308 | 0.394 | 0.467 | 0.509 | 0.293 | 0.202 | 0.412 | 0.420 | 0.085 | 0.073 |
+| 16 (0.825) | 0.089 | 0.294 | 0.368 | 0.424 | – | 0.282 | 0.199 | 0.384 | 0.388 | 0.074 | 0.056 |
+| 18 (0.925) | 0.070 | 0.269 | 0.325 | – | – | 0.258 | 0.188 | 0.339 | 0.346 | 0.056 | – |
+
+- inc₁ is u(2.5) − u(5), and inc₂ is u(1.25) − u(2.5).
+- inc₂ is smaller than inc₁ by up to 0.011 R in bins 0–8, the largest gap being in bins 3–4.
+- In bins 9–12, where both increments are largest, inc₂ is within 0.004 R of inc₁.
+- In bins 13–16 it is smaller by 0.007–0.018 R, where L16-1.25's contact selection thins out.
+- The full table, bins 0–18, is in the rows.
+
+**Contact extent.** The last bin with a selected point is 21 for L16-5 (M0 rows), 19 for L16-2.5, 16 for L16-1.25
+and 14 for L16-0.625. Meanwhile a(t_rb) stays above 1.2 R (77.5). Why the γ 0.2 selection reaches less far out as α
+falls was not examined.
+
+### 77.5 Reported per run (`alpha_ladder_verdict.csv`, item `reported_run`)
 
 | Run | t_rb ns | e(off) | a(t_rb)/R | ε_p,max substrate | ε_p S050 L1 | ε_p S075 L1 | A_hg L1 / L2 / L3 |
 |---|---|---|---|---|---|---|---|
@@ -10662,55 +10720,43 @@ Fork scripts on `cs14-bondpt`:
 | L16-0.625 | 24.668 | 0.0907 | 1.2173 | 2.769 | 2.517 | 2.093 | 0.161 / 0.203 / 0.096 |
 | L8-2.5 | 23.337 | 0.0806 | 1.2784 | 1.239 | 1.196 | 1.177 | 0.136 / 0.085 / 0.030 |
 
-- L16-5's row is recomputed from §63's M0 run and equals §63.6's (e 0.0639, a 1.2787, ε_p 1.553 / 1.485). The A_hg
-  baseline row is from `hg_switch_guard.csv`.
-- **Trend at R/16 as α halves:**
+- L16-5's row is recomputed from §63's M0 run and matches §63.6 (e 0.0639, a 1.2787, ε_p 1.553 / 1.485).
+- At R/16, as α halves:
   - e(off), ε_p,max and A_hg grow;
-  - W_hg/KE0 falls (0.0549, 0.0501, 0.0465);
-  - the contact radius a(t_rb) shrinks (1.279, 1.254, 1.232, 1.217 R);
-  - t_rb moves later: 23.334, 24.001, 24.334 and 24.668 ns.
-- C at α·s = 1, V4a against L16-2.5, and the per-bin increments are not computed: they are written by `judge`, which
-  stopped.
+  - W_hg/KE0 falls (77.3);
+  - a(t_rb) shrinks;
+  - t_rb is 23.334, 24.001, 24.334 and 24.668 ns.
+- At α 0.625, A_hg grows most in layer 2 (0.203, against the baseline's 0.065).
 
-### 77.5 The stop and the question
+### 77.6 Spec §5 outcome row
 
-The judged runs at the time of the stop were L16-5, L16-2.5 and L16-1.25. L16-0.625 failed the guard, and L32-2.5 was
-stopped.
-
-**L16-1.25 has no selected point in judged bins 17 and 18.** Bin 16 has a W fraction of 0.492, and bins 17–20 have 0.
-The last bin with any selected point per run:
-
-| Run | Last bin with a selected point | W fraction there |
+| Class | Applies | Next (Peter decides) |
 |---|---|---|
-| L8-2.5 | 20 | 0.695 |
-| L16-5 (§63 M0) | 21 (the M0 rows: 22 contact bins, 0–21) | – |
-| L16-2.5 | 19 | 0.135 |
-| L16-1.25 | 16 | 0.492 |
-| L16-0.625 (not judged) | 14 | – |
+| floor | **yes** (L16-0.625, guard 2.58; floor α 1.25, guard 1.92) | as "keeps going" in practice: no converged surface flow from this stabiliser. The only in-solver route left is a formulation without hourglass springs. The step back stays the physics route |
+| others | no | – |
 
-The γ 0.2 selection (contact by the run's own t_rb) reaches less far out as α falls, while a(t_rb) stays above
-1.2 R in every run. I have not looked into why. That would mean reading the cast beyond the spec's quantities.
+### 77.7 Prediction (modeller, spec) against the result
 
-**Question to the modeller (copy-paste):**
+| Class | p | Result |
+|---|---|---|
+| floor | 0.3 | **yes** |
+| keeps going | 0.3 | no; r₂ on common bins is 0.90, reported |
+| levels off | 0.2 | no |
+| collapse breaks | 0.1 | not tested (C₃ not computed) |
+| partial | 0.1 | no |
 
-> α-ladder check (task 2026-12-21-a, §77): the judge stopped on spec §3 "a judged bin without a selected point in any
-> judged run: stop and ask". L16-1.25 (valid, guard 1.92) has no γ 0.2 point in contact by its own t_rb in bins 17
-> and 18 (bin 16: W fraction 0.492). L16-0.625 fails the guard (2.58), so spec §4's first row "floor" applies whatever
-> u shows; L32-2.5 was stopped by Peter. How do I proceed?
-> (a) Class "floor" stands (it uses validity and the guard only); report I₁ over bins 0–18 and I₂ over bins 0–16
->     (the bins all three judged runs share), with the bin range stated; no r₃, no C₃. (proposed)
-> (b) As (a), but I₂ not reported.
-> (c) Something else (e.g. a common bin range for every quantity, or u at a common frame).
+### 77.8 What was read
 
-### 77.6 What was read
-
-- The spec and task, CLAUDE.md, `coldspray-procedure.md`, `solver-facts.md`, and §61, §63, §64, §65, §76.
-- §61's rows (`interface_kinematics_ur_rb.csv` for the M0 comparison) and §65's `hg_switch_guard.csv` (baselines).
+- The spec, its amendment 1, the task, CLAUDE.md, `coldspray-procedure.md`, `solver-facts.md`, and §61, §63, §64,
+  §65 and §76.
+- Committed rows:
+  - §61's `interface_kinematics_ur_rb.csv` and `interface_kinematics_bins.csv` (u of B8, B16 and B32; W);
+  - §63's `substrate_sens_bins.csv` (V4a);
+  - §65's `hg_switch_guard.csv` (baselines);
+  - `facet_impact_decks.csv` (base hashes).
 - §63's M0 run, decompressed.
-- The new runs: listing, T01, `tl_diag.csv`, frames and interface file, through the scripts. While the runs were
-  going, only the runner log and the `tl_diag` time column were read.
-- The rows above.
+- The new runs (listing, T01, `tl_diag.csv`, frames, interface file), through the scripts. While runs were going,
+  only the runner log and the `tl_diag` time column were read.
 
 No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch
-files, specs and task files are not edited. `check_untouched.sh` is green before every fork commit. **Stopped; the
-class waits for the answer to 77.5.**
+files, specs and task files are not edited. `check_untouched.sh` is green before every fork commit. **Stopped.**
