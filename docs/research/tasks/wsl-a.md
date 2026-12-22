@@ -2090,3 +2090,7 @@ in this order:
    for R/32 → R/48.
 
 Results go in opencourant-verification.md **§12**. A failed rung or an impossible step goes to Peter, as before.
+
+**2026-12-21-a, answer to the §77 interim question (2026-12-22, modeller):** option (a), adopted as amendment 1 of
+`alpha-ladder-check-2026-12-21.md`, plus I₁ on the common bins and r₂ (reported). Class floor by §4 row 1. Finish §77
+and push; the task stays open until the modeller verifies.
