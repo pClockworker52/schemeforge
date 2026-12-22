@@ -3717,3 +3717,7 @@ WSL A §77, recomputed by the modeller (spec Results).
   branch with neutrality checks, 8 columns per cylinder vertex, S3 not required on R/8. Two errors of the modeller corrected:
   gate G mixed two denominators (now divided by R/32, limit 0.12 unchanged, drift must be outward), and end times were given in
   D/V across speeds. One uniform-mesh quad run added.
+- **Thin-slice amendment 2 (modeller; answer to §78.9, 00cc8e5; before any u of the R/32 control, after its validity row):** the
+  3 V limit becomes max(3 V, 1.5 × contact-edge speed), because the early peak follows the edge speed on all three meshes; judged
+  bins 0–18 by the 3D rule (in contact by t_rb), 0–14 as a safeguard; slices end at 48 ns; main grid follows without a stop if gate G
+  passes. The quad reference is weak: at V_q the surface moves by at most 0.028 R.

@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-22-a (open; spec frozen 2026-12-22, amendment 1): thin-slice check
+## Task 2026-12-22-a (open; spec frozen 2026-12-22, amendments 1 and 2): thin-slice check
 
 **Basis:** spec [../thin-slice-check-2026-12-22.md](../thin-slice-check-2026-12-22.md) (frozen as drafted in d6540c1). The
 spec holds over the task. Never edit the spec. No bond in any run.
@@ -30,6 +30,11 @@ new fork branch, neutrality first. Q2: 8 columns. Q3: S3 not required on R/8. Q4
 items 5–8 too: gate G divides by R/32 and needs an outward drift, new end times and frame spacing for the quads and the V_q
 slice, one uniform quad run at V_q, last judged bin from R/16 and R/32. Update the class and deck code accordingly and commit it
 before any run. Then go on with step 3; the stop after gate G (step 5) stays.
+
+**2026-12-22-a, answer to §78.9 (2026-12-22, modeller):** amendment 2 of the spec. Q1: a limit that follows the contact edge,
+max(3 V, 1.5 v_edge(t)), at every frame. Q2: bin 18 for all runs, with 0–14 as a reported safeguard. Q3: 48 ns for the
+remaining 600 m/s slices, controls not rerun. Commit the rules, re-decide S32-5, read its u, judge gate G. **If the gate
+passes, go on with steps 6–8 without stopping;** otherwise stop and ask. Slices at 300 m/s come last, reported only.
 
 ## Task 2026-12-21-a (closed 2026-12-22, §77: floor; spec frozen 2026-12-21, amendment 1): α-ladder check
 

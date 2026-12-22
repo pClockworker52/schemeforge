@@ -1,6 +1,6 @@
 # Thin-slice check, 2026-12-22: does the substrate surface flow have a limit, and does the hourglass spring hide it? (frozen)
 
-Status: **frozen 2026-12-22 (Peter: "Freeze slice spec"), as drafted in d6540c1; amendment 1 at the end (2026-12-22, pre-data).** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot. No bond anywhere in it.
+Status: **frozen 2026-12-22 (Peter: "Freeze slice spec"), as drafted in d6540c1; amendments 1 (pre-data) and 2 (before any u of S32-5) at the end.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot. No bond anywhere in it.
 Origin: Astra's thin cylinder and Gemini's independent 2D reference (scout/bond-triage-2026-12-22.md, sections 8–9).
 
 ## In plain words
@@ -236,3 +236,42 @@ Known were the deck and skin rows, S3, S4 and four short engine checks (set-up q
 
 **Unchanged:** the grid, the classes and their limits, the guard limit, the outcome table, the prediction, the stop after gate G.
 WSL A's two deviations (§78.4) are accepted.
+
+## Amendment 2 (2026-12-22, modeller; questions from WSL A at §78.9, 00cc8e5)
+
+State of knowledge: rungs passed, V_q = 200 m/s, controls R/8 and R/16 valid and their u read, S32-5 invalid by the 3 V limit.
+**The u of S32-5 has not been read by anyone,** and no main-grid run exists. Items 1 and 2 change rules after S32-5's validity,
+speed and contact rows were seen; that is their weakness, and the write-up says so.
+
+1. **Speed limit (Q1): neither (a) nor (b) as proposed; the limit follows the contact edge.** A slice frame at time t may not hold a
+   particle faster than
+
+   > max( 3 V, 1.5 · v_edge(t) ),  v_edge = V √(R / (2 V t)).
+
+   v_edge is the speed at which the edge of the undeformed cylinder's contact runs outward; it holds for a sphere as well.
+   - **Why the early peak is not a blow-up** (modeller's check on `thin_slice_speed.csv`): from the moment a mesh resolves the
+     edge, the fastest particle sits at the edge and moves at v_edge. The ratio is 0.63–0.83 on R/8 (from 2.3 ns), 0.83–1.02 on R/16
+     (from 1.3 ns) and 0.83–1.09 on R/32 (from 1.0 ns, up to 4 ns). S32-5's 3.12 V is 1.08 v_edge. The peak grows with refinement because
+     a finer mesh sees the edge earlier, when it is faster.
+   - **The 3 V rule was never tested against this in 3D.** The 3D hosts wrote frames every 1.33 ns, the slice every 0.33 ns. Read
+     at the 3D spacing, S32-5's largest speed is 2.06 V, against 1.98 V on B32.
+   - **Why not (b):** it leaves the first 0.1 t_rb without any limit. This rule covers every frame, and from 2.1 ns on it is the
+     old 3 V. The factor 1.5 is a choice; the largest ratio seen from 1.0 ns on is 1.09.
+   - Reported per run: the largest speed, the largest |v| / v_edge from 1 ns on, and the largest speed after 0.1 t_rb.
+   - S32-5 is re-decided from its output, without a rerun. Energy, mass, termination and guard rules are unchanged.
+2. **Last judged bin (Q2): (b), bin 18, fixed for every run of the check.** The largest contact half-width up to t_rb decides
+   (1.28 / 1.32 / 1.36 R). This is the 3D rule: §61 and §63 took every point that had been in contact **by** t_rb, not the ones still
+   loaded at t_rb, and gate G's 3D figure rests on it. Item 8 of amendment 1 departed from that without a reason.
+   - Safeguard: gate G, the ratios, C and the class are also computed on bins 0–14 and reported. If the class differs between
+     the two ranges, the class is **unclear**.
+3. **End time (Q3): 48 ns for every remaining slice run at 600 m/s.** The three controls are not rerun: they have a t_rb, and the end
+   time does not change what happens before it. A run without t_rb by 48 ns is repeated to 60 ns. The slices at V_q end at
+   1.3 × 22.42 = 29.2 ns (amendment 1 item 6).
+4. **Go on without a stop if gate G passes.** Order: rules above in code, committed → S32-5 re-decided → its u → gate G. If it
+   passes, start the main grid. If it fails, or S32-5 is still invalid, stop and ask.
+5. **Second, rougher reference, reported only.** At V_q the quad surface moves by at most 0.028 R, less than half a particle
+   spacing at R/16, so agreement there says little. After everything else: the slice at **300 m/s**, softening off, R/16 and
+   R/32 at α 5, 2.5, 1.25, against Q128-300 (surface motion up to 0.11 R). The quads are **not** converged there: ε is 0.069 from R/32 to
+   R/64 and 0.110 from R/64 to R/128. A difference below about 0.1 therefore means nothing. The reference class stays at V_q.
+6. **Accepted:** the deviations of §78.10. S5 counts as passed by reading T7, which was fixed before the run; the write-up keeps the
+   note that the outermost loaded node reads 1.15 a_H.

@@ -32,7 +32,9 @@ and are merged into this branch, then verified from the committed rows.
   closed; softening off with the surface flow read at R/32 is the open half of the stopping test (no spec yet).
 - **Thin-slice check:** spec frozen 2026-12-22 (docs/research/thin-slice-check-2026-12-22.md); WSL A task 2026-12-22-a open. Preflight
   done (§78 interim, 48bcc4f on coldspray/opencourant-sph); amendment 1 answers it (weight slots 16 → 40, gate G
-  denominator corrected). It stops after the control and gate G for the modeller's answer. The 3D softening-off run at R/32 waits for the result.
+  denominator corrected). Rungs passed, V_q = 200 m/s
+  (§78.6–78.12, 00cc8e5); amendment 2 answers §78.9 (speed limit follows the contact edge, bin 18, 48 ns). WSL A goes on to
+  the main grid if gate G passes, else it stops. The 3D softening-off run at R/32 waits for the result.
 - **Next (Peter):** tell WSL A to pull and do the newest open task; accept or change the stopping rule; the reduced-order model
   as the physics route (needs a_f(V), G_c data and the
   CS-20c PDFs).
@@ -41,7 +43,7 @@ and are merged into this branch, then verified from the committed rows.
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | waits for WSL A (build, rungs, quads, gate G) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | waits for WSL A (gate G, then main grid) |
 | WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | **2026-12-22-a open: thin-slice check (§78)** |
 | WSL B | — | none open |
 
