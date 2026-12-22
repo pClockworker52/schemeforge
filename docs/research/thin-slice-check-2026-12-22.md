@@ -256,8 +256,8 @@ speed and contact rows were seen; that is their weakness, and the write-up says 
    - **The 3 V rule was never tested against this in 3D.** The 3D hosts wrote frames every 1.33 ns, the slice every 0.33 ns. Read
      at the 3D spacing, S32-5's largest speed is 2.06 V, against 1.98 V on B32.
    - **Why not (b):** it leaves the first 0.1 t_rb without any limit. This rule covers every frame, and from 2.1 ns on it is the
-     old 3 V. The factor 1.5 is a choice; the largest ratio seen from 1.0 ns on is 1.09.
-   - Reported per run: the largest speed, the largest |v| / v_edge from 1 ns on, and the largest speed after 0.1 t_rb.
+     old 3 V. The factor 1.5 is a choice; the largest ratio seen between 1.0 and 4.0 ns is 1.09.
+   - Reported per run: the largest speed, the largest |v| / v_edge between 1 and 4 ns, and the largest speed after 0.1 t_rb.
    - S32-5 is re-decided from its output, without a rerun. Energy, mass, termination and guard rules are unchanged.
 2. **Last judged bin (Q2): (b), bin 18, fixed for every run of the check.** The largest contact half-width up to t_rb decides
    (1.28 / 1.32 / 1.36 R). This is the 3D rule: §61 and §63 took every point that had been in contact **by** t_rb, not the ones still
