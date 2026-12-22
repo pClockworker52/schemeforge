@@ -1,7 +1,7 @@
-# Review brief: the cold-spray track of schemeforge (DRAFT, 2026-12-21)
+# Review brief: the cold-spray track of schemeforge (2026-12-22)
 
-Status: **draft by the modeller, 2026-12-21, for an outside review by a fresh model.** Not yet final: §77 (the
-α-ladder check) is running and will change section 5. Every number here has a § (section of
+Status: **written by the modeller, 2026-12-22, for an outside review by a fresh model; includes §77.** Peter reads
+it before the review starts. Every number here has a § (section of
 `docs/research/opencourant-verification.md`) or a DECISIONS date beside it. Read this file first, then the primary
 sections it points to. Nothing in it replaces them.
 
@@ -63,7 +63,7 @@ These are scored against held-out papers, split by DOI hash before anything is o
 | Run stability, energy and momentum balance | good: \|B − 1\| ≤ 0.006, momentum conserved with VCIMR | §75, §76 |
 | Elastic impact (50 m/s) against Hertz | close to Hertz on every mesh: peak force 1.02–1.05 F_H, contact time 0.93–0.96 t_H | §75 |
 | Contact geometry (facet overlap) on test blocks | exact on every grid registration | §56 |
-| Contact radius at rebound | about 1.25–1.28 R on every mesh and host: looks settled | §76 |
+| Contact radius at rebound | about 1.25–1.28 R on every mesh and host at the default spring; but it falls 1.279 → 1.217 R as the spring is weakened at R/16, so it is not spring-free | §76, §77 |
 | Bond activation area (where bonds form) | converged and registration-free | §59 |
 | 2D switch radius a_c (onset of the jet), κ | converged in 5 of 7 cases, κ 1.02–1.17 | §54 |
 | Rebound coefficient e (no bond) | drifts on the old host; R/16 and R/32 close on the new one (0.045 / 0.048) | §57.4, §76 |
@@ -110,6 +110,8 @@ The full ledger is `docs/research/multi-particle-tried.md`; the § numbers lead 
   - yield-stress spring: a time-step collapse with softening on (§65), a disordered surface with softening off (§66);
   - the disorder is not plain noise (§67);
   - the viscous form fails its guard (§69).
+- **α-ladder (§77):** weakening the spring at R/16 (α 5 → 2.5 → 1.25) moves u by nearly the same amount each halving
+  (ratio 0.90, reported), with no sign of a limit; at α 0.625 the hourglass-mode guard fails (2.58×). Class "floor".
 - **Contact side:** the pair law against facet contact makes no difference to the drift (§68).
 - **Three boundary treatments**, none of which shrinks the step:
 
@@ -130,14 +132,16 @@ The full ledger is `docs/research/multi-particle-tried.md`; the § numbers lead 
 1. The surface-flow drift is not at the boundary: three boundary treatments keep the step (table above).
 2. u scales with α·s at R/8–R/32 (§64). The spring keeps Young's modulus on plastic particles (solver-facts, `tl_sethg`).
 3. Other hourglass forms disorder the surface (§65–§69).
+3a. Weakening the spring moves u by almost the same amount per halving of α (ratio 0.90 on bins 0–16, reported) until
+   the guard stops the ladder at α 0.625 (§77, class floor).
 4. Contact radius, activation area, κ and the elastic response converge; flow, slip, opening and failure do not.
 5. The largest plastic strain grows with refinement (ε_p,max 1.26 / 1.77 / 2.01 at R/8 / R/16 / R/32, §76).
 
 **The modeller's interpretations** (not established; a reviewer may reject them):
-- The drift is most likely set by the hourglass stabiliser, whose stiffness fades with s; the true surface flow would
-  lie beyond R/32. **§77 tests this** (pending).
-- A converged in-solver bonding prediction is out of reach on this solver at affordable resolution, unless §77 shows a
-  limit.
+- The drift is most likely set by the hourglass stabiliser, whose stiffness fades with s. §77 found no limit before the
+  guard stops the ladder, so this host gives no converged surface flow at any usable α. (§77 does not prove the spring
+  is the whole cause: weakening it also changes the solution in other ways, e.g. contact extent and plastic strain.)
+- A converged in-solver bonding prediction is out of reach on this solver at affordable resolution.
 - The physics paper should therefore go through a reduced-order model: kinematics from what converges, bonding from
   measured inputs (G_c, rebound e₀(V), a ring rule), scored on held-out data.
 
@@ -151,11 +155,11 @@ Each § ends with the modeller's prediction against the result.
 
 ## 6. Open questions and live options
 
-1. **§77, the α-ladder (running):** does u level off as α·s → 0 at R/16, and does R/32 at α 2.5 match R/16 at α 1.25?
-   Its classes are floor / collapse breaks / levels off / keeps going.
+1. **After §77 (floor):** is a spring-free in-solver formulation worth its effort, or is the in-solver surface flow
+   closed for this project?
 2. **The reduced-order model (no open spec):**
-   - It needs a source for the final contact radius a_f(V); the converged contact radius is a candidate, not yet
-     checked.
+   - It needs a source for the final contact radius a_f(V). The simulated contact radius is a candidate, but §77 shows
+     it moves about 5 % with the spring at R/16.
    - Measured G_c is thin: one alloy (AA7075), quasi-static.
    - The ring test CS-20c is registered and sealed and waits on 11 held-out PDFs.
    - Draft: `docs/research/rom-draft-2026-12-04.md`.

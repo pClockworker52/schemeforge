@@ -23,7 +23,7 @@ Status words: **in use**, **parked** (can be picked up), **closed** (tested, neg
 | Kernel completion across a TL contact | §43; solver-facts §3 | closed | a contact-side alternative |
 | Pair-era surface detection (`surface.analytic`, `surface.normal`, `surface.area`, `surface.detect`, `contact.gap`) | fork `hvi/CHANGELOG.md` | closed (superseded by the facet skin) | |
 | Correction-matrix guards (`tl.cond_max`, `tl.smin_min`) | SPEC-TL 3.11 | defaults, never varied | check in the Stage 2 preflight whether they trigger |
-| Hourglass forms (E spring, `tl.hg_plastic`, `tl.hg_form = viscous`) | §63–§66, §69; solver-facts §3 | closed | |
+| Hourglass forms (E spring, `tl.hg_plastic`, `tl.hg_form = viscous`) | §63–§66, §69, §77; solver-facts §3 | closed (§77: α-ladder floor at α 1.25, no limit) | |
 
 ## B. Inputs for the step back (reduced-order route)
 

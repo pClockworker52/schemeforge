@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-21-a (open; spec frozen 2026-12-21): α-ladder check
+## Task 2026-12-21-a (closed 2026-12-22, §77: floor; spec frozen 2026-12-21, amendment 1): α-ladder check
 
 **Basis:** spec [../alpha-ladder-check-2026-12-21.md](../alpha-ladder-check-2026-12-21.md) (frozen as drafted
 in 380efd9). The spec holds over the task. Never edit the spec.

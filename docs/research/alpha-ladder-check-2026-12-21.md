@@ -169,3 +169,45 @@ known. The class does not depend on the choice below.
    "levels off").
 6. **Other reported items** as §3, each over the bins both of its runs share, with the range stated: C at α·s = 1
    (L8-2.5 against L16-5), V4a against L16-2.5, and the per-bin u tables of every finished run, L16-0.625 included.
+
+## Results (2026-12-22, §77; rows to 1731d24, verified by the modeller)
+
+**Class: floor** (§4 row 1). L16-0.625 is valid but fails the guard: A_hg 0.1504 against the M0 baseline 0.0583,
+ratio 2.58 > 2. Floor α at R/16 is 1.25 (guard 1.92). L32-2.5 was stopped by Peter at 0.35 D/V once the class was
+fixed; there is no C₃. Amendment 1 (a797543) applied.
+
+**Recomputed by the modeller from `alpha_ladder_bins.csv` (item judged) and `alpha_ladder_runs.csv`:**
+
+| Quantity | Recomputed | §77 | Bins | Status |
+|---|---|---|---|---|
+| unit Σ W \|Δ_ref\| | 6.19986 | 6.19986 | 0–18 | check |
+| I₁ | 0.8709 | 0.871 | 0–18 | spec quantity; class fixed by row 1 |
+| I₁ (common bins) | 0.7326 | 0.733 | 0–16 | reported |
+| I₂ (common bins) | 0.6599 | 0.660 | 0–16 | reported |
+| r₂ (common bins) | 0.9008 | 0.901 | 0–16 | reported |
+| C at α·s = 1 (L8-2.5 vs L16-5, units 6.8528) | 0.1285 | 0.129 | 0–18 | reported |
+| V4a vs L16-2.5 | 0.2684 | 0.268 | 0–18 | reported |
+| guard ratios L16-2.5 / L16-1.25 / L16-0.625 / L8-2.5 | 1.40 / 1.92 / 2.58 / 1.43 | same | – | judged (validity: all four valid) |
+
+The I values differ from §77 only in the sixth digit (§77 divides by the computed unit 6.19986, the spec by 6.1999).
+
+**Reported (not judged):**
+- r₂ = 0.90 on bins 0–16: halving α from 2.5 to 1.25 moves the surface 0.90 of the step from 5 to 2.5, in the same
+  direction in every bin. In the per-bin table, the next step to L16-0.625 (not judged; fails the guard) is 0.054 /
+  0.085 / 0.066 / 0.042 R in bins 6 / 9 / 12 / 14, against inc₂ 0.065 / 0.089 / 0.088 / 0.073 R.
+- The §64 collapse holds again at α·s = 1 (C 0.129 ≤ 0.25).
+- As α halves at R/16: e(off) 0.064 / 0.079 / 0.088 / 0.091; contact radius a(t_rb) 1.279 / 1.254 / 1.232 / 1.217 R;
+  ε_p,max 1.55 / 1.95 / 2.35 / 2.77; W_hg/KE0 0.055 / 0.050 / 0.047 (α 2.5 / 1.25 / 0.625).
+- L16-1.25's γ 0.2 contact selection ends at bin 16, L16-0.625's at bin 14 (L16-5: 21); not examined.
+
+**Caveat found in verification.** The guard is read at the frame nearest t_rb (preflight). For L16-0.625, t_rb is
+24.668 ns and the two frames lie 0.6668 ns before and 0.6667 ns after it, so frame 20 (after) was taken by 0.0001 ns;
+L16-1.25 was read at frame 19, 0.33 ns before its t_rb. A_hg at frame 19 for L16-0.625 is not in the rows. The rule
+was applied as written and the class stands; the margin is noted for the reader.
+
+**Prediction against result:** floor (0.3) right. The modeller had keeps going at 0.3; the reported r₂ 0.90 lies in
+that range.
+
+**Outcome row (§5): floor**, "as keeps going for practice": this stabiliser gives no converged surface flow at any
+guard-passing α on this host. The only in-solver route left is a formulation without hourglass springs (large
+effort). The reduced-order model goes on as the physics route. Peter decides.

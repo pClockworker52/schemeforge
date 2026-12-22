@@ -1,4 +1,4 @@
-# Handoff — 2026-12-21: review preparation; α-ladder check running (current state only)
+# Handoff — 2026-12-22: α-ladder check floor (§77); review brief ready for Peter (current state only)
 
 Earlier versions: docs/handoff-archive.md (verbatim copies, the latest from 2026-12-21) and git history.
 
@@ -21,18 +21,19 @@ and are merged into this branch, then verified from the committed rows.
 - **Route 1(b) (boundary fix) is done** (§72–§76): VCI makes a uniform stress exact; VCIMR conserves momentum in
   motion; on the I1 impact the new host moves u by about one refinement step but keeps the step (D 0.97). A methods
   result, not the cure. Open: the S0 skin loses bonded area at the patch edge (§74).
-- **Running:** the α-ladder check (frozen in 380efd9; WSL A task 2026-12-21-a; §77). Does u level off as the hourglass
-  spring weakens (α·s → 0)? Classes: floor / collapse breaks / levels off / keeps going / partial.
-- **Review preparation:** docs/REVIEW-BRIEF.md is a draft; it is finalised with §77's result before the outside review.
-- **Next (Peter):** after §77, the review; the reduced-order model as the physics route (needs a_f(V), G_c data and the
+- **α-ladder check (§77): floor.** L16-0.625 fails the A_hg guard (2.58); floor α 1.25. Reported: r₂ 0.90 on bins
+  0–16, no limit; contact radius 1.279 → 1.217 R and e(off) 0.064 → 0.091 over the ladder. Caveat: L16-0.625's guard
+  frame was a near-tie (spec Results).
+- **Review preparation:** docs/REVIEW-BRIEF.md includes §77; Peter reads it, then starts the review.
+- **Next (Peter):** the review; the reduced-order model as the physics route (needs a_f(V), G_c data and the
   CS-20c PDFs).
 
 ## Sessions and open tasks
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | merge and verify §77; finalise REVIEW-BRIEF |
-| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | 2026-12-21-a (α-ladder check, §77) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | waits for Peter (review start) |
+| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | none open (2026-12-21-a closed, §77) |
 | WSL B | — | none open |
 
 ## Open for Peter
@@ -71,7 +72,7 @@ Index: docs/research/coldspray-hunches.md.
 | Solver facts | docs/research/solver-facts.md |
 | What is already built, parked or dropped (search before proposing a method) | docs/research/built-inventory-2026-12-18.md |
 | Decisions | docs/DECISIONS.md (index: `python scripts/decisions_index.py`) |
-| Solver log §1–§76 (§77 running) | docs/research/opencourant-verification.md; rows in docs/research/opencourant/results/ |
+| Solver log §1–§77 | docs/research/opencourant-verification.md; rows in docs/research/opencourant/results/ |
 | Hunches | coldspray-hunches.md (index); recent: cs20c (open), cs20b (retired, not testable) |
 | Checks | driver-check-2026-11-17.md, switch-check-2026-11-18.md, softening-check-2026-11-20.md, tlsph-temperature-check-2026-11-21.md, slip-check-2026-11-22.md, band-check-2026-11-24.md (frozen) |
 | Ladders (frozen) | sph-contact-ladder.md, sph-tlsph-ladder.md, sph-tlsph-b-ladder.md |

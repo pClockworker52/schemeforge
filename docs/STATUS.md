@@ -1,6 +1,8 @@
 # STATUS
 Phase: 6 — Gate 6 PASSED 2026-11-27; cold-spray track UNPAUSED 2026-11-27 (resumes with the kernel-completion probe, Stage A FAILS, §43; next for the track: Peter); Phase 7 not started  Judges: euler1d-v1.6 (2590e3e), contact-v1.0 (6eef4c9, tag)  Plan: v1.2 + docs/plans/2026-10-30-phase6.md
-Last session: 2026-12-21 (cloud) — review preparation: docs/REVIEW-BRIEF.md drafted (orientation for an outside
+Last session: 2026-12-22 (cloud) — §77 merged and verified: α-ladder check class floor (L16-0.625 guard 2.58; floor
+α 1.25; reported r₂ 0.90, no limit); amendment 1 (a797543) answered the interim question; REVIEW-BRIEF updated with
+§77. Earlier: 2026-12-21 (cloud) — review preparation: docs/REVIEW-BRIEF.md drafted (orientation for an outside
 review); STATUS and HANDOFF trimmed to the current state; earlier entries moved verbatim to docs/status-archive.md and
 docs/handoff-archive.md. WSL A runs the α-ladder check (task 2026-12-21-a, §77).
 
@@ -9,8 +11,9 @@ docs/handoff-archive.md. WSL A runs the α-ladder check (task 2026-12-21-a, §77
 - **Cold-spray track.** The I1 impact runs robustly on the TLSPH facet host, but the substrate surface flow does not
   converge from R/16 to R/32. Three boundary treatments keep the refinement step (F2 1, K skin 0.94 §71, plain lattice
   with VCIMR 0.97 §76): the drift is not at the boundary. Leading lead: the hourglass spring (u scales with α·s, §64).
-- **Running:** α-ladder check (`docs/research/alpha-ladder-check-2026-12-21.md`, frozen in 380efd9), WSL A, §77.
-- **Next (Peter):** after §77, finalise the review brief and start the outside review; the reduced-order model
+- **α-ladder (§77): floor.** No limit appears before the hourglass guard stops the ladder (r₂ 0.90 reported); this
+  stabiliser gives no converged surface flow. No WSL task open.
+- **Next (Peter):** read REVIEW-BRIEF and start the outside review; the reduced-order model
   (`docs/research/rom-draft-2026-12-04.md`) as the physics route.
 - **Open for Peter:** the 11 CS-20c held-out PDFs; the calibration PDFs not yet obtained; the upstream `quadtemp` fix;
   Phase 7 (Arena 2) against further cold-spray work.
