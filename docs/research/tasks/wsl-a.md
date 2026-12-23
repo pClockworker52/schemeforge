@@ -5,6 +5,24 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-23-a (open; spec frozen 2026-12-23): friction and rate check on the 2D quads
+
+**Basis:** spec [../friction-rate-check-2026-12-23.md](../friction-rate-check-2026-12-23.md) (frozen as drafted in 1005a6a). The spec
+holds over the task. Never edit the spec. Quads only: no slice run, no bond.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight**, committed before any run: every "never read or used before" point of spec section 10; decks for N, F, D, FD (LAW44,
+   `Fcut`, total-rate option); the friction repair in `i3for2.F` on a new fork branch from the build the §78 quads used, with its diff in
+   the note; one starter run per deck type; the class code tried on §78's values (section 5); costs and disk plan. If my reading of
+   `i3for2.F` (spec section 1) is wrong, say so and stop. If a set-up point fails, stop and ask; no workaround.
+3. **Rungs K1–K4,** then N at 200, 300, 400 m/s and **K5.** K3 includes the same slide with the unrepaired build. Then the factor k from
+   rebound times only, committed before any u of D or FD. **Push, report and stop, whatever the result.** Go on only after the
+   modeller's answer.
+4. **Stage A:** F, D, FD at 300 and 400 m/s, R/32–R/128. Run rows committed before any u is read. Then **B** (R/256), then **C**
+   (600 m/s), as the spec's conditions decide, without a further stop.
+5. **Verdicts:** scripts committed before evaluation; then the reported items, with the depth profile of the existing 200 m/s quads.
+6. **Write-up §79:** deviations first, rungs, k, judged table, outcome row, prediction against result, what was read. Push and stop.
+
 ## Task 2026-12-22-a (closed 2026-12-23, §78: not only the spring; reference overshoots; spec frozen 2026-12-22, amendments 1 and 2): thin-slice check
 
 **Basis:** spec [../thin-slice-check-2026-12-22.md](../thin-slice-check-2026-12-22.md) (frozen as drafted in d6540c1). The

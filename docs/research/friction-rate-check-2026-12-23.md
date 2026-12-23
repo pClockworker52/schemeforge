@@ -1,6 +1,6 @@
-# Friction and rate check on the 2D mesh, 2026-12-23: does the edge flow settle once missing physics is added? (draft)
+# Friction and rate check on the 2D mesh, 2026-12-23: does the edge flow settle once missing physics is added? (frozen)
 
-Status: **DRAFT, not frozen. Peter freezes.** Nothing has been run. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
+Status: **Frozen 2026-12-23 (Peter: "Freeze the 2D check"), as drafted in 1005a6a.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
 Origin: Gemini's routes 3 and 9 and Astra's second suspect, the moving edge (scout/bond-triage-2026-12-22.md, section 11). Asked for by
 Peter, 2026-12-23: "Draft the 2D check".
 

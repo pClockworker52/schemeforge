@@ -33,9 +33,9 @@ and are merged into this branch, then verified from the committed rows.
 - **Thin-slice check (§78, done 2026-12-23): "not only the spring".** At 200 m/s the slice's surface flows 44–74 % further than an
   independent quad mesh (R/32), and a weaker spring makes it worse. The excess sits in the top 3–4 particle layers; cause open.
   Stress points are no longer supported; the 3D softening-off run at R/32 is not worth its cost now.
-- **Next (Peter), first:** stop bonding, or one small 2D check on the quads (does friction or strong rate resistance make the edge flow
-  settle; includes the quads' depth profile at 200 m/s). Proposal: `docs/research/scout/bond-triage-2026-12-22.md` section 11. The force
-  balance of layers 1–4 is dropped as mostly known. **Draft spec: `docs/research/friction-rate-check-2026-12-23.md`, waits for Peter's freeze.** Equations note updated: `docs/research/problem-formalism.md` section 6.
+- **Running next: 2D check on the quads** (does friction or strong rate resistance make the edge flow settle; includes the quads' depth
+  profile at 200 m/s). Spec `docs/research/friction-rate-check-2026-12-23.md`, **frozen 2026-12-23** as drafted in 1005a6a; WSL A task 2026-12-23-a,
+  stop after the rungs. Origin: triage section 11. The force balance of layers 1–4 is dropped as mostly known. Equations note updated: `docs/research/problem-formalism.md` section 6.
 - **Also open (Peter):** accept or change the stopping rule; the reduced-order model
   as the physics route (needs a_f(V), G_c data and the
   CS-20c PDFs).
@@ -44,8 +44,8 @@ and are merged into this branch, then verified from the committed rows.
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | waits for Peter (freeze the 2D check, or stop) |
-| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | none open (2026-12-22-a closed, §78) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | waits for WSL A's rung report (2026-12-23-a) |
+| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | **2026-12-23-a** (friction and rate check, §79) |
 | WSL B | — | none open |
 
 ## Open for Peter
