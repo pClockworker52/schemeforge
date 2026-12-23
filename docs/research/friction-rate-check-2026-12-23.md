@@ -1,6 +1,6 @@
 # Friction and rate check on the 2D mesh, 2026-12-23: does the edge flow settle once missing physics is added? (frozen)
 
-Status: **Frozen 2026-12-23 (Peter: "Freeze the 2D check"), as drafted in 1005a6a; amendment 1 at the end.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
+Status: **Frozen 2026-12-23 (Peter: "Freeze the 2D check"), as drafted in 1005a6a; amendments 1 and 2 at the end.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
 Origin: Gemini's routes 3 and 9 and Astra's second suspect, the moving edge (scout/bond-triage-2026-12-22.md, section 11). Asked for by
 Peter, 2026-12-23: "Draft the 2D check".
 
@@ -186,3 +186,58 @@ and 2 change or accept rungs after their results were seen; that is their weakne
 7. **Accepted:** the deviations of §79.1, including K5 after K1's failure. The task text asked for it, and K5 uses neither friction nor a rate term.
 
 **Unchanged:** cases, D, speeds, meshes, all limits, the verdict rule, the outcome table, the prediction.
+
+## Amendment 2 (2026-12-23, modeller; questions from WSL A at §79.12, 16b99b5)
+
+State of knowledge: k 0.855, the K2 pair and the comparison of D64-400 with N64-400 (§79.10, §79.11) are known. No F or FD impact, no D at 300 m/s,
+no ε₁ or ε₂ of any D case exists. This amendment changes how the rate term is computed after K2 failed; that is its weakness.
+
+**In short: the smoothed rate term itself is the problem, not the smoothing time.** My 1D test had used a shear strength of 100 MPa, about half the real
+one. At the real strength the same update is unstable.
+
+| Strength (von Mises), D = 10⁷ s⁻¹ | Filter 0.05 ns | 0.1 ns | 0.2 ns | 0.4 ns | Implicit, no filter |
+|---|---|---|---|---|---|
+| 173 MPa (my first test) | 5–15 × too high | exact | exact | exact | exact |
+| 300 MPa | 8–14 × | **7–12 ×** | exact | exact | exact |
+| 360 MPa | 8–12 × | **8–12 ×** | exact to 5 × | exact | exact |
+| 430 MPa | 8–11 × | **8–10 ×** | 4–8 × | exact | exact |
+
+(mean stress / exact; `scripts/rate_layer_check.py`, two meshes and two time steps.)
+
+- The limit is set by σ_s / (3 D t_f G): stable up to about 2, unstable from about 2.5. **A smaller time step does not help.** D's card gives 3.3–5.4 at 0.1 ns and
+  1.6–2.7 at 0.2 ns (plastic strain 0.01–1).
+- K1 cannot see this: it prescribes the motion of every node.
+- **Not shown:** that D64-400 was in fact unstable. A crater of nearly normal depth and k = 0.855 speak against a stress many times too high everywhere;
+  near the edge it is possible. Until this is settled, k, K2 and §79.11 say nothing about physics, and no verdict may use them.
+
+**Answers**
+
+1. **K2 (Q1): none of the three.** 0.05 ns would be further into the unstable range. The filter goes, and the rate term is solved together with the stress:
+   - Rate = **plastic** strain rate of the step, Δε_p/Δt. Find Δε_p ≥ 0 from σ_trial − 3G Δε_p = (σ_s + H Δε_p)(1 + Δε_p/(D Δt)), with σ_s = k(A + B ε_pⁿ) and its slope H
+     at the start of the step (at ε_p = 0 as the routine does now); positive root of the quadratic. Scale the deviator to the result.
+   - In `sigeps44.F`, new commit on `cs24-fric2d`. It acts only if a rate term is present, the exponent is 1 and no smoothing is set. All other cards keep the old path.
+   - The meaning of D does not change: in steady plastic flow the plastic rate is the von Mises rate.
+2. **Checks before any new D or FD impact:**
+
+   | Check | Test | Limit |
+   |---|---|---|
+   | K1 again | the three coupons | 1 % |
+   | **K6 column (new)** | one column of 64 quads, 5 µm high, vertical motion blocked on all nodes, bottom fixed, top driven to 200 m/s in 1 ns; A = 360 MPa, B = 0, D = 10⁷. Mean shear stress and velocity profile over 8–12 ns against the exact steady state | 2 % |
+   | K6, old update | the same with the 0.1 ns filter: does the solver show the instability? | reported |
+   | **K2 replaced** | D on R/64, 400 m/s, time-step factor 0.9 against 0.45: ε(u) | 0.02 |
+   | K4 again; N64-300 again | result files identical; u identical | identical |
+
+   Order: K1, K6, K4, N64-300 → k anew (same rule, from rebound times only) → K2. Also reported: ε(u) of the new D64-400 against the old one.
+3. **D at 400 m/s (Q2): (a), D stays 10⁷ s⁻¹.** Whether it is suppressed has to be read again with the repaired update. No flattening law now.
+4. **F (Q3): yes, start now,** all six stage A runs, on the present build 03dcdeae0. F uses nothing that is open here. If F settles, its stage B run may follow.
+5. **A gap in section 7: "suppressed" had no row.** Added:
+
+   | Result | Reading | Next question |
+   |---|---|---|
+   | D and FD only "suppressed" (or suppressed at one speed and not settled at the other) | this rate term is too strong to answer the question. It is **not** evidence that rate resistance fails | does the flow settle at a weaker, better supported rate term that lets it exist? |
+
+   The row "nothing confirmed, runs complete" and its advice to stop apply only if D or FD runs complete **without** being suppressed at 300 or 400 m/s. For suppressed cases ε₁ and ε₂
+   are reported all the same.
+6. **No further stop if all checks pass:** then stage A for D and FD, then B and C as before. If a check fails: stop and ask.
+
+**Unchanged:** cases, D, speeds, meshes, verdict rule, prediction. Section 2's smoothing line and section 4's K2 are replaced by items 1 and 2.
