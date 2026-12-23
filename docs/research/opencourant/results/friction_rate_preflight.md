@@ -132,3 +132,13 @@ R1 to R5 at the top of `fr_run.py`. The ones that matter:
 
 - R/32 to R/128: from §78's rows, about 1, 3 and 15 min per run to 45 ns. R/256: about 2 h, 3 GB of frames each.
 - Whole task below 40 GB. WSL uses 222 GB of the 390 GB gate; C: has 27 GB free.
+
+## Addendum for amendment 2 (b7f0e0e), before any run on the new build
+
+- **Engine e3cc7d106** (`cs24-fric2d`, from 03dcdeae0; only `sigeps44.F`): σ_trial − 3G Δε_p = (σ_s + H Δε_p)(1 + Δε_p/(D Δt)), positive root, σ_s and H at the start
+  of the step. It acts only with a rate term, exponent 1, no smoothing (Fsmooth 0, Fcut 0), Vflag 2 or 3, hardening/rate flag 1 and no yield function. All other
+  cards keep the old lines.
+- **Scripts:** fork `cs14-bondpt` 38f15e43c. K6, K2 and their readings (R7) are fixed there.
+- **Decks:** the implicit D deck differs from the filtered one in k, Fsmooth, Fcut and nothing else; -d0.45 in the time-step factor only; N64-300c equals N64-300b.
+- **Starters:** 0 errors. New warning 1881 on every card with a rate term and no filter ("strongly recommended to use Fsmooth"): intended here. The column has no other.
+- F's six stage A runs were started on 03dcdeae0 before this build existed (amendment 2, Q3).
