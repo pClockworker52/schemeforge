@@ -11138,10 +11138,10 @@ Preflight: `results/friction_rate_preflight.md` (ef8945c, before any run). Rows:
 
 - **Prescribed motion:** sliding 5.6 segments each way gives 0.1997. No record points the wrong way. Half the limit load gives 0.500 and returns to 0. Moving both blocks together
   while sticking leaves the force at 0. After lift-off, and after pressing again, it is 0.
-- **Unrepaired build:** also starts with −0.23 N on pressing again. This is the additional fault: on separation the routine clears `FRIC0(2)` and
+- **Unrepaired build:** also starts with a friction force of −0.23 of the limit μN on pressing again. This is the additional fault: on separation the routine clears `FRIC0(2)` and
   `FRIC0(3)`, but uses `FRIC0(1)`.
-- **Elastic blocks, backward:** inside the block every node gives 0.198–0.200. The shortfall sits at the leading corner (0.151 and 0.179 on its two
-  outermost nodes). The corner node is out of contact in 14 % of the frames, and each new contact starts with zero friction and needs some slip to build it up.
+- **Elastic blocks, backward:** inside the block the nodes give 0.198–0.200. The shortfall sits mainly at the leading corner (0.151, 0.179 and 0.196 on its three
+  outermost nodes; 0.193 on the last node at the trailing end). The corner node is out of contact in 14 % of the frames, and each new contact starts with zero friction and needs some slip to build it up.
 - **INFERENCE:** this is an edge effect of my coupon, not an error of the routine. By my own reading, fixed before the run, the rung still does
   not pass. The same build-up will occur at the moving contact edge of an impact.
 
