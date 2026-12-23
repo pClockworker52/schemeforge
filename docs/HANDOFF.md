@@ -37,8 +37,8 @@ and are merged into this branch, then verified from the committed rows.
   R/256), not at 300, breaks at 400. Full sticking does not settle at 300 or 400. The rate term (D = 10⁷ s⁻¹) hardly depends on the mesh (ε₂ 0.004–0.005) but leaves
   only 25–37 % of today's flow: "suppressed" by the frozen rule. Post hoc: at 400 m/s it still has 2.5 times the flow of today's model at 200 m/s and changes
   a third as much. Spec and result: `docs/research/friction-rate-check-2026-12-23.md`.
-- **Next (Peter decides): rate resistance where bonding happens.** Proposal, no spec: the same rate term at higher speeds (600, 800 m/s), where the flow should be large again,
-  and a law that keeps the measured rise at 10⁷ s⁻¹ but flattens above it; judged at a flow at least as large as where today's model fails. Friction dropped.
+- **Next: rate resistance at 600 and 800 m/s, drafted, not frozen** (`docs/research/rate-speed-check-2026-12-23.md`): the growing rate law and one capped at 3·10⁷ s⁻¹,
+  where the data stop; counts only if the largest flow reaches 0.119 R, the size at which today's model fails. Friction dropped.
 - **Also open (Peter):** accept or change the stopping rule; the reduced-order model
   as the physics route (needs a_f(V), G_c data and the
   CS-20c PDFs).
@@ -47,7 +47,7 @@ and are merged into this branch, then verified from the committed rows.
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §79 verified and merged; waits for Peter's choice of the next check |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §79 merged; rate speed check drafted, waits for Peter's freeze |
 | WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | none open (2026-12-23-a closed, §79) |
 | WSL B | — | none open |
 
