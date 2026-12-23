@@ -9,6 +9,7 @@ only if every equation is checked). Each equation carries a status:
 
 **Updated 2026-12-23** (section 6): the table now describes the facet contact, the bond points and the spring as they run today;
 readings (d), (h) and (i) are corrected. Older wording is struck through or marked.
+**Section 7, same day: the rate laws of the 2D checks (§79, §80, heat check),** with heat and what they change.
 
 Checks run in the cloud: `scripts/formalism_check.py` (sympy and scipy; output quoted in §3).
 
@@ -174,7 +175,7 @@ engine of §78 (6661b34ac) has more weight slots; its source is not in this chec
 |---|---|---|
 | 21 | Thin slice (§78): plane strain, u_y = 0; cylinder on a block, symmetry plane x = 0; eq. 1–8 and 10a otherwise unchanged. Rigid kinematics eq. 15 hold for the cylinder too | set-up: thin-slice-check spec; geometry textbook |
 | 22 | Surface-flow measure: u(b) = area mean of u_x (slice) or u_r (sphere) of the substrate surface per bin of the reference coordinate, at t_rb; ε(a, b) = Σ\|u_a − u_b\| / Σ\|u_b\|, b the finer mesh or the quads | definition (thin-slice-check spec, T4) |
-| 23 | **Missing in eq. 7:** resistance that rises steeply above about 10⁴–10⁵ s⁻¹ (dislocation drag). Form in the literature: σ_d = B_d ε̇/(ρ_m b²), B_d drag coefficient, ρ_m mobile dislocation density. Not in our card, no value for our case | form: Dowding & Schuh, arXiv 2503.02000, eq. 3 (preprint); not implemented |
+| 23 | **Missing in eq. 7:** resistance that rises steeply above about 10⁴–10⁵ s⁻¹ (dislocation drag). Form in the literature: σ_d = B_d ε̇/(ρ_m b²), B_d drag coefficient, ρ_m mobile dislocation density. Not in our card, no value for our case | form: Dowding & Schuh, arXiv 2503.02000, eq. 3 (preprint); *implemented later the same day as a linear rate term on the 2D quads only, section 7* |
 
 **(l) The rate term is the weakest part of the material model.** C = 0.001 gives +1.8 % at 6·10⁷ s⁻¹; measured hardness of pure aluminium
 rises several-fold from quasi-static to 10⁷ s⁻¹ (scout/bond-triage-2026-12-22.md section 10). The strength *level* is plausible all the same.
@@ -200,3 +201,54 @@ Eq. 8 has no conduction either.
 
 **(o) Dimensional reading (a) with the numerics.** The full list also contains α, q1, stfac and the slice's layer count. Eq. 14 suggests α·s/R as
 the leading group; §78 shows that s/R acts on its own as well.
+
+## 7. Rate resistance (2026-12-23): the laws, and what they change
+
+Added at Peter's request ("if it prevails it will be important"). **Status: a hypothesis about the metal.** It is built on the 2D quads only (LAW44, fork
+`cs24-fric2d`), not in the particle code. Numbers: `scripts/rate_formalism_check.py`.
+
+**In plain words:** the faster a spot deforms, the stronger it gets. That acts like a very thick fluid inside the metal and forces the motion to spread. With today's law nothing does.
+
+Notation: S₀ = k (A + B ε_pⁿ), k = 0.857; ε̇_p von Mises plastic rate; D = 10⁷ s⁻¹; ε̇_c = 3·10⁷ s⁻¹; T* and T_m as eq. 7.
+
+| # | Equation | Status |
+|---|---|---|
+| 24 | **Law L, growing** (replaces eq. 7 there): σ_y = S₀ (1 + ε̇_p/D) | **verified** in the solver: one element −0.14 % at most, column −0.24 % (§79.15) |
+| 25 | **Law C, capped:** σ_y = S₀ (1 + min(ε̇_p, ε̇_c)/D) | **verified** in the solver (§80.3) |
+| 26 | Eq. 24 as a viscosity: σ_y = S₀ + 3η ε̇_p, η = S₀/(3D), in shear τ = S₀/√3 + η γ̇_p. At ε_p = 0.3: S₀ 365 MPa, **η = 12 Pa s** | derived from eq. 24 |
+| 27 | Relation to eq. 23: the same linear form, with S₀/D in the place of B_d/(ρ_m b²). In eq. 24 the drag grows with S₀, in eq. 23 it falls with the dislocation density | comparison of forms; B_d and ρ_m not evaluated |
+| 28 | **Heat:** ρ c_p Ṫ = σ_y ε̇_p (no compression heating, unlike eq. 8); CT = 1 − T*ᵐ; σ_y = 0 for T ≥ T_m | heat check spec; **built? open, §81** |
+| 29 | **H1:** σ_y = S₀ CT (1 + ε̇_p/D). **H2:** σ_y = S₀ (CT + ε̇_p/D) | heat check spec; open, §81 |
+| 30 | Stress update, implicit: σ_tr − 3G Δε_p = (S + H Δε_p)(1 + Δε_p/(D Δt)), S and its slope H at the start of the step, positive root. C: if Δε_p > ε̇_c Δt, solve again with the constant factor 1 + ε̇_c/D | **read in source** (`sigeps44.F`, e3cc7d106, 883c8943a) |
+| 31 | The smoothed version (rate low-pass filtered with time t_f) is unstable for S/(3 D t_f G) above about 2, whatever the time step. **Do not use** | 1D test and solver (K6, §79.15) |
+
+**(p) Reading (a) changes: the problem now has a length of its own.** D brings in a time, 1/D = 0.1 µs, and with it V/D = 60 µm and η/(ρV) = 7.5 µm at 600 m/s. New groups: **V/(D R) = 6** and
+η/(ρ V R) = 0.75. Both lengths are of the order of the particle, so L smooths everything; that is why its pass is weak evidence (§80.9). A consequence for later: with L the result no
+longer scales with the particle size alone (V/(D R) contains R).
+
+**(q) Why L settles and C does not.** For a small disturbance of short wavelength in simple shear, without conduction (limit k → ∞ of the cubic in `bond_scale_check.py`):
+
+λ = −(a + b τ₀/(ρ c_p))/η, with a = ∂τ/∂γ_p (hardening), b = ∂τ/∂T ≤ 0, η = ∂τ/∂γ̇_p.
+
+- **The sign** is that of hardening against heat softening (h_eff of reading (b)). **The speed** is set by η.
+- L without heat: a > 0, b = 0: every disturbance decays. Above the cap of C, η = 0: nothing damps steep differences, as in today's model without softening.
+- The growth does not depend on the wavelength. So **without conduction there is no smallest width:** if λ > 0, a disturbance grows in the thinnest layer the mesh offers, only more slowly.
+
+| Growth λ per ns at ε_p 0.1 / 0.3 / 0.5 | 3·10⁷ s⁻¹ | 10⁸ s⁻¹ |
+|---|---|---|
+| H1, heat weakens everything | −0.005 / +0.024 / +0.030 | **+0.15 / +0.23 / +0.26** |
+| H2, heat spares the rate part | −0.034 / −0.006 / −0.0002 | −0.10 / −0.02 / (above T_m) |
+| today's law (eq. 7) at 6·10⁷ s⁻¹, ε_p 0.5 / 1 / 2 | 5.2 / 12.7 / 17.1 (bond note, section 4) | |
+
+- **H1 slows the instability by a factor of 20 or more but does not remove it;** H2 removes it up to melting. The impact spends only a few ns at high rates, so H1 is not decided by this.
+- **Limits:** linear, simple shear, homogeneous start, no elasticity, no contact edge. The closed form agrees with the cubic at 10 nm wavelength to three digits where λ > 0.
+
+**(r) What is known and what is not.**
+
+| Question | State |
+|---|---|
+| Does the edge flow settle with L? | yes on quads at 600 and 800 m/s, no heat, confirmed on R/256 (§80) |
+| With C? | no: ε₂ 0.021 without decrease at 600, breaks at 800 m/s (§80) |
+| Is L true up to 1.4·10⁸ s⁻¹, the largest rate it produces? | **open**; data end near 3·10⁷ s⁻¹ (section 10 of the triage) |
+| Does it survive heat? | **open** (heat check, §81) |
+| In the particle code, for a sphere, with a bond? | **open**, not built |
