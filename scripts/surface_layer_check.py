@@ -3,7 +3,8 @@
 
   depth     per-layer slip near the substrate surface, 0.5 R from the axis, from thin_slice_depth.csv
   operator  static response of the TLSPH operator (corrected gradient, hourglass spring, cubic net, s = 1, E = 1) for
-            a slab with a free surface, displacement u_x(z) only, unit shear traction on layer 1. Exact slip per layer: 1.
+            a slab with a free surface, displacement u_x(z) only, unit shear traction on layer 1.
+            Exact slip per layer: 1.
 """
 
 import csv
