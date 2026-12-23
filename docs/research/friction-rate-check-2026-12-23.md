@@ -1,6 +1,6 @@
 # Friction and rate check on the 2D mesh, 2026-12-23: does the edge flow settle once missing physics is added? (frozen)
 
-Status: **Frozen 2026-12-23 (Peter: "Freeze the 2D check"), as drafted in 1005a6a; amendments 1 and 2 at the end.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
+Status: **Frozen 2026-12-23 (Peter: "Freeze the 2D check"), as drafted in 1005a6a; amendments 1 to 3 at the end.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
 Origin: Gemini's routes 3 and 9 and Astra's second suspect, the moving edge (scout/bond-triage-2026-12-22.md, section 11). Asked for by
 Peter, 2026-12-23: "Draft the 2D check".
 
@@ -241,3 +241,21 @@ one. At the real strength the same update is unstable.
 6. **No further stop if all checks pass:** then stage A for D and FD, then B and C as before. If a check fails: stop and ask.
 
 **Unchanged:** cases, D, speeds, meshes, verdict rule, prediction. Section 2's smoothing line and section 4's K2 are replaced by items 1 and 2.
+
+## Amendment 3 (2026-12-23, modeller; question from WSL A on K1, rows in cc97751)
+
+State of knowledge: with the implicit update K6 (−0.24 %), K4 and N64-300 pass; K1 passes at 10⁶ and 10⁷ s⁻¹ and misses its limit at 10⁸ (−4.97 %). No k and no
+D or FD impact exists on the new build. K1 is changed after its result was seen; that is its weakness.
+
+1. **(a): K1 is judged against the exact solution of amendment 2's law** under the prescribed shear, limit 1 % unchanged, at all three rates. K1 then passes: the largest
+   deviation is 0.14 %.
+   - **The mistake is mine.** Amendment 2 changed the law to the plastic rate but kept a formula with the total rate. I called the two equal "in steady plastic flow";
+     at 10⁸ s⁻¹ and a shear of 0.3 the flow is not steady yet, because the elastic strain is still growing.
+   - Checked independently of the solver and of WSL A's script (`scripts/rate_point_check.py`, forward in time instead of their bisection): the exact law lies 0.03 / 0.29 / 4.86 %
+     below the old formula, plastic / total rate at least 0.943. WSL A finds 4.83 % and 0.943.
+   - The repair in `sigeps44.F` (e3cc7d106) was read: it is the quadratic of amendment 2 item 1 with its positive root.
+2. **(b) is not needed:** a larger shear would only make the flow steadier. The exact solution tests the update directly, including the build-up.
+3. **K6 with the old filter confirms the instability in the solver itself:** mean stress 6.5 times the exact value. The first D results stay void.
+4. **Go on:** k → new K2 → stage A for D and FD → B → C, without a further stop if K2 and k pass, as amendment 2 item 6.
+
+**Unchanged:** everything else.
