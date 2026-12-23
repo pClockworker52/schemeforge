@@ -11405,3 +11405,147 @@ x displacement at a line that starts 0.5 R from the axis. Slice with R/32 partic
 - **Read since 79.13:** amendments 2 and 3; fork sources `sigeps44.F`, `hm_read_mat44.F`, `mstrain_rate.F`, `ani_pcont.F`; own runs; `thin_slice_depth.csv`.
 - No bond in any run. No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not
   edited. **Stopped.**
+
+## 80. Rate resistance at high speed: only the growing law passes. With a law that goes flat where the data stop, the edge flow does not settle (task 2026-12-23-b; spec rate-speed-check-2026-12-23.md, frozen as drafted in 3c066da, amendment 1 in b736948)
+
+**State: finished 2026-12-23.**
+
+| Speed | L, strength grows with the rate without limit | C, same law, flat above 3·10⁷ s⁻¹ |
+|---|---|---|
+| 400 m/s | (§79: too small) | too small |
+| 600 m/s | **settles, confirmed on R/256** | **does not settle** (narrowly) |
+| 800 m/s | **settles, confirmed on R/256** | breaks |
+
+- **Outcome row: "only L passes".** The edge flow settles only if the metal keeps getting stronger beyond all data.
+- **Next question by that row:** is there evidence for the strength above 3·10⁷ s⁻¹? Without it a "converged bond" would rest on an assumption. Peter decides.
+- **C at 600 m/s is a near miss:** ε₂ is 0.021, well under the 0.05 limit, but refining does not reduce it (ε₁ 0.021). See 80.5.
+- All rungs passed. No friction, no bond in any run.
+
+### 80.1 Deviations and weaknesses
+
+1. **My reading of the size limit.** The spec writes 0.119 R and calls it the largest u of N at 300 m/s on R/64. That value is 0.11891 R. Taken literally, 0.119 would make N at 300 m/s "too small" and R5 would
+   fail. I used the unrounded value, fixed in the preflight before any run. No case lies between the two numbers.
+2. **The reported items of stage A were computed twice.** The first time I ran several evaluations of the same run at once, and they overwrote each other's temporary file. All rows were deleted and
+   computed again one after another. u, bins and verdicts were computed in sequence and are not affected.
+3. **The block evaluation (80.8) was written after the runs.** Reported item only.
+4. **The block is too small at 800 m/s** (80.8). This is the spec's geometry, not a deviation, but it limits what the 800 m/s numbers mean.
+
+### 80.2 Build
+
+Fork `cs24-fric2d` 883c8943a, engine and starter, from §79's e3cc7d106. If the plastic rate of a step exceeds the cap, the increment is solved again with the constant factor 1 + cap/D and is
+at least cap·Δt. The cap enters through the field `Fscale` of the LAW44 card, which has no meaning without a yield function. Zero is off; a set cap is echoed in the starter listing. Diff and decks:
+`results/rate_speed_preflight.md` (2565878, before any run).
+
+### 80.3 Rungs
+
+| Rung | Result | Value | Limit |
+|---|---|---|---|
+| R1 capped law, one element, 10⁶ / 10⁷ / 10⁸ s⁻¹ | passes | −0.03 / −0.004 / −0.005 % | 1 % |
+| R2 column, 200 m/s | passes | stress −0.24 % (factor 3.30, exact 3.31), profile 0.003 % | 2 % |
+| R2 column, 400 m/s | passes | stress −0.18 % (factor 3.99, exact 4.00) | 2 % |
+| R3 cap 0 | passes | u and rebound time of §79's D64-400 identical | identical |
+| R4 time-step factor 0.9 against 0.45, R/64, 600 m/s | passes | L 0.0001, C 0.0004 | 0.02 |
+| R5 rule on §79's rows | passes | N 200 "too small" and passes the ε rule; N 300 "does not settle"; D 400 "too small" | all right |
+
+- **R1** is the largest deviation over the frames from shear 0.2 to 0.3, against the exact solution at the same time. The exact solution agrees with the spec's three stresses within 0.01 %.
+- **R2 at 400 m/s, reported:** the surplus motion does concentrate, but not in the last cell as in the paper test (share 0.36). Two cells near the top, 58 and 60 of 64, take 0.17 and 0.16; the last cell takes 0.01.
+- R4 ran at 600 m/s for both laws; amendment 1's fallback was not needed.
+
+### 80.4 Factor k for C
+
+**k = 0.857,** the same as for L: rebound 0.27 % later than N's on R/32 (k 1: −8.4 %, k 0.7: +9.3 %). Fixed from rebound times before any u of C was read. The cap does act there: the energies of the
+two runs differ slightly.
+
+### 80.5 Verdicts
+
+| Case | Judged bins | ε₁ | ε₂ | ε₂ / ε₁ | ε₃ | Largest bin change R/64 to R/128 | Largest u on R/64 | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| L 600 | 0–18 | 0.0045 | 0.0027 | 0.60 | **0.0007** | 0.0010 R | 0.153 R | **settles, confirmed** |
+| L 800 | 0–20 | 0.0044 | 0.0016 | 0.37 | **0.0009** | 0.0012 R | 0.253 R | **settles, confirmed** |
+| C 400 | 0–18 | 0.0104 | 0.0047 | 0.45 | – | 0.0006 R | 0.076 R | too small |
+| C 600 | 0–18 | 0.0207 | 0.0212 | 1.03 | – | 0.0070 R | 0.187 R | **does not settle** |
+| C 800 | 0–19 | 0.0640 | – | – | – | – | 0.372 R | breaks (R/128 stops at 16.9 ns) |
+
+- On bins 0–18 every verdict is the same.
+- **C at 600 m/s:** the ratio is waived only if ε₁ and ε₂ are both at most 0.02. They are 0.0207 and 0.0212. So the verdict hangs on 0.0012. Stretch and ε_p change far more (80.7), and the peak rate grows with every refinement (80.6). The case did not go to R/256, because
+  only settled cases do.
+- **A2 (700 m/s) was not run:** no law was "too small" at 600 and "breaks" at 800 m/s.
+- **L runs on every mesh at 600 m/s,** where N breaks on all three (§79.16).
+
+### 80.6 Where the deformation goes
+
+Largest plastic strain rate in the top element row, averaged over a frame (1/3 ns), in 10⁷ s⁻¹:
+
+| Case | R/32 | R/64 | R/128 | R/256 |
+|---|---|---|---|---|
+| L 600 | 7.5 | 8.0 | 8.0 | 7.9 |
+| L 800 | 10 | 12 | 11 | 12 |
+| C 400 | 15 | 21 | 32 | – |
+| **C 600** | **88** | **168** | **274** | – |
+| C 800 | 177 | 349 | – | – |
+
+- **With C the largest rate grows by 1.6 to 2 times per refinement at 600 m/s; with L it stays.** This is what the paper test showed for a mean rate above the cap: the surplus collects in the thinnest layer the mesh offers.
+- **INFERENCE:** this is why C does not settle. A caution: at 400 m/s the peak rate of C grows too, yet u passes the ε rule there. So the concentration is present earlier, and it reaches u only when
+  more of the metal is above the cap.
+- At 600 m/s this peak lies at 0.39 R from the axis, in the first 1.3 ns.
+- Share of plastic work done above 3·10⁷ s⁻¹ (R/128, or R/64 for C 800): L 25 % at 600 and 36 % at 800 m/s; C 9 %, 22 % and 33 % at 400, 600 and 800 m/s. So the two laws are different tests, and a quarter to a third of the work
+  lies where nobody has data.
+- **C at 800 m/s** stops on the minimum time step in the cylinder's surface, near the contact edge (0.48 R from the axis before impact, 0.76 R at the stop). No element is inverted in the last frame.
+  N at 400 m/s stopped in the same region.
+
+### 80.7 What a bond would need
+
+Second label, reported. Maxima by mesh from R/32 up; then ε₁ / ε₂ / ε₃.
+
+| Case | Surface stretch | Slip, in R | ε_p, top row (no part of the label) | Label |
+|---|---|---|---|---|
+| L 600 | 0.316 / 0.319 / 0.320 / 0.321; 0.012 / 0.007 / 0.003 | 0.093 / 0.090 / 0.089 / 0.089; 0.019 / 0.007 / 0.006 | 0.32 on all; 0.07 / 0.04 / 0.02 | **bond inputs settle** |
+| L 800 | 0.506 / 0.510 / 0.512 / 0.513; 0.012 / 0.005 / 0.003 | 0.164 / 0.161 / 0.162 / 0.162; 0.023 / 0.008 / 0.005 | 0.48 on all; 0.06 / 0.03 / 0.02 | **bond inputs settle** |
+| C 400 | 0.182 / 0.188 / 0.191; 0.043 / 0.019 | 0.038 on all; 0.014 / 0.023 | 0.23 / 0.23 / 0.27; 0.10 / 0.09 | do not settle (slip: ratio) |
+| C 600 | 0.421 / 0.435 / 0.447; 0.079 / 0.081 | 0.089 / 0.086 / 0.084; 0.068 / 0.053 | 0.82 / 1.08 / 1.33; 0.18 / 0.16 | do not settle |
+| C 800 | 1.04 / 1.15; 0.33 | 0.158 / 0.114; 0.38 | 1.96 / 2.10; 0.15 | do not settle |
+
+- With L even ε_p in the top row settles. At 200 m/s without a rate term it did not (§79.18).
+- With C at 600 m/s, u changes by 2 % per refinement but the stretch by 8 % and ε_p by 16 %.
+
+### 80.8 Other reported items
+
+| Case | Rebound time, ns | Indentation, R | Contact half-width at rebound, R | Touched up to, R (R/64) |
+|---|---|---|---|---|
+| L 600 | 29.9–30.0 | 0.400–0.401 | 0.86–0.88 | 0.92 |
+| L 800 | 31.3–31.4 | 0.546–0.547 | 0.81–0.84 | 1.02 |
+| C 400 | 27.8 | 0.250 | 0.78 | 0.80 |
+| C 600 | 30.0–30.1 | 0.396–0.397 | 0.81–0.83 | 0.94 |
+| C 800 | 31.0–31.2 | 0.538–0.539 | 0.77–0.78 | 0.98 |
+
+- **C at 400 m/s against §79:** largest u on R/64 0.076 R, against 0.071 R with the growing law and 0.282 R for N. The cap gives back hardly any of the lost flow at this speed.
+- **Is the block large enough? Not at 800 m/s.** ε_p in the bottom row, R/64, L: median 0.06 at 600 and 0.10 at 800 m/s, largest 0.09 and 0.14 near 2 R from the axis, corner left out. The outer side stays below 0.01 (median). So
+  the fixed bottom at 3 R takes part in the impact. It is the same on all meshes, so it does not explain why a case settles, but indentation and u at 600 and 800 m/s are not those of a thick block.
+- Energy sum at the end 1.000–1.001 of the impact energy. Smallest time step of a complete run: 1.2·10⁻¹² s (L, R/256).
+
+### 80.9 What the result shows, and what it does not
+
+- **Shown:** on these quads, a strength that keeps growing with the rate makes the edge flow, the stretch and the slip independent of the mesh, also when the flow is large.
+- **Shown:** the same law, made flat at 3·10⁷ s⁻¹, loses this. The deformation again concentrates with the mesh.
+- **Weak as evidence for L:** the spec expected L to pass almost by construction, since its length V/D is larger than the particle.
+- **Not shown:** which law is true; where a cap would have to lie for C to pass; whether the particle code follows; whether L survives thermal softening, which is off here; anything about a sphere.
+
+### 80.10 Prediction against result
+
+| Prediction (modeller) | Probability | Result |
+|---|---|---|
+| L confirmed at 600 / 800 m/s | 0.50 / 0.50 | yes / yes |
+| L too small at 600 / 800 | 0.30 / 0.05 | no / no |
+| L breaks at 600 / 800 | 0.10 / 0.35 | no / no |
+| C confirmed at 600 / 800 | 0.20 / 0.10 | no / no |
+| C breaks at 600 / 800 | 0.25 / 0.60 | no / **yes** |
+| C at 400: too small / confirmed | 0.45 / 0.20 | **yes** / no |
+| Rows: C passes / only L / neither / too small / breaks | 0.25 / **0.40** / 0.15 / 0.05 / 0.15 | **only L passes** |
+| L's largest u about 0.14 R at 600 and 0.23 R at 800 | – | 0.153 and 0.253 R |
+
+### 80.11 Files and what was read
+
+- **Rows:** `results/rate_speed_{rungs,runs,bins,u,verdict,rep,state,work,fail,block}.csv`. Run rows were committed before any u was read, judged bins fixed before any ε.
+- **Code:** scripts fork `cs14-bondpt` 1c595b0c9 (before any run) and 6ddbc5b89 (block evaluation added): `rs_cs28.py`, `rs_run.py`.
+- **Read:** the spec with amendment 1 and the task; `rate_cap_check.py`; fork sources `sigeps44.F`, `hm_read_mat44.F` and the LAW44 card definition; own runs; §79's rows and D frames.
+- No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not edited. **Stopped.**
