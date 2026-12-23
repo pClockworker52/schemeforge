@@ -11089,9 +11089,26 @@ edited. Scripts: fork `cs14-bondpt` 7cc9a0df9; engine 6661b34ac. **Task finished
 
 ---
 
-## 79. Friction and rate check on the 2D quads: interim 2, stopped at K2 (smoothing 0.1 against 0.2 ns: 0.044, limit 0.02); amendment 1's checks pass, k = 0.855; with the rate term the flow at 400 m/s is a fifth of N's (task 2026-12-23-a; spec friction-rate-check-2026-12-23.md, frozen as drafted in 1005a6a, amendment 1 in 1ed02e9)
+## 79. Friction and rate check on the 2D quads: finished. Friction does not make the flow settle; this rate term suppresses it, so rate resistance stays unanswered (task 2026-12-23-a; spec friction-rate-check-2026-12-23.md, frozen as drafted in 1005a6a, amendments 1 to 3 in 1ed02e9, b7f0e0e, 0753f29)
 
-**State: stopped at K2, see 79.9 to 79.13.** Sections 79.1 to 79.8 are the first interim report, before amendment 1.
+**State: finished 2026-12-23.** The final report is this summary and 79.14 to 79.23. Sections 79.1 to 79.8 (first interim) and 79.9 to 79.13 (second interim) are
+kept as written at the time. **The k of 0.855, the K2 of 0.044 and all of 79.11 are void:** the smoothed rate term was unstable. They enter no verdict.
+
+**Final result.** No added physics gave a confirmed case.
+
+| Speed | N (control) | F (sticking friction) | D (rate term) | FD (both) |
+|---|---|---|---|---|
+| 200 m/s | **settles, confirmed on R/256** | – | – | – |
+| 300 m/s | does not settle | does not settle | suppressed | suppressed |
+| 400 m/s | breaks | does not settle | suppressed | suppressed |
+| 600 m/s | breaks | – | – | – |
+
+- **Outcome row (amendment 2 item 5):** D and FD only "suppressed". This rate term is too strong to answer the question. It is **not** evidence that rate resistance
+  fails, and the advice to stop resolving the bond does not apply.
+- **Friction alone:** even full sticking does not make the flow settle at 300 or 400 m/s.
+- **Next question by that row:** does the flow settle at a weaker, better supported rate term that lets it exist? Peter decides.
+
+### First interim report: summary as written at the time
 
 **Result.** The modeller's reading of the 2D friction routine is right, and the repair works. But the material card in the spec does not give the stress of
 the spec's formula: its rate option measures the shear rate 1.22 times too high. **So K1 fails.** The factor k and K2 depend on that choice and
@@ -11245,3 +11262,146 @@ and the two of K2. Rate option 3 (amendment 1 item 1) and the acceptance of K3 (
   0e0b485f9, R6).
 - Read in addition: amendment 1; `dfuncc.F`, `i3sti2.F`; rebound times of the D runs on R/32; u of the repeated N runs and of the two K2 runs, each after its run row
   was committed; u of the K2 pair and N64-400 at other times. The restrictions of 79.8 hold unchanged. **Stopped.**
+
+### 79.14 Final report: deviations and weaknesses
+
+1. **Rungs changed after their results were seen,** each by the modeller: rate option 3 and the acceptance of K3 (amendment 1), the new rate update and the new K2 (amendment 2),
+   K1's reference solution (amendment 3).
+2. **One part of K3 is not met:** on elastic blocks the backward friction is 2.9 % low (limit 2 %). Amendment 1 accepted it.
+3. **No R/256 run of N at 600 m/s.** Stage C lists it, but N stops early there on all three coarser meshes. Not running it was my decision.
+4. **F's stage A ran on build 03dcdeae0,** the D and FD runs, N256-200 and N at 600 m/s on e3cc7d106. K4 and N64-300 show that the two builds agree without a rate term.
+5. **The elastic slip was first computed wrongly** (the solver writes contact force per area, I took it for force) and corrected after the first
+   evaluation. It is a reported item and enters no verdict.
+6. **K1's rows were overwritten once** by the evaluation of amendment 3. The failed rows are restored in the table, labelled "formula with the total rate".
+
+### 79.15 Rungs after amendments 2 and 3 (build e3cc7d106)
+
+| Step | Result | Value | Limit |
+|---|---|---|---|
+| K1 against the formula with the total rate (amendment 2) | **failed** | −0.03 / −0.30 / −4.97 % at 10⁶ / 10⁷ / 10⁸ s⁻¹ | 1 % |
+| K1 against the exact solution (amendment 3) | passes | −0.03 / −0.004 / −0.14 % | 1 % |
+| K6 column of 64 quads | passes | mean stress −0.24 %, velocity profile 0.001 % | 2 % |
+| K6 with the old 0.1 ns filter | reported: **unstable** | mean stress 6.5 times the exact value, largest cell 11.7 times | – |
+| K4 again | passes | 242 of 244 files identical, 2 restart files differ in the trailer only, as in the control | identical |
+| N64-300 again | passes | u and rebound time identical | identical |
+| Factor k | **0.857** | rebound 0.27 % later than N's (k 1: −8.4 %, k 0.7: +9.3 %) | 1 % |
+| K2, time-step factor 0.9 against 0.45 | passes | 0.00007 | 0.02 |
+
+- **Old against new update** (D64-400, reported): ε = 0.21. The old one gave a largest u of 0.058 R, the new one gives 0.071 R.
+- K5 (79.4) is unchanged and passes.
+
+### 79.16 Verdicts
+
+| Case | ε₁ | ε₂ | ε₂ / ε₁ | Bins 0–14: ε₁ / ε₂ | Largest bin change R/64 to R/128 | Largest u on R/64 (share of N) | Verdict |
+|---|---|---|---|---|---|---|---|
+| N 200 | 0.059 | 0.039 | 0.66 | 0.069 / 0.046 | 0.0025 R | 0.026 R | **settles** |
+| N 300 | 0.068 | 0.105 | 1.53 | 0.065 / 0.094 | 0.022 R | 0.119 R | does not settle |
+| N 400 | – | – | – | – | – | 0.282 R | breaks (R/128 at 10.2 ns) |
+| N 600 | – | – | – | – | – | – | breaks (24.6 / 2.6 / 1.3 ns on R/32 / 64 / 128) |
+| F 300 | 0.058 | 0.052 | 0.91 | 0.047 / 0.049 | 0.007 R | 0.098 R (0.82) | does not settle |
+| F 400 | 0.091 | 0.109 | 1.19 | 0.105 / 0.111 | 0.046 R | 0.267 R (0.95) | does not settle |
+| D 300 | 0.011 | 0.004 | 0.36 | 0.015 / 0.005 | 0.0004 R | 0.044 R (0.37) | **suppressed** |
+| D 400 | 0.008 | 0.005 | 0.55 | 0.006 / 0.005 | 0.0005 R | 0.071 R (0.25) | **suppressed** |
+| FD 300 | 0.028 | 0.010 | 0.36 | 0.037 / 0.014 | 0.0007 R | 0.038 R (0.32) | **suppressed** |
+| FD 400 | 0.026 | 0.010 | 0.38 | 0.024 / 0.009 | 0.0011 R | 0.055 R (0.20) | **suppressed** |
+
+- **Confirmation, N at 200 m/s:** ε₃ = 0.023, against limits of 0.05 and ε₂ = 0.039. **Confirmed.** Bins 0–14: 0.028; largest bin change 0.0014 R.
+- **No other case settles,** so stage B had no further run, stage C ran N only, and the μ = 0.3 runs do not apply.
+- **F at 300 m/s misses the 0.05 limit narrowly, but also fails the ratio** (0.91, limit 0.8): refining hardly reduces the change.
+- **F at 400 m/s** completes on all three meshes, where N breaks on R/128. Its change grows with refinement.
+
+### 79.17 What the result shows, and what it does not
+
+- **Shown:** on these quads and with this material law, stopping the surfaces from sliding does not make the edge flow settle at 300 or 400 m/s.
+- **Shown:** with D = 10⁷ s⁻¹ the solution hardly depends on the mesh. By the frozen rule this does not count, because most of the flow is gone.
+- **Not shown:** that a weaker rate term would work, or that it would fail. The self-attack of the spec expected that a strong rate term smooths any flow.
+- **D is not just a harder metal:** its crater is 5–7 % deeper than N's at 300 m/s and 4–6 % shallower at 400 m/s, while its largest u falls to 0.37 and 0.25 of N's.
+
+### 79.18 What a bond would need (reported, not judged)
+
+Maxima on R/32 / R/64 / R/128, then ε₁ / ε₂ over the bins.
+
+| Case | Surface stretch | ε_p in the top element row | Slip between the surfaces, in R |
+|---|---|---|---|
+| N 200 | 0.105 / 0.112 / 0.114; 0.25 / 0.18 | 0.24 / 0.29 / 0.39; 0.17 / 0.16 | 0.008 / 0.008 / 0.007; 0.16 / 0.14 |
+| N 300 | 0.28 / 0.32 / 0.36; 0.23 / 0.35 | 0.71 / 1.06 / 1.49; 0.28 / 0.24 | 0.027 / 0.026 / 0.015; 0.14 / 1.11 |
+| N 400 | 0.58 / 0.81 / –; 0.39 / – | 1.68 / 2.29 / –; 0.31 / – | 0.061 / 0.036 / – |
+| F 300 | 0.24 / 0.26 / 0.29; 0.24 / 0.21 | 0.65 / 0.89 / 1.35; 0.25 / 0.27 | at most 0.0024 |
+| F 400 | 0.48 / 0.66 / 1.13; 0.37 / 0.45 | 1.39 / 2.14 / 3.83; 0.32 / 0.39 | at most 0.006 |
+| D 300 | 0.089 / 0.090 / 0.090; 0.03 / 0.01 | 0.13 / 0.11 / 0.10; 0.13 / 0.08 | 0.020 / 0.019 / 0.019; 0.02 / 0.01 |
+| D 400 | 0.156 / 0.158 / 0.158; 0.03 / 0.01 | 0.18 / 0.17 / 0.17; 0.10 / 0.06 | 0.037 / 0.036 / 0.036; 0.01 / 0.01 |
+| FD 300 | 0.087 / 0.093 / 0.092; 0.05 / 0.03 | 0.14 / 0.13 / 0.13; 0.13 / 0.08 | at most 0.0023 |
+| FD 400 | 0.128 / 0.130 / 0.134; 0.05 / 0.03 | 0.19 / 0.19 / 0.20; 0.12 / 0.07 | at most 0.0031 |
+
+**A confirmed u does not mean settled strains.** N at 200 m/s, four meshes:
+
+| Item | Maximum on R/32 / 64 / 128 / 256 | ε₁ / ε₂ / ε₃ |
+|---|---|---|
+| u | see 79.16 | 0.059 / 0.039 / 0.023 |
+| Surface stretch | 0.105 / 0.112 / 0.114 / 0.116 | 0.25 / 0.18 / 0.10 |
+| **ε_p, top row** | **0.24 / 0.29 / 0.39 / 0.51** | **0.17 / 0.16 / 0.16** |
+| Slip | 0.008 / 0.008 / 0.007 / 0.006 | 0.16 / 0.14 / 0.10 |
+
+- The plastic strain in the top element row keeps growing with refinement at 200 m/s, although u is confirmed there. The row also gets thinner with the mesh, so it
+  samples ever closer to the surface; how much of the growth that explains was not examined.
+
+**Elastic slip of the sticking contact at rebound, as a share of the largest u** (upper bound; limit for the statement: 10 % on R/64 and R/128):
+
+| Case | R/32 | R/64 | R/128 | "Surfaces stick" |
+|---|---|---|---|---|
+| F 300 | 9.7 % | 3.8 % | 1.7 % | holds |
+| F 400 | 2.6 % | 1.2 % | 1.4 % | holds |
+| FD 300 | 18.8 % | **11.5 %** | 5.8 % | **not true on R/64** |
+| FD 400 | 19.3 % | **11.4 %** | 6.6 % | **not true on R/64** |
+
+**So beside both FD verdicts:** by amendment 1 item 2, "surfaces stick" is not true for these cases. The share is large mainly because u is small. The values are upper bounds.
+
+### 79.19 State at rebound (range over the meshes)
+
+| Case | Rebound time, ns | Indentation, R | Contact half-width, R |
+|---|---|---|---|
+| N 200 / 300 / 400 | 22.4 / 24.7 / 27.4–27.8 | 0.094–0.096 / 0.169–0.172 / 0.262–0.267 | 0.69–0.70 / 0.84–0.89 / 0.87–0.92 |
+| F 300 / 400 | 24.8 / 27.7–28.0 | 0.170–0.172 / 0.265–0.267 | 0.84–0.90 / 0.94–0.98 |
+| D 300 / 400 | 24.0–24.2 / 27.8 | 0.181 / 0.251 | 0.66–0.70 / 0.78 |
+| FD 300 / 400 | 23.8–23.9 / 27.4–27.5 | 0.179–0.180 / 0.247 | 0.69–0.70 / 0.78–0.81 |
+
+The energy sum at the end is 0.999–1.005 of the impact energy, and contact energy is 0. The smallest time step of a complete run is 6.4·10⁻¹³ s (F at 400 m/s, R/128).
+
+### 79.20 Where N breaks
+
+- **400 m/s, R/128:** the solver stops on the minimum time step in elements at the cylinder's surface, just above the contact and near its edge (first one at 0.42 R from the axis before
+  impact, 0.67 R at the stop). No element is inverted in the last frame.
+- **600 m/s:** on R/32 and R/64 the stop comes from the substrate's top row (0.55 and 0.45 R from the axis before impact), on R/128 from the cylinder's surface (0.32 R).
+
+### 79.21 Depth profile at 200 m/s: slice against quads
+
+x displacement at a line that starts 0.5 R from the axis. Slice with R/32 particles, softening off, hourglass spring α 5, 2.5 and 1.25, against the R/128 quads (LAW44 runs of N, because §78's frames were not kept).
+
+| Depth, R | 0.016 | 0.05 | 0.08 | 0.11 | 0.17 | 0.24 | 0.36 | 0.49 | 0.74 | 0.99 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Slice above quads, % | 87–133 | 64–76 | 40–46 | 23–32 | 14–17 | 10–12 | 6–8 | 5 | 2–4 | 2–5 |
+
+- **The gap between the codes sits near the surface:** the slice moves about twice as far in the first particle layer and agrees to about 10 % from 0.24 R down.
+- At 0.7 R from the axis the slice is 21–23 % higher in the top layer and 4–8 % from 0.36 R down. At 0.9 R it is 10–12 % and 5–8 %.
+- In the top layer the spring matters most: the gap grows as the spring gets weaker (87, 113 and 133 % at α 5, 2.5 and 1.25), as in §78.
+- This locates the gap. It does not explain it.
+
+### 79.22 Prediction against result
+
+| Prediction (modeller) | Probability | Result |
+|---|---|---|
+| Confirmed at 300 m/s: F / D / FD | 0.30 / 0.50 / 0.50 | none |
+| Confirmed at 400 m/s: F / D / FD | 0.15 / 0.30 / 0.30 | none |
+| At least one confirmed at 400 m/s | 0.35 | no |
+| Nothing confirmed, runs complete | 0.30 | literally true, but through "suppressed", for which the prediction had no entry |
+| Mostly "breaks" | 0.20 | no: all 18 runs with added physics complete |
+| 300 m/s only | 0.15 | no |
+| K3's unrepaired run fails | 0.9 | yes |
+
+### 79.23 Files and what was read
+
+- **Rows:** `results/friction_rate_{rungs,runs,u,verdict,rep,state,fail,depth}.csv`. Run rows were committed before any u was read.
+- **Code:** engine fork `cs24-fric2d` e3cc7d106 (`sigeps44.F`); scripts fork `cs14-bondpt` d171e03ed (`fr_cs27.py`, `fr_run.py`, `fr_k1_exact.py`, `fr_post.py`).
+- **Read since 79.13:** amendments 2 and 3; fork sources `sigeps44.F`, `hm_read_mat44.F`, `mstrain_rate.F`, `ani_pcont.F`; own runs; `thin_slice_depth.csv`.
+- No bond in any run. No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not
+  edited. **Stopped.**
