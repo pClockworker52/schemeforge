@@ -14,7 +14,7 @@ docs/handoff-archive.md. WSL A runs the α-ladder check (task 2026-12-21-a, §77
   with VCIMR 0.97 §76): the drift is not at the boundary. Leading lead: the hourglass spring (u scales with α·s, §64).
 - **α-ladder (§77): floor.** No limit appears before the hourglass guard stops the ladder (r₂ 0.90 reported); this
   stabiliser gives no converged surface flow. No WSL task open.
-- **Next (Peter):** bond brief: Gemini and Astra triaged (`docs/research/scout/bond-triage-2026-12-22.md`); thin-slice spec frozen (`docs/research/thin-slice-check-2026-12-22.md`), done (§78: not only the spring; surface flow overshoots an independent mesh at 200 m/s), Peter decides: stop or one 2D check on friction and rate resistance (triage section 11; `docs/research/scout/bond-brief-2026-12-22.md`); accept the
+- **Next (Peter):** bond brief: Gemini and Astra triaged (`docs/research/scout/bond-triage-2026-12-22.md`); thin-slice spec frozen (`docs/research/thin-slice-check-2026-12-22.md`), done (§78: not only the spring; surface flow overshoots an independent mesh at 200 m/s), Peter decides: stop or one 2D check on friction and rate resistance (draft spec `docs/research/friction-rate-check-2026-12-23.md`, not frozen; `docs/research/scout/bond-brief-2026-12-22.md`); accept the
   stopping rule (its test, softening off at R/32, has no spec yet); the reduced-order model
   (`docs/research/rom-draft-2026-12-04.md`) as the physics route.
 - **Open for Peter:** the 11 CS-20c held-out PDFs; the calibration PDFs not yet obtained; the upstream `quadtemp` fix;

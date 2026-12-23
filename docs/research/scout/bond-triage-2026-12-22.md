@@ -226,6 +226,9 @@ disagree): the second half is met (C 0.47 / 0.67), the first is not (spring powe
 **The question the answers now point to:** does the *problem* have a well-behaved edge flow at all with frictionless contact and almost no rate
 resistance? Neither the spring nor our code has to be involved to ask it.
 
+*(Later the same day: draft spec in [../friction-rate-check-2026-12-23.md](../friction-rate-check-2026-12-23.md). "Need no build" below is wrong for
+friction: the solver's 2D friction routine is faulty and needs a small repair, see section 1 there.)*
+
 **Proposal (nothing decided, no spec): ask it on the 2D quads.** They have no spring of this kind, need no build, and take at most about 26 min
 per run on R/128 (rows of §78).
 - **Cases:** as now; with friction; with strong rate resistance (level held at the average rate); both. Speeds 200–600 m/s, R/32–R/128.
