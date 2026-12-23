@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Two post-hoc checks for section 78 (thin slice), modeller 2026-12-23.
+"""Post-hoc checks for section 78 (thin slice), modeller 2026-12-23.
 
   depth     per-layer slip near the substrate surface, 0.5 R from the axis, from thin_slice_depth.csv
   operator  static response of the TLSPH operator (corrected gradient, hourglass spring, cubic net, s = 1, E = 1) for
             a slab with a free surface, displacement u_x(z) only, unit shear traction on layer 1.
             Exact slip per layer: 1.
+  fixed     u_x at fixed physical depths (mean over 0.5, 0.7, 0.9 R): change per refinement and with the spring,
+            600 m/s. Relative to the finer mesh, or to alpha 1.25; signed value in brackets.
 """
 
 import csv
@@ -92,5 +94,28 @@ def depth() -> None:
                 print(f"{r['case']:18s} slip 1-2, 2-3, 3-4 (R) {slip} u at 0.03 0.11 0.23 0.36 R {np.round(at, 3)}")
 
 
+def fixed() -> None:
+    with open(ROWS) as fh:
+        rows = {r["case"]: r for r in csv.DictReader(fh)}
+
+    def u(case: str, n: int, d: float) -> np.ndarray:
+        """(3,) displacement in R at depth d (in R)."""
+        out = []
+        for x in ("0.5", "0.7", "0.9"):
+            k = [m for m in (1, 2, 3, 4, 6, 8, 12, 16, 24, 32) if rows[case].get(f"x{x}_L{m}")]
+            out.append(np.interp(d, [(m - 0.5) / n for m in k], [float(rows[case][f"x{x}_L{m}"]) for m in k]))
+        return np.array(out)
+
+    def eps(a: np.ndarray, b: np.ndarray) -> str:
+        return f"{np.abs(a - b).sum() / np.abs(b).sum():.3f} ({(a - b).sum() / np.abs(b).sum():+.3f})"
+
+    for soft, tag in (("off", "off"), ("on", "")):
+        for d in (0.032, 0.1, 0.15, 0.2, 0.3, 0.4):
+            f = {(n, a): u(f"S{n}-{a}{tag}", n, d) for n in (16, 32, 64) for a in ("5", "2.5", "1.25")}
+            mesh = "  ".join(f"a{a} {eps(f[32, a], f[64, a])}" for a in ("5", "2.5", "1.25"))
+            print(f"softening {soft:3} depth {d:5.3f} R | R/32 against R/64: {mesh} | "
+                  f"alpha 5 against 1.25: R/32 {eps(f[32, '5'], f[32, '1.25'])} R/64 {eps(f[64, '5'], f[64, '1.25'])}")
+
+
 if __name__ == "__main__":
-    {"depth": depth, "operator": operator}[sys.argv[1]]()
+    {"depth": depth, "operator": operator, "fixed": fixed}[sys.argv[1]]()

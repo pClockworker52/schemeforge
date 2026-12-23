@@ -200,3 +200,40 @@ Two sources read in full text (neither on a blind list, no critical velocities u
   untried. Section 3's case against stands.
 - Hardness/3 is a rule of thumb (INFERENCE); Cai et al. attribute part of the rise to dislocation density, not rate alone.
 - **Status of the kill rule (section 5 item 2, below about 50 MPa):** not killed, not confirmed at our rates.
+
+## 11. Second review, after the slice (§78) and the strength data (2026-12-23, asked by Peter)
+
+Both answers re-read in full against the record. Sections 1, 6, 8 and 9 are the state before §78. Odds are judgement, not measurement.
+
+| Route (G Gemini, A Astra) | Then | Now | What changed it |
+|---|---|---|---|
+| Remove the spring: stress points (A), other solver (G8) | best survivor | **down** | weakening the spring moves away from the quads at 200 m/s. Not refuted: stress points also change the integration, which a weaker spring does not test |
+| Independent spring-free 2D reference (G) | not possible as proposed | **partly done** with quads | it converges at 200 m/s only (0.038); 0.110 at 300, collapse on R/128 at 400 |
+| Moving edge as a hard limit (A, second suspect) | open | **up** | two different methods both get worse with speed |
+| High-rate resistance (G9) | undersold | **up, untested** | the gap in the card is real (section 10); it acts directly on steep velocity differences |
+| Friction before bonding (G3) | untried | **up, untested** | frictionless sliding leaves the edge without shear resistance; also named by the outside review |
+| Thin layer model fed from depth (G2, G6) | input failed | **slightly up** | the *displacement* at 1.5–4 µm depth hardly depends on the spring (1–4 % on R/32 below 2 µm) and changes 2–7 % from R/32 to R/64 (softening off). Plastic work and slip history there did not converge (driver check 6.2). Its inner law still needs G9 and G3 |
+| Moving-edge law (A-E) | variant of CS-20 | unchanged | its first-contact time per material point does not converge (§61) |
+| Crack growth for survival (A-G) | conditional | unchanged | needs the opening at rebound |
+| Bond as material pairs (A-D) | built | unchanged | |
+| Oxide transport (A-B), state distributions (A-C) | suspended | unchanged | need the surface flow |
+| Interior impulse (A-A), material length (G1, A-F), oxide by stretch (G5), phase field (G7), shock radius (G4) | closed or variant | unchanged | |
+
+**Astra's kill rule for the spring explanation** (drift persists while the projected spring resistance is negligible, *and* equal α·s cases
+disagree): the second half is met (C 0.47 / 0.67), the first is not (spring power still 0.19–0.52 of plastic power on R/32, softening off).
+**Astra's stopping result** needs two verified methods that agree on a fine reduced impact. We have two that disagree.
+
+**The question the answers now point to:** does the *problem* have a well-behaved edge flow at all with frictionless contact and almost no rate
+resistance? Neither the spring nor our code has to be involved to ask it.
+
+**Proposal (nothing decided, no spec): ask it on the 2D quads.** They have no spring of this kind, need no build, and take at most about 26 min
+per run on R/128 (rows of §78).
+- **Cases:** as now; with friction; with strong rate resistance (level held at the average rate); both. Speeds 200–600 m/s, R/32–R/128.
+- **Also read:** the depth profile of the existing 200 m/s runs (the open first step of the diagnosis).
+- **If a case converges where today's does not:** the missing physics is the lead; next the same on the slice.
+- **If none does, even with bracketing values:** the edge flow does not settle on a second method either. That is a reason to stop resolving the
+  bond directly with any of our methods, not only SPH.
+- **It does not explain** the 44–74 % gap at 200 m/s; code and quads share all physics there.
+- **To check before a spec:** friction on the quads' TYPE5 contact, how to give a rate law stronger than JC's logarithm, whether the R/128
+  collapse is the element or the flow, sources for both values.
+- **Odds:** some case converges at 400 m/s or above, 35 %; that this ends in a converged local bond, about 10 %.
