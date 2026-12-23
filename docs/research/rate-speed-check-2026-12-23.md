@@ -1,6 +1,6 @@
 # Rate resistance at high speed, 2026-12-23: does the edge flow still settle when it is large? (frozen)
 
-Status: **Frozen 2026-12-23 (Peter: "Freeze the rate check"), as drafted in 3c066da; amendment 1 at the end.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
+Status: **Frozen 2026-12-23 (Peter: "Freeze the rate check"), as drafted in 3c066da; amendment 1 and the result at the end.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
 Origin: result of [friction-rate-check-2026-12-23.md](friction-rate-check-2026-12-23.md) (§79). Asked for by Peter, 2026-12-23: "Draft the rate check".
 
 ## In plain words
@@ -160,3 +160,28 @@ further stop.
 
 A gap in R4: it needs R/64 runs at 600 m/s that finish. If a law's R/64 run at 600 m/s stops early or does not rebound, its time-step rung is judged at 400 m/s instead, same limit, and
 the 600 m/s verdict for that law follows from section 5 ("breaks"). L has already passed at 400 m/s (§79.15, 0.00007). Such a stop is not a rung failure. Nothing else changes.
+
+## Result (2026-12-23, modeller; §80 at 222aff1)
+
+Recomputed from the committed u rows: every ε and verdict of §80.5 agrees. All rungs passed.
+
+| Speed | L growing | C capped at 3·10⁷ s⁻¹ |
+|---|---|---|
+| 400 m/s | too small (§79) | too small |
+| 600 m/s | settles, confirmed (0.0045 / 0.0027 / 0.0006), largest u 0.153 R | does not settle (0.021 / 0.021), 0.187 R |
+| 800 m/s | settles, confirmed (0.0044 / 0.0016 / 0.0009), 0.253 R | breaks on R/128 |
+
+**Outcome row: "only L passes".** The edge flow settles only if the metal keeps getting stronger beyond the data. The next question is the evidence for that strength.
+
+**Modeller's reading, post hoc, changes no verdict:**
+
+- **C at 600 m/s is close for u only.** It misses the waiver by 0.0012, but stretch changes 8 % and ε_p 16 % per refinement without shrinking, and the largest rate grows 1.6–1.9-fold per
+  refinement (0.9 / 1.7 / 2.7·10⁹ s⁻¹).
+- **The missing data window is narrow.** With L the largest rate anywhere does not run away: 0.9–1.0·10⁸ s⁻¹ at 600 and 1.2–1.4·10⁸ at 800 m/s on R/32 to R/256. So the question is the strength
+  between 3·10⁷ and about 1.4·10⁸ s⁻¹, a factor of 5, not "beyond all data" without end.
+- **L is near a physical ceiling at 800 m/s (INFERENCE, rule of thumb).** 13 times a static strength of about 390 MPa is 5 GPa, or 2.9 GPa in shear, 0.11 of the shear modulus; a perfect crystal
+  fails at roughly a tenth of it. At 600 m/s: 3.3 GPa, 0.07. These combine the largest rate with the final strain, so they are upper values.
+- **The truth may lie between L and C.** Where a law starts to settle was not tested.
+- **Limits:** thermal softening off; block too shallow at 800 m/s (§80.8), so sizes there are not those of a thick block; plane strain.
+
+**Prediction:** "only L passes" had the highest odds (0.40) and came true.

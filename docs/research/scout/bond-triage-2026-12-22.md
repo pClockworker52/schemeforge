@@ -247,3 +247,8 @@ per run on R/128 (rows of §78).
 - **High-rate resistance (G9): up, still open.** With D = 10⁷ s⁻¹ flow, stretch and slip hardly depend on the mesh, but the flow is a quarter to a third of today's.
 - **Moving edge as a hard limit (A):** the failure of today's model is confirmed as a matter of speed on the quads; a rate term removes it at 300 and 400 m/s at a smaller flow.
 - Details and the post-hoc comparison: ../friction-rate-check-2026-12-23.md, Result.
+
+## 13. After the rate speed check (§80, 2026-12-23)
+
+- **High-rate resistance (G9): the first addition with which flow, stretch and slip settle at 600 and 800 m/s,** on quads, softening off, with a law that grows beyond the data. Capped where
+  the data stop it fails. It now depends on evidence for the strength at 3·10⁷ to 1.4·10⁸ s⁻¹.

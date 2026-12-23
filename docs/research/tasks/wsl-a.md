@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-23-b (open; spec frozen 2026-12-23, amendment 1): rate resistance at high speed on the 2D quads
+## Task 2026-12-23-b (closed 2026-12-23, §80: only the growing law passes; spec frozen 2026-12-23, amendment 1): rate resistance at high speed on the 2D quads
 
 **Basis:** spec [../rate-speed-check-2026-12-23.md](../rate-speed-check-2026-12-23.md) (frozen as drafted in 3c066da, amendment 1). The spec holds over the
 task. Never edit the spec. Quads only: no friction, no slice run, no bond.

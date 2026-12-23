@@ -37,8 +37,10 @@ and are merged into this branch, then verified from the committed rows.
   R/256), not at 300, breaks at 400. Full sticking does not settle at 300 or 400. The rate term (D = 10⁷ s⁻¹) hardly depends on the mesh (ε₂ 0.004–0.005) but leaves
   only 25–37 % of today's flow: "suppressed" by the frozen rule. Post hoc: at 400 m/s it still has 2.5 times the flow of today's model at 200 m/s and changes
   a third as much. Spec and result: `docs/research/friction-rate-check-2026-12-23.md`.
-- **Running next: rate resistance at 600 and 800 m/s** (`docs/research/rate-speed-check-2026-12-23.md`, **frozen 2026-12-23** as drafted in 3c066da, amendment 1; WSL A task 2026-12-23-b): the growing rate law and one capped at 3·10⁷ s⁻¹,
-  where the data stop; counts only if the largest flow reaches 0.119 R, the size at which today's model fails. Friction dropped.
+- **Rate resistance at 600 and 800 m/s (§80, done 2026-12-23): only the growing law passes.** Flow, stretch and slip settle on the quads, confirmed on R/256, with a
+  flow larger than where today's model fails. The same law capped at 3·10⁷ s⁻¹, where the data stop, does not settle at 600 and breaks at 800 m/s. With the growing
+  law the largest rate stays at about 10⁸ s⁻¹, so the open question is the strength between 3·10⁷ and 1.4·10⁸ s⁻¹. `docs/research/rate-speed-check-2026-12-23.md`, Result.
+- **Next (Peter decides):** literature check of aluminium's strength in that window (modeller, no runs); only then a law from data, with thermal softening, on the quads.
 - **Also open (Peter):** accept or change the stopping rule; the reduced-order model
   as the physics route (needs a_f(V), G_c data and the
   CS-20c PDFs).
@@ -47,8 +49,8 @@ and are merged into this branch, then verified from the committed rows.
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §79 merged; rate speed check frozen; waits for §80 |
-| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | **2026-12-23-b** (rate speed check, §80) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §80 verified and merged; waits for Peter's choice (literature check) |
+| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | none open (2026-12-23-b closed, §80) |
 | WSL B | — | none open |
 
 ## Open for Peter
