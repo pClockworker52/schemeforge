@@ -181,3 +181,22 @@ particle layers thick, between two symmetry planes. Same solver, same contact, n
   our material card; how thin the slice may be.
 - The 3D softening-off run at R/32 (11–21 h) waits for the slice. Stress points wait too, except the paper check of
   zero-energy modes.
+
+## 10. Route 9, first check on paper (2026-12-23, asked by Peter: is this a material data gap?)
+
+Two sources read in full text (neither on a blind list, no critical velocities used); the rest is abstracts or our own rows.
+
+| Source | Pure aluminium | Our card (P-HG-Al), cold |
+|---|---|---|
+| Cai et al., arXiv 2210.14976, Fig. 6b (single crystal, micro-impact; read off the figure) | hardness about 0.27 GPa at 10⁻² s⁻¹, 0.4 at 10⁴, 0.8–1.7 at 10⁷; flat above 360 m/s | hardness/3 at the plateau (about 1.6 GPa) is about 530 MPa; card 433 / 503 MPa at strain 0.3 / 1 |
+| Grunschel et al., OSTI 972425, Table 1 (pressure–shear, room temperature, 1.2·10⁶ s⁻¹) | peak shear stress 230 MPa, i.e. about 400 MPa equivalent | same range |
+| HG2018b rebound (our rows, 550–650 m/s, 14 shots) | median e 0.069 (0.051–0.090) | 0.057–0.069 on R/32, no bond, not converged |
+
+- **The gap is real, but it is in the rate dependence, not clearly in the level.** C = 0.001 gives +1.8 % at 6·10⁷ s⁻¹; measured hardness rises
+  several-fold from quasi-static. The card reaches a similar strength through strain hardening instead.
+- **No flow stress of pure aluminium was found above about 3·10⁷ s⁻¹**, where the contact edge works. An extrapolation is not data.
+- **It cannot explain the 200 m/s gap of §78:** slice and quads use the same card.
+- **More strength alone does not give a limit:** the slice with softening off has the same class (§78.14). Whether rate dependence smooths the flow is
+  untried. Section 3's case against stands.
+- Hardness/3 is a rule of thumb (INFERENCE); Cai et al. attribute part of the rise to dislocation density, not rate alone.
+- **Status of the kill rule (section 5 item 2, below about 50 MPa):** not killed, not confirmed at our rates.
