@@ -11089,7 +11089,9 @@ edited. Scripts: fork `cs14-bondpt` 7cc9a0df9; engine 6661b34ac. **Task finished
 
 ---
 
-## 79. Friction and rate check on the 2D quads: interim, stopped at the rungs (K1 fails with rate option 2; K3 passes except on elastic blocks; K4 and K5 pass; k and K2 not run) (task 2026-12-23-a; spec friction-rate-check-2026-12-23.md, frozen as drafted in 1005a6a)
+## 79. Friction and rate check on the 2D quads: interim 2, stopped at K2 (smoothing 0.1 against 0.2 ns: 0.044, limit 0.02); amendment 1's checks pass, k = 0.855; with the rate term the flow at 400 m/s is a fifth of N's (task 2026-12-23-a; spec friction-rate-check-2026-12-23.md, frozen as drafted in 1005a6a, amendment 1 in 1ed02e9)
+
+**State: stopped at K2, see 79.9 to 79.13.** Sections 79.1 to 79.8 are the first interim report, before amendment 1.
 
 **Result.** The modeller's reading of the 2D friction routine is right, and the repair works. But the material card in the spec does not give the stress of
 the spec's formula: its rate option measures the shear rate 1.22 times too high. **So K1 fails.** The factor k and K2 depend on that choice and
@@ -11183,3 +11185,63 @@ The spec, the task and the modeller's two scripts (`friction2d_check.py`, `rate_
 the quad element and the animation writer; listings, histories and frames of the coupons; u of the eight complete N runs, after their run
 rows were committed; §78's quad u rows. No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS,
 hunch, spec and task files are not edited. **Stopped.**
+
+### 79.9 After amendment 1 (1ed02e9): everything passes up to k, then K2 fails
+
+| Step | Result | Value | Limit |
+|---|---|---|---|
+| K4 repeated on the new build (03dcdeae0, plastic strain writer) | passes | 242 of 244 files identical, 2 restart files differ in the trailer only, as the old build twice | identical |
+| K1, rate option 3 | passes | 0.0005 / 0.001 / 0.013 % at 10⁶ / 10⁷ / 10⁸ s⁻¹ | 1 % |
+| Written ε_p on K1's coupons | passes | within 0.12 % | 1 % |
+| Eight complete N runs repeated | pass | u and rebound times identical to the committed rows | identical |
+| Factor k | **0.855** | rebound 0.3 % later than N's on R/32 (k 1: −8.7 %, k 0.7: +9.3 %) | 1 % |
+| **K2 smoothing** | **fails** | **ε = 0.044** (0.1 against 0.2 ns; bins 0–14: 0.043) | 0.02 |
+
+By the order given, the work stops here. **Stage A has not been started. No F or FD impact exists;** the only D impacts are three on R/32 (rebound times only)
+and the two of K2. Rate option 3 (amendment 1 item 1) and the acceptance of K3 (item 2) were decided after K1's and K3's results were seen.
+
+### 79.10 What K2 shows (existing runs only)
+
+| Time | ε (0.1 against 0.2 ns) | Signed | Largest u: 0.1 ns | 0.2 ns | N |
+|---|---|---|---|---|---|
+| 5 ns | 0.116 | +0.116 | 0.013 R | 0.012 R | 0.161 R |
+| 10 ns | 0.063 | +0.063 | 0.026 R | 0.025 R | 0.230 R |
+| 15 ns | 0.020 | +0.004 | 0.040 R | 0.040 R | 0.256 R |
+| 20 ns | 0.038 | −0.031 | 0.054 R | 0.056 R | 0.269 R |
+| rebound | **0.044** | −0.042 | 0.058 R | 0.061 R | 0.282 R |
+
+- The longer smoothing first gives less flow, then more. The two effects cancel at about 15 ns, so K2's value depends on the time it is read.
+- In absolute terms the difference is small: at most 0.003 R in any bin. It is large relative to u because u itself is small.
+- K2 compares 0.1 with a *longer* time. It does not show how far 0.1 ns is from no smoothing.
+
+### 79.11 With the rate term, the flow is mostly gone at 400 m/s
+
+| R/64, 400 m/s, at rebound | N | D (0.1 ns) |
+|---|---|---|
+| Largest u | 0.282 R | 0.058 R (**0.21 of N**) |
+| Crater depth on the axis | 0.262 R | 0.245 R |
+| Largest ε_p in the model | 2.58 | 0.27 |
+| Largest surface stretch in a bin (reported item) | 0.81 | 0.13 |
+
+- **Consequence for the verdict:** the rule calls a case "suppressed" if its largest u on R/64 is below half of N's. D at 400 m/s is at 0.21. So with
+  D = 10⁷ s⁻¹ this case can only come out as "suppressed", or as "breaks" if R/32 or R/128 fails. It cannot be confirmed, whatever K2 says.
+- **It is not just a harder metal:** the crater is nearly as deep and the rebound time is matched. The rate term removes the flow at the edge.
+- **INFERENCE:** FD at 400 m/s will probably be "suppressed" too, since friction adds resistance. At 300 m/s D is open.
+- By the spec, D = 10⁷ s⁻¹ is the low end of the measured hardening near 10⁷ s⁻¹, but the linear law extrapolates above 3·10⁷ s⁻¹, "probably too strongly". How much of the
+  suppression comes from that range I have not examined.
+
+### 79.12 Questions to the modeller
+
+1. **K2.** (a) One more run with 0.05 ns on R/64 (about 2 min), judged as ε(0.1, 0.05) ≤ 0.02. That measures the error of 0.1 ns itself. If the error grows in proportion
+   to the smoothing time, the value would be near 0.02, so it may fail again. (b) Accept 0.1 ns and state 0.044 as its uncertainty. (c) Another smoothing time.
+   **I recommend (a).** It would change the rung after its result was seen.
+2. **D at 400 m/s will be "suppressed".** (a) Keep D = 10⁷ s⁻¹ and run stage A as frozen; D can then still be judged at 300 m/s. (b) Change the rate law, for example one that
+   flattens above 3·10⁷ s⁻¹; that needs a new k and a new K1 and K2. **I recommend (a) first:** it is cheap, and it shows whether 300 m/s is suppressed too.
+3. **F now?** Case F uses neither the rate term, k nor K2. May its stage A runs (six, under 1 h) go ahead while 1 and 2 are open? **I recommend yes.**
+
+### 79.13 Deviations and reading since amendment 1
+
+- The reported items of 79.11 were computed for D64-400 and N64-400 before stage A, to explain K2. Their definitions were committed before any D impact (fork
+  0e0b485f9, R6).
+- Read in addition: amendment 1; `dfuncc.F`, `i3sti2.F`; rebound times of the D runs on R/32; u of the repeated N runs and of the two K2 runs, each after its run row
+  was committed; u of the K2 pair and N64-400 at other times. The restrictions of 79.8 hold unchanged. **Stopped.**
