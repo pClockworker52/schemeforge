@@ -1,0 +1,2 @@
+item,case,t_last_ns,smallest_corner_ratio_last_frame,element_last_frame,part_last_frame,x_ref_over_R,z_ref_over_R,x_over_R,z_over_R,dt_elements,dt_from,dt_element,dt_part,dt_x_ref_over_R,dt_z_ref_over_R,dt_x_over_R,dt_z_over_R
+fail,C128-800-k0.857,16.91703,0.5584457800667815,9984,1,0.3301918202555,0.060889739837624995,0.4460685,-0.3877704999999999,15.47ns:10944:5.2e-13 15.73ns:10944:5.2e-13 15.99ns:10944:5.2e-13 16.25ns:10944:5.2e-13 16.51ns:10944:5.2e-13 16.77ns:10944:5.2e-13,stop message,10816,1,0.4755372544177499,0.12496522447249998,0.7608959999999999,-0.25801824999999995
