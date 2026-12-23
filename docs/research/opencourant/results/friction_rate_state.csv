@@ -1,0 +1,2 @@
+item,case,t_rb_ns,indentation_over_R,half_width_ref_over_R,dt_min,dt_first,internal_energy_over_KE0,kinetic_energy_over_KE0,contact_energy_over_KE0,plastic_work_over_KE0,energy_sum_end_over_KE0
+state,N64-400b,27.41944,0.261879,0.921875,3.289e-12,6.181e-12,0.9984032796288606,0.0030539657293168414,0.0,0.9693690257470792,1.0015002450937767
