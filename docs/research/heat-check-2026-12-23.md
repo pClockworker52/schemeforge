@@ -1,6 +1,6 @@
-# Heat check, 2026-12-23: does the edge flow still settle when the metal softens as it heats up? (draft)
+# Heat check, 2026-12-23: does the edge flow still settle when the metal softens as it heats up? (frozen)
 
-Status: **DRAFT, not frozen.** Nothing has been run. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
+Status: **Frozen 2026-12-23 (Peter: "Freeze the heat check"), as drafted in 90d8960; amendment 1 at the end.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
 Origin: result of [rate-speed-check-2026-12-23.md](rate-speed-check-2026-12-23.md) (§80). Asked for by Peter, 2026-12-23: "Draft the heat test". The literature
 search waits for this result (Peter: premature before it).
 
@@ -137,3 +137,9 @@ If a law passes at 600 but not at 800 m/s, it passes, with the speed limit state
 ## 11. Who computes
 
 WSL A, after the freeze: preflight, build, rungs, stages A and B, reported items, write-up as §81. Run rows are committed before any u is read. If all rungs pass, no further stop.
+
+## Amendment 1 (2026-12-23, modeller; at the freeze, before any build or run)
+
+Section 7 did not say how mixed results are read. If no case passes, **H2 at 600 m/s decides the row,** because it is the best case at the milder speed: "does not settle" gives the
+row "neither passes", "breaks" gives the row "mostly breaks", whatever the other three cases do. "Too small" there gives no row: tables to Peter. If a case passes, the first two rows apply
+as written, even if other cases break. Nothing else changes.

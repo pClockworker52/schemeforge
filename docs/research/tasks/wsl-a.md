@@ -5,6 +5,22 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-23-c (open; spec frozen 2026-12-23, amendment 1): heat check on the 2D quads
+
+**Basis:** spec [../heat-check-2026-12-23.md](../heat-check-2026-12-23.md) (frozen as drafted in 90d8960, amendment 1). The spec holds over the task. Never
+edit the spec. Quads only: no friction, no cap, no slice run, no bond.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight,** committed before any run: the diff of the heat build on `cs24-fric2d` (temperature in the free user variable, CT, rate part with and without CT, zero strength at
+   melting, temperature output); card fields, echo, unset = off; decks for H1 and H2; one starter run per deck type; the temperature estimate from §80's L frames (section 3); the
+   rule tried on §80's rows (R6); cost and disk plan. If a set-up point fails or the spec is wrong, stop and ask; no workaround.
+3. **Rungs R1, R2, R3, R4, R6, then R5.**
+4. **Stage A,** then **B** (R/256) for every case that settles. Run rows committed before any u is read. Judged bins fixed per case before any ε.
+5. **Verdicts:** scripts committed before evaluation; then the label "bond inputs settle" and the reported items, temperatures first.
+6. **Write-up §81:** deviations first, rungs, judged table, outcome row, prediction against result, what was read. Push and stop.
+
+**If all rungs pass, go on to the end without stopping. If one fails, push, report and stop.**
+
 ## Task 2026-12-23-b (closed 2026-12-23, §80: only the growing law passes; spec frozen 2026-12-23, amendment 1): rate resistance at high speed on the 2D quads
 
 **Basis:** spec [../rate-speed-check-2026-12-23.md](../rate-speed-check-2026-12-23.md) (frozen as drafted in 3c066da, amendment 1). The spec holds over the
