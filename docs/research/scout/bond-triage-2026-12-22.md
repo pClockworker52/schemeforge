@@ -240,3 +240,10 @@ per run on R/128 (rows of §78).
 - **To check before a spec:** friction on the quads' TYPE5 contact, how to give a rate law stronger than JC's logarithm, whether the R/128
   collapse is the element or the flow, sources for both values.
 - **Odds:** some case converges at 400 m/s or above, 35 %; that this ends in a converged local bond, about 10 %.
+
+## 12. After the 2D check (§79, 2026-12-23)
+
+- **Friction before bonding (G3): down.** Full sticking does not make the edge flow settle at 300 or 400 m/s. It may still matter for other reasons.
+- **High-rate resistance (G9): up, still open.** With D = 10⁷ s⁻¹ flow, stretch and slip hardly depend on the mesh, but the flow is a quarter to a third of today's.
+- **Moving edge as a hard limit (A):** the failure of today's model is confirmed as a matter of speed on the quads; a rate term removes it at 300 and 400 m/s at a smaller flow.
+- Details and the post-hoc comparison: ../friction-rate-check-2026-12-23.md, Result.

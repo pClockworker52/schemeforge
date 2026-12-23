@@ -196,7 +196,7 @@ Eq. 8 has no conduction either.
 | surface-layer treatment | three variants only shift the flow (§68, §71, §76) |
 | artificial viscosity | about a tenth of the spring's effect (§70) |
 | the spring | sets the flow at R/8–R/32 (u follows α·s, §64, §77), **but** not at R/32–R/64 (C 0.47 / 0.67), and weakening it moves away from the quads at 200 m/s (§78) |
-| the problem itself (eq. 11, frictionless edge; eq. 7, no rate resistance) | **open.** The spring-free quads also stop converging between 200 and 300 m/s (0.038, 0.110) and R/128 collapses at 400 (§78) |
+| the problem itself (eq. 11, frictionless edge; eq. 7, no rate resistance) | **open.** The spring-free quads also stop converging between 200 and 300 m/s (0.038, 0.110) and R/128 collapses at 400 (§78). *Update §79:* eq. 11's frictionless edge is not it (sticking does not settle either); a linear rate term removes the mesh dependence at 300 and 400 m/s but also most of the flow |
 
 **(o) Dimensional reading (a) with the numerics.** The full list also contains α, q1, stfac and the slice's layer count. Eq. 14 suggests α·s/R as
 the leading group; §78 shows that s/R acts on its own as well.

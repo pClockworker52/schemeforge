@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-23-a (open; spec frozen 2026-12-23, amendments 1 to 3): friction and rate check on the 2D quads
+## Task 2026-12-23-a (closed 2026-12-23, §79: friction no, rate term suppresses the flow; spec frozen 2026-12-23, amendments 1 to 3): friction and rate check on the 2D quads
 
 **Basis:** spec [../friction-rate-check-2026-12-23.md](../friction-rate-check-2026-12-23.md) (frozen as drafted in 1005a6a). The spec
 holds over the task. Never edit the spec. Quads only: no slice run, no bond.

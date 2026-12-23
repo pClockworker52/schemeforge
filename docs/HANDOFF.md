@@ -33,10 +33,12 @@ and are merged into this branch, then verified from the committed rows.
 - **Thin-slice check (§78, done 2026-12-23): "not only the spring".** At 200 m/s the slice's surface flows 44–74 % further than an
   independent quad mesh (R/32), and a weaker spring makes it worse. The excess sits in the top 3–4 particle layers; cause open.
   Stress points are no longer supported; the 3D softening-off run at R/32 is not worth its cost now.
-- **Running next: 2D check on the quads** (does friction or strong rate resistance make the edge flow settle; includes the quads' depth
-  profile at 200 m/s). Spec `docs/research/friction-rate-check-2026-12-23.md`, **frozen 2026-12-23** as drafted in 1005a6a, amendments 1 to 3; WSL A task
-  2026-12-23-a. Rungs so far (§79 interim): friction fault confirmed and repaired, today's model settles at 200 and not at 300 m/s, as expected.
-  The filtered rate term was unstable at real strength (confirmed in the solver, K6) and has an implicit update now; the first D results (k 0.855, flow a fifth of N's) are void until then. Origin: triage section 11. The force balance of layers 1–4 is dropped as mostly known. Equations note updated: `docs/research/problem-formalism.md` section 6.
+- **2D check on the quads (§79, done 2026-12-23): friction is not the cure; rate resistance is unanswered.** Today's model settles at 200 m/s (confirmed on
+  R/256), not at 300, breaks at 400. Full sticking does not settle at 300 or 400. The rate term (D = 10⁷ s⁻¹) hardly depends on the mesh (ε₂ 0.004–0.005) but leaves
+  only 25–37 % of today's flow: "suppressed" by the frozen rule. Post hoc: at 400 m/s it still has 2.5 times the flow of today's model at 200 m/s and changes
+  a third as much. Spec and result: `docs/research/friction-rate-check-2026-12-23.md`.
+- **Next (Peter decides): rate resistance where bonding happens.** Proposal, no spec: the same rate term at higher speeds (600, 800 m/s), where the flow should be large again,
+  and a law that keeps the measured rise at 10⁷ s⁻¹ but flattens above it; judged at a flow at least as large as where today's model fails. Friction dropped.
 - **Also open (Peter):** accept or change the stopping rule; the reduced-order model
   as the physics route (needs a_f(V), G_c data and the
   CS-20c PDFs).
@@ -45,8 +47,8 @@ and are merged into this branch, then verified from the committed rows.
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | rung questions answered (amendments 1 to 3); waits for §79 |
-| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | **2026-12-23-a** (friction and rate check, §79) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §79 verified and merged; waits for Peter's choice of the next check |
+| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | none open (2026-12-23-a closed, §79) |
 | WSL B | — | none open |
 
 ## Open for Peter

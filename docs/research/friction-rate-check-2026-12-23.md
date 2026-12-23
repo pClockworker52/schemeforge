@@ -1,6 +1,6 @@
 # Friction and rate check on the 2D mesh, 2026-12-23: does the edge flow settle once missing physics is added? (frozen)
 
-Status: **Frozen 2026-12-23 (Peter: "Freeze the 2D check"), as drafted in 1005a6a; amendments 1 to 3 at the end.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
+Status: **Frozen 2026-12-23 (Peter: "Freeze the 2D check"), as drafted in 1005a6a; amendments 1 to 3 and the result at the end.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
 Origin: Gemini's routes 3 and 9 and Astra's second suspect, the moving edge (scout/bond-triage-2026-12-22.md, section 11). Asked for by
 Peter, 2026-12-23: "Draft the 2D check".
 
@@ -259,3 +259,33 @@ D or FD impact exists on the new build. K1 is changed after its result was seen;
 4. **Go on:** k → new K2 → stage A for D and FD → B → C, without a further stop if K2 and k pass, as amendment 2 item 6.
 
 **Unchanged:** everything else.
+
+## Result (2026-12-23, modeller; §79 at 66780ef)
+
+Recomputed from the committed u rows: every ε, share and verdict of §79.16 agrees, including N at 200 m/s confirmed on R/256 (0.023).
+
+| Speed | N | F | D | FD |
+|---|---|---|---|---|
+| 200 m/s | settles, confirmed | – | – | – |
+| 300 m/s | does not settle | does not settle | suppressed | suppressed |
+| 400 m/s | breaks | does not settle | suppressed | suppressed |
+| 600 m/s | breaks | – | – | – |
+
+**Outcome row: "only suppressed" (amendment 2 item 5).** Friction alone is not the cure. Rate resistance is unanswered; the row that advises stopping does not apply.
+
+**Modeller's reading, post hoc, changes no verdict:** the D cases do not settle merely because little flow is left.
+
+| Case | Mean flow on R/128, R | Mean change R/32 → R/64, R | R/64 → R/128, R | ε₂ |
+|---|---|---|---|---|
+| N at 200 m/s | 0.020 | 0.00125 | 0.00079 | 0.039 |
+| **D at 400 m/s** | **0.051** | 0.00043 | **0.00024** | **0.005** |
+| N at 300 m/s | 0.075 | 0.0056 | 0.0078 | 0.105 |
+
+- D at 400 m/s has 2.5 times the flow of N at 200 m/s and changes a third as much in absolute terms. Surface stretch and slip settle too (ε₂ 0.01 each); ε_p in the top row nearly (0.06).
+- **"Suppressed" compares with N,** and N has almost no rate resistance, against the measurements (triage section 10). A small share of N's flow can therefore also mean that N flows
+  too much. This check cannot tell which.
+- **Against it:** section 8 expected that a strong rate term smooths any flow. The largest flow of D is 0.070 R; N stops settling somewhere between 0.026 and 0.12 R (maxima on
+  R/64). So D has not been shown to settle where the flow is as large as at N's failure.
+- **"Weaker" is not automatically "better supported":** D = 10⁷ s⁻¹ already sits at the low end of the measured rise at 10⁷ s⁻¹. What lacks support is the linear growth above 3·10⁷ s⁻¹.
+
+**My prediction** (0.30–0.50 for D and FD) did not come true, and it had no entry for "suppressed".
