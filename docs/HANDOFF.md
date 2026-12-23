@@ -40,7 +40,8 @@ and are merged into this branch, then verified from the committed rows.
 - **Rate resistance at 600 and 800 m/s (§80, done 2026-12-23): only the growing law passes.** Flow, stretch and slip settle on the quads, confirmed on R/256, with a
   flow larger than where today's model fails. The same law capped at 3·10⁷ s⁻¹, where the data stop, does not settle at 600 and breaks at 800 m/s. With the growing
   law the largest rate stays at about 10⁸ s⁻¹, so the open question is the strength between 3·10⁷ and 1.4·10⁸ s⁻¹. `docs/research/rate-speed-check-2026-12-23.md`, Result.
-- **Next (Peter decides):** literature check of aluminium's strength in that window (modeller, no runs); only then a law from data, with thermal softening, on the quads.
+- **Next: heat check, drafted, not frozen** (`docs/research/heat-check-2026-12-23.md`): §80's growing law at 600 and 800 m/s with heat softening, in a hard version
+  (heat weakens everything) and a mild one (not the rate part). The literature search for the strength at 3·10⁷ to 1.4·10⁸ s⁻¹ waits for it (Peter).
 - **Also open (Peter):** accept or change the stopping rule; the reduced-order model
   as the physics route (needs a_f(V), G_c data and the
   CS-20c PDFs).
@@ -49,7 +50,7 @@ and are merged into this branch, then verified from the committed rows.
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §80 verified and merged; waits for Peter's choice (literature check) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §80 merged; heat check drafted, waits for Peter's freeze |
 | WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | none open (2026-12-23-b closed, §80) |
 | WSL B | — | none open |
 
