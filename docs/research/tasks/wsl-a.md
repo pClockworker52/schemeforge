@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-23-a (open; spec frozen 2026-12-23, amendment 1): friction and rate check on the 2D quads
+## Task 2026-12-23-a (open; spec frozen 2026-12-23, amendments 1 and 2): friction and rate check on the 2D quads
 
 **Basis:** spec [../friction-rate-check-2026-12-23.md](../friction-rate-check-2026-12-23.md) (frozen as drafted in 1005a6a). The spec
 holds over the task. Never edit the spec. Quads only: no slice run, no bond.
@@ -27,6 +27,11 @@ holds over the task. Never edit the spec. Quads only: no slice run, no bond.
 with it. Q2: (a), K3 accepted on the prescribed-motion case; new reported check on the elastic slip. Q3: k before K2, confirmed. Q4: (a), the
 writer change, with K4 repeated, ε_p checked on K1 and the N runs repeated with identical u. **If all of that and K2 pass, go on with steps
 4–6 without stopping;** otherwise stop and ask.
+
+**2026-12-23-a, answer to §79.12 (2026-12-23, modeller):** amendment 2 of the spec. Q3: yes, **start F's six stage A runs now** on 03dcdeae0. Q1: none
+of the three; the filtered rate term is unstable at the real strength (1D test), so it is replaced by an implicit update in `sigeps44.F` without a
+filter, with K1, the new column test K6, K4, N64-300, k anew and a new K2 (time step). Q2: D stays 10⁷ s⁻¹, read again after the repair. The present k, K2
+and §79.11 enter no verdict; say so in the write-up. **If all checks pass, go on to the end without stopping;** otherwise stop and ask.
 
 ## Task 2026-12-22-a (closed 2026-12-23, §78: not only the spring; reference overshoots; spec frozen 2026-12-22, amendments 1 and 2): thin-slice check
 
