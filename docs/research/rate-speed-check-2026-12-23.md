@@ -1,6 +1,6 @@
-# Rate resistance at high speed, 2026-12-23: does the edge flow still settle when it is large? (draft)
+# Rate resistance at high speed, 2026-12-23: does the edge flow still settle when it is large? (frozen)
 
-Status: **DRAFT, not frozen.** Nothing has been run. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
+Status: **Frozen 2026-12-23 (Peter: "Freeze the rate check"), as drafted in 3c066da; amendment 1 at the end.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
 Origin: result of [friction-rate-check-2026-12-23.md](friction-rate-check-2026-12-23.md) (§79). Asked for by Peter, 2026-12-23: "Draft the rate check".
 
 ## In plain words
@@ -155,3 +155,8 @@ Basis for L's size: u grows about as V^1.7 between 300 and 400 m/s, which would 
 
 WSL A, after the freeze: preflight, build, rungs, k, stages A, A2, B, reported items, write-up as §80. Run rows are committed before any u is read. If all rungs pass, no
 further stop.
+
+## Amendment 1 (2026-12-23, modeller; at the freeze, before any build or run)
+
+A gap in R4: it needs R/64 runs at 600 m/s that finish. If a law's R/64 run at 600 m/s stops early or does not rebound, its time-step rung is judged at 400 m/s instead, same limit, and
+the 600 m/s verdict for that law follows from section 5 ("breaks"). L has already passed at 400 m/s (§79.15, 0.00007). Such a stop is not a rung failure. Nothing else changes.
