@@ -11086,3 +11086,100 @@ Beyond 78.12: amendment 2; listings, time histories, frames and interface files 
 and of the 200 and 300 m/s slices, each after its run, validity and guard rows were committed; the force dumps of twelve reruns. No measured
 data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not
 edited. Scripts: fork `cs14-bondpt` 7cc9a0df9; engine 6661b34ac. **Task finished, stopped.**
+
+---
+
+## 79. Friction and rate check on the 2D quads: interim, stopped at the rungs (K1 fails with rate option 2; K3 passes except on elastic blocks; K4 and K5 pass; k and K2 not run) (task 2026-12-23-a; spec friction-rate-check-2026-12-23.md, frozen as drafted in 1005a6a)
+
+**Result.** The modeller's reading of the 2D friction routine is right, and the repair works. But the material card in the spec does not give the stress of
+the spec's formula: its rate option measures the shear rate 1.22 times too high. **So K1 fails.** The factor k and K2 depend on that choice and
+were not run. No D, F or FD impact exists.
+
+| Rung | Result | Value | Limit |
+|---|---|---|---|
+| Reading of `i3for2.F` | **right**, one more fault found | – | – |
+| K1 rate law, option 2 (the spec's) | **fails** | +1.2 / +8.2 / +19.1 % at 10⁶ / 10⁷ / 10⁸ s⁻¹ | 1 % |
+| K1, option 3 (diagnostic) | would pass | 0.0005 / 0.001 / 0.013 % | 1 % |
+| K3, prescribed motion | passes on all parts | T/N 0.1997 both ways (μ 0.2) | 2 % |
+| K3, elastic blocks | **does not pass** | forward 0.1994 (−0.3 %), backward 0.1943 (−2.9 %) | 2 % |
+| K3, unrepaired build | fails, as predicted | T/N 0.025 and −0.002; wrong way in 64–84 % of the records | – |
+| K4 neutrality, μ = 0 | passes | 242 of 244 files identical; 2 restart files differ in the trailer only, as between two runs of the old build | identical |
+| K2 smoothing | not run | needs k | 0.02 |
+| K5 known answer | passes | 200 m/s settles, 300 m/s does not | both right |
+| Factor k | not run | depends on the rate option | 1 % |
+
+Preflight: `results/friction_rate_preflight.md` (ef8945c, before any run). Rows: `friction_rate_{rungs,runs,u}.csv`. Engine: fork `cs24-fric2d`
+968a85e1a. Scripts: fork `cs14-bondpt`, `fr_cs27.py`, `fr_run.py` (62d5ab7b7).
+
+### 79.1 Deviations
+
+1. **K5 was run after K1 had failed and K3 had not fully passed.** The spec says a failure stops the work; Peter's message asked for K1–K5. K5 uses neither friction nor
+   the rate term.
+2. **k and K2 were not run,** because both depend on question 1 below. K2 also needs k first (preflight section 3).
+3. **My evaluation code had two reading errors, corrected after the first evaluation** (runs, limits and readings unchanged): K1 took ε_p from the
+   solver's output, which is 0 (79.5); K3 took the contact forces for impulses and differentiated them. Both first results were physically impossible
+   and were not used.
+4. **One diagnostic copy of K3b** with denser frames, to find the cause of its shortfall (79.3). It is not a rung.
+
+### 79.2 K1: which strain rate?
+
+| Shear rate (1/s) | Stress factor measured, option 2 | Formula, von Mises rate γ̇/√3 | Factor measured, option 3 |
+|---|---|---|---|
+| 10⁶ | 1.0707 | 1.0577 | 1.0577 |
+| 10⁷ | 1.7071 | 1.5774 | 1.5773 |
+| 10⁸ | 8.070 | 6.774 | 6.773 |
+
+- **The solver does what its source says.** Option 2 uses √(ε̇:ε̇) = γ̇/√2; measured against that rate the error is below 0.02 %.
+- **The spec contradicts itself.** Its card asks for option 2; the modeller's stability test uses the von Mises rate, which is option 3. That "the
+  formula" means the von Mises rate is my reading, fixed before the runs (R1).
+- Option 2 also counts volume change, so compression alone would strengthen the metal.
+
+### 79.3 K3: friction
+
+- **Prescribed motion:** sliding 5.6 segments each way gives 0.1997. No record points the wrong way. Half the limit load gives 0.500 and returns to 0. Moving both blocks together
+  while sticking leaves the force at 0. After lift-off, and after pressing again, it is 0.
+- **Unrepaired build:** also starts with −0.23 N on pressing again. This is the additional fault: on separation the routine clears `FRIC0(2)` and
+  `FRIC0(3)`, but uses `FRIC0(1)`.
+- **Elastic blocks, backward:** inside the block every node gives 0.198–0.200. The shortfall sits at the leading corner (0.151 and 0.179 on its two
+  outermost nodes). The corner node is out of contact in 14 % of the frames, and each new contact starts with zero friction and needs some slip to build it up.
+- **INFERENCE:** this is an edge effect of my coupon, not an error of the routine. By my own reading, fixed before the run, the rung still does
+  not pass. The same build-up will occur at the moving contact edge of an impact.
+
+### 79.4 K5: the control N
+
+| Speed | ε₁ | ε₂ | ε₂ / ε₁ | Class | §78 (LAW4): ε₁ / ε₂ |
+|---|---|---|---|---|---|
+| 200 m/s | 0.059 | 0.039 | 0.66 | settles | 0.059 / 0.038 |
+| 300 m/s | 0.068 | 0.105 | 1.53 | does not settle | 0.069 / 0.110 |
+| 400 m/s | – | – | – | breaks: R/128 stops at 10.2 ns on the minimum time step | breaks (7.3 ns) |
+
+- On bins 0–14 the changes are 0.069 / 0.046 at 200 m/s and 0.065 / 0.094 at 300 m/s: the same classes.
+- The new material card moves u by 1.4–2.2 % against §78, always inwards.
+- N at 400 m/s: the element that sets the time step at the stop lies in the cylinder, not in the substrate.
+
+### 79.5 A gap for the reported items: no plastic strain in the output
+
+For LAW44 on quads the solver writes plastic strain 0 everywhere. The hardening itself works (K1). The cause is in the writer (`dfuncc.F`, line 240):
+for these laws it writes the material's first user variable, which LAW44 never fills. The spec's reported item "ε_p in the top element row" cannot be
+read this way.
+
+### 79.6 Questions to the modeller
+
+1. **Rate option.** (a) Option 3, the von Mises rate: K1 as run then passes, and D means what the formula says. (b) Keep option 2 and define ε̇ as √(ε̇:ε̇): K1
+   passes too, but the effective D is 0.82·10⁷ s⁻¹ in shear, and compression counts. **I recommend (a).**
+2. **K3 on elastic blocks.** (a) Accept K3 on the prescribed-motion case, with the elastic shortfall noted. (b) Ask for another elastic coupon without a leading
+   corner in contact. **I recommend (a).**
+3. **Order.** Confirm k before K2.
+4. **Plastic strain.** (a) A one-line change of the writer, output only, on the same fork branch, with K4 repeated. (b) Leave the item out. **I
+   recommend (a).**
+
+### 79.7 Prediction so far
+
+The modeller's prediction that K3's unrepaired run fails (0.9) came true. The others concern stages A to C.
+
+### 79.8 What was read
+
+The spec, the task and the modeller's two scripts (`friction2d_check.py`, `rate_layer_check.py`); fork sources of the 2D contact, the 3D friction routine, LAW44, the strain-rate filter,
+the quad element and the animation writer; listings, histories and frames of the coupons; u of the eight complete N runs, after their run
+rows were committed; §78's quad u rows. No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS,
+hunch, spec and task files are not edited. **Stopped.**
