@@ -10761,7 +10761,15 @@ falls was not examined.
 No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch
 files, specs and task files are not edited. `check_untouched.sh` is green before every fork commit. **Stopped.**
 
-## 78. Thin-slice check: interim, stopped at gate G, which is not determinable (R/32 control invalid, 3.12 V against 3 V); rungs pass, V_q = 200 m/s (task 2026-12-22-a; spec thin-slice-check-2026-12-22.md, frozen as drafted in d6540c1, amendment 1 in ada6076)
+## 78. Thin-slice check: "not only the spring" (mesh and spring act separately), softening on and off alike; reference at 200 m/s "overshoots" (task 2026-12-22-a; spec thin-slice-check-2026-12-22.md, frozen in d6540c1, amendments 1 ada6076 and 2 08fc128)
+
+**Result.** On the slice, weakening the hourglass spring and refining the mesh do not act as one quantity: at equal α·s, R/32 and R/64 differ by
+0.47 and 0.67 of a spring step (limit 0.25). At 200 m/s, against an independent quad mesh, the slice surface flows 74 % too far at the weakest
+spring, and **a weaker spring makes that worse, not better.** Outcome row: removing the spring alone would not be enough. The decision is Peter's.
+
+The final report starts at **78.13 (deviations first)**. 78.1 to 78.12 are the two interim reports, unchanged except for this heading.
+
+*Interim report 1 (preflight):*
 
 **Stopped with a question, no rung or judged run made.** Two set-up points of spec section 9 cannot be built as written on
 engine e78eb43c1. Both come from one limit: the facet reader takes at most 16 weights per skin vertex
@@ -10897,3 +10905,184 @@ Beyond 78.5: amendment 1; `hvi_facet.F90`; time histories, listings, frames and 
 S16-5-y5 and the ten valid quad runs up to 300 m/s, each after its run row was committed. **Not read: u of S32-5.** No measured data,
 no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not
 edited. **Stopped.**
+
+---
+
+**Final report: 78.13 to 78.23.** Everything above is an interim report, kept because the amendments refer to it.
+
+### 78.13 Deviations and rule changes (complete list)
+
+1. **Amendment 2 items 1 and 2 (speed limit, last judged bin) were changed after S32-5's validity, speed and contact rows were seen, but
+   before its u was read.** By the original 3 V rule every R/32 and R/64 run at 600 m/s would be
+   invalid (3.05 to 3.74 V), and the class would be "floor".
+2. **First u code** failed S3 (up to 0.0066 R) and was replaced before any run (78.4).
+3. **Short engine checks** ran after a set-up point had failed (78.4; accepted).
+4. **End-of-run test corrected** before any u; four rung rows re-decided without a rerun (78.10).
+5. **S5 passes by reading T7** (1.080 a_H), fixed in code before the run. The outermost loaded node reads 1.15 a_H; by that reading
+   it would not pass (accepted in amendment 2, note kept).
+6. **S16-5 is one run with three roles:** S1, S2 and the R/16 control.
+7. **`thin_slice_speed` and `thin_slice_contact`** were added after S32-5's validity row. They hold speeds, positions and contact forces.
+8. **End at 300 m/s: 32.1 ns** = 1.3 × 24.67 ns. The spec gives no number; I applied its V_q rule.
+9. **Row-file lock** added before the first parallel queue. Restart files are deleted after each run.
+10. **The first spring-work rerun (S16-5off)** ran and was read before the reference class was computed. It is reported only.
+11. **Commit 50c8dc9 has the message "x"** (my slip; diagnostic rows only). History is not rewritten.
+12. **78.14 (last paragraph), 78.17 (last two points) and 78.20 contain post-hoc observations,** marked as such. No rule was set for them.
+
+### 78.14 Class: "not only the spring"
+
+The scripts were committed before any grid u was read (fork 34a91a698). Rows: `thin_slice_class.csv`.
+
+| Quantity | Limit | Off, bins 0–18 (**judged**) | Off, 0–14 (safeguard) | On, 0–18 (reported) | On, 0–14 |
+|---|---|---|---|---|---|
+| **C at x = 1/4** (signed) | ≤ 0.25 | **0.473** (−0.085) | 0.468 (−0.132) | 0.658 (+0.108) | 0.624 (+0.025) |
+| **C at x = 1/8** (signed) | ≤ 0.25 | **0.668** (−0.231) | 0.617 (−0.287) | 0.985 (+0.051) | 0.911 (−0.060) |
+| q16 | – | 0.785 | 0.826 | 0.802 | 0.830 |
+| q32 | – | 0.892 | 0.988 | 0.860 | 0.974 |
+| q64 | – | 0.816 | 0.874 | 0.752 | 0.788 |
+| **Class** | | **not only the spring** | same | same | same |
+
+C signed: positive = R/64 flows further than R/32. The safeguard agrees, so the class stands.
+
+Steps per halving of the spring, Σ|Δu| over bins 0–18 in R (signed sum in brackets):
+
+| Mesh | Off, first step | Off, second step | On, first step | On, second step |
+|---|---|---|---|---|
+| R/16 | 1.210 (1.210) | 0.950 (0.950) | 1.341 (1.341) | 1.075 (1.075) |
+| R/32 | 0.743 (0.741) | 0.663 (0.524) | 0.879 (0.875) | 0.756 (0.554) |
+| R/64 | 0.665 (0.456) | 0.542 (0.391) | 0.801 (0.498) | 0.602 (0.422) |
+
+**How large is the miss (post hoc)?** Small in absolute terms. At equal x, R/32 and R/64 differ by 3.4 % (x = 1/4) and 3.7 % (x = 1/8) of
+Σ|u| with softening off, and by 5.1 % and 5.5 % with it on. C is large because one halving of the spring also moves u by only 5–7 % on R/64.
+Without the collapse rule the class would be "unclear" (q64 between 0.75 and 0.9), not "levels off".
+
+### 78.15 Reference class at V_q = 200 m/s: "overshoots"
+
+Slice against quads (Q128-200), softening off:
+
+| x | R/16: ε (signed) | R/32: ε (signed) |
+|---|---|---|
+| 1 | 0.508 (+0.508) | – |
+| 1/2 | 0.824 (+0.824) | 0.437 (+0.437) |
+| 1/4 | 1.134 (+1.134) | 0.606 (+0.606) |
+| 1/8 | – | **0.738 (+0.738)** |
+
+- **Rule:** overshoots if the slice flows further by more than 0.10 at x = 1/8. It does so by 0.74. Bins 0–14 give the same class (0.940).
+- **Weakening the spring moves the slice away from the quads.** ε rises on both meshes. **Refining at fixed α moves it towards them.**
+- The quads are converged here to 0.038, and their uniform-block test gives 0.002. Neither explains a gap of 0.4 to 0.7.
+- The gap sits under the contact: the slice peaks at 0.042–0.056 R (R/32, 0.4–0.5 R from the axis), the quads at 0.025 R. From 0.7 R outward
+  (bins 14–18) R/32 and the quads agree to 0.005 R (R/16: to 0.013 R).
+- **Limits:** the motion is small, below one particle spacing on both slice meshes. The quads are one method with a contact of their own
+  (TYPE5, frictionless). I have not looked for the cause of the gap.
+
+### 78.16 The same at 300 m/s (reported only)
+
+The quads are **not** converged there (0.110 from R/64 to R/128), so a difference below about 0.1 means nothing.
+
+| x | R/16: ε (signed) | R/32: ε (signed) |
+|---|---|---|
+| 1 | 0.202 (+0.139) | – |
+| 1/2 | 0.380 (+0.380) | 0.219 (+0.219) |
+| 1/4 | 0.622 (+0.622) | 0.379 (+0.379) |
+| 1/8 | – | 0.522 (+0.522) |
+
+A weaker spring again moves the slice away from the quads, with smaller relative gaps than at 200 m/s. Refining helps only at α 1.25;
+at α 5 and 2.5 it changes ε by less than 0.02.
+
+### 78.17 Reported: refinement at fixed α, and a fixed time
+
+| ε at fixed α | Off, R/16→R/32 | Off, R/32→R/64 | On, R/16→R/32 | On, R/32→R/64 |
+|---|---|---|---|---|
+| α 5 | 0.152 | 0.099 | 0.174 (gate G) | 0.125 |
+| α 2.5 | 0.091 | 0.095 | 0.115 | 0.120 |
+| α 1.25 | 0.080 | 0.080 | 0.103 | 0.102 |
+
+- At the host's α 5 the change per refinement falls. At weaker springs it does not fall any more.
+- **At S16-5's t_rb** instead of each run's own (`thin_slice_u_fixt.csv`) the picture is the same: off q16 / q32 / q64 0.78 / 0.91 / 0.82, C 0.47 and
+  0.67; on 0.78 / 0.92 / 0.73, C 0.65 and 1.01. The different rebound times are not the cause.
+- **Shape, not amount (post hoc).** The mean of u over the bins nearly follows x alone (off: 0.448 / 0.453 R at x = 1/2; 0.498 / 0.492 / 0.489 R at 1/4;
+  0.520 / 0.513 R at 1/8). What differs is the profile: on finer meshes the peak is higher and lies nearer the axis.
+- **Where it still grows (post hoc, R/64 off, α 5 / 2.5 / 1.25):** surface motion at 0.5 R from the axis 0.656 / 0.728 / 0.800 R; at 0.9 R
+  0.568 / 0.580 / 0.581 R.
+
+### 78.18 Reported: work of the spring against the outward flow
+
+Spring power divided by plastic power, top 0.25 R, x ≤ 0.95 R; negative = against the flow. From reruns with a force dump
+(`thin_slice_work.csv`; the stress power recomputed from the dump matches the solver's to 0.5 %).
+
+| Case | Off: 0.25 / 0.5 / 0.75 t_rb | On: 0.25 / 0.5 / 0.75 t_rb |
+|---|---|---|
+| R/16, α 5 | −1.03 / −0.97 / −1.27 | −1.23 / −1.37 / −1.89 |
+| R/16, α 2.5 | −0.76 / −1.00 / −1.17 | −1.14 / −1.44 / −1.88 |
+| R/16, α 1.25 | −0.47 / −0.95 / −0.90 | −0.74 / −1.57 / −1.70 |
+| R/32, α 5 | −0.42 / −0.49 / −0.52 | −0.70 / −0.90 / −1.11 |
+| R/32, α 2.5 | −0.24 / −0.47 / −0.35 | −0.43 / −0.90 / −0.83 |
+| R/32, α 1.25 | −0.19 / −0.35 / −0.19 | −0.36 / −0.66 / −0.28 |
+
+- The spring takes a large share of the power in the surface zone, on R/16 about as much as plastic flow does.
+- **Refinement lowers that share more than a weaker spring does.** At equal x it differs by about a factor of two (off, x = 1/2: 0.76–1.17 on R/16,
+  0.42–0.52 on R/32). So x alone does not measure the spring's share, in line with the class.
+- "Plastic power" is the deviatoric stress power and includes the elastic part (reading W3).
+
+### 78.19 Runs, validity and guard of the main grid
+
+All 18 runs and the 12 slower slices ended normally, are valid by amendment 2, and pass the guard (limit 0.05 s). B lies within 1.0000–1.0041 over
+all slice runs; mass is unchanged. No run needed the repeat to 60 ns.
+
+| Run | t_rb (ns) | v_max / V | of limit | v / v_edge, 1–4 ns | v_max / V after 0.1 t_rb | B_max | W_hg / KE₀ | guard (s) | A_hg | half-width (R) | ε_p,max | mean u (R) | peak u (R) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| S16-5off | 34.00 | 2.05 | 0.67 | 1.01 | 1.27 | 1.0030 | 0.070 | 0.0009 | 0.076 | 0.95 | 1.67 | 0.384 | 0.517 at 0.68 R |
+| S16-2.5off | 34.67 | 2.22 | 0.72 | 1.08 | 1.46 | 1.0024 | 0.060 | 0.0012 | 0.099 | 0.92 | 2.01 | 0.448 | 0.596 at 0.62 R |
+| S16-1.25off | 35.00 | 2.19 | 0.72 | 1.14 | 1.40 | 1.0020 | 0.052 | 0.0034 | 0.122 | 0.93 | 2.36 | 0.498 | 0.670 at 0.58 R |
+| S32-5off | 35.00 | 3.05 | 0.71 | 1.06 | 1.60 | 1.0024 | 0.044 | 0.0006 | 0.061 | 0.89 | 2.25 | 0.453 | 0.611 at 0.68 R |
+| S32-2.5off | 35.33 | 3.09 | 0.81 | 1.21 | 1.57 | 1.0020 | 0.040 | 0.0011 | 0.078 | 0.87 | 2.70 | 0.492 | 0.679 at 0.62 R |
+| S32-1.25off | 35.33 | 3.37 | 0.90 | 1.35 | 1.70 | 1.0018 | 0.038 | 0.0018 | 0.111 | 0.86 | 3.18 | 0.520 | 0.743 at 0.58 R |
+| S64-5off | 35.33 | 3.24 | 0.74 | 1.16 | 1.71 | 1.0017 | 0.037 | 0.0004 | 0.055 | 0.83 | 3.01 | 0.489 | 0.697 at 0.62 R |
+| S64-2.5off | 35.33 | 3.63 | 0.77 | 1.16 | 1.69 | 1.0017 | 0.036 | 0.0006 | 0.086 | 0.85 | 3.72 | 0.513 | 0.758 at 0.58 R |
+| S64-1.25off | 35.33 | 3.66 | 0.84 | 1.26 | 1.69 | 1.0021 | 0.036 | 0.0008 | 0.130 | 0.83 | 4.55 | 0.534 | 0.818 at 0.53 R |
+| S16-5 | 35.67 | 2.09 | 0.68 | 1.02 | 1.32 | 1.0032 | 0.081 | 0.0007 | 0.077 | 0.99 | 1.80 | 0.406 | 0.553 at 0.73 R |
+| S16-2.5 | 36.33 | 2.27 | 0.74 | 1.11 | 1.53 | 1.0025 | 0.069 | 0.0009 | 0.102 | 0.96 | 2.20 | 0.476 | 0.640 at 0.68 R |
+| S16-1.25 | 37.67 | 2.25 | 0.73 | 1.16 | 1.46 | 1.0021 | 0.061 | 0.0028 | 0.129 | 0.89 | 2.70 | 0.533 | 0.721 at 0.62 R |
+| S32-5 | 37.00 | 3.12 | 0.73 | 1.09 | 1.57 | 1.0026 | 0.056 | 0.0005 | 0.064 | 0.79 | 2.49 | 0.491 | 0.673 at 0.68 R |
+| S32-2.5 | 39.00 | 3.16 | 0.82 | 1.23 | 1.52 | 1.0022 | 0.052 | 0.0011 | 0.084 | 0.77 | 3.03 | 0.537 | 0.752 at 0.62 R |
+| S32-1.25 | 41.33 | 3.45 | 0.92 | 1.38 | 1.53 | 1.0019 | 0.051 | 0.0023 | 0.122 | 0.76 | 3.72 | 0.566 | 0.820 at 0.58 R |
+| S64-5 | 41.33 | 3.29 | 0.76 | 1.18 | 1.58 | 1.0018 | 0.052 | 0.0005 | 0.062 | 0.75 | 3.41 | 0.542 | 0.791 at 0.62 R |
+| S64-2.5 | 42.00 | 3.68 | 0.78 | 1.18 | 1.55 | 1.0018 | 0.052 | 0.0011 | 0.100 | 0.80 | 4.27 | 0.568 | 0.862 at 0.58 R |
+| S64-1.25 | 42.00 | 3.74 | 0.86 | 1.30 | 1.63 | 1.0025 | 0.051 | 0.0013 | 0.145 | 0.81 | 5.54 | 0.590 | 0.924 at 0.53 R |
+
+- **My inference in 78.7 was wrong:** I expected about 4.6 V on R/64; it is 3.24–3.74 V. All R/32 and R/64 runs exceed 3 V, but stay at or below
+  0.92 of the new limit.
+- ε_p,max grows with refinement and with a weaker spring, without a sign of a limit.
+- R/64 took 5.5 to 7.5 h per run (8 threads, three at a time); the spec said 9 h, my preflight 2–4 h alone.
+
+### 78.20 Depth profile (post hoc reading of `thin_slice_depth.csv`)
+
+- **The drift is a surface effect.** At 0.7 R from the axis and about 0.22–0.24 R below the surface, with softening off and α 5, u is 0.420 / 0.432 / 0.410 R
+  on R/16 / R/32 / R/64. At the surface it is 0.505 / 0.600 / 0.674 R.
+- On R/64 the spring no longer matters at that depth (0.410 / 0.408 / 0.406 R for α 5 / 2.5 / 1.25).
+
+### 78.21 Outcome row (spec section 6)
+
+> not only the spring | mesh and spring act separately | tables to Peter; removing the spring alone would not be enough
+
+- **Softening on and off give the same class,** so by the spec's rule softening is not the issue.
+- **The reference points the same way.** At 200 m/s a weaker spring makes the agreement worse. By the spec's own reading of "overshoots", the
+  difference to the quads should be found before anything is built. That line is written for "levels off"; applying it here is my reading.
+- **What this does not show:** a cylinder is not a sphere; the reference is at a lower speed than the question; x = 1/16 rests on one run per
+  material; "not only the spring" does not say what the other part is.
+
+### 78.22 Prediction against result
+
+| Modeller's prediction | Probability | Result |
+|---|---|---|
+| Class: levels off 0.30, floor 0.20, unclear 0.20, keeps growing 0.15, **not only the spring 0.15** | 0.15 | happened |
+| Gate G passes | 0.85 | passed: 0.174 (bins 0–18), 0.183 (0–14), limit 0.12, outward |
+| V_q at least 200 m/s | 0.6 | 200 m/s |
+
+No prediction was made for the reference class.
+
+### 78.23 What was read
+
+Beyond 78.12: amendment 2; listings, time histories, frames and interface files of all slice runs; u of S32-5 after it was re-decided; u of the grid
+and of the 200 and 300 m/s slices, each after its run, validity and guard rows were committed; the force dumps of twelve reruns. No measured
+data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not
+edited. Scripts: fork `cs14-bondpt` 7cc9a0df9; engine 6661b34ac. **Task finished, stopped.**
