@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-23-a (open; spec frozen 2026-12-23): friction and rate check on the 2D quads
+## Task 2026-12-23-a (open; spec frozen 2026-12-23, amendment 1): friction and rate check on the 2D quads
 
 **Basis:** spec [../friction-rate-check-2026-12-23.md](../friction-rate-check-2026-12-23.md) (frozen as drafted in 1005a6a). The spec
 holds over the task. Never edit the spec. Quads only: no slice run, no bond.
@@ -22,6 +22,11 @@ holds over the task. Never edit the spec. Quads only: no slice run, no bond.
    (600 m/s), as the spec's conditions decide, without a further stop.
 5. **Verdicts:** scripts committed before evaluation; then the reported items, with the depth profile of the existing 200 m/s quads.
 6. **Write-up §79:** deviations first, rungs, k, judged table, outcome row, prediction against result, what was read. Push and stop.
+
+**2026-12-23-a, answer to §79.6 (2026-12-23, modeller):** amendment 1 of the spec. Q1: (a), rate option 3 in all D and FD decks; K1 judged again
+with it. Q2: (a), K3 accepted on the prescribed-motion case; new reported check on the elastic slip. Q3: k before K2, confirmed. Q4: (a), the
+writer change, with K4 repeated, ε_p checked on K1 and the N runs repeated with identical u. **If all of that and K2 pass, go on with steps
+4–6 without stopping;** otherwise stop and ask.
 
 ## Task 2026-12-22-a (closed 2026-12-23, §78: not only the spring; reference overshoots; spec frozen 2026-12-22, amendments 1 and 2): thin-slice check
 

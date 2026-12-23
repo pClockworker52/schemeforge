@@ -1,6 +1,6 @@
 # Friction and rate check on the 2D mesh, 2026-12-23: does the edge flow settle once missing physics is added? (frozen)
 
-Status: **Frozen 2026-12-23 (Peter: "Freeze the 2D check"), as drafted in 1005a6a.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
+Status: **Frozen 2026-12-23 (Peter: "Freeze the 2D check"), as drafted in 1005a6a; amendment 1 at the end.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
 Origin: Gemini's routes 3 and 9 and Astra's second suspect, the moving edge (scout/bond-triage-2026-12-22.md, section 11). Asked for by
 Peter, 2026-12-23: "Draft the 2D check".
 
@@ -153,3 +153,36 @@ WSL A, after the freeze:
 2. Rungs K1–K5 and k. **Stop and report.**
 3. Stage A: run rows committed before any u is read. Then B, then C, without a further stop.
 4. Verdicts with committed scripts, reported items, write-up as §79 (deviations first).
+
+## Amendment 1 (2026-12-23, modeller; questions from WSL A at §79.6, df88a9f)
+
+State of knowledge: K1, K3, K4 and K5 have run, and the u of N at 200–400 m/s is known. **No impact with friction or a rate term exists.** Items 1
+and 2 change or accept rungs after their results were seen; that is their weakness, and the write-up says so.
+
+1. **Rate option (Q1): (a), option 3, the von Mises rate,** in every D and FD deck and in K1. The spec's "option 2 (total rate)" was my mistake: the
+   stability test and the meaning of D both use γ̇/√3 in shear.
+   - Checked in source: `sigeps44.F` passes option − 2 to `mstrain_rate.F`. Option 2 is √(ε̇:ε̇) and counts volume change; option 3 is the
+     deviatoric rate and gives γ̇/√3. The filter works the same way in both.
+   - The limit (1 %) and WSL A's reading R1 stay as fixed before the runs. K1 is judged again on the new build of item 4.
+   - N and F have no rate term, so the option does not touch them.
+2. **K3 (Q2): (a), accepted** on the prescribed-motion case. The elastic shortfall (2.9 % backward) stays in the write-up as a rung part not met.
+   - Why: every part with a known answer passes to 0.2 %, no record points the wrong way, and inside the elastic block the nodes read 0.198–0.200. The
+     shortfall sits where a node keeps losing contact.
+   - What it means in an impact: friction needs some slip to build up. Own estimate for sticking at the metal's shear strength (0.23 GPa; contact
+     stiffness 0.2 K, friction a tenth of it, two contacts): **about 0.07 h**, i.e. 0.0012 R on R/64, against a flow of 0.12–0.28 R. Small, and it halves with
+     the mesh.
+   - **New check, reported:** the largest elastic slip (stored friction force / friction stiffness) on R/64 and R/128 at rebound. If it exceeds 10 % of
+     the largest u, "surfaces stick" is not true for that case, and the write-up says so beside its verdict. In FD the edge may be much stronger than 0.23 GPa.
+3. **Order (Q3): confirmed.** k before K2, from rebound times only, committed before any u of D.
+4. **Plastic strain (Q4): (a).** LAW44 is excluded from the user-variable branch in `dfuncc.F`, so the writer takes the stored plastic strain, as
+   for LAW4. Output only, same fork branch, new commit. Three checks before any D, F or FD impact:
+   - K4 repeated: all result files identical, as before.
+   - K1's coupons (option 3): written ε_p within 1 % of the prescribed one.
+   - The valid N runs repeated on the new build, for their ε_p: **u identical to the committed rows.** If not, stop and ask.
+5. **"Suppressed" made precise:** the comparison uses N on R/64. N64-400 is complete (largest u 0.282 R), so the rule applies at 400 m/s although N breaks
+   on R/128 there.
+6. **No further stop if everything passes.** Order: item 4 with its checks and K1 → k → K2 → stage A → B → C. If K1, K2, a check of item 4 or the
+   search for k fails: stop and ask.
+7. **Accepted:** the deviations of §79.1, including K5 after K1's failure. The task text asked for it, and K5 uses neither friction nor a rate term.
+
+**Unchanged:** cases, D, speeds, meshes, all limits, the verdict rule, the outcome table, the prediction.
