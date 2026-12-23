@@ -56,9 +56,9 @@ Status words: **in use**, **parked** (can be picked up), **closed** (tested, neg
 | Edge resultants around the contact edge (proposal B) | §42 | closed |
 | Stronger rate hardening (viscosity) at 10⁷–10⁹ s⁻¹ instead of JC's C = 0.001 | scout/bond-triage-2026-12-22.md section 3 | idea (named in passing 2026-11-15, 12-14, 12-17; paper estimate only) |
 | Friction before bonding, with bond strength growing with friction work | scout/bond-triage-2026-12-22.md; DECISIONS 2026-11-22 | idea |
-| Thin slice of a cylinder on a block (plane strain, our TLSPH and contact), to reach R/64 | thin-slice-check-2026-12-22.md | spec frozen, not built; a 2D strip was proposed 2026-12-17, never built |
-| Stress points instead of the hourglass spring; first step: zero-energy modes of a small block with a free surface | host-brief and host-triage 2026-12-17; scout/bond-triage-2026-12-22.md | idea, never built |
-| Hourglass work against the outward surface flow (virtual work) | scout/bond-triage-2026-12-22.md section 7 | idea; `tl.force_dump` gives the forces |
+| Thin slice of a cylinder on a block (plane strain, our TLSPH and contact), to reach R/64 | §78; thin-slice-check-2026-12-22.md | built and run (engine `cs23-facetmw` 6661b34ac, decks `ts_cs26.py`, plane-strain quad reference): not only the spring; overshoots the quads at 200 m/s |
+| Stress points instead of the hourglass spring; first step: zero-energy modes of a small block with a free surface | host-brief and host-triage 2026-12-17; scout/bond-triage-2026-12-22.md | idea, never built; **not supported since §78**: a weaker spring makes the surface flow worse against the quads |
+| Hourglass work against the outward surface flow (virtual work) | §78.18 | done on the slice: R/16 0.5–1.3, R/32 0.2–0.5 of the plastic power, against the flow (softening off) |
 | Independent 2D reference without hourglass spring or tangling | scout/bond-triage-2026-12-22.md section 4; driver-check 2026-11-17 | idea; the 2D ALE element here fails Hertz (§5.4) |
 | Hot-spot edge metric | fork proposals 2026-11-25 / 26; DECISIONS 2026-11-26 | closed (dropped) |
 | Applied-traction twin of G1 | fork proposal 2026-11-26 | closed (not approved) |

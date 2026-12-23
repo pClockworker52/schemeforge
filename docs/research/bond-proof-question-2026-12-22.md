@@ -205,6 +205,10 @@ Stop bonding on the SPH host if either holds:
   an independent reference can tell the two apart. If the flow settles, the particle code can converge and the missing piece
   is the material model.
 
+**Result of the slice (2026-12-23, §78):** "not only the spring". A weaker spring makes the surface flow worse against an independent
+mesh at 200 m/s, and the excess sits in the top three to four particle layers. The test in 2 therefore did not end in "keeps
+growing", but its premise failed: separating the spring does not leave a flow that settles. The 3D run at R/32 is not worth its cost now.
+
 Until then the honest status is "not shown possible, not shown impossible".
 
 ## 7. Audit of 2026-12-22: what the first version missed

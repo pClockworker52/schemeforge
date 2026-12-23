@@ -30,12 +30,12 @@ and are merged into this branch, then verified from the committed rows.
   docs/research/bond-proof-question-2026-12-22.md. Brief for Gemini and Astra: docs/research/scout/bond-brief-2026-12-22.md
   (released 2026-12-22; both answers in and triaged, `scout/bond-triage-2026-12-22.md`; sections 8–9: joint result and proposal). Both audited the same day against the full record (note section 7): the physical-length route is
   closed; softening off with the surface flow read at R/32 is the open half of the stopping test (no spec yet).
-- **Thin-slice check:** spec frozen 2026-12-22 (docs/research/thin-slice-check-2026-12-22.md); WSL A task 2026-12-22-a open. Preflight
-  done (§78 interim, 48bcc4f on coldspray/opencourant-sph); amendment 1 answers it (weight slots 16 → 40, gate G
-  denominator corrected). Rungs passed, V_q = 200 m/s
-  (§78.6–78.12, 00cc8e5); amendment 2 answers §78.9 (speed limit follows the contact edge, bin 18, 48 ns). WSL A goes on to
-  the main grid if gate G passes, else it stops. The 3D softening-off run at R/32 waits for the result.
-- **Next (Peter):** tell WSL A to pull and do the newest open task; accept or change the stopping rule; the reduced-order model
+- **Thin-slice check (§78, done 2026-12-23): "not only the spring".** At 200 m/s the slice's surface flows 44–74 % further than an
+  independent quad mesh (R/32), and a weaker spring makes it worse. The excess sits in the top 3–4 particle layers; cause open.
+  Stress points are no longer supported; the 3D softening-off run at R/32 is not worth its cost now.
+- **Next (Peter), first:** stop bonding on this host, or one small diagnosis with a fixed end (what pushes the top layers outward at
+  200 m/s: quad depth profile from existing files, force balance of layers 1–4). No spec yet.
+- **Also open (Peter):** accept or change the stopping rule; the reduced-order model
   as the physics route (needs a_f(V), G_c data and the
   CS-20c PDFs).
 
@@ -43,8 +43,8 @@ and are merged into this branch, then verified from the committed rows.
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | waits for WSL A (gate G, then main grid) |
-| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | **2026-12-22-a open: thin-slice check (§78)** |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | waits for Peter (stop, or one diagnosis) |
+| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | none open (2026-12-22-a closed, §78) |
 | WSL B | — | none open |
 
 ## Open for Peter

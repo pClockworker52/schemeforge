@@ -1,6 +1,6 @@
 # Thin-slice check, 2026-12-22: does the substrate surface flow have a limit, and does the hourglass spring hide it? (frozen)
 
-Status: **frozen 2026-12-22 (Peter: "Freeze slice spec"), as drafted in d6540c1; amendments 1 (pre-data) and 2 (before any u of S32-5) at the end.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot. No bond anywhere in it.
+Status: **done 2026-12-23: "not only the spring", see Results. Frozen 2026-12-22 (Peter: "Freeze slice spec"), as drafted in d6540c1; amendments 1 (pre-data) and 2 (before any u of S32-5) at the end.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot. No bond anywhere in it.
 Origin: Astra's thin cylinder and Gemini's independent 2D reference (scout/bond-triage-2026-12-22.md, sections 8–9).
 
 ## In plain words
@@ -275,3 +275,39 @@ speed and contact rows were seen; that is their weakness, and the write-up says 
    R/64 and 0.110 from R/64 to R/128. A difference below about 0.1 therefore means nothing. The reference class stays at V_q.
 6. **Accepted:** the deviations of §78.10. S5 counts as passed by reading T7, which was fixed before the run; the write-up keeps the
    note that the outermost loaded node reads 1.15 a_H.
+
+## Results (2026-12-23, §78; rows to e3f5480, class and reference recomputed by the modeller)
+
+**Class: not only the spring** (softening off, judged; the same with softening on and on bins 0–14). **Reference at 200 m/s:
+overshoots.** Gate G passed (0.174 ≥ 0.12). My prediction gave this class 0.15.
+
+| Quantity (softening off, bins 0–18) | Value | Limit | Recomputed |
+|---|---|---|---|
+| C at x = 1/4, 1/8 | 0.473, 0.668 | ≤ 0.25 | yes |
+| q16, q32, q64 | 0.785, 0.892, 0.816 | – | yes |
+| ε against the quads at 200 m/s, R/32, α 5 / 2.5 / 1.25 | 0.437 / 0.606 / 0.738 | ≤ 0.10 at x = 1/8 | yes |
+
+**The assumption behind this check was wrong.** It took the spring for the thing that hides a limit. At 200 and 300 m/s a weaker
+spring moves the slice **further from** the independent quads, on both meshes. The spring holds back an outward flow that is already
+too large. At 200 m/s refining at fixed α moves the slice towards the quads, but at R/32 it is still 44 % off at α 5.
+
+**Observations by the modeller, post hoc, no rule set** (`scripts/surface_layer_check.py`, from the committed rows):
+
+1. **At 200 m/s the excess sits in the top three to four particle layers, not in a fixed depth.** At 0.5 R the slip between
+   neighbouring layers falls off within about four layers on R/16 **and** on R/32 (α 1.25: 0.018 / 0.010 / 0.004 R and
+   0.012 / 0.007 / 0.003 R). Below that the slices agree to about 10 % whatever α is. A layer that follows the spacing is numerical.
+2. **At 600 m/s the slip per layer hardly depends on the mesh** (0.5 R, α 5: 0.033 / 0.028 / 0.024 R on R/16 / R/32 / R/64). The shear
+   strain at the surface therefore grows with refinement (0.5 / 0.9 / 1.6). At 0.23 R depth u is 0.36 / 0.38 / 0.35 R.
+3. **The mean flow is settling, its shape is not.** At fixed α the bin mean's step from R/32 to R/64 is 0.48–0.64 times its step
+   from R/16 to R/32 (softening off; 0.50–0.71 on). The peak keeps rising and moves inwards.
+4. **The bulk agrees with the quads:** t_rb at 200 m/s is 22.33 ns (R/32) against 22.42 ns.
+5. **One candidate cause tested on paper and refuted:** the particle operator does not have a soft layer at a free surface by itself.
+   Under a uniform surface shear the slip between layers 1 and 2 is 0.5–0.8 of the exact value and layer 1 as a whole moves less than exact, with and without spring.
+   Not covered: varying load along the surface, plastic flow, the contact.
+
+**What it does not show:** whether the quads have such a layer too (their depth profile was not read), and what drives it. The quads
+are one method. A cylinder is not a sphere.
+
+**Consequences (modeller):** stress points are no longer supported as the next build: they were meant to remove the spring's error, and
+the spring is not the main error. Reason 2 of the proposed stopping rule is not met to the letter ("keeps growing" did not come out), but
+its purpose is: no result here gives a route to a converged surface flow. Peter decides.
