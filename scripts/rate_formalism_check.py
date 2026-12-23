@@ -4,7 +4,8 @@
 Laws, S0 = k (A + B p^n), CT = 1 - T*^m, r = plastic rate / D:
   L  S0 (1 + r)        H1  S0 CT (1 + r)        H2  S0 (CT + r)
 Adiabat at constant rate (rho c dT = sigma dp), then the cubic of scripts/bond_scale_check.py (no conduction), at a
-wavelength of 10 nm, against the closed form lambda = -(a + b tau0 / (rho c)) / eta. The cubic also has a root at 0, so it
+wavelength of 10 nm, against the closed form lambda = -(a + b tau0 / (rho c)) / eta. The cubic also has a root at
+0, so it
 prints 0 where the closed form is negative (decay). No melting cut: H2 above 933 K is not valid. Rigid plastic, linear,
 homogeneous base state: a reasoning aid, not a prediction of the impact. Units SI.
 """
