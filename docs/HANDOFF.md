@@ -41,7 +41,11 @@ and are merged into this branch, then verified from the committed rows.
   flow larger than where today's model fails. The same law capped at 3·10⁷ s⁻¹, where the data stop, does not settle at 600 and breaks at 800 m/s. With the growing
   law the largest rate stays at about 10⁸ s⁻¹, so the open question is the strength between 3·10⁷ and 1.4·10⁸ s⁻¹. `docs/research/rate-speed-check-2026-12-23.md`, Result.
 - **Running next: heat check** (`docs/research/heat-check-2026-12-23.md`, **frozen 2026-12-23** as drafted in 90d8960, amendment 1; WSL A task 2026-12-23-c): §80's growing law at 600 and 800 m/s with heat softening, in a hard version
-  (heat weakens everything) and a mild one (not the rate part). The literature search for the strength at 3·10⁷ to 1.4·10⁸ s⁻¹ waits for it (Peter).
+  (heat weakens everything) and a mild one (not the rate part). Rows pushed and recomputed by the modeller (H1 and H2 settle at 600 m/s, confirmed; H1 at 800 m/s
+  on R/256 and the write-up §81 were still missing at 002ebc9): **interim, not merged, no verdict recorded yet.**
+- **Next, draft: particle-code rate check** (`docs/research/slice-rate-check-2026-12-24.md`, **waits for Peter's freeze**, no task yet): the slice of §78 with §80's growing law at 600 m/s against the
+  settled 2D mesh; rule in `scripts/slice_rate_rule.py`. The strength literature is due before any comparison with experiments, not before this check (Peter, 2026-12-24); until then say
+  "assumed strength law".
 - **Also open (Peter):** accept or change the stopping rule; the reduced-order model
   as the physics route (needs a_f(V), G_c data and the
   CS-20c PDFs).
@@ -50,7 +54,7 @@ and are merged into this branch, then verified from the committed rows.
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §80 merged; heat check frozen; waits for §81 |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §80 merged; particle-code rate check drafted, waits for the freeze; waits for §81 |
 | WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | **2026-12-23-c** (heat check, §81) |
 | WSL B | — | none open |
 
