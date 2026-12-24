@@ -1,4 +1,6 @@
-item,case,status,value,limit,passed,note
-T4,planted classes,judged,1.0,1.0,1,"1 % scatter: {'right answer': 1.0, 'spring open': 0.9995, 'approaching': 1.0, 'wrong answer': 0.9995, 'does not settle': 1.0}"
-T4,"section 82's rows, 600 m/s",judged,right answer,right answer,1,
-T4,"section 82's rows, 800 m/s",judged,right answer,right answer,1,
+item,case,status,value,limit,passed,note,rise_dev,rise_limit,eps_p_dev,frames,particles,T_scatter_K,last_mises_MPa,last_T,last_shear,reference_MPa,reference_T
+T4,planted classes,judged,1.0,1.0,1,"1 % scatter: {'right answer': 1.0, 'spring open': 0.9995, 'approaching': 1.0, 'wrong answer': 0.9995, 'does not settle': 1.0}",,,,,,,,,,,
+T4,"section 82's rows, 600 m/s",judged,right answer,right answer,1,,,,,,,,,,,,
+T4,"section 82's rows, 800 m/s",judged,right answer,right answer,1,,,,,,,,,,,,
+T1,T1-1e7,judged,-2.162735584509967e-06,0.01,1,,7.468105169805561e-05,0.02,-5.481960205877545e-05,20,512,0.0,499.613,324.42600000000004,0.29507,500.00784215085594,325.0116342256758
+T1,T1-1e8,judged,0.0003770771159581354,0.01,1,,-0.0010086693657315182,0.02,-0.0007307123554906036,20,512,0.0,1848.94,397.625,0.295161,1844.6733807871576,399.8895978764047
