@@ -1,0 +1,4 @@
+item,case,status,value,limit,passed,note
+P5,planted classes,judged,1.0,1.0,1,"{'right answer': 1.0, 'spring decides': 1.0, 'approaching': 1.0, 'wrong answer': 1.0, 'does not settle': 1.0}"
+P5,"gap of section 78, R/32, alpha 5",judged,0.4367397566906783,0.437,1,
+P5,"gap of section 78, R/32, alpha 1.25",judged,0.7379273038178275,0.738,1,
