@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-24-a (open; spec frozen 2026-12-24, amendments 1 and 2): particle-code rate check on the thin slice
+## Task 2026-12-24-a (done 2026-12-24, §82: right answer at 600 and 800 m/s): particle-code rate check on the thin slice
 
 **Start only when §81 of task 2026-12-23-c is written and pushed.**
 **Basis:** spec [../slice-rate-check-2026-12-24.md](../slice-rate-check-2026-12-24.md) (frozen as drafted in 4a324f0, amendments 1 and 2; amendment 2 answers the preflight c14ad7e). The spec holds over the task. Never edit

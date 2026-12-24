@@ -1,6 +1,6 @@
 # Particle-code rate check, 2026-12-24: does our particle code reach the settled answer of the 2D mesh? (frozen)
 
-Status: **Frozen 2026-12-24 (Peter: "freeze the particle code"), as drafted in 4a324f0; amendments 1 and 2 at the end.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
+Status: **Frozen 2026-12-24 (Peter: "freeze the particle code"), as drafted in 4a324f0; amendments 1 and 2 and the result at the end.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
 Origin: results of §80 and §81 (rows read, write-up pending). Asked for by Peter, 2026-12-24: "Draft the particle code test". Method first; the strength
 literature waits (section 9).
 
@@ -150,3 +150,25 @@ State of knowledge: starters, P5 and the planted-field checks only; no engine ru
 2. **Q2: yes, with one addition.** The two starter checks, plus: P3 runs with the **new** starter, so that the whole chain of the later runs is tested once against §78. Then P3, P1, P2, P4.
 3. **Q3: yes.** If the starter checks and all rungs pass, go on through stage A to the class, and to stage B if the class is "right answer". Stop only if a check or rung fails, or a run on R/32 or R/64 is invalid.
 4. **Readings** of the preflight (section 4) and the contact stiffness (+2.3 % against §78's card) are accepted. P2 measures the joint effect of the stiffness and the card.
+
+## Result (2026-12-24, modeller; §82 at 3bc69f3)
+
+Recomputed from the committed u rows with the frozen rule: both classes, every step and every gap of §82.3 agree. All rungs passed, all twelve ladder runs are valid.
+
+| Speed | Class | Steps ε₁ / ε₂, α 5 | Gap to the quads on R/16 / R/32 / R/64, α 5 | Gap on R/64, α 1.25 |
+|---|---|---|---|---|
+| 600 m/s (decides) | **right answer** | 0.067 / 0.033 | 0.119 / 0.049 / **0.017** | 0.016 |
+| 800 m/s | **right answer** | 0.044 / 0.025 | 0.078 / 0.033 / **0.015** | 0.015 |
+
+**Outcome row: "right answer".** With the assumed strength law the particle code carries the settled flow. Next by the row: the slice with heat, then a sphere in 3D. Peter decides.
+
+**Modeller's reading, post hoc, changes no verdict:**
+
+- **The hourglass spring stopped mattering:** four times weaker, it changes u on R/64 by 0.2 %. In §78 (R/64, 600 m/s, softening off) the same change moved u by 12 %.
+- **Settled, but not confirmed:** three meshes only, ε₂ 0.025–0.035. The gap falls by a factor of 2–3 per refinement, towards the quads.
+- **The bond inputs lag behind u.** Stretch and slip are within 2–5 % of the quads on R/64, but by the rule used for u the stretch would miss 0.05 in three of four ladders (0.053 / 0.069 / 0.041 / 0.061) and the slip in two
+  (0.044 / 0.054 / 0.033 / 0.051). ε_p in the first layer is 10–14 % too high. A bond rule built on ε_p would inherit that.
+- **For 3D:** R/32 is the finest sphere run so far. On the slice R/32 is 3–5 % off in u. Whether that carries over to a sphere is not shown.
+- **The 200 m/s gap without the rate term stays unexplained.** This law may hide its cause.
+
+**Prediction:** "right answer" had the highest odds (0.30) and came true; at 800 m/s 0.65, came true.

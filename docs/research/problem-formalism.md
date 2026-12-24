@@ -204,8 +204,8 @@ the leading group; §78 shows that s/R acts on its own as well.
 
 ## 7. Rate resistance (2026-12-23): the laws, and what they change
 
-Added at Peter's request ("if it prevails it will be important"). **Status: a hypothesis about the metal.** It is built on the 2D quads only (LAW44, fork
-`cs24-fric2d`), not in the particle code. Numbers: `scripts/rate_formalism_check.py`.
+Added at Peter's request ("if it prevails it will be important"). **Status: a hypothesis about the metal.** It is built on the 2D quads (LAW44, fork
+`cs24-fric2d`) and, since §82, runs on particles (fork `cs30-law44sph`). Numbers: `scripts/rate_formalism_check.py`.
 
 **In plain words:** the faster a spot deforms, the stronger it gets. That acts like a very thick fluid inside the metal and forces the motion to spread. With today's law nothing does.
 
@@ -251,5 +251,5 @@ longer scales with the particle size alone (V/(D R) contains R).
 | With C? | no: ε₂ 0.021 without decrease at 600, breaks at 800 m/s (§80) |
 | Is L true up to 1.4·10⁸ s⁻¹, the largest rate it produces? | **open**; data end near 3·10⁷ s⁻¹ (section 10 of the triage) |
 | Does it survive heat? | yes on quads at 600 and 800 m/s, H1 and H2, confirmed on R/256; largest temperature 733 K, nothing melts (§81). Not shown at speeds where metal melts |
-| In the particle code? | **open**, frozen check `slice-rate-check-2026-12-24.md` (§82) |
+| In the particle code? | yes on the thin slice with L, no heat: settles at 600 and 800 m/s within 1.7 % of the quads on R/64, three meshes (§82). With heat: **open** |
 | For a sphere, with a bond? | **open**, not built |

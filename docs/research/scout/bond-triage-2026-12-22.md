@@ -257,3 +257,8 @@ per run on R/128 (rows of §78).
 
 - **High-rate resistance (G9): survives heat** at 600 and 800 m/s on quads, even when heat weakens the rate part too. Largest temperature 733 K, no melting.
 - **Left open:** the particle code (frozen check, §82), then the evidence for the strength (before any comparison with experiments), a sphere, a bond.
+
+## 15. After the particle-code rate check (§82, 2026-12-24)
+
+- **High-rate resistance (G9): carried over to our particle code.** On the thin slice it settles on the quads' edge flow at 600 and 800 m/s, and the hourglass spring no longer decides.
+- **Left open:** heat on the slice, a sphere, the bond itself, the evidence for the strength.

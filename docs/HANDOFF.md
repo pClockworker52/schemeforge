@@ -42,9 +42,10 @@ and are merged into this branch, then verified from the committed rows.
   law the largest rate stays at about 10⁸ s⁻¹, so the open question is the strength between 3·10⁷ and 1.4·10⁸ s⁻¹. `docs/research/rate-speed-check-2026-12-23.md`, Result.
 - **Heat check (§81, done 2026-12-24): the edge flow still settles with heat,** at 600 and 800 m/s, confirmed on R/256, even when heat weakens the rate part too. Largest temperature
   733 K, nothing melts. H1 at 800 m/s has no sharp rebound; judge at a fixed time as well. `docs/research/heat-check-2026-12-23.md`, Result.
-- **Running next: particle-code rate check** (`docs/research/slice-rate-check-2026-12-24.md`, **frozen 2026-12-24** as drafted in 4a324f0, amendments 1 and 2 (one starter line lets particles use LAW44); WSL A task 2026-12-24-a, after §81): the slice of §78 with §80's growing law at 600 m/s against the
-  settled 2D mesh; rule in `scripts/slice_rate_rule.py`. The strength literature is due before any comparison with experiments, not before this check (Peter, 2026-12-24); until then say
-  "assumed strength law".
+- **Particle-code rate check (§82, done 2026-12-24): "right answer".** With the assumed strength law the thin slice settles on the 2D mesh's edge flow at 600 and 800 m/s (gap 0.017 and 0.015 on R/64), and the
+  hourglass spring hardly matters. Stretch and slip within 2–5 %, less settled than u. `docs/research/slice-rate-check-2026-12-24.md`, Result. Next by the outcome row: heat on the slice, then a sphere in 3D;
+  waits for Peter. The strength literature is due before any comparison with experiments (Peter, 2026-12-24); until then say "assumed strength law".
+- **Papers (Peter, 2026-12-24):** whether one or two papers, and on what, is decided only once there is a bonding model. No paper work before that.
 - **Also open (Peter):** accept or change the stopping rule; the reduced-order model
   as the physics route (needs a_f(V), G_c data and the
   CS-20c PDFs).
@@ -53,8 +54,8 @@ and are merged into this branch, then verified from the committed rows.
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §81 merged; particle-code rate check frozen; waits for §82 |
-| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | **2026-12-24-a** (particle-code rate check, §82) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §82 merged; next spec waits for Peter |
+| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | none open |
 | WSL B | — | none open |
 
 ## Open for Peter
