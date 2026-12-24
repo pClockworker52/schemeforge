@@ -46,7 +46,8 @@ and are merged into this branch, then verified from the committed rows.
   hourglass spring hardly matters. Stretch and slip within 2–5 %, less settled than u. `docs/research/slice-rate-check-2026-12-24.md`, Result. Next by the outcome row: heat on the slice
   (done, next item), then a sphere in 3D. The strength literature is due before any comparison with experiments (Peter, 2026-12-24); until then say "assumed strength law".
 - **Particle-code heat check (§83, done 2026-12-24): "right answer" at 600 and 800 m/s** with heat (H1); gap 0.023 and 0.020 on R/64. ε₂ is 0.043 / 0.041, close to the limit. The outermost particle layer overheats: never read
-  temperature or ε_p from it alone. `docs/research/slice-heat-check-2026-12-24.md`, Result. Next by the outcome row: a sphere in 3D with heat; waits for Peter.
+  temperature or ε_p from it alone. `docs/research/slice-heat-check-2026-12-24.md`, Result. Next by the outcome row: a sphere in 3D with heat:
+  **draft** `docs/research/sphere-check-2026-12-24.md`, rule `scripts/sphere_rule.py`, reference = axisymmetric quads; waits for Peter's freeze. R/64 in 3D does not fit WSL A's 23 GB.
 - **Papers (Peter, 2026-12-24):** whether one or two papers, and on what, is decided only once there is a bonding model. No paper work before that.
 - **Also open (Peter):** accept or change the stopping rule; the reduced-order model
   as the physics route (needs a_f(V), G_c data and the
@@ -56,7 +57,7 @@ and are merged into this branch, then verified from the committed rows.
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §83 merged; sphere spec waits for Peter |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §83 merged; sphere check drafted, waits for freeze |
 | WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | none open |
 | WSL B | — | none open |
 
