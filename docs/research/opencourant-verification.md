@@ -11803,3 +11803,145 @@ R/64, α 5 / α 1.25, against L256.
 - **Code:** scripts fork `cs14-bondpt`: `sl_cs30.py`, `sl_run.py` (before any run), `sl_post.py` (reported items); rule `scripts/slice_rate_rule.py`.
 - **Read:** the spec with its amendments and the task; the fork's LAW44 reader; own runs; rows and frames of §78 to §80.
 - No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not edited. **Stopped.**
+
+## 83. Particle code with heat: it still settles on the 2D quads' edge flow, at 600 and 800 m/s. But its outermost layer gets too hot (task 2026-12-24-b; spec slice-heat-check-2026-12-24.md, frozen as drafted in 85316c8)
+
+**State: finished 2026-12-24.** H1 only: heat weakens the static strength and the rate part.
+
+| Speed | Class | Gap to the quads on R/64 (limit 0.10) | Spring guard on R/32 (limit 0.05) |
+|---|---|---|---|
+| 600 m/s (decides) | **right answer** | **0.023** | 0.004 |
+| 800 m/s, at 38 ns (stated beside) | **right answer** | **0.020** | 0.011 |
+
+- **Outcome row: "right answer, also at 800".** Next by that row: the sphere in 3D, with heat on. Peter decides.
+- **Nothing melts.** The hottest particle on R/64 reaches 544 K at 600 and 710 K at 800 m/s (quads 552 and 730 K; melting 933 K).
+- **A caution for the bond (reported, no part of the class):** the slice's surface is too hot. On R/64 its first layer heats up by 137 K where the quads at the same depth have 100 K, and this does not settle
+  (83.5). The error sits in the outermost particle layer only. Any bond model that uses the interface temperature would see it.
+- The strength law is an assumption. A "right answer" is not a converged bond. No friction, cap, conduction or bond in any run.
+
+### 83.1 Deviations and weaknesses
+
+1. **The heat balance is checked against the internal energy, not the plastic work.** The solver writes 0 for the plastic work of particles. Its own `INTERNAL ENERGY` is also wrong on R/64 (nearly zero, while R/16 and R/32
+   are plausible); I noticed it only after the class. I therefore used the energy record of our particle module (`tl_diag.csv`). No class and no validity check uses the faulty column.
+2. **A reading of mine:** an invalid R/16 run would also have given "invalid", as in §82. The rule table names only R/32 and R/64. It did not matter; all runs are valid.
+3. **The depth profile (83.5) was written after the class,** to find out why the surface is hot. The other reported items were coded before the main runs ended and tried on H16-5-800, whose u rung T3 had already read.
+4. **At 800 m/s "u at the own rebound" cannot be compared.** Only R/16 rebounds by 48 ns (at 34.3 ns).
+5. **Three meshes only.** With heat ε₂ is larger than without: 0.043 and 0.041 against 0.033 and 0.025 in §82. It passes the limit of 0.05, but not by much.
+
+### 83.2 Build and rungs
+
+Fork `cs31-usr1sph` a40ff90bf = b87b14848 with `<` changed to `<=` in `dfunc0.F:285` (output only); starter as in §82. Preflight c45422d: every set-up point holds.
+
+| Rung | Result | Value | Limit |
+|---|---|---|---|
+| T1 law with heat in particles, 10⁷ / 10⁸ s⁻¹ | passes | stress −0.0002 / +0.04 %; temperature rise +0.007 / −0.10 % | 1 %; 2 % |
+| T2 §82's L16-5-600 on the new engine | passes | ε 0, same rebound time | 10⁻⁴; one record |
+| T3 half the time step, R/16, 800 m/s, heat | passes | ε 0.0003 | 0.02 |
+| T4 rule | passes | five of five classes; "right answer" from §82's rows at both speeds; 99.95 % or more with 1 % scatter | all right |
+
+**Quads at 38 ns** (kept frames, committed before any slice run): steps 0.0020 and 0.0008, largest u 0.354 R.
+
+### 83.3 Class
+
+Judged bins 0–19 at the own rebound at 600, 0–21 at 38 ns at 800 m/s. Spring α 5.
+
+| Speed | ε₁ | ε₂ | ε₂ / ε₁ | Gap on R/16 / R/32 / R/64 | Largest u, R/16 / 32 / 64 (quads), in R | Settles | Agrees |
+|---|---|---|---|---|---|---|---|
+| 600 | 0.085 | 0.043 | 0.51 | 0.158 / 0.067 / **0.023** | 0.215 / 0.200 / 0.190 (0.184) | yes | yes |
+| 800 | 0.068 | 0.041 | 0.60 | 0.134 / 0.062 / **0.020** | 0.397 / 0.381 / 0.364 (0.354) | yes | yes |
+
+- **The pass is not weak.** §82's slice without heat has a gap of 0.134 to these quads at 600 m/s (spec) and 0.25 at 800 m/s (bins 0–20, other moment). The gaps found are six and twelve times smaller.
+- **Where the gap sits:** at most 0.067 µm at 0.85–0.90 R from the axis at 600 and 0.117 µm at 0.95–1.00 R at 800 m/s, both on R/64. The slice flows too far towards the edge, as in §82.
+- **At the quads' rebound time** (600 m/s) the gap on R/64 is 0.021.
+- **Validity:** mass balance B 1.000–1.001, largest speed at most 0.39 of its limit, zigzag guard at most 0.003 s (limit 0.05).
+
+### 83.4 What heat changes (reported)
+
+R/64, α 5, against R/256 quads. At 800 m/s the runs without heat are taken at rebound, those with heat at 38 ns.
+
+| Quantity (maximum) | Slice 600, without / with heat | Quads 600 | Slice 800, without / with heat | Quads 800 |
+|---|---|---|---|---|
+| u, R | 0.156 / 0.190 (+22 %) | 0.152 / 0.184 (+21 %) | 0.257 / 0.364 (+42 %) | 0.253 / 0.354 (+40 %) |
+| Stretch | 0.318 / 0.344 | 0.321 / 0.344 | 0.501 / 0.621 | 0.513 / 0.628 |
+| Slip, R | 0.092 / 0.096 | 0.089 / 0.091 | 0.162 / 0.173 | 0.162 / 0.159 |
+
+Heat does the same to the flow in both methods. The one difference is the slip at 800 m/s: it grows on the slice and does not on the quads.
+
+### 83.5 Temperature (reported)
+
+| Case | Largest T, R/16 / R/32 / R/64, K | Quads R/256, K | Largest T in the block's first layer, K | Quads' top row, K |
+|---|---|---|---|---|
+| 600 m/s | 606 / 533 / 544 | 552 | 606 / 518 / 459 | 419 |
+| 800 m/s | 835 / 693 / 710 | 730 | 835 / 693 / 597 | 538 |
+
+- **Inside, the slice agrees with the quads.** On R/64 the hottest particle sits in the cylinder, 0.52–0.57 R from the axis and 0.33–0.34 R above its lowest point, as on the quads (0.52–0.59 R, 0.31–0.34 R). It is at its peak by about 16–19 ns.
+- **On coarse meshes the hottest particle sits in the block's surface** (R/16 at both speeds, R/32 at 800 m/s).
+- **The surface does not settle.** Rise along the surface, judged bins: ε₁ / ε₂ 0.30 / 0.30 at 600 and 0.26 / 0.28 at 800 m/s. Gap to R/256: 0.59 and 0.49 on R/64; to the quads of the same depth (R/64) 0.38 and 0.32.
+  At 0.85–0.90 R the slice has 450 K, those quads 376 K (600 m/s); at 0.95–1.00 R 541 K against 414 K (800 m/s).
+
+By depth in the block, mean within 1 R of the axis, R/64 slice / R/64 quads:
+
+| Layer (depth, slice) | 600: rise, K | 600: ε_p | 600: stress implied by the heat, MPa | 800: rise, K | 800: ε_p | 800: implied stress, MPa |
+|---|---|---|---|---|---|---|
+| 1 (0.008 R) | **137 / 100** | 0.321 / 0.295 | **1034 / 816** | **257 / 196** | 0.529 / 0.495 | **1177 / 959** |
+| 2 (0.024 R) | 137 / 137 | 0.339 / 0.340 | 981 / 975 | 254 / 252 | 0.552 / 0.551 | 1116 / 1108 |
+| 3 (0.040 R) | 154 / 158 | 0.369 / 0.370 | 1012 / 1035 | 277 / 284 | 0.586 / 0.585 | 1146 / 1174 |
+
+- **Only the first layer is off.** It gets 7–9 % more plastic strain, and each bit of strain costs 23–27 % more work than on the quads. From the second layer on both agree within about 3 %.
+- **It becomes thinner with the mesh:** the first layer is one spacing deep. That is why u settles all the same.
+- **A possible reason (INFERENCE, not tested):** with a rate-dependent strength the same strain costs more work if it comes in fast bursts. The outermost particles touch the contact directly and may shake.
+  The law itself is right in particles (T1), and the total balances: heat over internal energy 1.002 at 600 and 1.008 at 800 m/s on R/64 (quads: plastic work rebuilt from the temperatures 1.0–1.4 % above the solver's).
+- **Whether the same happened without heat (§82) is not known;** there only ε_p was read, which was 5–8 % too high at equal depth.
+
+### 83.6 What a bond needs (reported)
+
+ε₁ / ε₂; gap to R/256 on R/64; maxima on R/64 (quads).
+
+| Quantity | 600 m/s | 800 m/s |
+|---|---|---|
+| Stretch | 0.139 / 0.082; 0.056; 0.344 (0.344) | 0.102 / 0.077; 0.054; 0.621 (0.628) |
+| Slip, in R | 0.143 / 0.069; 0.043; 0.096 (0.091) | 0.181 / 0.104; 0.054; 0.173 (0.159) |
+| ε_p, first layer | 0.190 / 0.161; 0.141, at equal depth 0.086; 0.372 (0.357) | 0.173 / 0.165; 0.125, at equal depth 0.078; 0.602 (0.593) |
+
+Stretch and slip lie within 4–6 % of the quads on R/64 and the gaps shrink with each mesh, but with steps of 7–10 % from R/32 to R/64 they are **less settled than u, and less than without heat.** Slip: records every 2/3 ns, quads every 1/3 ns.
+
+### 83.7 Other reported items
+
+R/64, α 5, against R/256.
+
+| Item | 600 m/s | Quads | 800 m/s | Quads |
+|---|---|---|---|---|
+| Rebound time, ns | 31.3 | 31.2 | none by 48 | 47.7 |
+| Indentation, R | 0.420 | 0.417 | 0.597 | 0.593 |
+| Contact half-width at rebound, R | 0.867 | 0.898 | – (38 ns: contact almost open in both) | – |
+| Peak force, kN per m | 18.4 | 18.4 | 27.8 | 27.9 |
+| Force at 5 / 10 / 15 ns, kN per m | 16.6 / 13.4 / 4.9 | 16.7 / 13.3 / 4.9 | 23.4 / 17.4 / 2.6 | 23.4 / 17.2 / 2.6 |
+| Force at 20 / 25 / 30 ns, kN per m | 2.4 / 3.1 / 4.3 | 2.6 / 3.1 / 4.3 | 2.3 / 4.9 / 5.0 | 2.4 / 4.9 / 4.9 |
+| Spring energy / viscous work, share of the impact energy | 0.0017 / 0.0045 | – | 0.0021 / 0.0054 | – |
+
+- **Largest plastic rate of one particle** (frame mean): 1.26·10⁸ s⁻¹ at 600 and 1.93·10⁸ s⁻¹ at 800 m/s on R/64, in the block's first layer at 0.7 ns; the quads' top row 0.83 and 1.25·10⁸.
+- **Outlines with temperature:** `results/slice_heat_outline.csv`: slice R/64 and quads R/256 at the judged moments. The temperature is that of the nearest outer particle or top element, so the slice's outline looks hotter than the quads' for the reason above.
+- **Cost:** R/64 4.2–4.3 h, two side by side with 8 threads each.
+
+### 83.8 What the result shows, and what it does not
+
+- **Shown:** softening by heat does not bring back a fault in the particle code's edge flow. Flow, force, indentation and the temperature inside agree with the quads at both speeds.
+- **Not shown:** a right interface temperature. The particle code overheats its outermost layer. Refining makes this layer thinner and cooler, but its temperature is not settled on R/64.
+- **For the sphere:** the flow can be read there; the surface temperature cannot be trusted in absolute terms unless the cause is found or the value is read from the second layer (a proposal, not tested).
+- **Not shown either:** that the law is true, anything in 3D, anything about a bond, or the cause of the gap at 200 m/s in §78.
+
+### 83.9 Prediction against result
+
+| Prediction (modeller) | Probability | Result |
+|---|---|---|
+| 600 m/s: right answer | 0.70 | **yes** |
+| approaching / does not settle / wrong answer / spring open / invalid | 0.10 / 0.08 / 0.05 / 0.04 / 0.03 | no |
+| 800 m/s: right answer | 0.55 | **yes** |
+| largest T on R/64 at 600 m/s within 50 K of the quads' | 0.6 | **yes** (8 K below) |
+
+### 83.10 Files and what was read
+
+- **Rows:** `results/slice_heat_{preflight.md,checks,ref,rungs,runs,guard,u,class,rep,state,quads,bond,layers,outline}`. Run, validity and guard rows were committed before any u was read; H16-5-800's u was read early for T3.
+- **Code:** scripts fork `cs14-bondpt`: `sh_cs31.py`, `sh_run.py` (before any run), `sh_post.py`, `sh_quads.py`, `sh_layers.py`; rule `scripts/slice_heat_rule.py`.
+- **Read:** the spec and the task; `heat_layer_check.py`; fork sources `dfunc0.F`, `sigeps44.F`; own runs; rows and frames of §80 to §82.
+- No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not edited. **Stopped.**
