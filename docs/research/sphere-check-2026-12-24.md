@@ -1,6 +1,6 @@
-# Sphere check, 2026-12-24: does the particle code head for the right edge flow on a real sphere in 3D? (draft)
+# Sphere check, 2026-12-24: does the particle code head for the right edge flow on a real sphere in 3D? (frozen)
 
-Status: **DRAFT, not frozen.** `kind = check`. No hunch, no budget slot, no bond anywhere in it.
+Status: **Frozen 2026-12-24 (Peter: "Freeze the sphere test"), as drafted in c3b46e7.** At the freeze only the trials of section 9 had been run. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
 Origin: outcome row of `slice-heat-check-2026-12-24.md` ("the sphere in 3D, with heat on"). Asked for by Peter, 2026-12-24: "Draft it".
 
 ## In plain words

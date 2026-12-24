@@ -5,6 +5,19 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-24-c (open; spec frozen 2026-12-24): sphere check in 3D
+
+**Basis:** spec [../sphere-check-2026-12-24.md](../sphere-check-2026-12-24.md) (frozen as drafted in c3b46e7). The spec holds over the task. Never edit the spec. H1 only; no cap, friction, bond or conduction.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight,** committed before any run: engine `cs31-usr1sph` a40ff90bf; the I1 decks B8, B16, B32 with §83's LAW44 card in all four parts (starter echo); the axisymmetric quad decks (N2D3D = 1, block radius 3.95R);
+   u averaged over direction on the skin's triangles; memory and disk plan for R/32. If a set-up point fails or the spec is wrong, stop and ask; no workaround.
+3. **Rungs S6, S1, S5, S3, S4, and the reference S2.** S2's rows are committed before any sphere run except S3 and S4. If S3 differs, stop and ask.
+4. **Stage A** (600 m/s): R/8, R/16 at α 5 and 1.25, then R/32 alone. Run and validity rows committed before any u of the sphere is read (S3 and S4 excepted). Then the class with `scripts/sphere_rule.py`.
+5. **Stage B** (800 m/s, the same four) only if the class is "right answer" or "on course".
+6. **Reported items** (section 7): u by direction, first, second and third layer separately, outlines, time and memory.
+7. **Write-up §84:** deviations first, rungs, class, outcome row, prediction against result, what was read. Push and stop.
+
 ## Task 2026-12-24-b (done 2026-12-24, §83: right answer at 600 and 800 m/s): particle-code heat check on the thin slice
 
 **Basis:** spec [../slice-heat-check-2026-12-24.md](../slice-heat-check-2026-12-24.md) (frozen as drafted in 85316c8). The spec holds over the task. Never edit the spec. H1 only; no H2, cap, friction, bond or conduction.
