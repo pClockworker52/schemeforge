@@ -1,6 +1,6 @@
-# Particle-code heat check, 2026-12-24: does our particle code still reach the settled answer when the metal heats up? (draft)
+# Particle-code heat check, 2026-12-24: does our particle code still reach the settled answer when the metal heats up? (frozen)
 
-Status: **DRAFT, not frozen.** `kind = check`. No hunch, no budget slot, no bond anywhere in it.
+Status: **Frozen 2026-12-24 (Peter: "Freeze"), as drafted in 85316c8.** At the freeze only the trials of section 9 had been run. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
 Origin: outcome row of `slice-rate-check-2026-12-24.md` ("then the slice with heat; then a sphere in 3D"). Asked for by Peter, 2026-12-24: "Draft the heat test for the particle code".
 
 ## In plain words

@@ -5,6 +5,20 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-24-b (open; spec frozen 2026-12-24): particle-code heat check on the thin slice
+
+**Basis:** spec [../slice-heat-check-2026-12-24.md](../slice-heat-check-2026-12-24.md) (frozen as drafted in 85316c8). The spec holds over the task. Never edit the spec. H1 only; no H2, cap, friction, bond or conduction.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Engine:** new fork branch from `cs30-law44sph` b87b14848 with one change: `engine/source/output/anim/generate/dfunc0.F`, user variables of particles, `(IUS + 1) < NUVAR` becomes `<=`.
+3. **Preflight,** committed before any run: the heat fields in all four material cards of the slice (starter echo), `USR1` on particles not zero, u code on bins 0–21, the fixed time 38 ns, cost and disk plan.
+   If a set-up point fails or the spec is wrong, stop and ask; no workaround.
+4. **Reference rows:** the quads' u at 38 ns for H1-64-, H1-128- and H1-256-800-t90 from the kept frames, with their steps, committed before any slice run. Frames gone: H1-256-800 again to 40 ns.
+5. **Rungs T4, T1, T2, T3.**
+6. **The eight runs** of section 2, both speeds in any case. Run and validity rows committed before any u of the slice is read. Then the class at 600 and at 800 m/s.
+7. **Reported items** (section 7), outlines with temperature included.
+8. **Write-up §83:** deviations first, rungs, class, outcome row, prediction against result, what was read. Push and stop.
+
 ## Task 2026-12-24-a (done 2026-12-24, §82: right answer at 600 and 800 m/s): particle-code rate check on the thin slice
 
 **Start only when §81 of task 2026-12-23-c is written and pushed.**
