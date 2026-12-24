@@ -1,0 +1,4 @@
+item,case,status,value,limit,passed,note
+T4,planted classes,judged,1.0,1.0,1,"1 % scatter: {'right answer': 1.0, 'spring open': 0.9995, 'approaching': 1.0, 'wrong answer': 0.9995, 'does not settle': 1.0}"
+T4,"section 82's rows, 600 m/s",judged,right answer,right answer,1,
+T4,"section 82's rows, 800 m/s",judged,right answer,right answer,1,
