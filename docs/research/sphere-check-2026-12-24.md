@@ -128,7 +128,7 @@ In the modeller's scratch build (53ce98fd6 with the starter line and the output 
 | S1, axisymmetric law with heat | at the frame's own time: stress +0.005 / +0.24 %, temperature rise +0.01 / −0.12 % at 10⁷ / 10⁸ s⁻¹ |
 | the axisymmetric reference, block 3.5R, R/16, R/32, R/64 | runs through at both speeds. ε on bins 0–19: 0.021 / **0.0045** at 600, 0.020 / **0.0060** at 800 m/s. Sharp rebound at 21.4 and 22.3 ns. Largest u 0.076 and 0.135 R. Largest T 565 and 708 K, no melting |
 | block 3.95R against 3.5R, R/32 | ε 0.036 at 600, 0.031 at 800 m/s; largest u 0.073 and 0.130 R |
-| 3D sphere B8 with law and heat, 600 m/s | builds, 0 starter errors; run still going when this was committed |
+| 3D sphere B8 with law and heat, 600 m/s | builds, 0 starter errors; normal end at 30 ns; rebound at 20.3 ns (quads 21.4); largest T 623 K, in the block (quads 565 K); no strained particle without heat; 12 min on 2 threads, 0.2 GB of files |
 
 - **The sphere's edge flow was not read.** The reference was read: it is the target.
 - These trials replace no rung. WSL A runs everything again on its own build.
