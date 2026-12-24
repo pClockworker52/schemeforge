@@ -217,8 +217,8 @@ Notation: S₀ = k (A + B ε_pⁿ), k = 0.857; ε̇_p von Mises plastic rate; D 
 | 25 | **Law C, capped:** σ_y = S₀ (1 + min(ε̇_p, ε̇_c)/D) | **verified** in the solver (§80.3) |
 | 26 | Eq. 24 as a viscosity: σ_y = S₀ + 3η ε̇_p, η = S₀/(3D), in shear τ = S₀/√3 + η γ̇_p. At ε_p = 0.3: S₀ 365 MPa, **η = 12 Pa s** | derived from eq. 24 |
 | 27 | Relation to eq. 23: the same linear form, with S₀/D in the place of B_d/(ρ_m b²). In eq. 24 the drag grows with S₀, in eq. 23 it falls with the dislocation density | comparison of forms; B_d and ρ_m not evaluated |
-| 28 | **Heat:** ρ c_p Ṫ = σ_y ε̇_p (no compression heating, unlike eq. 8); CT = 1 − T*ᵐ; σ_y = 0 for T ≥ T_m | heat check spec; **built? open, §81** |
-| 29 | **H1:** σ_y = S₀ CT (1 + ε̇_p/D). **H2:** σ_y = S₀ (CT + ε̇_p/D) | heat check spec; open, §81 |
+| 28 | **Heat:** ρ c_p Ṫ = σ_y ε̇_p (no compression heating, unlike eq. 8); CT = 1 − T*ᵐ; σ_y = 0 for T ≥ T_m | **verified** in the solver: temperature rise within 0.11 % on one element, 0.05 % in the column (§81.3) |
+| 29 | **H1:** σ_y = S₀ CT (1 + ε̇_p/D). **H2:** σ_y = S₀ (CT + ε̇_p/D) | **verified** in the solver: stress within 0.10 % on one element, 0.35 % in the column (§81.3) |
 | 30 | Stress update, implicit: σ_tr − 3G Δε_p = (S + H Δε_p)(1 + Δε_p/(D Δt)), S and its slope H at the start of the step, positive root. C: if Δε_p > ε̇_c Δt, solve again with the constant factor 1 + ε̇_c/D | **read in source** (`sigeps44.F`, e3cc7d106, 883c8943a) |
 | 31 | The smoothed version (rate low-pass filtered with time t_f) is unstable for S/(3 D t_f G) above about 2, whatever the time step. **Do not use** | 1D test and solver (K6, §79.15) |
 
@@ -240,7 +240,7 @@ longer scales with the particle size alone (V/(D R) contains R).
 | H2, heat spares the rate part | −0.034 / −0.006 / −0.0002 | −0.10 / −0.02 / (above T_m) |
 | today's law (eq. 7) at 6·10⁷ s⁻¹, ε_p 0.5 / 1 / 2 | 5.2 / 12.7 / 17.1 (bond note, section 4) | |
 
-- **H1 slows the instability by a factor of 20 or more but does not remove it;** H2 removes it up to melting. The impact spends only a few ns at high rates, so H1 is not decided by this.
+- **H1 slows the instability by a factor of 20 or more but does not remove it;** H2 removes it up to melting. The impact spends only a few ns at high rates, so H1 is not decided by this. The impact runs decided it: H1 settles at 600 and 800 m/s (§81).
 - **Limits:** linear, simple shear, homogeneous start, no elasticity, no contact edge. The closed form agrees with the cubic at 10 nm wavelength to three digits where λ > 0.
 
 **(r) What is known and what is not.**
@@ -250,5 +250,6 @@ longer scales with the particle size alone (V/(D R) contains R).
 | Does the edge flow settle with L? | yes on quads at 600 and 800 m/s, no heat, confirmed on R/256 (§80) |
 | With C? | no: ε₂ 0.021 without decrease at 600, breaks at 800 m/s (§80) |
 | Is L true up to 1.4·10⁸ s⁻¹, the largest rate it produces? | **open**; data end near 3·10⁷ s⁻¹ (section 10 of the triage) |
-| Does it survive heat? | **open** (heat check, §81) |
-| In the particle code, for a sphere, with a bond? | **open**, not built |
+| Does it survive heat? | yes on quads at 600 and 800 m/s, H1 and H2, confirmed on R/256; largest temperature 733 K, nothing melts (§81). Not shown at speeds where metal melts |
+| In the particle code? | **open**, frozen check `slice-rate-check-2026-12-24.md` (§82) |
+| For a sphere, with a bond? | **open**, not built |

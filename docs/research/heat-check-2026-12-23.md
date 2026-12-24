@@ -1,6 +1,6 @@
 # Heat check, 2026-12-23: does the edge flow still settle when the metal softens as it heats up? (frozen)
 
-Status: **Frozen 2026-12-23 (Peter: "Freeze the heat check"), as drafted in 90d8960; amendment 1 at the end.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
+Status: **Frozen 2026-12-23 (Peter: "Freeze the heat check"), as drafted in 90d8960; amendment 1 and the result at the end.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
 Origin: result of [rate-speed-check-2026-12-23.md](rate-speed-check-2026-12-23.md) (§80). Asked for by Peter, 2026-12-23: "Draft the heat test". The literature
 search waits for this result (Peter: premature before it).
 
@@ -143,3 +143,25 @@ WSL A, after the freeze: preflight, build, rungs, stages A and B, reported items
 Section 7 did not say how mixed results are read. If no case passes, **H2 at 600 m/s decides the row,** because it is the best case at the milder speed: "does not settle" gives the
 row "neither passes", "breaks" gives the row "mostly breaks", whatever the other three cases do. "Too small" there gives no row: tables to Peter. If a case passes, the first two rows apply
 as written, even if other cases break. Nothing else changes.
+
+## Result (2026-12-24, modeller; §81 at 1a036e0)
+
+Recomputed from the committed u rows: every judged ε and verdict of §81.4 agrees (ε₃ of H1 at 800 m/s is 0.0025; the write-up's 0.0026 is a rounding slip). All rungs passed.
+
+| Speed | H1, heat weakens everything | H2, heat spares the rate part |
+|---|---|---|
+| 600 m/s | settles, confirmed (0.0041 / 0.0014 / 0.0005), largest u 0.184 R | settles, confirmed (0.0038 / 0.0020 / 0.0005), 0.167 R |
+| 800 m/s | settles, confirmed (0.0154 / 0.0044 / 0.0025), 0.341 R | settles, confirmed (0.0044 / 0.0009 / 0.0004), 0.284 R |
+
+**Outcome row: "H1 passes".** Heat does not destroy the settling, even in the hard version. Next questions by the row: is the growing strength real, and does the particle code follow? Peter chose the
+particle code first (2026-12-24).
+
+**Modeller's reading, post hoc, changes no verdict:**
+
+- **The pass does not come from a build that cannot concentrate:** in rung R3 the same build melts a cell and collects the motion there.
+- **Why it holds:** the metal stays about 200 K or more below melting (largest 733 K), and the high rates last only about a nanosecond. At speeds where metal melts nothing is shown.
+- **H1 at 800 m/s has no sharp rebound:** the particle is almost at rest from 37 ns and is pushed again from about 46 ns. The judged moment jumps between meshes, the flow does not (ε 0.0057 / 0.0020 / 0.0008 at 38 ns,
+  §81.5; not recomputed, no rows for that time in the u file). A later check at this speed should judge at a fixed time as well.
+- **Slip with H1 misses the bond-input label** (ε₂ 0.023 and 0.028, not below ε₁); ε₃ is 0.010 at both speeds. Reported, not judged.
+
+**Prediction:** the row "H1 passes" had 0.35, level with "only H2 passes". H1 at 800 m/s was given 0.15 and came true: the paper layer made heat look worse than it is in the impact.

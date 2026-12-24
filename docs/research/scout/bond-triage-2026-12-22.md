@@ -252,3 +252,8 @@ per run on R/128 (rows of §78).
 
 - **High-rate resistance (G9): the first addition with which flow, stretch and slip settle at 600 and 800 m/s,** on quads, softening off, with a law that grows beyond the data. Capped where
   the data stop it fails. It now depends on evidence for the strength at 3·10⁷ to 1.4·10⁸ s⁻¹.
+
+## 14. After the heat check (§81, 2026-12-24)
+
+- **High-rate resistance (G9): survives heat** at 600 and 800 m/s on quads, even when heat weakens the rate part too. Largest temperature 733 K, no melting.
+- **Left open:** the particle code (frozen check, §82), then the evidence for the strength (before any comparison with experiments), a sphere, a bond.

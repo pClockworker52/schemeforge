@@ -20,7 +20,7 @@ the spec. No heat, no cap, no friction, no bond, no new quad run.
 6. **Reported items** (section 7), the outlines for pictures included.
 7. **Write-up §82:** deviations first, rungs, class, outcome row, prediction against result, what was read. Push and stop.
 
-## Task 2026-12-23-c (open; spec frozen 2026-12-23, amendment 1): heat check on the 2D quads
+## Task 2026-12-23-c (done 2026-12-24, §81: H1 passes): heat check on the 2D quads
 
 **Basis:** spec [../heat-check-2026-12-23.md](../heat-check-2026-12-23.md) (frozen as drafted in 90d8960, amendment 1). The spec holds over the task. Never
 edit the spec. Quads only: no friction, no cap, no slice run, no bond.
