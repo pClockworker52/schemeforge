@@ -3761,4 +3761,4 @@ WSL A §77, recomputed by the modeller (spec Results).
 - **Reason:** whether our particle code reaches the settled answer has to be known whatever the literature says.
 - **Fixed point:** the literature check is due before any comparison with experiments and before any claim about real particles. Until then the law is called the
   "assumed strength law".
-- **Drafted:** `docs/research/slice-rate-check-2026-12-24.md` (particle code against the 2D mesh at 600 m/s), waits for Peter's freeze.
+- **Drafted:** `docs/research/slice-rate-check-2026-12-24.md` (particle code against the 2D mesh at 600 m/s). **Frozen by Peter the same day,** with amendment 1; WSL A task 2026-12-24-a, after §81.

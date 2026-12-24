@@ -1,6 +1,6 @@
-# Particle-code rate check, 2026-12-24: does our particle code reach the settled answer of the 2D mesh? (draft)
+# Particle-code rate check, 2026-12-24: does our particle code reach the settled answer of the 2D mesh? (frozen)
 
-Status: **DRAFT, waits for Peter's freeze.** Nothing has been run. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
+Status: **Frozen 2026-12-24 (Peter: "freeze the particle code"), as drafted in 4a324f0; amendment 1 at the end.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
 Origin: results of §80 and §81 (rows read, write-up pending). Asked for by Peter, 2026-12-24: "Draft the particle code test". Method first; the strength
 literature waits (section 9).
 
@@ -126,3 +126,13 @@ Right answer at 800 m/s, if reached: 0.65.
 
 WSL A, after the freeze **and after §81 is written and pushed**: preflight, rungs, stage A, class, stage B if due, reported items, write-up as §82. Run and validity rows are committed before any u is read.
 If all rungs pass, no stop before the class.
+
+## Amendment 1 (2026-12-24, modeller; at the freeze, before any run)
+
+Gaps found on re-reading; no limit of the class rule changes.
+
+1. **P3 cannot ask for "identical".** The old run used 8 threads, and threads sum in a varying order. P3 passes if ε(u) ≤ 10⁻⁴ and the rebound time agrees within one record. (Three and
+   five layers in §78 agreed to 5·10⁻⁶.)
+2. **A run on R/16 that fails validity** also gives "invalid": ε₁ and the R/16 gap would be missing. A run without rebound by 60 ns is invalid.
+3. **Stage B gets the same rule,** and its class is stated beside the one at 600 m/s. If it is not "right answer", the result at 600 m/s stands, and the next step is done at 600 m/s only.
+4. **P4 and the class:** P4's u on R/32 is read before the other runs finish. That decides nothing, because no rule changes after it.

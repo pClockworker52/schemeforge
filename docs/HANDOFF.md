@@ -43,7 +43,7 @@ and are merged into this branch, then verified from the committed rows.
 - **Running next: heat check** (`docs/research/heat-check-2026-12-23.md`, **frozen 2026-12-23** as drafted in 90d8960, amendment 1; WSL A task 2026-12-23-c): §80's growing law at 600 and 800 m/s with heat softening, in a hard version
   (heat weakens everything) and a mild one (not the rate part). Rows pushed and recomputed by the modeller (H1 and H2 settle at 600 m/s, confirmed; H1 at 800 m/s
   on R/256 and the write-up §81 were still missing at 002ebc9): **interim, not merged, no verdict recorded yet.**
-- **Next, draft: particle-code rate check** (`docs/research/slice-rate-check-2026-12-24.md`, **waits for Peter's freeze**, no task yet): the slice of §78 with §80's growing law at 600 m/s against the
+- **Next: particle-code rate check** (`docs/research/slice-rate-check-2026-12-24.md`, **frozen 2026-12-24** as drafted in 4a324f0, amendment 1; WSL A task 2026-12-24-a, after §81): the slice of §78 with §80's growing law at 600 m/s against the
   settled 2D mesh; rule in `scripts/slice_rate_rule.py`. The strength literature is due before any comparison with experiments, not before this check (Peter, 2026-12-24); until then say
   "assumed strength law".
 - **Also open (Peter):** accept or change the stopping rule; the reduced-order model
@@ -54,8 +54,8 @@ and are merged into this branch, then verified from the committed rows.
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §80 merged; particle-code rate check drafted, waits for the freeze; waits for §81 |
-| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | **2026-12-23-c** (heat check, §81) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §80 merged; particle-code rate check frozen; waits for §81, then §82 |
+| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | **2026-12-23-c** (heat check, §81), then **2026-12-24-a** (particle-code rate check, §82) |
 | WSL B | — | none open |
 
 ## Open for Peter

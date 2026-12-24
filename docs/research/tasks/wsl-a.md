@@ -5,6 +5,21 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-24-a (open; spec frozen 2026-12-24, amendment 1): particle-code rate check on the thin slice
+
+**Start only when §81 of task 2026-12-23-c is written and pushed.**
+**Basis:** spec [../slice-rate-check-2026-12-24.md](../slice-rate-check-2026-12-24.md) (frozen as drafted in 4a324f0, amendment 1). The spec holds over the task. Never edit
+the spec. No heat, no cap, no friction, no bond, no new quad run.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight,** committed before any run: LAW44 on Total-Lagrangian particles (starter echo, implicit update reached, contact stiffness of both cards); decks for P1, P2, P4 and stage A;
+   one starter run per deck type; the u code on bins 0–20; `scripts/slice_rate_rule.py` (P5); cost and disk plan. If a set-up point fails or the spec is wrong, stop and ask; no workaround.
+3. **Rungs P5, P3, P1, P2, P4.**
+4. **Stage A** (600 m/s, six runs). Run and validity rows committed before any u is read. Then the class.
+5. **Stage B** (800 m/s, six runs) only if the class is "right answer".
+6. **Reported items** (section 7), the outlines for pictures included.
+7. **Write-up §82:** deviations first, rungs, class, outcome row, prediction against result, what was read. Push and stop.
+
 ## Task 2026-12-23-c (open; spec frozen 2026-12-23, amendment 1): heat check on the 2D quads
 
 **Basis:** spec [../heat-check-2026-12-23.md](../heat-check-2026-12-23.md) (frozen as drafted in 90d8960, amendment 1). The spec holds over the task. Never
