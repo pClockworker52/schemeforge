@@ -43,8 +43,8 @@ and are merged into this branch, then verified from the committed rows.
 - **Heat check (§81, done 2026-12-24): the edge flow still settles with heat,** at 600 and 800 m/s, confirmed on R/256, even when heat weakens the rate part too. Largest temperature
   733 K, nothing melts. H1 at 800 m/s has no sharp rebound; judge at a fixed time as well. `docs/research/heat-check-2026-12-23.md`, Result.
 - **Particle-code rate check (§82, done 2026-12-24): "right answer".** With the assumed strength law the thin slice settles on the 2D mesh's edge flow at 600 and 800 m/s (gap 0.017 and 0.015 on R/64), and the
-  hourglass spring hardly matters. Stretch and slip within 2–5 %, less settled than u. `docs/research/slice-rate-check-2026-12-24.md`, Result. Next by the outcome row: heat on the slice, then a sphere in 3D;
-  waits for Peter. The strength literature is due before any comparison with experiments (Peter, 2026-12-24); until then say "assumed strength law".
+  hourglass spring hardly matters. Stretch and slip within 2–5 %, less settled than u. `docs/research/slice-rate-check-2026-12-24.md`, Result. Next by the outcome row: heat on the slice
+  (**draft** `docs/research/slice-heat-check-2026-12-24.md`, rule `scripts/slice_heat_rule.py`; waits for Peter's freeze), then a sphere in 3D. The strength literature is due before any comparison with experiments (Peter, 2026-12-24); until then say "assumed strength law".
 - **Papers (Peter, 2026-12-24):** whether one or two papers, and on what, is decided only once there is a bonding model. No paper work before that.
 - **Also open (Peter):** accept or change the stopping rule; the reduced-order model
   as the physics route (needs a_f(V), G_c data and the
@@ -54,7 +54,7 @@ and are merged into this branch, then verified from the committed rows.
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §82 merged; next spec waits for Peter |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §82 merged; particle-code heat check drafted, waits for freeze |
 | WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | none open |
 | WSL B | — | none open |
 
