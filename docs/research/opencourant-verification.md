@@ -11677,3 +11677,129 @@ Bond inputs, second label: maxima by mesh; then ε₁ / ε₂ / ε₃.
 - **Code:** scripts fork `cs14-bondpt` ea8592b6c (before any run) and bc516d01c, 72cc0fa9e (`ht_late.py`, 81.5; `ht_heat_lean.py`, 81.1): `ht_cs29.py`, `ht_run.py`.
 - **Read:** the spec with amendment 1 and the task; `heat_layer_check.py`; fork sources `sigeps44.F`, `hm_read_mat44.F`, `dfuncc.F` and the LAW44 card definition; own runs; §80's rows and L frames.
 - No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not edited. **Stopped.**
+
+## 82. Particle code with the assumed strength law: it settles, and on the same edge flow as the 2D quads, at 600 and 800 m/s (task 2026-12-24-a; spec slice-rate-check-2026-12-24.md, amendments 1 and 2, the latter in 313d98d)
+
+**State: finished 2026-12-24.**
+
+| Speed | Class | Gap to the quads on R/64, α 5 / α 1.25 | Limit |
+|---|---|---|---|
+| 600 m/s (decides) | **right answer** | **0.017 / 0.016** | 0.10 |
+| 800 m/s (stated beside) | **right answer** | **0.015 / 0.015** | 0.10 |
+
+- **Outcome row: "right answer".** Given this law, the particle code can carry the settled flow. Next by that row: the slice with heat, then a sphere in 3D. Peter decides.
+- **The hourglass spring no longer decides:** α 5 and α 1.25 differ by 0.2 % of u on R/64.
+- **The strength law is an assumption** (no evidence between 3·10⁷ and about 1.4·10⁸ s⁻¹). The result says nothing about real particles.
+- A "right answer" is not a converged bond. All rungs passed, all twelve ladder runs are valid. No heat, cap, friction or bond in any run.
+
+### 82.1 Deviations and weaknesses
+
+1. **The starter had to be changed** (amendment 2). It refused LAW44 on particles (error 3046). One line in `hm_read_mat44.F` now allows it; the engine is the same file as in §81. Checks in 82.2.
+2. **The contact is 2.3 % stiffer** than in §78: the solver takes 77.78 GPa from LAW44 and 76.00 GPa from LAW4. Accepted in amendment 2. P2 shows no visible effect at 200 m/s.
+3. **The contact test behind the slip was changed after a trial on one run** (L16-5-600). My first version, overlap of the two skins, missed weak contact near rebound; now the solver's own contact forces decide. The script for
+   the reported items was written after the class at 600 m/s. Slip and half-width are reported only.
+4. **Three meshes only.** "Settles" is not confirmed by a fourth mesh, as it was on the quads.
+5. **ε₂ is 0.02–0.04 here and below 0.01 on the quads.** The slice passes the limit of 0.05, but it is still moving, towards the quads.
+
+### 82.2 Build and rungs
+
+Fork `cs30-law44sph` b87b14848 = 53ce98fd6 plus the line. P3's deck gives the same listing with both starters, and the same restart file except its last bytes; all eight LAW44 decks tried start with 0 errors
+(`results/slice_rate_preflight.md`).
+
+| Rung | Result | Value | Limit |
+|---|---|---|---|
+| P1 particles in imposed shear, 10⁶ / 10⁷ / 10⁸ s⁻¹ | passes | −0.011 / −0.004 / −0.14 % | 1 % |
+| P2 LAW44 without rate against LAW4, 200 m/s, R/16 | passes | ε 0.0022 | 0.05 |
+| P3 §78's run on the new build | passes | ε 0, same rebound time | 10⁻⁴; one record |
+| P4 half the time step, R/32, 600 m/s | passes | ε 0.000015 | 0.02 |
+| P5 rule on planted ladders and §78's rows | passes | five of five classes; 0.437 and 0.738 reproduced | all right |
+
+### 82.3 Class
+
+Judged bins 0–18 at 600 and 0–20 at 800 m/s. Gap = ε against L256 of §80.
+
+| Case | ε₁ | ε₂ | ε₂ / ε₁ | Gap on R/16 / R/32 / R/64 | Largest u, R/16 / 32 / 64 (quads), in R | Settles | Agrees |
+|---|---|---|---|---|---|---|---|
+| 600, α 5 | 0.067 | 0.033 | 0.49 | 0.119 / 0.049 / **0.017** | 0.174 / 0.162 / 0.156 (0.152) | yes | yes |
+| 600, α 1.25 | 0.081 | 0.035 | 0.44 | 0.135 / 0.050 / **0.016** | 0.177 / 0.162 / 0.156 (0.152) | yes | yes |
+| 800, α 5 | 0.044 | 0.025 | 0.56 | 0.078 / 0.033 / **0.015** | 0.275 / 0.263 / 0.257 (0.253) | yes | yes |
+| 800, α 1.25 | 0.065 | 0.029 | 0.44 | 0.105 / 0.038 / **0.015** | 0.283 / 0.264 / 0.257 (0.253) | yes | yes |
+
+- At 800 m/s the class on bins 0–18 is the same.
+- **Validity:** mass balance B 1.000–1.001; largest speed at most 0.39 of its limit; zigzag guard at most 0.0042 s (limit 0.05).
+
+### 82.4 The gap (reported)
+
+| Speed, mesh | Largest gap in µm, α 5 / α 1.25 | Relative gap, α 5 / α 1.25 | Where the largest gap sits |
+|---|---|---|---|
+| 200 m/s, no rate term, R/32 (§78) | 0.20 / 0.33 | 0.437 / 0.738 | 0.45–0.55 R from the axis |
+| 600 m/s, R/32 | 0.11 / 0.10 | 0.049 / 0.050 | 0.80–0.85 R |
+| 600 m/s, R/64 | 0.049 / 0.042 | 0.017 / 0.016 | 0.85–0.95 R |
+| 800 m/s, R/32 | 0.15 / 0.14 | 0.033 / 0.038 | 0.90–1.00 R |
+| 800 m/s, R/64 | 0.076 / 0.069 | 0.015 / 0.015 | 0.95–1.00 R |
+
+- **Sign:** the slice flows too far towards the edge and very slightly too little near the axis (at most 0.005 µm on bins 1–5 at 600, 0.02 µm on bins 0–9 at 800 m/s).
+- **On the same mesh (R/32) the gap in µm at 600 m/s is a half to a third of that at 200 m/s,** although u itself is six times larger. Speed and law changed together, so this does not say which of the two does it.
+- **At one common time** (the quads' rebound) the gap on R/64 is 0.016 / 0.015 at 600 and 0.014 / 0.014 at 800 m/s. The rebound time is not the cause of the agreement.
+
+### 82.5 What a bond needs (reported)
+
+Same bins; ε₁ / ε₂; gap to L256 on R/64; maxima on R/64 (quads).
+
+| Quantity | 600, α 5 | 600, α 1.25 | 800, α 5 | 800, α 1.25 |
+|---|---|---|---|---|
+| Stretch, ε₁ / ε₂ | 0.105 / 0.053 | 0.147 / 0.069 | 0.066 / 0.041 | 0.119 / 0.061 |
+| Stretch, gap; maximum | 0.045; 0.318 (0.321) | 0.041; 0.328 (0.321) | 0.042; 0.501 (0.513) | 0.039; 0.518 (0.513) |
+| Slip, ε₁ / ε₂ | 0.098 / 0.044 | 0.130 / 0.054 | 0.103 / 0.033 | 0.147 / 0.051 |
+| Slip, gap; maximum in R | 0.026; 0.092 (0.089) | 0.026; 0.092 (0.089) | 0.021; 0.162 (0.162) | 0.020; 0.162 (0.162) |
+| ε_p, first layer, ε₁ / ε₂ | 0.171 / 0.130 | 0.192 / 0.124 | 0.147 / 0.109 | 0.167 / 0.101 |
+| ε_p, gap; maximum | 0.141; 0.330 (0.322) | 0.123; 0.335 (0.322) | 0.112; 0.480 (0.479) | 0.101; 0.490 (0.479) |
+
+- **Stretch and slip lie within 2–5 % of the quads on R/64** and the gaps shrink with each mesh. But their ε₂ is up to 0.069: they are less settled than u.
+- **ε_p is the weak one:** 10–14 % too high. About half of that is the depth at which it is read: against the quads of the same size (L64) it is 5–8 %.
+- Slip on the slice: records every 2/3 ns, on the quads every 1/3 ns. Bins outside the touched range are left out.
+
+### 82.6 Other reported items
+
+R/64, α 5 / α 1.25, against L256.
+
+| Item | 600 m/s | Quads | 800 m/s | Quads |
+|---|---|---|---|---|
+| Rebound time, ns (slice: record) | 30.3 / 30.3 | 30.0 | 31.7 / 31.7 | 31.4 |
+| Indentation, R | 0.402 / 0.402 | 0.400 | 0.549 / 0.548 | 0.546 |
+| Contact half-width at rebound, R | 0.852 / 0.852 | 0.871 | 0.805 / 0.805 | 0.809 |
+| Peak force, kN per m | 18.8 / 18.9 | 18.9 | 28.7 / 28.7 | 28.9 |
+| Force at 5 / 10 / 15 ns, kN per m (α 5) | 17.3 / 13.8 / 5.2 | 17.3 / 13.7 / 5.2 | 24.8 / 18.0 / 3.1 | 24.9 / 17.9 / 3.2 |
+| Force at 20 / 25 ns, kN per m (α 5) | 1.8 / 3.2 | 1.9 / 3.3 | 1.1 / 5.1 | 1.2 / 5.1 |
+| Spring energy, share of the impact energy | 0.0014 / 0.0005 | – | 0.0015 / 0.0006 | – |
+| Work of the viscosity, same | 0.0043 / 0.0044 | – | 0.0050 / 0.0051 | – |
+
+- **Force:** half model, slope of the cylinder's momentum over 1 ns.
+- **Largest plastic rate of one particle,** averaged over a frame: 1.2–1.3·10⁸ s⁻¹ at 600 and 1.7–1.8·10⁸ s⁻¹ at 800 m/s on R/64, at 0.3–0.7 ns; except for α 1.25 at 600 m/s in the block's first layer, 0.23–0.24 R from the axis.
+  By mesh, α 5: 1.17 / 1.18 / 1.19 and 1.61 / 1.57 / 1.70·10⁸, so it does not grow steadily. The quads' top row reaches 0.8 and 1.2·10⁸ (§80). It lies far above the 3·10⁷ s⁻¹ up to which there are data, at 800 m/s even above the 1.4·10⁸ s⁻¹ named in the spec.
+- **Outlines for pictures:** `results/slice_rate_outline.csv`, x and z in R at rebound: slice R/64 at 600 and 800 m/s, both α, S32-5off-v200; quads L256-600, L256-800 and N256-200 (§79, today's law at 200 m/s). The slice's upper half
+  is drawn through the centres of its outer particles, half a spacing inside the true surface.
+- **Cost:** R/64 3.7–4.0 h, two side by side with 8 threads each.
+
+### 82.7 What the result shows, and what it does not
+
+- **Shown:** with the assumed strength law, two very different methods give the same edge flow, force and indentation at both speeds, and the particle code moves towards the quads with each mesh.
+- **The particle surface and contact are therefore not wrong in general** (INFERENCE): a fault large enough to matter here would show in u.
+- **Not explained:** the gap of 44–74 % at 200 m/s without a rate term (§78). This law may hide a fault, as the spec's self-attack says.
+- **Not shown:** that the law is true; that the quads are right, only that they are steady; anything with heat, about a sphere, or about a bond.
+
+### 82.8 Prediction against result
+
+| Prediction (modeller) | Probability | Result |
+|---|---|---|
+| 600 m/s: right answer | 0.30 | **yes** |
+| wrong answer / approaching / spring decides / invalid / does not settle | 0.25 / 0.20 / 0.15 / 0.05 / 0.05 | no |
+| gap on R/32 at α 5 below 0.437 | 0.90 | **yes** (0.049) |
+| right answer at 800 m/s, if reached | 0.65 | **yes** |
+
+### 82.9 Files and what was read
+
+- **Rows:** `results/slice_rate_{checks,rungs,runs,guard,u,class,rep,state,bond,outline}.csv`. Run, validity and guard rows were committed before any u was read; P4's u was read before stage A ran, as the spec allows.
+- **Code:** scripts fork `cs14-bondpt`: `sl_cs30.py`, `sl_run.py` (before any run), `sl_post.py` (reported items); rule `scripts/slice_rate_rule.py`.
+- **Read:** the spec with its amendments and the task; the fork's LAW44 reader; own runs; rows and frames of §78 to §80.
+- No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not edited. **Stopped.**
