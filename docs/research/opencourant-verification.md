@@ -11549,3 +11549,131 @@ Second label, reported. Maxima by mesh from R/32 up; then ε₁ / ε₂ / ε₃.
 - **Code:** scripts fork `cs14-bondpt` 1c595b0c9 (before any run) and 6ddbc5b89 (block evaluation added): `rs_cs28.py`, `rs_run.py`.
 - **Read:** the spec with amendment 1 and the task; `rate_cap_check.py`; fork sources `sigeps44.F`, `hm_read_mat44.F` and the LAW44 card definition; own runs; §79's rows and D frames.
 - No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not edited. **Stopped.**
+
+## 81. Heat: the edge flow still settles when the metal softens, even in the hard version. Nothing melts (task 2026-12-23-c; spec heat-check-2026-12-23.md, frozen as drafted in 90d8960, amendment 1 in 9b4847a)
+
+**State: finished 2026-12-24.**
+
+| Speed | H1, heat weakens everything | H2, heat weakens only the ordinary strength |
+|---|---|---|
+| 600 m/s | **settles, confirmed on R/256** | **settles, confirmed on R/256** |
+| 800 m/s | **settles, confirmed on R/256** | **settles, confirmed on R/256** |
+
+- **Outcome row: "H1 passes".** Heat does not destroy the settling, even in the hard version. Amendment 1 is not needed.
+- **Next questions by that row:** is the growing strength real (literature), and does the particle code follow? Peter decides.
+- **Nothing melts.** The hottest element reaches 552 K at 600 m/s and 730 K at 800 m/s; melting is at 933 K.
+- **With H1 the slip narrowly misses the bond-input rule** at both speeds (81.6). Reported, no part of the verdict.
+- A pass is not a converged bond. All rungs passed. No friction, no cap, no bond in any run.
+
+### 81.1 Deviations and weaknesses
+
+1. **H1 at 800 m/s is judged at different moments on different meshes.** The contact force ends near 37 ns with the cylinder almost at rest; from about 46 to 58 ns the block pushes it again. On R/32 the
+   cylinder already moves slightly outwards before that, so its rebound counts from 35.6 ns; on the finer meshes from 47–49 ns. The spec's rule was applied as written. At one common time the case settles more clearly (81.5).
+2. **A premature verdict row was deleted.** My stage A script judged H1 at 800 m/s from the 45 ns runs, which had not rebounded on R/64 and R/128, and wrote "breaks". The spec doubles the end time in that case. I removed the row
+   before committing, ran R/64 and R/128 to 90 ns, and judged those.
+3. **An evaluation filled the memory and stopped the session** (2026-12-23, 23:14). All runs up to then were finished. The missing reported items were computed afterwards, one run at a time. For the longest run (H1 at 800 m/s, R/256) this
+   failed once more at the memory limit; its temperatures were then read frame by frame. That variant reproduces the R/64 row of the same case exactly. No row was damaged or lost.
+4. **The common-time check (81.5) was written after the runs.** Reported only.
+5. **A rate cap together with heat** is coded but not tested.
+
+### 81.2 Build
+
+Fork `cs24-fric2d` 53ce98fd6, engine and starter, from §80's 883c8943a. Temperature per integration point in LAW44's free user variable; softening from the temperature at the start of the step; zero strength from 933 K. Five
+new card fields, blank = off, echoed in the listing. The card definition file had to be extended for them. Output: `USR1` mean and `USR2` largest temperature of the four integration points. Diff and
+decks: `results/heat_check_preflight.md` (7854a3d, before any run).
+
+### 81.3 Rungs
+
+| Rung | Result | Value | Limit |
+|---|---|---|---|
+| R1 one element, 10⁷ / 10⁸ s⁻¹ | passes | stress H1 0.0003 / 0.04 %, H2 −0.001 / −0.10 %; temperature rise at most 0.11 % | 1 %; 2 % |
+| R2 column, 200 m/s | passes | stress H1 −0.20 %, H2 −0.35 %; largest T 445.7 and 448.7 K (rise −0.02 and −0.05 %) | 2 %; 5 % |
+| R3 known contrast, 400 m/s, 32 / 64 quads | passes | largest over mean strain H1 3.64 / 7.10 (paper 3.61 / 7.09), H2 1.14 / 1.15 (1.14 / 1.15) | H1 > 2 and growing; H2 < 1.3 |
+| R4 heat off | passes | u and rebound time of §80's L64-600 identical | identical |
+| R5 time-step factor 0.9 against 0.45, R/64, 600 m/s | passes | H1 0.0001, H2 0.0019 | 0.02 |
+| R6 rule on §80's rows | passes | L settles at 600 and 800 m/s, C at 600 does not | all right |
+
+**R3 matters most:** in the same build H1 does melt a cell (933 K) and does collect the motion there. So the pass below is not a build that cannot concentrate.
+
+### 81.4 Verdicts
+
+| Case | Judged bins | ε₁ | ε₂ | ε₂ / ε₁ | ε₃ | Largest bin change R/64 to R/128 | Largest u on R/64 (L) | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| H1 600 | 0–19 | 0.0041 | 0.0014 | 0.35 | **0.0005** | 0.0007 R | 0.184 R (0.153) | **settles, confirmed** |
+| H1 800 | 0–21 | 0.0154 | 0.0044 | 0.29 | **0.0026** | 0.0018 R | 0.340 R (0.253) | **settles, confirmed** |
+| H2 600 | 0–18 | 0.0038 | 0.0020 | 0.53 | **0.0005** | 0.0009 R | 0.167 R (0.153) | **settles, confirmed** |
+| H2 800 | 0–20 | 0.0044 | 0.0009 | 0.21 | **0.0004** | 0.0012 R | 0.284 R (0.253) | **settles, confirmed** |
+
+- On bins 0–18 every verdict of R/32 to R/128 is the same.
+- **Heat does change the flow:** the largest u grows by 9 and 12 % with H2, and by 20 and 34 % with H1. It grows the same way on every mesh.
+
+### 81.5 H1 at 800 m/s at one common time (reported)
+
+u at 38 ns on all meshes: ε 0.0057 / 0.0020 / 0.0008, largest u 0.353 / 0.354 / 0.354 / 0.354 R. The judged ε₁ of 0.015 therefore comes mostly from the jump in the rebound time, not from the flow. Between 38 ns and the judged moment u falls by
+3–4 % (2 % on R/32, whose judged moment is earlier).
+
+### 81.6 Temperatures, rates and bond inputs (reported)
+
+By mesh, R/32 / 64 / 128 / 256, up to rebound:
+
+| Case | Largest T, element mean, K | Largest T, integration point, K | Largest T, top row of the block, K | §80's L, without feedback, R/64, K |
+|---|---|---|---|---|
+| H1 600 | 549 / 552 / 552 / 552 | 556 / 555 / 554 / 553 | 427 / 422 / 420 / 419 | 543 |
+| H2 600 | 545 / 546 / 545 / 545 | 552 / 550 / 547 / 546 | 426 / 420 / 419 / 418 | 543 |
+| H1 800 | 720 / 728 / 730 / 730 | 730 / 733 / 732 / 731 | 545 / 540 / 538 / 540 | 710 |
+| H2 800 | 714 / 716 / 717 / 717 | 728 / 724 / 721 / 719 | 544 / 535 / 535 / 534 | 710 |
+
+- **The largest temperature settles** in all four cases, by 128 to 256 within 0.3 K.
+- **Where:** inside the cylinder, 0.50–0.59 R from the axis and 0.31–0.36 R above its lowest point before impact, late in the impact (28–31 ns; H1 at 800 m/s 36–47 ns). Not at the contact edge.
+- **No element and no plastic work at or above 933 K** in any impact run. The rise needs strain, not only rate: the largest ε_p is 0.47 (H1) and 0.44 (H2) at 600, 0.70 and 0.60 at 800 m/s.
+- **Largest rate in the top row,** frame mean, 10⁷ s⁻¹: H1 600 7.8 / 8.3 / 8.2 / 8.3; H2 600 7.6 / 8.0 / 8.0 / 8.0; H1 800 11 / 12 / 12 / 12; H2 800 10 / 12 / 11 / 12. It does not grow with the mesh.
+- **Share of plastic work above 3·10⁷ s⁻¹** (R/128): H1 27 and 38 %, H2 25 and 36 % at 600 and 800 m/s. That share rests on a law nobody has data for.
+
+Bond inputs, second label: maxima by mesh; then ε₁ / ε₂ / ε₃.
+
+| Case | Surface stretch | Slip, in R | ε_p, top row (no part of the label) | Label |
+|---|---|---|---|---|
+| H1 600 | 0.339 / 0.340 / 0.342 / 0.344; 0.017 / 0.009 / 0.003 | 0.094 / 0.092 / 0.090 / 0.091; 0.014 / **0.023** / 0.010 | 0.37 / 0.36 / 0.36 / 0.36; 0.07 / 0.04 / 0.02 | do not settle (slip: ratio) |
+| H2 600 | 0.326 / 0.328 / 0.328 / 0.328; 0.011 / 0.007 / 0.002 | 0.096 / 0.094 / 0.092 / 0.092; 0.012 / 0.017 / 0.002 | 0.34 / 0.34 / 0.33 / 0.33; 0.06 / 0.04 / 0.02 | **bond inputs settle** |
+| H1 800 | 0.590 / 0.598 / 0.608 / 0.609; 0.026 / 0.012 / 0.004 | 0.164 / 0.163 / 0.160 / 0.160; 0.021 / **0.028** / 0.010 | 0.59 / 0.60 / 0.60 / 0.60; 0.07 / 0.03 / 0.01 | do not settle (slip: ratio) |
+| H2 800 | 0.529 / 0.533 / 0.532 / 0.533; 0.014 / 0.007 / 0.003 | 0.175 / 0.175 / 0.173 / 0.174; 0.028 / 0.010 / 0.004 | 0.51 / 0.51 / 0.50 / 0.50; 0.06 / 0.03 / 0.01 | **bond inputs settle** |
+
+- **H1's slip** fails only because ε₂ is above 0.02 and not smaller than ε₁. The next refinement brings it down, so I read this as scatter, not as a flow that keeps changing (INFERENCE; the label stays as the rule gives it).
+
+### 81.7 Other reported items
+
+| Case | Rebound time, ns | Indentation, R (L) | Contact half-width at rebound, R | Touched up to, R (R/64) |
+|---|---|---|---|---|
+| H1 600 | 31.1–31.2 | 0.417–0.418 (0.400) | 0.89–0.91 | 0.97 |
+| H2 600 | 30.8 | 0.410–0.411 (0.400) | 0.88 | 0.94 |
+| H1 800 | 35.6 on R/32; 46.8–48.5 | 0.592–0.595 (0.546) | 0.63 on R/32; 0.75–0.78 | 1.06 |
+| H2 800 | 32.9–33.2 | 0.567–0.568 (0.546) | 0.78–0.80 | 1.03 |
+
+- No run broke. Energy sum at the end 1.00 of the impact energy. Plastic work rebuilt from the temperatures is 1.0–1.4 % above the solver's. Smallest time step 1.1·10⁻¹² s (H1 at 800 m/s, R/256).
+- **Block:** ε_p in the bottom row (R/64, median) 0.06 at 600 and 0.09–0.10 at 800 m/s, as in §80.8. It is too shallow at 800 m/s, so sizes there are not those of a thick block. The second push on H1 at 800 m/s comes from the
+  block; whether its fixed bottom causes it was not tested.
+
+### 81.8 What the result shows, and what it does not
+
+- **Shown:** on these quads, with a strength that grows with the rate without limit, adiabatic softening at 600 and 800 m/s leaves the edge flow, the stretch and the temperature independent of the mesh, in both versions.
+- **Why the paper layer looked worse (INFERENCE):** it holds the rate until the strain is 0.6 everywhere and cells melt. In the impact the largest rates last about a nanosecond and the metal stays more than 200 K below melting.
+- **No conduction:** that made this test harsher on fine meshes, so it does not weaken the pass.
+- **Not shown:** which version is true; whether the growing law holds beyond 3·10⁷ s⁻¹, where §80's capped law failed; what happens at speeds at which metal melts; whether the particle code follows; anything about a sphere or a bond.
+
+### 81.9 Prediction against result
+
+| Prediction (modeller) | 600 / 800 m/s | Result |
+|---|---|---|
+| H1 confirmed | 0.35 / 0.15 | **yes / yes** |
+| H1 breaks | 0.25 / 0.55 | no / no |
+| H2 confirmed | 0.65 / 0.40 | **yes / yes** |
+| H2 breaks | 0.10 / 0.35 | no / no |
+| too small | 0.03 everywhere | no |
+| Rows: H1 passes / only H2 / neither / mostly breaks | **0.35** / 0.35 / 0.15 / 0.15 | **H1 passes** |
+
+### 81.10 Files and what was read
+
+- **Rows:** `results/heat_check_{rungs,runs,bins,u,verdict,rep,state,temp,block}.csv`. Run rows were committed before any u was read, judged bins fixed before any ε.
+- **Code:** scripts fork `cs14-bondpt` ea8592b6c (before any run) and bc516d01c, 72cc0fa9e (`ht_late.py`, 81.5; `ht_heat_lean.py`, 81.1): `ht_cs29.py`, `ht_run.py`.
+- **Read:** the spec with amendment 1 and the task; `heat_layer_check.py`; fork sources `sigeps44.F`, `hm_read_mat44.F`, `dfuncc.F` and the LAW44 card definition; own runs; §80's rows and L frames.
+- No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not edited. **Stopped.**
