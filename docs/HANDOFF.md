@@ -42,7 +42,7 @@ and are merged into this branch, then verified from the committed rows.
   law the largest rate stays at about 10⁸ s⁻¹, so the open question is the strength between 3·10⁷ and 1.4·10⁸ s⁻¹. `docs/research/rate-speed-check-2026-12-23.md`, Result.
 - **Heat check (§81, done 2026-12-24): the edge flow still settles with heat,** at 600 and 800 m/s, confirmed on R/256, even when heat weakens the rate part too. Largest temperature
   733 K, nothing melts. H1 at 800 m/s has no sharp rebound; judge at a fixed time as well. `docs/research/heat-check-2026-12-23.md`, Result.
-- **Running next: particle-code rate check** (`docs/research/slice-rate-check-2026-12-24.md`, **frozen 2026-12-24** as drafted in 4a324f0, amendment 1; WSL A task 2026-12-24-a, after §81): the slice of §78 with §80's growing law at 600 m/s against the
+- **Running next: particle-code rate check** (`docs/research/slice-rate-check-2026-12-24.md`, **frozen 2026-12-24** as drafted in 4a324f0, amendments 1 and 2 (one starter line lets particles use LAW44); WSL A task 2026-12-24-a, after §81): the slice of §78 with §80's growing law at 600 m/s against the
   settled 2D mesh; rule in `scripts/slice_rate_rule.py`. The strength literature is due before any comparison with experiments, not before this check (Peter, 2026-12-24); until then say
   "assumed strength law".
 - **Also open (Peter):** accept or change the stopping rule; the reduced-order model

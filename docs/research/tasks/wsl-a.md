@@ -5,10 +5,10 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-24-a (open; spec frozen 2026-12-24, amendment 1): particle-code rate check on the thin slice
+## Task 2026-12-24-a (open; spec frozen 2026-12-24, amendments 1 and 2): particle-code rate check on the thin slice
 
 **Start only when §81 of task 2026-12-23-c is written and pushed.**
-**Basis:** spec [../slice-rate-check-2026-12-24.md](../slice-rate-check-2026-12-24.md) (frozen as drafted in 4a324f0, amendment 1). The spec holds over the task. Never edit
+**Basis:** spec [../slice-rate-check-2026-12-24.md](../slice-rate-check-2026-12-24.md) (frozen as drafted in 4a324f0, amendments 1 and 2; amendment 2 answers the preflight c14ad7e). The spec holds over the task. Never edit
 the spec. No heat, no cap, no friction, no bond, no new quad run.
 
 1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).

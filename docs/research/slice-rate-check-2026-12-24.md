@@ -1,6 +1,6 @@
 # Particle-code rate check, 2026-12-24: does our particle code reach the settled answer of the 2D mesh? (frozen)
 
-Status: **Frozen 2026-12-24 (Peter: "freeze the particle code"), as drafted in 4a324f0; amendment 1 at the end.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
+Status: **Frozen 2026-12-24 (Peter: "freeze the particle code"), as drafted in 4a324f0; amendments 1 and 2 at the end.** Nothing had been run at the freeze. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
 Origin: results of §80 and §81 (rows read, write-up pending). Asked for by Peter, 2026-12-24: "Draft the particle code test". Method first; the strength
 literature waits (section 9).
 
@@ -136,3 +136,17 @@ Gaps found on re-reading; no limit of the class rule changes.
 2. **A run on R/16 that fails validity** also gives "invalid": ε₁ and the R/16 gap would be missing. A run without rebound by 60 ns is invalid.
 3. **Stage B gets the same rule,** and its class is stated beside the one at 600 m/s. If it is not "right answer", the result at 600 m/s stands, and the next step is done at 600 m/s only.
 4. **P4 and the class:** P4's u on R/32 is read before the other runs finish. That decides nothing, because no rule changes after it.
+
+## Amendment 2 (2026-12-24, modeller; questions from WSL A at preflight c14ad7e)
+
+State of knowledge: starters, P5 and the planted-field checks only; no engine run by WSL A, no u of any new run read.
+
+1. **Q1: (a), yes.** One line, `CALL INIT_MAT_KEYWORD(MATPARAM,"SPH")`, in `hm_read_mat44.F`, on a new fork branch from 53ce98fd6. Starter only; the engine source stays. Section 1's "no code change expected" was wrong:
+   I had read the engine's path for particles, not the starter's compatibility table.
+   - **Checked in the source:** the flag is read at two places in `check_mat_elem_prop_compatibility.F` (lines 158 and 245) and this line serves both. The hourglass spring reads Young's modulus from `PM(20)`; LAW44's
+     reader does not set it, but the general reader does for every law above 27 (`hm_read_mat.F90`), so the spring keeps its size.
+   - **Tried by the modeller** in a scratch build of 53ce98fd6 plus this line (outside the fork, WSL A's own decks): the old starter stops with 3046, the new one gives 0 errors on P1, L16-5-600 and N16-5-200. P1 deviates by at most
+     0.0007 / 0.0043 / 0.14 % at 10⁶ / 10⁷ / 10⁸ s⁻¹ (limit 1 %). **This does not replace P1:** WSL A's own run decides. No impact run was made and no u read.
+2. **Q2: yes, with one addition.** The two starter checks, plus: P3 runs with the **new** starter, so that the whole chain of the later runs is tested once against §78. Then P3, P1, P2, P4.
+3. **Q3: yes.** If the starter checks and all rungs pass, go on through stage A to the class, and to stage B if the class is "right answer". Stop only if a check or rung fails, or a run on R/32 or R/64 is invalid.
+4. **Readings** of the preflight (section 4) and the contact stiffness (+2.3 % against §78's card) are accepted. P2 measures the joint effect of the stiffness and the card.
