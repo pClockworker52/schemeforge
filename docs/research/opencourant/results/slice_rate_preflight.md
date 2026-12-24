@@ -51,3 +51,12 @@ Cube of 8³ particles, s = R/16, one Total Lagrangian body, k = 1. v_x = γ̇ z,
 
 - Rungs about 1.5 h (P4's halved run on R/32 about 1.5 h, the rest minutes). Stage A about 6–8 h: two runs on R/64 side by side at 8 threads. Stage B the same.
 - About 1.3 GB per R/64 run, 0.3 GB per R/32 run: 4 GB per stage. C: has 147 GB free.
+
+## 6. Part 2, after amendment 2 (313d98d): starter repaired, still no engine run
+
+- **Build:** fork branch `cs30-law44sph` b87b14848 = 53ce98fd6 plus one line in `hm_read_mat44.F`, `CALL INIT_MAT_KEYWORD(MATPARAM,"SPH")`. Starter rebuilt; the engine binary is the same file as before
+  (compared byte for byte). `sl_run.py` now asks for this build (fork `cs14-bondpt` ef955b165).
+- **Check 1 passes:** P3's deck with the old and the new starter gives the same listing except path, clock and memory lines, and the same restart file except its last bytes (5 of 14.6 million), which also differ between
+  two runs of one build (§78.6).
+- **Check 2 passes:** all eight decks with LAW44 on particles (P1-1e8, N16-5-200, L16, L32, L64) start with 0 errors; warnings 1881 and 312 as before. Every card echoes the values of section 2 (N: A 150.77, B 351.03 MPa, no rate term;
+  P1: A 148.4, B 345.5 MPa).
