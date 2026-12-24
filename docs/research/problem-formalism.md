@@ -251,5 +251,5 @@ longer scales with the particle size alone (V/(D R) contains R).
 | With C? | no: ε₂ 0.021 without decrease at 600, breaks at 800 m/s (§80) |
 | Is L true up to 1.4·10⁸ s⁻¹, the largest rate it produces? | **open**; data end near 3·10⁷ s⁻¹ (section 10 of the triage) |
 | Does it survive heat? | yes on quads at 600 and 800 m/s, H1 and H2, confirmed on R/256; largest temperature 733 K, nothing melts (§81). Not shown at speeds where metal melts |
-| In the particle code? | yes on the thin slice with L, no heat: settles at 600 and 800 m/s within 1.7 % of the quads on R/64, three meshes (§82). With heat: **open**, frozen check `slice-heat-check-2026-12-24.md` (§83) |
+| In the particle code? | yes on the thin slice with L, no heat: settles at 600 and 800 m/s within 1.7 % of the quads on R/64, three meshes (§82). With heat (H1): yes, within 2.3 % (§83); the outermost particle layer gets too hot. Sphere: **open** |
 | For a sphere, with a bond? | **open**, not built |

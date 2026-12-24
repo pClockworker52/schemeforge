@@ -262,3 +262,9 @@ per run on R/128 (rows of §78).
 
 - **High-rate resistance (G9): carried over to our particle code.** On the thin slice it settles on the quads' edge flow at 600 and 800 m/s, and the hourglass spring no longer decides.
 - **Left open:** heat on the slice, a sphere, the bond itself, the evidence for the strength.
+
+## 16. After the particle-code heat check (§83, 2026-12-24)
+
+- **High-rate resistance (G9) with heat: holds in the particle code too,** on the thin slice at 600 and 800 m/s.
+- **New weakness for a bond:** temperature and plastic strain of the outermost particle layer are too high. A bond rule must not read them there.
+- **Left open:** a sphere, the bond itself, the evidence for the strength.

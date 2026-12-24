@@ -1,6 +1,6 @@
 # Particle-code heat check, 2026-12-24: does our particle code still reach the settled answer when the metal heats up? (frozen)
 
-Status: **Frozen 2026-12-24 (Peter: "Freeze"), as drafted in 85316c8.** At the freeze only the trials of section 9 had been run. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
+Status: **Frozen 2026-12-24 (Peter: "Freeze"), as drafted in 85316c8; result at the end.** At the freeze only the trials of section 9 had been run. `kind = check`. No hunch, no budget slot, no bond anywhere in it.
 Origin: outcome row of `slice-rate-check-2026-12-24.md` ("then the slice with heat; then a sphere in 3D"). Asked for by Peter, 2026-12-24: "Draft the heat test for the particle code".
 
 ## In plain words
@@ -136,3 +136,30 @@ Largest temperature on R/64 within 50 K of the quads' (552 K at 600 m/s): 0.6, s
 
 WSL A, after the freeze: engine branch, preflight, reference rows at 38 ns, rungs, the eight runs, class, reported items, write-up as §83. Run and validity rows are committed before any u of the slice is read. If all rungs
 pass, no stop before the class.
+
+## Result (2026-12-24, modeller; §83 at 7278164)
+
+Recomputed from the committed u rows with the frozen rule: both classes, every step, gap and spring guard of §83.3 agree. All rungs passed, all runs are valid.
+
+| Speed | Class | Steps ε₁ / ε₂ | Gap to the quads on R/16 / R/32 / R/64 | Spring guard |
+|---|---|---|---|---|
+| 600 m/s (decides) | **right answer** | 0.085 / 0.043 | 0.158 / 0.067 / **0.023** | 0.004 |
+| 800 m/s, 38 ns | **right answer** | 0.068 / 0.041 | 0.134 / 0.062 / **0.020** | 0.011 |
+
+**Outcome row: "right answer, also at 800".** Next by the row: the sphere in 3D, with heat on. Peter decides.
+
+**Modeller's reading, post hoc, changes no verdict:**
+
+- **Settled, with little room:** ε₂ 0.043 and 0.041 against 0.05. The gap falls by a factor of 2.2–3.1 per refinement.
+- **R/32 is 6–7 % off in u.** That is the finest sphere run so far. If the sphere behaves like the slice, "settles" needs its R/64.
+- **Bond inputs lag:** stretch and slip within 4–6 % of the quads, but by the rule used for u neither would pass (ε₂ 0.07–0.10).
+- **The outermost block layer is too hot** (R/64, 600 m/s: 137 K rise against 100 K at equal depth; second layer 137 / 137, third 154 / 158).
+
+**Is it shaking (§83.5's inference)? Not on R/16.** Test on the modeller's own R/16 run at 600 m/s and a quad run of the same size (`results/slice_heat_layer_time.csv`): if the strain came in bursts shorter than a frame
+(0.33 ns), the layer's heat would exceed the heat that its frame-mean rates give. It does so by 1.7 % only. Instead the layer strains more than the quads' top row (0.444 against 0.344), steadily over the first 12 ns and
+over nearly the whole contact, and more strain in the same time costs more at this law. So on R/16 it is a smooth over-straining of the outermost layer. Not tested on R/64, where the strain excess is 9 % and the
+excess in work per strain 27 %. Cause open; "surface treatment" (kernel cut off at the surface, contact force on the outer particles) is an INFERENCE.
+
+**Use for the sphere:** read u as here; take temperature and ε_p from the second layer or as a mean over a fixed depth, never from the first layer alone. That is a proposal; it needs a rule in the next spec.
+
+**Prediction:** right answer at 600 (0.70) and 800 m/s (0.55), hottest particle within 50 K (0.6): all three came true.

@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-24-b (open; spec frozen 2026-12-24): particle-code heat check on the thin slice
+## Task 2026-12-24-b (done 2026-12-24, §83: right answer at 600 and 800 m/s): particle-code heat check on the thin slice
 
 **Basis:** spec [../slice-heat-check-2026-12-24.md](../slice-heat-check-2026-12-24.md) (frozen as drafted in 85316c8). The spec holds over the task. Never edit the spec. H1 only; no H2, cap, friction, bond or conduction.
 
