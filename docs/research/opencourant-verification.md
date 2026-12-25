@@ -11945,3 +11945,152 @@ R/64, α 5, against R/256.
 - **Code:** scripts fork `cs14-bondpt`: `sh_cs31.py`, `sh_run.py` (before any run), `sh_post.py`, `sh_quads.py`, `sh_layers.py`; rule `scripts/slice_heat_rule.py`.
 - **Read:** the spec and the task; `heat_layer_check.py`; fork sources `dfunc0.F`, `sigeps44.F`; own runs; rows and frames of §80 to §82.
 - No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not edited. **Stopped.**
+
+## 84. Sphere in 3D against axisymmetric quads: "spring open" at 600 m/s, by 0.0004 and by the choice of one frame. The gap falls with every mesh (task 2026-12-24-c; spec sphere-check-2026-12-24.md, frozen as drafted in c3b46e7)
+
+**State: stage A finished 2026-12-25; stage B (800 m/s) not run, because the class does not open it.** H1 only: heat weakens the static strength and the rate part.
+
+| Speed | Class | What decides | Gap to the quads R/8 / R/16 / R/32 | Gap of the line (limit 0.10) |
+|---|---|---|---|---|
+| 600 m/s | **spring open** | spring guard **0.0504**, limit 0.05 | 0.526 / 0.348 / **0.150** | 0.066 |
+
+- **The class stands as registered. It hangs on one frame:** S16-5-600 rebounds at 21.000 ns, midway between its frames at 20.668 and 21.335 ns. My reading "nearest frame", fixed before any run, takes the first; for the softer spring it takes the
+  second. So the guard compares two moments 2/3 ns apart. Four other readings of the moment give a guard of 0.045 to 0.048, and each of them gives **"on course"** (84.4). They were computed after the class and change nothing by themselves.
+- **Outcome row "spring open":** R/32 at α 1.25 (one night), then judged again. Not started: the task names no run for this class, and Peter decides.
+- **What is not in doubt:** the 3D flow comes closer to the quads with every mesh, but on R/32 it is still 15 % too far out, and the steps between the meshes do not shrink yet (0.132, then 0.173). "Right answer" was out of reach under any reading.
+- **Force, indentation and rebound agree with the quads within 1–2 % already on R/32.** The error sits at the edge of the contact.
+- The strength law is an assumption. Nothing here is a converged bond. The block's shape (square against round) leaves up to about 3 % open in every gap.
+
+### 84.1 Deviations and weaknesses
+
+1. **The frame reading (B in `sp_run.py`) decides the class.** Frames are 2/3 ns apart (spec); u at "the own rebound" was read on the nearest one. I did not foresee that a rebound can fall midway between two frames. S8-5-600 is a second such case (20.334 ns).
+2. **S5's planted field was changed after it failed,** before any run. The first field had a cos 4t dependence down to the axis, which no smooth displacement has. The evaluation code was not changed. Numbers of both in the preflight note.
+3. **The reported items and the test of the moment were written after the class.** The rule, the u code and all readings behind the class were committed before any run.
+4. **Slip is measured per particle column from the first to the last frame with contact** (sphere every 2/3 ns, quads every 1/3 ns). Part of the slip gap may come from that.
+5. **800 m/s:** only the quads were run (S2 needs them).
+
+### 84.2 Rungs (all pass)
+
+| Rung | Value | Limit |
+|---|---|---|
+| S1 law with heat in axisymmetry, 10⁷ / 10⁸ s⁻¹ | stress +0.005 / +0.24 %; temperature rise +0.02 / −0.14 % | 1 %; 2 % |
+| S2 quads R/64–R/128, R/128–R/256, 600 m/s | 0.0018, 0.0033 | 0.02 |
+| S2 the same, 800 m/s | 0.0019, 0.0004 | 0.02 |
+| S3 the old B8 deck on this engine against §61 | 0; all stored positions identical, same rebound time | 10⁻⁴ |
+| S4 half the time step, R/8 | 0.0003 | 0.02 |
+| S5 u code, R/8 / R/16 / R/32 | 0.0014 / 0.0004 / 0.0001 R | 0.003 / 0.001 / 0.001 R |
+| S6 rule | five of five classes | all |
+
+**Quads' rebound time:** 21.08 ns at 600, 21.92 ns at 800 m/s (R/256). The time history carries the radius-weighted mass (2/3 ρR³ within 0.02 %) and agrees with the radius-weighted speed in the frames within 0.09 ns.
+
+### 84.3 Class at 600 m/s
+
+Judged bins 0–19, own rebound, spring α 5.
+
+| Quantity | Value | Condition |
+|---|---|---|
+| ε₁ (R/8 to R/16), ε₂ (R/16 to R/32) | 0.132, 0.173 | shrink: ε₂ ≤ 0.8 ε₁: **no** |
+| Gap falls by the factor | 0.66, then 0.43 | ≤ 0.8 each: yes |
+| Gap of the line 2 u(R/32) − u(R/16) | 0.066 (the line lies 4.9 % below the quads on average) | ≤ 0.10: yes |
+| Spring guard, R/16 | **0.0504** | ≤ 0.05: **no** |
+| Largest u, R/8 / R/16 / R/32 / line (quads), in R | 0.113 / 0.102 / 0.085 / 0.068 (0.073) | |
+
+- **Validity:** all four runs valid. Energy balance B 1.000–1.002, mass unchanged, largest speed 0.33 of its limit, zigzag guard at most 0.004 s (limit 0.05). Rebound at 20.33 / 21.00 / 21.33 ns (R/8, R/16, R/32), 21.34 ns with the soft spring.
+- **The softer spring lets the edge flow further out, away from the quads:** gap on R/16 0.408 at α 1.25 against 0.348 at α 5. On the slice the guard was 0.004 (on R/32, with heat).
+
+### 84.4 How much hangs on the moment (after the class, reported)
+
+| u read at | Guard | ε₁ / ε₂ | Gap R/16 / R/32 | Line | Class by the same rule |
+|---|---|---|---|---|---|
+| **nearest frame to the own rebound (judged)** | **0.0504** | 0.132 / 0.173 | 0.348 / 0.150 | 0.066 | **spring open** |
+| own rebound, linear between the two frames | 0.0484 | 0.129 / 0.175 | 0.350 / 0.149 | 0.067 | on course |
+| S16-5-600 on its other frame, 21.335 ns | 0.0465 | 0.128 / 0.178 | 0.354 / 0.150 | 0.068 | on course |
+| the same time for all, 20.667 ns | 0.0454 | 0.132 / 0.179 | 0.352 / 0.147 | 0.069 | on course |
+| the same time for all, 21.333 ns | 0.0465 | 0.129 / 0.178 | 0.350 / 0.146 | 0.069 | on course |
+
+- **Only the guard is sensitive.** Gaps, steps and line hardly move.
+- **The guard is near its limit under every reading.** Whether it is 0.045 or 0.050, the spring still moves u by about 5 % on R/16, a third of the gap left on R/32. Its size on R/32 is not known.
+
+### 84.5 u by direction, and the gap in µm (reported)
+
+| Mesh | Largest difference between directions, mean over bins | At most | Largest gap, µm (place) | Slice at the same mesh, µm (§83) |
+|---|---|---|---|---|
+| R/8 | 3.9 % of u | 0.053 µm | 0.41 | – |
+| R/16 | 2.5 % | 0.044 µm | 0.32 | 0.33 |
+| R/32 | 1.5 % | 0.021 µm (0.85–0.90 R) | **0.16** (0.85–0.90 R) | 0.16 |
+
+- **The lattice direction is a small matter.** On R/32 u is about 2–3 % larger at 45° than along the axis near the edge, and slightly smaller near the centre. The difference falls with the mesh and is far smaller than the gap.
+- **In µm the sphere's error equals the slice's at the same mesh,** same sign (too far out), same place. The share is larger only because u is smaller on a sphere, as the spec's self-attack expected.
+- **Block of 3.5R instead of 3.95R:** gap 0.105 on R/32, line 0.089. The block's shape therefore matters at the size of the limits here.
+
+### 84.6 Temperature and strain by layer (reported)
+
+Block, judged bins, against R/256 quads **at the same depth**.
+
+| Layer | Depth on R/32 | Gap of the temperature rise, R/8 / R/16 / R/32 | Gap of ε_p | Mean T on R/32 (quads) |
+|---|---|---|---|---|
+| **first** | 0.16 µm | 0.437 / 0.546 / **0.476** | 0.234 / 0.296 / 0.212 | 486 K (424 K) |
+| second | 0.49 µm | 0.083 / 0.067 / **0.016** | 0.047 / 0.060 / 0.026 | 470 K (469 K) |
+| third | 0.80 µm | 0.029 / 0.046 / **0.012** | 0.018 / 0.044 / 0.024 | 477 K (477 K) |
+
+- **Same finding as on the slice (§83.5), and stronger:** only the outermost layer is too hot, by 48 % of its rise, and it does not settle. From the second layer on temperature and strain agree within 1–3 % on R/32.
+- **Largest T:** 620 / 617 / 552 K (R/8, R/16, R/32), quads 565 K. On R/32 it sits inside the sphere, 0.58 R from the axis and 0.38 R up, as on the quads (0.60 R, 0.38 R). On R/8 and R/16 it sits in the block's surface. Nothing melts.
+
+### 84.7 Stretch and slip (reported)
+
+| Quantity | ε₁ / ε₂ | Gap R/8 / R/16 / R/32 | Line | Largest on R/32 (quads) | Spring guard |
+|---|---|---|---|---|---|
+| Stretch | 0.174 / 0.230 | 0.641 / 0.511 / 0.259 | 0.211 | 0.177 (0.164) | 0.124 |
+| Slip, R (16 bins) | 0.226 / 0.339 | 1.134 / 1.129 / **0.591** | 0.201 | 0.043 (0.029) | 0.268 |
+
+- **A bond needs these two, and they are much further off than u.** The slip on R/32 is about 60 % too large.
+- **At the contact's edge the sphere is wrong in kind:** in the last judged bin (0.95–1.00 R) the block's skin is compressed along the radius (−0.12 on R/32, −0.15 on R/16), while the quads' is stretched slightly (+0.01).
+- **The spring matters more here:** 12 % on the stretch and 27 % on the slip on R/16.
+
+### 84.8 Other reported items
+
+| Item, 600 m/s | R/8 | R/16 | R/32 | R/16, α 1.25 | Quads R/256 | Quads, 800 m/s |
+|---|---|---|---|---|---|---|
+| Rebound time, ns | 20.33 | 21.00 | 21.33 | 21.34 | 21.08 | 21.92 |
+| Upward speed at 29.5 ns, share of V | 0.101 | 0.090 | 0.085 | 0.087 | 0.085 | 0.058 |
+| Peak force, mN | 453 | 446 | 443 | 444 | 444 | 638 |
+| Force at 5 / 10 / 15 / 20 ns, mN | 411 / 438 / 315 / 207 | 409 / 428 / 306 / 205 | 407 / 429 / 303 / 202 | 407 / 426 / 304 / 203 | 409 / 428 / 300 / 204 | 619 / 555 / 324 / 207 |
+| Indentation, µm | 3.39 | 3.45 | 3.46 | 3.45 | 3.46 | 4.73 |
+| Contact radius at the moment, now, R | 1.04 | 1.04 | 1.04 | 1.05 | 1.03 | 1.14 |
+| Largest T, K | 620 | 617 | 552 | 633 | 565 | 709 |
+| Spring energy / viscous work, share of the impact energy | 0.045 / 0.020 | 0.017 / 0.011 | 0.005 / 0.006 | 0.006 / 0.012 | – | – |
+| Heat over internal energy | 0.974 | 0.978 | 0.980 | 0.981 | – | – |
+
+- **u at a common time:** table 84.4. **Outlines** (r, z) along the axis and at 45° with temperature: `results/sphere_outline_600.csv`; quads at 800 m/s: `sphere_outline_800.csv`.
+
+| Cost | Time | Threads | Memory |
+|---|---|---|---|
+| R/8 / R/16 | 9 min (beside ten other runs) / 46 min (two side by side) | 8 / 12 | 0.2 / 1.5 GB |
+| **R/32** | **7.9 h**, alone | 24 | **13.4 GB** |
+| Quads R/64 / R/128 / R/256 | 3 / 17 / 86 min, side by side | 1 | 0.7 GB (R/256) |
+
+### 84.9 What the result shows, and what it does not
+
+- **Shown:** the 3D particle code moves towards the quads at each refinement. Force, indentation, rebound and the heat inside agree on R/32. The flow error in µm is that of the slice at the same mesh.
+- **Not shown:** that it arrives. The steps in u grew from the first to the second refinement, and the line is an extrapolation whose first real test this was.
+- **Not shown:** that the spring is harmless on a sphere. The guard sits at its limit.
+- **Not usable from the sphere on R/32:** the temperature of the first layer, the slip, the stretch at the contact's edge.
+
+### 84.10 Prediction against result
+
+| Prediction (modeller) | Probability | Result |
+|---|---|---|
+| on course | 0.50 | no (yes under the four other readings of the moment) |
+| wrong answer / right answer / does not settle | 0.17 / 0.15 / 0.10 | no |
+| **spring open** | 0.05 | **yes**, by 0.0004 |
+| invalid | 0.03 | no |
+| gap on R/32 between 0.08 and 0.25 | 0.7 | **yes** (0.150) |
+| 800 m/s right answer or on course, if reached | 0.80 | not reached |
+
+### 84.11 Files and what was read
+
+- **Rows:** `results/sphere_{check_preflight.md,rungs,runs,guard,u,class,moment,rep,layers,direction,state,bond,outline_600,outline_800}`. S2's rows were committed before the sphere runs of stage A except S8-5-600, which S4 needs. Run, validity and guard rows
+  were committed before any u of the sphere was read (S3 and S4 excepted).
+- **Code:** scripts fork `cs14-bondpt`: `sp_cs32.py`, `sp_run.py` (before any run), `sp_moment.py`, `sp_post.py` (after the class); rule `scripts/sphere_rule.py`.
+- **Read:** the spec and the task; §57, §61, §83; the I1 decks and runs of §61; §81's quad decks; own runs.
+- No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not edited. **Stopped.**
