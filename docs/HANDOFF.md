@@ -49,7 +49,8 @@ and are merged into this branch, then verified from the committed rows.
   temperature or ε_p from it alone. `docs/research/slice-heat-check-2026-12-24.md`, Result. Next by the outcome row: a sphere in 3D with heat:
   **running next:** `docs/research/sphere-check-2026-12-24.md`, **frozen 2026-12-24**, WSL A task 2026-12-24-c, rule `scripts/sphere_rule.py`, reference = axisymmetric quads. R/64 in 3D does not fit WSL A's 23 GB.
 - **Papers (Peter, 2026-12-24):** whether one or two papers, and on what, is decided only once there is a bonding model. No paper work before that.
-- **Also open (Peter):** accept or change the stopping rule; the reduced-order model
+- **Also open (Peter):** accept or change the stopping rule, **new draft** `docs/research/stopping-rule-2026-12-25.md`
+  (three attempts at a converged bond on the slice; replaces section 6 of the bond note once accepted); the reduced-order model
   as the physics route (needs a_f(V), G_c data and the
   CS-20c PDFs).
 
