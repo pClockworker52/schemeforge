@@ -47,7 +47,9 @@ and are merged into this branch, then verified from the committed rows.
   (done, next item), then a sphere in 3D. The strength literature is due before any comparison with experiments (Peter, 2026-12-24); until then say "assumed strength law".
 - **Particle-code heat check (§83, done 2026-12-24): "right answer" at 600 and 800 m/s** with heat (H1); gap 0.023 and 0.020 on R/64. ε₂ is 0.043 / 0.041, close to the limit. The outermost particle layer overheats: never read
   temperature or ε_p from it alone. `docs/research/slice-heat-check-2026-12-24.md`, Result. Next by the outcome row: a sphere in 3D with heat:
-  **running next:** `docs/research/sphere-check-2026-12-24.md`, **frozen 2026-12-24**, WSL A task 2026-12-24-c, rule `scripts/sphere_rule.py`, reference = axisymmetric quads. R/64 in 3D does not fit WSL A's 23 GB.
+  done, next item: `docs/research/sphere-check-2026-12-24.md`, rule `scripts/sphere_rule.py`, reference = axisymmetric quads. R/64 in 3D does not fit WSL A's 23 GB.
+- **Sphere check (§84, §84.12, done 2026-12-25, 600 m/s): "spring open", then "spring decides".** No stage B, no bond work on the sphere until Peter decides. The second class rests on a badly designed condition (modeller's error, spec
+  Result): measured is a spring effect of only 1.1 % on R/32. u is 14–15 % off on R/32, slip 56–62 %; the slip error equals the slice's in µm, so it looks like resolution.
 - **Papers (Peter, 2026-12-24):** whether one or two papers, and on what, is decided only once there is a bonding model. No paper work before that.
 - **Also open (Peter):** the stopping rule is **parked, not accepted (2026-12-25); do not press**; draft `docs/research/stopping-rule-2026-12-25.md`
   (three attempts at a converged bond on the slice; replaces section 6 of the bond note once accepted); the reduced-order model
@@ -58,8 +60,8 @@ and are merged into this branch, then verified from the committed rows.
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §84 merged and recomputed; amendment 1 of the sphere check in force; waits for §84.12 |
-| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | 2026-12-24-c stage A done (§84: spring open, by 0.0004); **2026-12-25-a open** (R/32 at α 1.25, §84.12) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §84 merged and recomputed; §84.12 merged and recomputed; next step proposed: first bond test on the slice |
+| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | 2026-12-24-c stage A done (§84: spring open, by 0.0004); 2026-12-25-a done (§84.12); none open; two questions wait for Peter |
 | WSL B | — | none open |
 
 ## Open for Peter

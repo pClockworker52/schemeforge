@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-25-a (open; amendment 1 approved by Peter 2026-12-25): sphere at 600 m/s with the softer spring on R/32
+## Task 2026-12-25-a (done 2026-12-25, §84.12: "spring decides", no stage B; amendment 1 approved by Peter 2026-12-25): sphere at 600 m/s with the softer spring on R/32
 
 **Basis:** amendment 1 at the end of [../sphere-check-2026-12-24.md](../sphere-check-2026-12-24.md). §84's class stands and is not rewritten. Never edit the spec.
 

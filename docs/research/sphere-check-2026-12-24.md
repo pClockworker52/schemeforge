@@ -183,3 +183,27 @@ Section 6 asks for R/32 at α 1.25 and a new judgement, but gives no rule for it
    "ready for a bond on the sphere".
 7. **Prediction (modeller):** on course 0.77, spring decides 0.20, invalid 0.03. Guard on R/32 between 0.008 and 0.03: 0.75.
 8. **Write-up:** §84.12, added below §84; §84's class is not rewritten.
+
+## Result of amendment 1 (2026-12-25, modeller; §84.12)
+
+**Class: "spring decides", at both readings.** Recomputed from `sphere_spring_u.csv` with the frozen rule. Five of six conditions hold; the line at α 1.25 misses the quads by 0.134 / 0.133 (limit 0.10). The class stands. Outcome row: no stage B, no bond
+work on the sphere; Peter decides.
+
+**Error of the modeller in the rule.** The line assumes that the error halves with the spacing. With s(R/16) = 0.407, known when the amendment was written, the soft line could only pass for s(R/32) between about 0.16 and 0.25 (error shape as computed).
+The run gave **0.138, closer to the quads, and failed for it.** This could have been seen beforehand with the known R/16 value, and the planted cases (0.41, then 0.165) sat just inside the window. The line must not be used again as a condition without a test of
+the window. The class is not rewritten for this; it means that the class says less than its name.
+
+**What was measured, whatever the class:**
+- The spring moves u by 1.1 % on R/32 (4.8 % on R/16). It does not decide u there.
+- u is 14–15 % off on R/32 with either spring. Whether it arrives cannot be tested on this machine.
+- Slip is 56–62 % off with either spring, stretch 25 %.
+
+**The slip's error is the slice's (post hoc, committed rows, 600 m/s with heat, α 5).** Largest slip minus the quads' largest:
+
+| | R/16 | R/32 | R/64 | Quads' largest slip |
+|---|---|---|---|---|
+| Slice | 0.038 R | 0.015 R | 0.006 R | 0.091 R |
+| Sphere | 0.032 R | 0.014 R | not possible | **0.029 R** |
+
+- **So the simplest reading is resolution, not a fault of its own on the sphere:** the same error in µm, on a slip three times smaller. On the slice it falls with every mesh. Compared are the largest values only; bin by bin is not checked (the slip per bin is not in the committed rows).
+- **Consequence:** on R/32 the sphere cannot carry a bond rule that reads the slip. The slice can, on R/64.
