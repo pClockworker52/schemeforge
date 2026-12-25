@@ -1,6 +1,6 @@
-# Slice bond check, 2026-12-25: does a bond, and the way it tears, settle on the thin slice? (draft)
+# Slice bond check, 2026-12-25: does a bond, and the way it tears, settle on the thin slice? (frozen)
 
-Status: **DRAFT, not frozen** (second version, 2026-12-25: bonded spots stick, bond from first contact). `kind = check`. No hunch, no budget slot. Asked for by Peter, 2026-12-25: "Draft the slice bond test", "Build the stick rule and test it".
+Status: **Frozen 2026-12-25 (Peter: "Freeze the slice bond test"), as drafted in 7d824b8** (second version: bonded spots stick, bond from first contact). At the freeze only the trials of section 8 had been run, all on R/16. `kind = check`. No hunch, no budget slot. Asked for by Peter, 2026-12-25: "Draft the slice bond test", "Build the stick rule and test it".
 
 ## In plain words
 

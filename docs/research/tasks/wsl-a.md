@@ -5,6 +5,20 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-25-b (open; spec frozen 2026-12-25): slice bond check
+
+**Basis:** spec [../slice-bond-check-2026-12-25.md](../slice-bond-check-2026-12-25.md) (frozen as drafted in 7d824b8). The spec holds over the task. Never edit the spec. No friction where nothing is bonded, no start time, no stretch limit, no 800 m/s.
+**Answers to §84.12's questions:** no 800 m/s on the sphere; no separate search for the cause of the sliding.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Design note and preflight,** committed before any code: the three keys (`bond.gap_tol`, `bond.stick` in the facet contact, `bond.track`) on a new branch off `cs31-usr1sph` a40ff90bf; what each record slot holds; how the sliding work enters the
+   energy balance; deck lines on §83's H1 slice decks; memory and disk for three R/64 runs side by side. Write your own code; the modeller's scratch build is not a template. If the spec is unclear or wrong, stop and ask; no workaround.
+3. **Rungs B6, B1, B2, B3, B4, B5.** If one fails or cannot be built as written, stop and ask.
+4. **Main runs** of section 2: R/16 and R/32 with B7, then the three R/64. Run and validity rows committed before the formed patch or the strength left is read on R/32 or R/64.
+5. **Class** with `scripts/slice_bond_rule.py`, then the second reading (156 nm).
+6. **Reported items** (section 7), with the map "strength left" on the three meshes and the outlines as pictures.
+7. **Write-up §85:** deviations first, rungs, class, outcome row, prediction against result, what was read. Push and stop.
+
 ## Task 2026-12-25-a (done 2026-12-25, §84.12: "spring decides", no stage B; amendment 1 approved by Peter 2026-12-25): sphere at 600 m/s with the softer spring on R/32
 
 **Basis:** amendment 1 at the end of [../sphere-check-2026-12-24.md](../sphere-check-2026-12-24.md). §84's class stands and is not rewritten. Never edit the spec.
