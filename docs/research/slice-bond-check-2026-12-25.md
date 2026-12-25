@@ -122,6 +122,10 @@ In the modeller's scratch build, all on **R/16** only, 600 m/s, to 75 ns. The to
 anything pulls on it, and how much of it there is depends on the start time. "After 28 ns this is small" (section 1) is wrong at the rim. Candidate cure, not built or tried in the facet contact: a bonded point sticks while pressed, up to the
 metal's shear strength (eq. 12, option `bond.stick`, so far only in the pair contact).
 
+**This was known (asked by Peter, 2026-12-25; missed when this draft was written).** §37 found that slip gathered while pressed damages the bond without any work being done, and DECISIONS 2026-11-22 calls sticking the better law. CS-23 then tried
+sticking in the pair contact with the old strength law: **refuted at every δ_c**, the rebound still changed with the mesh (R/8 to R/32). So sticking cures this fault of the law, not the dependence on the mesh. What differs now: facet contact,
+and a strength law and heat under which the unbonded slice settles (§83). Whether that is enough can only be read on R/32 and R/64.
+
 **Read:** everything on R/16, including patch and opening. **Nothing bonded has been run on R/32 or R/64.** The toughness values, the start time and the tolerance were chosen from these trials.
 
 ## 9. Self-attack
