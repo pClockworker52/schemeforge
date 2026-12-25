@@ -1,6 +1,6 @@
 # Stopping rule for the converged bond, 2026-12-25 (draft)
 
-Status: **DRAFT, not in force.** Peter accepts, changes or rejects it (Peter, 2026-12-25: "Draft the stopping rule").
+Status: **DRAFT, not in force; parked by Peter on 2026-12-25.** No limit applies. Peter takes it up again when they want to; do not press. Origin (Peter, 2026-12-25: "Draft the stopping rule").
 Once accepted it replaces section 6 of `bond-proof-question-2026-12-22.md`, whose test was overtaken by §78 to §83 (that rule was never accepted).
 
 ## In plain words
