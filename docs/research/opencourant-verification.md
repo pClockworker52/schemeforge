@@ -12152,7 +12152,7 @@ indentation 3.45 µm, largest T 560 K inside the sphere (quads 444 mN, 3.46 µm,
 | invalid | 0.03 | no |
 | guard on R/32 between 0.008 and 0.03 | 0.75 | **yes** (0.011) |
 
-**Shown:** on R/32 the spring no longer matters for u at 600 m/s, and with either spring u is still 14–15 % off. **Not shown:** where u ends on finer meshes; the two lines disagree with each other by more than the limit allows. Nothing is known of 800 m/s on the sphere.
+**Shown:** on R/32 the spring no longer matters for u at 600 m/s, and with either spring u is still 14–15 % off. **Not shown:** where u ends on finer meshes; the two lines end 5 % and 13 % below the quads on average. Nothing is known of 800 m/s on the sphere.
 
 **Files:** `results/sphere_spring_{u,checks,class,bond,line}.csv`, `sphere_spring_deck_diff.md`; new rows in `sphere_{runs,guard,u,state,rep,layers,direction,outline_600}.csv`. Code: `sp_spring.py` (before the run), `sp_soft.py` (after the class); rule `scripts/sphere_spring_rule.py`, unchanged.
 **Read:** the task, amendment 1, own rows, §82's rows. No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not edited. **Stopped.**
