@@ -60,7 +60,7 @@ and are merged into this branch, then verified from the committed rows.
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §84 merged and recomputed; §84.12 merged and recomputed; slice bond check drafted (`docs/research/slice-bond-check-2026-12-25.md`), **not ready to freeze**: sliding after bonding tears the rim, start time decides; stick rule proposed to Peter |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §84 merged and recomputed; §84.12 merged and recomputed; slice bond check drafted (`docs/research/slice-bond-check-2026-12-25.md`, second version with sticking bonds from first contact), **waits for Peter's freeze** |
 | WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | 2026-12-24-c stage A done (§84: spring open, by 0.0004); 2026-12-25-a done (§84.12); none open; two questions wait for Peter |
 | WSL B | — | none open |
 
