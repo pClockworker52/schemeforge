@@ -12094,3 +12094,65 @@ Block, judged bins, against R/256 quads **at the same depth**.
 - **Code:** scripts fork `cs14-bondpt`: `sp_cs32.py`, `sp_run.py` (before any run), `sp_moment.py`, `sp_post.py` (after the class); rule `scripts/sphere_rule.py`.
 - **Read:** the spec and the task; §57, §61, §83; the I1 decks and runs of §61; §81's quad decks; own runs.
 - No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not edited. **Stopped.**
+
+### 84.12 Second judgement at 600 m/s: "spring decides", because the line at the softer spring misses the quads. The spring itself hardly matters on R/32 (task 2026-12-25-a; amendment 1 of the spec)
+
+**State: finished 2026-12-25. No stage B, so there is no 84.13.** The class of §84 stands and is not rewritten.
+
+| Condition ("on course" needs all, at both readings) | Interpolated | Nearest frame | Limit | Met |
+|---|---|---|---|---|
+| Gap at α 5 falls, R/8 to R/16, R/16 to R/32 | 0.67, 0.43 | 0.66, 0.43 | ≤ 0.8 | yes |
+| Gap at α 1.25 falls, R/16 to R/32 (0.407 to **0.138**) | 0.34 | 0.34 | ≤ 0.8 | yes |
+| Spring guard on R/32 | **0.011** | 0.011 | ≤ 0.05 | yes |
+| Guard R/32 over guard R/16 | 0.23 | 0.23 | ≤ 0.5 | yes |
+| Line through R/16 and R/32, α 5 | 0.067 | 0.066 | ≤ 0.10 | yes |
+| **Line through R/16 and R/32, α 1.25** | **0.134** | **0.133** | ≤ 0.10 | **no** |
+| **Class** | | | | **spring decides** |
+
+- **The class follows from one condition of six, and not from a close call:** 0.134 against 0.10, the same at both readings. The choice of the frame plays no part this time.
+- **The class's name does not describe what was found.** The spring's effect on u falls from 4.8 % on R/16 to 1.1 % on R/32, to 0.23 of its value, about what the slice did without heat (0.24 and 0.23). On R/32 both springs give nearly the same flow, with a gap of 0.149 and 0.138.
+- **Outcome row:** no stage B and no bond work on the sphere; Peter decides.
+
+**Why the soft line misses (reported, computed after the class; it changes nothing).** The line assumes that the error halves when the spacing halves. At α 1.25 it fell to 0.34, at α 5 to 0.43. An error that falls faster than assumed makes the line
+overshoot: both lines end below the quads (mean −5.2 % at α 5, −13.4 % at α 1.25; at most 0.14 µm, at 0.75–0.80 R). So the condition failed because R/16 with the soft spring is far off, not because R/32 is.
+
+| Case (committed rows) | Error R/32 over R/16 | Gap of the line | Side of the quads | Gap on R/64 |
+|---|---|---|---|---|
+| Sphere 600, α 5 / α 1.25 | 0.43 / 0.34 | 0.067 / **0.134** | below / below | not run |
+| Slice without heat 600, α 5 / α 1.25 | 0.41 / 0.36 | 0.024 / 0.036 | below / below | 0.017 / 0.016 |
+| Slice without heat 800, α 5 / α 1.25 | 0.41 / 0.34 | 0.020 / 0.032 | below / below | 0.015 / 0.015 |
+
+- **The slice shows the same pattern:** its soft line overshoots more than the stiff one, yet R/64 came out equally good with both springs. There the line said less than the mesh behind it. Whether the same holds on the sphere is **not known**; R/64 is out of reach there.
+- Taken as an error that falls with the spacing squared, the same two meshes give a gap of 0.082 (α 5) and 0.049 (α 1.25). This is one more assumption made after the result, and no evidence for either.
+
+**Run S32-1.25-600.** The deck differs from S32-5-600 only in `tl.hg_alpha` (`results/sphere_spring_deck_diff.md`). Valid: normal end, rebound 21.33 ns, energy balance 1.000, mass unchanged, zigzag 0.003 s (limit 0.05). 7.4 h on 24 threads, 13.4 GB. Peak force 443 mN,
+indentation 3.45 µm, largest T 560 K inside the sphere (quads 444 mN, 3.46 µm, 565 K); spring energy 0.0016 of the impact energy against 0.0053 at α 5. Largest difference of u between directions 1.9 % (α 5: 1.5 %).
+
+**Before the run was read:** the u rows at both readings were committed (bc50ca2). They agree with `sphere_moment.csv` and `sphere_u.csv` within 10⁻¹⁶, and the planted classes of the rule come out right.
+
+**What a bond needs, on R/32 (reported; nearest frame; gaps against R/256 quads, layers at equal depth)**
+
+| Quantity | Spring guard R/16 | Spring guard R/32 | Gap R/32, α 5 / α 1.25 | Largest on R/32, α 5 / α 1.25 (quads) |
+|---|---|---|---|---|
+| Stretch | 0.124 | 0.043 | 0.259 / 0.251 | 0.177 / 0.188 (0.164) |
+| **Slip, R** (19 bins) | 0.255 | **0.057** | **0.558 / 0.621** | 0.043 / 0.044 (0.029) |
+| Temperature rise, first layer | 0.047 | 0.050 | 0.476 / 0.427 | 236 / 217 K (145 K) |
+| Temperature rise, second / third layer | 0.077 / 0.064 | 0.038 / 0.036 | 0.016 / 0.047; 0.012 / 0.038 | |
+| ε_p, first / second / third layer | 0.039 / 0.056 / 0.051 | 0.028 / 0.021 / 0.024 | 0.212 / 0.182; 0.026 / 0.044; 0.024 / 0.045 | |
+
+- **The spring is not what makes the slip wrong.** It moves the slip by 6 % on R/32, but the slip is 56–62 % too large with either spring. The same holds for the stretch (4 % against 25 %).
+- **Slip is over 19 bins here, 16 in 84.7:** there R/8 had to have a value too. Hence 0.558 here and 0.591 there for the same run.
+- **The first layer stays too hot with either spring.** Its guard does not fall with the mesh.
+- **The compressed skin at the contact's edge** (0.95–1.00 R) stays: −0.13 at α 1.25, −0.12 at α 5, quads +0.01.
+
+| Prediction (modeller) | Probability | Result |
+|---|---|---|
+| on course | 0.77 | no |
+| **spring decides** | 0.20 | **yes** |
+| invalid | 0.03 | no |
+| guard on R/32 between 0.008 and 0.03 | 0.75 | **yes** (0.011) |
+
+**Shown:** on R/32 the spring no longer matters for u at 600 m/s, and with either spring u is still 14–15 % off. **Not shown:** where u ends on finer meshes; the two lines disagree with each other by more than the limit allows. Nothing is known of 800 m/s on the sphere.
+
+**Files:** `results/sphere_spring_{u,checks,class,bond,line}.csv`, `sphere_spring_deck_diff.md`; new rows in `sphere_{runs,guard,u,state,rep,layers,direction,outline_600}.csv`. Code: `sp_spring.py` (before the run), `sp_soft.py` (after the class); rule `scripts/sphere_spring_rule.py`, unchanged.
+**Read:** the task, amendment 1, own rows, §82's rows. No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not edited. **Stopped.**
