@@ -1,6 +1,6 @@
 # Slice bond check, 2026-12-25: does a bond, and the way it tears, settle on the thin slice? (draft)
 
-Status: **DRAFT, not frozen.** `kind = check`. No hunch, no budget slot. Asked for by Peter, 2026-12-25: "Draft the slice bond test".
+Status: **DRAFT, NOT READY TO FREEZE (2026-12-25):** the start time, set by hand, decides whether the bond holds (section 8, last rows). Sections 1 to 6 have to change first. `kind = check`. No hunch, no budget slot. Asked for by Peter, 2026-12-25: "Draft the slice bond test".
 
 ## In plain words
 
@@ -113,7 +113,14 @@ In the modeller's scratch build, all on **R/16** only, 600 m/s, to 75 ns. The to
 | the same, δ_c 94 nm | tears from the rim inwards from 45 to 54 ns; a core of 0.27 R half width stays, stretched to 99 % of δ_c |
 | the same, δ_c 125 / 156 / 250 nm | holds; patch 0.84 / 0.86 / 0.86 R; opening at the rim 0.12 / 0.11 / 0.10 µm, in the middle about 0.01 µm |
 | energy check | rebound energy without a bond 0.24 J/m; tearing work of the patch 0.18 J/m at 94 nm, 0.24 at 125, 0.29 at 156: the limit lies where the two are equal |
-| weak bond 63 nm; tough bond at α 1.25, at start 25 ns, at tolerance 0.1 | still running when this was committed |
+| weak bond, 63 nm | tears completely: the rim at 31 to 34 ns, the rest at 44 ns |
+| tough bond, tolerance 0.1 | holds; patch 0.035 smaller, opening within 0.10 |
+| tough bond, α 1.25 | holds; patch within 0.04, **opening differs by 0.18** (R/16) |
+| **tough bond, start 25 ns instead of 28** | **tears completely:** the rim at 31 to 32 ns, the rest at 48 to 49 ns |
+
+**What the last rows show:** at the rim the opening is almost all sliding while the surfaces are still pressed together (0.10 of 0.11 µm in the holding run; at the earlier start all of it, 0.16 µm). So sliding after bonding tears the rim before
+anything pulls on it, and how much of it there is depends on the start time. "After 28 ns this is small" (section 1) is wrong at the rim. Candidate cure, not built or tried in the facet contact: a bonded point sticks while pressed, up to the
+metal's shear strength (eq. 12, option `bond.stick`, so far only in the pair contact).
 
 **Read:** everything on R/16, including patch and opening. **Nothing bonded has been run on R/32 or R/64.** The toughness values, the start time and the tolerance were chosen from these trials.
 
