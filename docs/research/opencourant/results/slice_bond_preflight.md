@@ -84,3 +84,13 @@ bond.gap_tol = 0.2, bond.stick = on, bond.track = on`. `bond.skin` is required b
 ## E. Open points
 
 None that stops the work. The dead band in A is the spec's own wording and is reported.
+
+## F. After the rungs: B1 fails as written on the slice; stopped (engine a67c2b8ce, rows `slice_bond_rungs.csv`)
+
+- **B2 to B6 pass.** B2 work 0.9997 of the exact value at 0.1 s, no point bonds at 0.3 s. B3 shear stress 1.0000, pulling work 0.9986. B4 largest deviation 0.34 %. B5 rho_A / rho_W 1.0000 / 0.9998 (K1A05) and 1.0014 / 1.0014 (K1U05). B6 5 of 5.
+- **B1, K1A05: passes.** No byte differs outside the known spots.
+- **B1, H16-5-600 on 8 threads as in section 83: 105 bytes of `hvi_interface.bin` differ.** All are in the four summed body forces fx, fz, at most 2.3e-16 relative. Every particle value, `tl_diag.csv` and the time history are identical.
+- **Cause: the order in which 8 threads add up, not the new code.** The old build against section 83's own run differs by 98 bytes, and against itself by 113, in the same four sums. On 1 thread new against old: 0 bytes in that file.
+- The spec excepts only date and label spots, so the limit is not met as written. The same was found in section 59.3 and settled there by Peter (bonded-impact amendment 3) for that check only. Not carried over here without asking.
+- **Reported, K1 with p_E = 0:** rho_A 0.125 / 0.107. The deck starts with the faces touching and tilts them open at 10-11 ns; with p_E = 0 everything bonds before the tilt and is torn by it. The deck does not suit that setting; it says nothing about the tolerance.
+- B7 and all bonded slice runs: not started.
