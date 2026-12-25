@@ -174,3 +174,20 @@ settles 0.42, forms, tearing open 0.28, invalid 0.09, settles, one-sided 0.08, s
 ## 12. Who computes
 
 WSL A, after the freeze: design note and preflight, build of the three keys on a new branch, B6, B1 to B5, then the main runs with B7, validity rows, class, second reading, reported items, write-up as §85. No stop before the class if all rungs pass.
+
+## Amendment 1 (2026-12-25; PROPOSED by the modeller, in force only if Peter approves; after the rung rows, before any bonded slice run)
+
+**Found by WSL A** (`opencourant/results/slice_bond_preflight.md` F, `slice_bond_rungs.csv`): B2 to B6 pass. B1 passes on K1A05. On H16-5-600 with 8 threads 105 bytes of `hvi_interface.bin` differ, all in four summed body forces, at most 2.3e-16 relative.
+The old build differs from itself in the same four sums (113 bytes); on 1 thread new and old agree in every byte of that file. So the order in which the threads add up is the cause, not the new code.
+
+**Proposed: B1 is judged at run-to-run level,** as in bonded-impact amendment 3 (2026-12-10). New against old may differ only
+
+- in the known date and label spots;
+- on several threads, in summed body forces of `hvi_interface.bin` in which two runs of the old build differ too, by at most 1e-15 relative;
+
+and on 1 thread every byte of that file must agree. Particle values, `tl_diag.csv` and the time history must be identical on any number of threads. **On this reading B1 passes.**
+
+"Byte for byte" was the modeller's wording, although the same finding was already on record (§37, §59.3). The limit is relaxed after the rows were read. No bonded slice run exists yet, so it cannot steer the class. Nothing else changes.
+
+**Noted, not changed:** a point that bonds at a gap and is then pressed flat feels no pull until it is back at that gap (preflight A: up to 125 / 62 / 31 nm on R/16 / 32 / 64). The spec says so and the trials of section 8 had it too. It shrinks with the mesh; the runs without
+tolerance show its size.
