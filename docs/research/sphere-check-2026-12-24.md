@@ -149,3 +149,37 @@ In the modeller's scratch build (53ce98fd6 with the starter line and the output 
 
 WSL A, after the freeze: preflight, S6, S1, S2, S5, S3, S4, stage A, class, stage B if due, reported items, write-up as §84. Run and validity rows are committed before any u of the sphere is read (S3 and S4 excepted). If all rungs
 pass, no stop before the class. Only one R/32 run at a time.
+
+## Amendment 1 (2026-12-25, modeller): judging again after "spring open". PROPOSED, in force once Peter says so
+
+**Why:** §84 gives "spring open" at 600 m/s, guard 0.0504 against 0.05. The modeller's recomputation from `sphere_u.csv` agrees. **The class stands.** Section 4 said "at the run's own rebound" but not how to read it between two frames; that gap is
+the modeller's. It is not closed in hindsight, because the other readings are now known to change the class.
+Section 6 asks for R/32 at α 1.25 and a new judgement, but gives no rule for it. This is the rule.
+
+**Written with knowledge of §84,** including the interpolated values and the R/16 run at α 1.25 (gap 0.408). Nothing of R/32 at α 1.25 exists yet.
+
+1. **Run:** S32-1.25-600, set-up as S32-5-600 except α = 1.25. Alone, about 8 h, 13.4 GB. Same frames, same validity.
+2. **Moment:** u is judged at two readings: **linear between the two frames around the own rebound**, and the **nearest frame**. **Both must pass.** So no choice of frame can decide the class again. The quads are read the same way.
+   The interpolated u rows of all existing runs are committed before the new run is read.
+3. **Rule** (code with planted tests: `scripts/sphere_spring_rule.py`), bins 0–19. g = gap on a mesh, s = the same at α 1.25, guard = ε(α 1.25, α 5):
+
+| Class | Rule |
+|---|---|
+| **invalid** | the run fails validity |
+| **on course** | at both readings: g falls to 0.8 or less at both refinements; s(R/32) ≤ 0.8 s(R/16); **guard(R/32) ≤ 0.05 and ≤ half of guard(R/16)**; the lines through R/16 and R/32 at α 5 **and** at α 1.25 each within 0.10 of the quads |
+| **spring decides** | anything else |
+
+4. **Where the half comes from:** on the slice without heat the spring's effect falls 0.018, 0.004, 0.002 at 600 and 0.028, 0.006, 0.002 at 800 m/s (R/16, R/32, R/64), to about a quarter on R/32. With today's law, where nothing settled, it only fell
+   to 0.54 (0.296 to 0.161). Planted cases with 1 % scatter: right in 99 % of trials.
+5. **"Right answer" cannot come out:** the steps between meshes grew (0.132, then 0.173), and this run does not change them.
+
+| Class | Next |
+|---|---|
+| **on course** | stage B (800 m/s, the same four runs), judged by section 5, with u interpolated to the own rebound; the nearest frame is reported beside it. A guard above 0.05 there goes to Peter |
+| **spring decides** | no stage B and no bond work on the sphere; Peter decides |
+| **invalid** | tables to Peter |
+
+6. **Reported:** stretch, slip and layer temperatures as in §84.6 and §84.7 with their guards on R/32. **The slip matters most:** on R/32 it is 59 % off, and on R/16 the spring moves it by 27 %. A bond rule needs the slip, so "on course" for u is not
+   "ready for a bond on the sphere".
+7. **Prediction (modeller):** on course 0.77, spring decides 0.20, invalid 0.03. Guard on R/32 between 0.008 and 0.03: 0.75.
+8. **Write-up:** §84.12, added below §84; §84's class is not rewritten.
