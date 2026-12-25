@@ -5,7 +5,20 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-24-c (open; spec frozen 2026-12-24): sphere check in 3D
+## Task 2026-12-25-a (open; amendment 1 approved by Peter 2026-12-25): sphere at 600 m/s with the softer spring on R/32
+
+**Basis:** amendment 1 at the end of [../sphere-check-2026-12-24.md](../sphere-check-2026-12-24.md). §84's class stands and is not rewritten. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Before the new run is read:** commit the u rows at both readings (linear between the two frames around the own rebound; nearest frame) for S8-5, S16-5, S16-1.25, S32-5 and the R/256 quads at 600 m/s.
+   Check them against `sphere_moment.csv`. Run `scripts/sphere_spring_rule.py` (planted classes right).
+3. **Run S32-1.25-600:** S32-5-600 with α 1.25, nothing else changed (deck difference committed). Alone, about 8 h, 13.4 GB. Run and validity rows committed before u is read.
+4. **Class** with `classify` from `scripts/sphere_spring_rule.py`, both readings.
+5. **Stage B** (800 m/s: R/8, R/16 at α 5 and 1.25, R/32 at α 5) only if the class is "on course". Judged with `scripts/sphere_rule.py`, u interpolated to the own rebound, nearest frame beside it. A guard above 0.05 goes to Peter.
+6. **Reported:** stretch, slip and layer temperatures with their guards on R/32; at 800 m/s the items of section 7.
+7. **Write-up §84.12,** below §84 (stage B as §84.13). Push and stop.
+
+## Task 2026-12-24-c (stage A done, §84; continued by 2026-12-25-a; spec frozen 2026-12-24): sphere check in 3D
 
 **Basis:** spec [../sphere-check-2026-12-24.md](../sphere-check-2026-12-24.md) (frozen as drafted in c3b46e7). The spec holds over the task. Never edit the spec. H1 only; no cap, friction, bond or conduction.
 

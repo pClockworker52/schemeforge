@@ -57,8 +57,8 @@ and are merged into this branch, then verified from the committed rows.
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §84 merged and recomputed; amendment 1 of the sphere check proposed |
-| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | 2026-12-24-c stage A done (§84: spring open, by 0.0004); **waits for Peter on amendment 1** |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §84 merged and recomputed; amendment 1 of the sphere check in force; waits for §84.12 |
+| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | 2026-12-24-c stage A done (§84: spring open, by 0.0004); **2026-12-25-a open** (R/32 at α 1.25, §84.12) |
 | WSL B | — | none open |
 
 ## Open for Peter

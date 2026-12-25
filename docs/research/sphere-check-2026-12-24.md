@@ -150,7 +150,7 @@ In the modeller's scratch build (53ce98fd6 with the starter line and the output 
 WSL A, after the freeze: preflight, S6, S1, S2, S5, S3, S4, stage A, class, stage B if due, reported items, write-up as §84. Run and validity rows are committed before any u of the sphere is read (S3 and S4 excepted). If all rungs
 pass, no stop before the class. Only one R/32 run at a time.
 
-## Amendment 1 (2026-12-25, modeller): judging again after "spring open". PROPOSED, in force once Peter says so
+## Amendment 1 (2026-12-25, modeller): judging again after "spring open". in force (Peter, 2026-12-25: "Approve amendment 1"), as proposed in 90ccf81
 
 **Why:** §84 gives "spring open" at 600 m/s, guard 0.0504 against 0.05. The modeller's recomputation from `sphere_u.csv` agrees. **The class stands.** Section 4 said "at the run's own rebound" but not how to read it between two frames; that gap is
 the modeller's. It is not closed in hindsight, because the other readings are now known to change the class.
