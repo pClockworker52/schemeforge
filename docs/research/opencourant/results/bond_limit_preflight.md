@@ -104,3 +104,19 @@ Names: `P<n>-<alpha>-p<phi>`, with `-t250` for 250 nm and `-d0.5` for half the t
 ## I. Open points
 
 None that stops the work. Two are watched: phi_h above 1 (F) and the apparent opening after sliding (C).
+
+## J. Amendment 1 (added 2026-12-26 after Peter approved it; before any run to 100 ns)
+
+- **Decks:** a run to 100 ns is the same deck with the end time 1.0e-07 in `/RUN` and `-e100` in its name. Nothing else changes. The runs to 75 ns and their rows stay.
+- **Reading of a run** (share left from the last record of the point history):
+  1. below 0.5 at any record after the cylinder's rebound: **torn.** Its share left enters the ladder.
+  2. at least 0.5 at 100 ns and changed by less than 0.02 between 93 and 100 ns: **holds.**
+  3. at least 0.5 at 100 ns and still changing: **creeping.** It enters the ladder as 0; the measured share stands beside it.
+  4. a run to 75 ns with 0.5 or more left enters no ladder; its repeat to 100 ns does.
+- **R/16 at 0.837 to 75 ns:** its share left stays unread; the run to 100 ns replaces it. Its row stays "not valid" as committed.
+- **Validity:** the change of the share left is a reported number (68 to 75 ns in the old runs, 93 to 100 ns in the new ones). Any other failed limit in a ladder run of stage A still stops the work.
+- **Second count (point 7):** every ladder is also read with creeping runs at their measured share. Runs are chosen by the first count only. So the bracket of the second count can stay wide where a creeping run lies next to the limit, and the class can then differ
+  through the bracket width (1.07) alone. If that happens, it is said beside the class. No extra run is started for it.
+- **Order of the runs:** R/32 at 0.592 (the committed choice) starts beside the repeats at 1.0 and 0.7. If 0.7 turns out not to hold, 0.592 is no longer the rule's choice; its share is then not read before the rule asks for it.
+- **Check of the repeats:** particle positions of the repeat and of the 75 ns run at the same time are compared for R/16 at 1.0 (reported).
+- **Disk:** a third more per run, 0.2 / 0.75 / 2.8 GB; what is left to run needs about 30 GB.
