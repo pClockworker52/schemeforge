@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-25-b (open; spec frozen 2026-12-25): slice bond check
+## Task 2026-12-25-b (done 2026-12-26, §85: "settles, one-sided"; spec frozen 2026-12-25): slice bond check
 
 **Basis:** spec [../slice-bond-check-2026-12-25.md](../slice-bond-check-2026-12-25.md) (frozen as drafted in 7d824b8). The spec holds over the task. Never edit the spec. No friction where nothing is bonded, no start time, no stretch limit, no 800 m/s.
 **Answers to §84.12's questions:** no 800 m/s on the sphere; no separate search for the cause of the sliding.
