@@ -5,7 +5,7 @@ Earlier versions: docs/handoff-archive.md (verbatim copies, the latest from 2026
 **Start the next session with:** "Read docs/HANDOFF.md." Then read **docs/REVIEW-BRIEF.md** (orientation: goals,
 rules, what converges, what was tried, open questions), docs/STATUS.md (top) and the newest DECISIONS entries.
 
-Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep it in step). Two sessions may write:
+Branch: `claude/exciting-fermi-qy077p` (`main` holds the state of 2026-12-26, PR 1; after each finished step the cloud session offers Peter a pull request, merged with a merge commit; WSL A opens none). Two sessions may write:
 `git fetch` and fast-forward before every commit; never force-push. WSL results arrive on `coldspray/opencourant-sph`
 and are merged into this branch, then verified from the committed rows.
 
