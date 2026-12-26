@@ -61,7 +61,7 @@ and are merged into this branch, then verified from the committed rows.
 | Session | Where | Open task |
 |---|---|---|
 | Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §84 merged and recomputed; §84.12 merged and recomputed; slice bond check drafted (`docs/research/slice-bond-check-2026-12-25.md`, second version with sticking bonds from first contact), **frozen 2026-12-25**, WSL A task 2026-12-25-b, §85 |
-| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | 2026-12-24-c stage A done (§84: spring open, by 0.0004); 2026-12-25-a done (§84.12); **open: 2026-12-25-b** (slice bond check, §85) |
+| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | 2026-12-24-c stage A done (§84: spring open, by 0.0004); 2026-12-25-a done (§84.12); **running: 2026-12-25-b** (slice bond check, §85; rungs B1 to B6 pass, B1 by amendment 1) |
 | WSL B | — | none open |
 
 ## Open for Peter
