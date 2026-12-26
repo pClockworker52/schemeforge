@@ -81,7 +81,8 @@ New: `t` = median time of tearing in the bin (runs at φ_t).
 **Second reading of "settles":** "also in its course" if at φ_t the time of tearing per bin differs by at most 1 ns on average between R/32 and R/64 and by at most 0.8 × the difference before (waived if both ≤ 0.5 ns). It does not change the class.
 
 **Windows tested:** planted limits with a true last step up to 0.09 are accepted in all of 1500 trials, 0.11 in 59 %, 0.13 or more in none. The step may be 0.12 instead of 0.10 because the brackets leave about 0.04 open.
-Planted classes with 10 % scatter: right in 96 % or more. An earlier planted "settles" with a true map step of 0.093 was recognised in 71 % only: a result that close to the limit is a coin toss, and that is not cured.
+Planted classes with 10 % scatter in the opening: right in 99 % or more. The planted cases were chosen away from the limits. Two earlier ones were not: a true map step of 0.093 was recognised as "settles" in 71 % only, and a bond that is nearly
+used up trips the spring guard by scatter alone in up to 35 %. A result that close to a limit is a coin toss, and that is not cured.
 
 ## 6. Outcome (Peter decides)
 

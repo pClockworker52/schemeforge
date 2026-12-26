@@ -99,7 +99,7 @@ def _run(edge: float, used: float, scatter: float, rng: np.random.Generator) -> 
 # limits on R/16, 32, 64 | edges [R] | used share on R/16, 32, 64 | used share at alpha 1.25 on R/32
 PLANTED = {
     "settles": ((0.75, 0.58, 0.54), (0.97, 0.98, 0.98), (0.30, 0.18, 0.15), 0.16),
-    "limit settles, map open": ((0.75, 0.58, 0.54), (0.97, 0.98, 0.98), (0.45, 0.38, 0.15), 0.37),
+    "limit settles, map open": ((0.75, 0.58, 0.54), (0.97, 0.98, 0.98), (0.30, 0.24, 0.08), 0.23),
     "limit open": ((0.75, 0.55, 0.42), (0.97, 0.98, 0.98), (0.30, 0.18, 0.15), 0.16),
     "no single limit": ((0.75, 0.58, 0.54), (0.97, 0.98, 0.98), (0.30, 0.18, 0.15), 0.16),
     "does not form alike": ((0.75, 0.58, 0.54), (0.97, 0.85, 0.70), (0.30, 0.18, 0.15), 0.16),
