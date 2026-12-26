@@ -8,6 +8,7 @@ files or this file. Blind-list papers stay closed.
 ## Task 2026-12-26-a (open; spec frozen 2026-12-26): bond limit check
 
 **Basis:** spec [../bond-limit-check-2026-12-26.md](../bond-limit-check-2026-12-26.md) (frozen as drafted in 6476284). The spec holds over the task. Never edit the spec. No start time, no stretch limit, no friction where nothing is bonded, no 800 m/s.
+**Amendment 1** (end of the spec) holds: torn is torn, "holds" is judged at 100 ns on every mesh, all further runs go to 100 ns.
 
 1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
 2. **Design note and preflight,** committed before any code: the three keys (`bond.strength`, `bond.normal`, `bond.close`) on a new branch off `cs32-facetbond` a67c2b8ce; how sliding while open enters the energy balance; what the point history holds; deck lines;

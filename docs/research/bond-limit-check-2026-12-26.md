@@ -147,3 +147,26 @@ settles 0.33, limit settles, map open 0.17, **limit open 0.30**, no single limit
 
 WSL A, after the freeze: design note and preflight, three keys on a new branch off `cs32-facetbond` a67c2b8ce, C6, C1 to C5, C7, stage A, B1, B2, C, validity rows before the shares and maps of each stage are used, class, second reading, reported items, write-up as §86. The ladder needs the share left of each run to choose the next
 strength; that is allowed and every choice is a row.
+
+## Amendment 1 (2026-12-26, by the modeller; in force once Peter passes it to WSL A; written during stage A, before any R/64 run)
+
+**Found by WSL A:** C1 to C7 pass. On R/16 φ = 0.837 fails validity because its share left still changes by 0.103 between 68 and 75 ns (limit 0.02). Its share left was not read. Known at this point: R/16 torn at 0.7, holds at 1.0 (0.76 left); R/32 torn at 0.5, holds at 0.7 (0.87 left).
+
+**The gap in the spec (modeller):** close to its limit a bond tears slowly, and a ladder that is narrowed to the limit must meet such runs. Calling them invalid was wrong: they are the thing we look for.
+
+**Amended:**
+
+1. **Torn is torn.** A run whose share left is below 0.5 at any time counts as torn, whether it still changes or not. Damage never heals, so the share can only fall. Runs to 75 ns that are torn stay as they are.
+2. **"Holds" is judged at 100 ns, on every mesh:** share left at least 0.5 at 100 ns **and** changed by less than 0.02 between 93 and 100 ns.
+3. **Still tearing at 100 ns with 0.5 or more left ("creeping") counts as not holding** and enters the ladder as 0. A bond that is still tearing has not held. No longer run, no stop.
+4. **Repeat to 100 ns:** R/16 at 1.0 and 0.837, R/32 at 1.0 and 0.7. **All further runs go to 100 ns** straight away: the rest of the ladders, B1, B2, stage C with α 1.25, and the reported 250 nm runs.
+5. **Maps at φ_h** are compared at 100 ns on all meshes. The time of tearing at φ_t is read from the runs to 100 ns.
+6. The change of the share left is no longer a validity limit in any run; it is reported. All other validity limits stay.
+7. **Check on point 3:** the limits and the class are also computed with every creeping run counted as holding. If the class differs, both are reported, the class is marked "depends on creeping runs", and Peter decides.
+
+`scripts/bond_limit_rule.py` is unchanged. **Cost:** four runs repeated; R/64 about 9 h per set of three instead of 7.
+
+**Why not only extend the undecided runs (WSL A's option A):** then some limits would be judged at 75 ns and some at 100 ns. **Why not repeat everything (option B):** a torn bond stays torn.
+Seen before this amendment: the shares of stage A listed above, no share of φ = 0.837, nothing on R/64.
+
+**Noted, not changed:** the preflight's point C (after sliding, a tilted or curved surface shows an apparent opening of nanometres to tens of nanometres, against δ_c = 63 nm). It is reported at φ_h as planned there. If it is above 10 % of δ_c in the median of any bin that decides the class, say so next to the class.
