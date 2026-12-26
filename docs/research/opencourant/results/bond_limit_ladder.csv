@@ -30,3 +30,5 @@ choice,P32-5-p0.592-e100,32,0.592,63.0,,,"middle of 0.5 (torn) and 0.7 (holds), 
 "share, not in the ladder",P16-5-p0.7-t250-e100,16,0.7,250.0,0.9110526460020439,holds,start value,0.9110526460020439
 share,P32-5-p0.592-e100,32,0.592,62.99999999999999,0.5675856706898982,holds,middle of 0.5 and 0.7,0.5675856706898982
 "share, not in the ladder",P16-5-p0.5-t250-e100,16,0.5,250.0,0.7656808060250784,holds,start value,0.7656808060250784
+choice,P32-5-p0.544-e100,32,0.544,63.0,,,"middle of 0.5 (torn) and 0.592 (holds), ratio 1.1840",
+"share, not in the ladder",P16-5-p0.35-t250-e100,16,0.35,250.0,0.30853633504164846,torn,start value,0.30853633504164846
