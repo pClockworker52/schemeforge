@@ -1,6 +1,6 @@
-# Bond limit check, 2026-12-26: at which strength does a bond let go on the thin slice, and does that settle? (draft)
+# Bond limit check, 2026-12-26: at which strength does a bond let go on the thin slice, and does that settle? (frozen)
 
-Status: **DRAFT, not frozen.** `kind = check`. No hunch, no budget slot. Asked for by Peter, 2026-12-26: "Draft the follow-up test". Follows the slice bond check (§85).
+Status: **Frozen 2026-12-26 (Peter: "Freeze"), as drafted in 6476284.** At the freeze only the trials of section 8 had been run, all on R/16. `kind = check`. No hunch, no budget slot. Asked for by Peter, 2026-12-26: "Draft the follow-up test". Follows the slice bond check (§85).
 
 ## In plain words
 

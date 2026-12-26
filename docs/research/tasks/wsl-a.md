@@ -5,6 +5,20 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-26-a (open; spec frozen 2026-12-26): bond limit check
+
+**Basis:** spec [../bond-limit-check-2026-12-26.md](../bond-limit-check-2026-12-26.md) (frozen as drafted in 6476284). The spec holds over the task. Never edit the spec. No start time, no stretch limit, no friction where nothing is bonded, no 800 m/s.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Design note and preflight,** committed before any code: the three keys (`bond.strength`, `bond.normal`, `bond.close`) on a new branch off `cs32-facetbond` a67c2b8ce; how sliding while open enters the energy balance; what the point history holds; deck lines;
+   the ladder script with its choice rule. Write your own code. If the spec is unclear or wrong, stop and ask; no workaround.
+3. **Rungs C6, C1, C2, C3, C4, C5, C7.** If one fails or cannot be built as written, stop and ask.
+4. **Stage A** (R/16 and R/32 ladders, narrowed by the rule). Commit the validity row of a run before its share left is used; every choice of a strength is a row. **Stop and ask** if a weaker bond holds while a stronger one tears, or if a mesh has no limit between 0.1 and 1.
+5. **Stage B1** (three R/64 runs around L32), then **B2** (three more inside the pair) unless all three B1 runs hold or all tear.
+6. **Stage C** (R/16, R/32 at phi_h and phi_t; phi_h on R/32 at alpha 1.25). Commit all validity rows before a map is compared.
+7. **Class** with `scripts/bond_limit_rule.py`, then the second reading, then the reported items (section 7), with the ladder picture and the order of tearing.
+8. **Write-up §86:** deviations first, rungs, class, outcome row, prediction against result, what was read. Push and stop.
+
 ## Task 2026-12-25-b (done 2026-12-26, §85: "settles, one-sided"; spec frozen 2026-12-25): slice bond check
 
 **Basis:** spec [../slice-bond-check-2026-12-25.md](../slice-bond-check-2026-12-25.md) (frozen as drafted in 7d824b8). The spec holds over the task. Never edit the spec. No friction where nothing is bonded, no start time, no stretch limit, no 800 m/s.
