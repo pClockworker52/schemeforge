@@ -1,0 +1,2 @@
+check,task,valid_U05,valid_U025,f_U05,f_U025,branch,prediction_f_lt_0p5_P0.75,prediction_f025_gt_f05_P0.7
+"count-area-once amendment 1, pre-check U (spec 36c702b + amendment 1 f4052a3)",2026-12-04-a,1,1,0.05555555555555555,0.125,f < 0.5: under-count confirmed (no share build; modeller drafts a facet-type bond spec),1,1

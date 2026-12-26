@@ -1,0 +1,6 @@
+item,case,run,touched_to_over_R,touched_bin,last_bin
+bins,L at 600 m/s,L64-600,0.921875,18,18
+bins,C at 600 m/s,C64-600-k0.857,0.9374999999999999,18,18
+bins,L at 800 m/s,L64-800,1.0156249999999998,20,20
+bins,C at 400 m/s,C64-400-k0.857,0.796875,15,18
+bins,C at 800 m/s,C64-800-k0.857,0.984375,19,19

@@ -1,0 +1,63 @@
+== AL08_0000.rad: section 45 (~/oc_runs/hvi_energy/runs/off/AL08) vs softening off (/home/peter/oc_runs/hvi_softoff/off/AL08)
+19908c19908
+<                0.001                   1               0.895                 933                   0
+---
+>                0.001                   1               0.895               1e+20                   0
+37238c37238
+<                0.001                   1               0.895                 933                   0
+---
+>                0.001                   1               0.895               1e+20                   0
+39771c39771
+<                0.001                   1               0.895                 933                   0
+---
+>                0.001                   1               0.895               1e+20                   0
+40658c40658
+<                0.001                   1               0.895                 933                   0
+---
+>                0.001                   1               0.895               1e+20                   0
+== AL08_0001.rad: section 45 (~/oc_runs/hvi_energy/runs/off/AL08) vs softening off (/home/peter/oc_runs/hvi_softoff/off/AL08)
+identical
+== AL08_hvi.inp: section 45 (~/oc_runs/hvi_energy/runs/off/AL08) vs softening off (/home/peter/oc_runs/hvi_softoff/off/AL08)
+identical
+== AL16_0000.rad: section 45 (~/oc_runs/hvi_energy/runs/off/AL16) vs softening off (/home/peter/oc_runs/hvi_softoff/off/AL16)
+159090c159090
+<                0.001                   1               0.895                 933                   0
+---
+>                0.001                   1               0.895               1e+20                   0
+303801c303801
+<                0.001                   1               0.895                 933                   0
+---
+>                0.001                   1               0.895               1e+20                   0
+321387c321387
+<                0.001                   1               0.895                 933                   0
+---
+>                0.001                   1               0.895               1e+20                   0
+324861c324861
+<                0.001                   1               0.895                 933                   0
+---
+>                0.001                   1               0.895               1e+20                   0
+== AL16_0001.rad: section 45 (~/oc_runs/hvi_energy/runs/off/AL16) vs softening off (/home/peter/oc_runs/hvi_softoff/off/AL16)
+identical
+== AL16_hvi.inp: section 45 (~/oc_runs/hvi_energy/runs/off/AL16) vs softening off (/home/peter/oc_runs/hvi_softoff/off/AL16)
+identical
+== AL32_0000.rad: section 45 (~/oc_runs/hvi_energy/runs/off/AL32) vs softening off (/home/peter/oc_runs/hvi_softoff/off/AL32)
+1272726c1272726
+<                0.001                   1               0.895                 933                   0
+---
+>                0.001                   1               0.895               1e+20                   0
+2455314c2455314
+<                0.001                   1               0.895                 933                   0
+---
+>                0.001                   1               0.895               1e+20                   0
+2585796c2585796
+<                0.001                   1               0.895                 933                   0
+---
+>                0.001                   1               0.895               1e+20                   0
+2599619c2599619
+<                0.001                   1               0.895                 933                   0
+---
+>                0.001                   1               0.895               1e+20                   0
+== AL32_0001.rad: section 45 (~/oc_runs/hvi_energy/runs/off/AL32) vs softening off (/home/peter/oc_runs/hvi_softoff/off/AL32)
+identical
+== AL32_hvi.inp: section 45 (~/oc_runs/hvi_energy/runs/off/AL32) vs softening off (/home/peter/oc_runs/hvi_softoff/off/AL32)
+identical

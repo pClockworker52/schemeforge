@@ -1,82 +1,84 @@
-# Handoff — 2026-11-27: Gate 6 first, then repository clean-up, then cold spray unpaused (current state only)
+# Handoff — 2026-12-22: bonding continues, target a converged local bond; brief drafted (current state only)
 
-Earlier versions: docs/handoff-archive.md (verbatim, 2026-11-21; track state at the pause, 2026-11-27) and git history.
+Earlier versions: docs/handoff-archive.md (verbatim copies, the latest from 2026-12-21) and git history.
 
-**Start the next session with:** "Read docs/HANDOFF.md and continue." Then read docs/STATUS.md (top), the DECISIONS
-index (`python scripts/decisions_index.py`) and the last entry (2026-11-27), and docs/reports/2026-11-25-gate6.md.
+**Start the next session with:** "Read docs/HANDOFF.md." Then read **docs/REVIEW-BRIEF.md** (orientation: goals,
+rules, what converges, what was tried, open questions), docs/STATUS.md (top) and the newest DECISIONS entries.
 
-Branch: `claude/exciting-fermi-qy077p`; `main` is fast-forwarded to it (2026-11-27). **Two sessions write to the
-branch** (this cloud session and a desktop session): `git fetch` and fast-forward before every commit, and never
-force-push.
+Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep it in step). Two sessions may write:
+`git fetch` and fast-forward before every commit; never force-push. WSL results arrive on `coldspray/opencourant-sph`
+and are merged into this branch, then verified from the committed rows.
 
-## Order (DECISIONS 2026-11-27, Peter)
+**Background goals (Peter, 2026-12-13):**
+1. **Upstream contributions to OpenCourant, in tiers:** small bug fixes first (for example element-temperature output,
+   `quadtemp`); the facet contact interface once it is stable for free bodies, passes an outside benchmark and is clean
+   of schemeforge keys; the bond rule only once bond failure converges.
+2. **Paper 1 (methods):** a registration-free facet contact and point bond rule for TLSPH.
+3. **Paper 2 (physics, the main goal):** a bonding prediction scored against held-out data under the sealed rules.
 
-1. **Finish Gate 6.** Breakers on the zoo in WSL (Peter; docs/judge/contact_promo_wsl.md §3). Peter sends the
-   quarantine ids; the cloud session reviews them; Peter decides acceptance. Then docs/targets/D.md (own commit, on
-   the final judge version), tag contact-v1.0, step 7.
-2. **Clean the repository** (scope confirmed by Peter 2026-11-27; record docs/reports/2026-11-27-repo-cleanup.md).
-3. **Unpause cold spray**: its own DECISIONS entry, naming what the track resumes with. No cold-spray task before.
+## Current state (2026-12-21)
 
-## Sync items
-
-- Done 2026-11-27: the desktop commits 9fe91e1..607c851 are pushed (765b44c); §42 is merged (5208b15); Peter deleted
-  every `coldspray/*` remote branch. Only `main` and `claude/exciting-fermi-qy077p` remain. The fork's WSL A notes
-  still name `coldspray/opencourant-sph` as the results branch: a new task recreates it from this branch.
-
-## Small open items from the desktop session (2026-11-26; HANDOFF lost them in the 765b44c merge)
-
-- **solver-facts §1 line 26:** corrected 2026-11-27 (p_n usable only at 0.25 a; 0.5 a fails on the block at 600 m/s,
-  5/7).
-- **B4 exposure log:** one exposure not yet logged (a bond-strength pattern in a search snippet, PMC11544021 =
-  Tang 2024, data/tang2024_reading.md). Details are with the desktop session.
-- **WSL A housekeeping:** task 2026-11-27-a (tasks/wsl-a.md): delete `~/oc_runs/hvi_seclin/g1`, report on a recreated
-  `coldspray/opencourant-sph`.
-- Noted, not decided: a G1 rerun with nodal contact-force output (B's E1-F), own proposal needed (DECISIONS 2026-11-26
-  contact-edge entry). A candidate for the unpause list, with the kernel-completion probe.
-
-## Open threads (facts with sources)
-
-- **Phase 6 (main line), at Gate 6.** Judge contact-v0.12.dev (735b69e). Done: C4; max_step on every HF instance;
-  promo zoo and γ-sweep (none of 20 zoo points meets D1–D8); Target D thresholds accepted (DECISIONS 2026-11-25).
-- **Cold spray (paused since 2026-11-24).** Diagnostic exception B closed negative (§42). The contact-edge proposal
-  (fork `hvi/PROPOSAL…contact-edge…`, 3d658fd8) was not approved (607c851).
-- **Peter's partner-aware contact idea** (fork `cs12` 210d98d4, `hvi/NOTE-2026-11-26-partner-aware-contact.md`), an
-  idea note. Three toys found no information only a partner model has; the tested readings are known methods. The
-  one untested reading tied to a measured defect: TLSPH kernel completion across the contact, compression only,
-  against the face-layer deficit (0.655/0.845 §17, 0.62/0.86 §22; note §13 cause C). Cheap known-answer probe: two
-  TLSPH blocks in uniform compression, face stress ratio with and without completion. It cannot fix a singular edge
-  field (problem-formalism §2(c)). Candidate for the unpause entry, not before.
-- **The fork is reachable from the cloud:** `pclockworker52/sph-hvi-contact` at /home/user/sph-hvi-contact
-  (shallow; `git fetch --depth=5 origin cs12`).
-
-## Cold-spray track at the pause (for the unpause)
-
-- **Closing state:** docs/research/coldspray-orientation-2026-11-24.md. **Review:** docs/research/scope-review-2026-11-24/summary.md (both STOP; Peter accepted).
-- **Resume conditions of 2026-11-24** (unseen multi-particle stacks, an unseen ring-map source, new single-impact
-  v_cr data): none has appeared. The unpause rests on Peter's decision (DECISIONS 2026-11-27).
-- **Lesson to carry:** point values at the contact edge and the bond boundary may be singular (problem-formalism
-  §2(c)), so any new criterion should be built from finite quantities.
-- **Track state in brief** (tracks A and B, length-scale path, formalism): moved verbatim to docs/handoff-archive.md,
-  section "2026-11-27".
+- **Route 1(b) (boundary fix) is done** (§72–§76): VCI makes a uniform stress exact; VCIMR conserves momentum in
+  motion; on the I1 impact the new host moves u by about one refinement step but keeps the step (D 0.97). A methods
+  result, not the cure. Open: the S0 skin loses bonded area at the patch edge (§74).
+- **α-ladder check (§77): floor.** L16-0.625 fails the A_hg guard (2.58); floor α 1.25. Reported: r₂ 0.90 on bins
+  0–16, no limit; contact radius 1.279 → 1.217 R and e(off) 0.064 → 0.091 over the ladder. Caveat: L16-0.625's guard
+  frame was a near-tie (spec Results).
+- **Outside review is in** (5d7e6c2, `docs/research/scout/review-2026-12-22.md`); its limit fits and
+  contact-growth figure recomputed; triage (tried / variant / untried) not recorded yet.
+- **Bonding (Peter, 2026-12-22):** continue; target a converged local bond, any 3D method. Formal question:
+  docs/research/bond-proof-question-2026-12-22.md. Brief for Gemini and Astra: docs/research/scout/bond-brief-2026-12-22.md
+  (released 2026-12-22; both answers in and triaged, `scout/bond-triage-2026-12-22.md`; sections 8–9: joint result and proposal). Both audited the same day against the full record (note section 7): the physical-length route is
+  closed; softening off with the surface flow read at R/32 is the open half of the stopping test (no spec yet).
+- **Thin-slice check (§78, done 2026-12-23): "not only the spring".** At 200 m/s the slice's surface flows 44–74 % further than an
+  independent quad mesh (R/32), and a weaker spring makes it worse. The excess sits in the top 3–4 particle layers; cause open.
+  Stress points are no longer supported; the 3D softening-off run at R/32 is not worth its cost now.
+- **2D check on the quads (§79, done 2026-12-23): friction is not the cure; rate resistance is unanswered.** Today's model settles at 200 m/s (confirmed on
+  R/256), not at 300, breaks at 400. Full sticking does not settle at 300 or 400. The rate term (D = 10⁷ s⁻¹) hardly depends on the mesh (ε₂ 0.004–0.005) but leaves
+  only 25–37 % of today's flow: "suppressed" by the frozen rule. Post hoc: at 400 m/s it still has 2.5 times the flow of today's model at 200 m/s and changes
+  a third as much. Spec and result: `docs/research/friction-rate-check-2026-12-23.md`.
+- **Rate resistance at 600 and 800 m/s (§80, done 2026-12-23): only the growing law passes.** Flow, stretch and slip settle on the quads, confirmed on R/256, with a
+  flow larger than where today's model fails. The same law capped at 3·10⁷ s⁻¹, where the data stop, does not settle at 600 and breaks at 800 m/s. With the growing
+  law the largest rate stays at about 10⁸ s⁻¹, so the open question is the strength between 3·10⁷ and 1.4·10⁸ s⁻¹. `docs/research/rate-speed-check-2026-12-23.md`, Result.
+- **Heat check (§81, done 2026-12-24): the edge flow still settles with heat,** at 600 and 800 m/s, confirmed on R/256, even when heat weakens the rate part too. Largest temperature
+  733 K, nothing melts. H1 at 800 m/s has no sharp rebound; judge at a fixed time as well. `docs/research/heat-check-2026-12-23.md`, Result.
+- **Particle-code rate check (§82, done 2026-12-24): "right answer".** With the assumed strength law the thin slice settles on the 2D mesh's edge flow at 600 and 800 m/s (gap 0.017 and 0.015 on R/64), and the
+  hourglass spring hardly matters. Stretch and slip within 2–5 %, less settled than u. `docs/research/slice-rate-check-2026-12-24.md`, Result. Next by the outcome row: heat on the slice
+  (done, next item), then a sphere in 3D. The strength literature is due before any comparison with experiments (Peter, 2026-12-24); until then say "assumed strength law".
+- **Particle-code heat check (§83, done 2026-12-24): "right answer" at 600 and 800 m/s** with heat (H1); gap 0.023 and 0.020 on R/64. ε₂ is 0.043 / 0.041, close to the limit. The outermost particle layer overheats: never read
+  temperature or ε_p from it alone. `docs/research/slice-heat-check-2026-12-24.md`, Result. Next by the outcome row: a sphere in 3D with heat:
+  done, next item: `docs/research/sphere-check-2026-12-24.md`, rule `scripts/sphere_rule.py`, reference = axisymmetric quads. R/64 in 3D does not fit WSL A's 23 GB.
+- **Sphere check (§84, §84.12, done 2026-12-25, 600 m/s): "spring open", then "spring decides".** No stage B, no bond work on the sphere until Peter decides. The second class rests on a badly designed condition (modeller's error, spec
+  Result): measured is a spring effect of only 1.1 % on R/32. u is 14–15 % off on R/32, slip 56–62 %; the slip error equals the slice's in µm, so it looks like resolution.
+- **Papers (Peter, 2026-12-24):** whether one or two papers, and on what, is decided only once there is a bonding model. No paper work before that.
+- **Also open (Peter):** the stopping rule is **parked, not accepted (2026-12-25); do not press**; draft `docs/research/stopping-rule-2026-12-25.md`
+  (three attempts at a converged bond on the slice; replaces section 6 of the bond note once accepted); the reduced-order model
+  as the physics route (needs a_f(V), G_c data and the
+  CS-20c PDFs).
 
 ## Sessions and open tasks
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | breaker review after Peter's run; clean-up |
-| Desktop | schemeforge | — (pushed 765b44c) |
-| WSL A | fork `sph-hvi-contact` branch `cs12`; results to `coldspray/opencourant-sph` (deleted; recreate for a new task) | 2026-11-27-a (delete the G1 raw files); 2026-11-26-a closed (§42); closed tasks: docs/research/tasks/wsl-a.md |
-| WSL B | none (`coldspray/bonding-methods-reading` merged cbe2d88, deleted) | b9: only Dai 2025 left (closed access) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §84 merged and recomputed; §84.12 merged and recomputed; slice bond check drafted (`docs/research/slice-bond-check-2026-12-25.md`, second version with sticking bonds from first contact), **frozen 2026-12-25**, WSL A task 2026-12-25-b, §85 |
+| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | 2026-12-24-c stage A done (§84: spring open, by 0.0004); 2026-12-25-a done (§84.12); **running: 2026-12-25-b** (slice bond check, §85; rungs B1 to B6 pass, B1 by amendment 1) |
+| WSL B | — | none open |
 
 ## Open for Peter
 
-- The breaker run in WSL (docs/judge/contact_promo_wsl.md §3); then the quarantine ids to the cloud session.
+- The 11 held-out PDFs for the CS-20c test; the calibration PDFs not yet obtained (pdf-wishlist-2026-12-04.md).
+- The upstream `quadtemp` fix (goal 1, tier 1).
+- Later: Phase 7 (Arena 2 search) against further cold-spray work.
 
 ## Hunch budget
 
-**2 of 5:** CS-10, CS-17. Parked: CS-20 (2026-11-24), CS-14/14b. Supported: CS-22b (§31; caveat DECISIONS 2026-11-23).
-Retired: CS-12. Refuted: CS-23 (§39), CS-22 part 1 (§30), CS-21 part 1 (§28), CS-18b (§20). Index:
-docs/research/coldspray-hunches.md.
+**3 of 5:** CS-10, CS-17, CS-20c.
+- Parked: CS-26 (2026-12-14, opening does not converge), CS-25 (2026-11-28, not scorable), CS-20 (2026-11-24), CS-14/14b.
+- Supported: CS-22b (§31; caveat DECISIONS 2026-11-23).
+- Retired: CS-20b (2026-12-02, superseded by CS-20c), CS-12.
+- Refuted: CS-24 (2026-11-28, post hoc), CS-23 (§39), CS-22 part 1 (§30), CS-21 part 1 (§28), CS-18b (§20).
+
+Index: docs/research/coldspray-hunches.md.
 
 ## Rules that must not be broken
 
@@ -94,10 +96,12 @@ docs/research/coldspray-hunches.md.
 
 | What | Where |
 |---|---|
-| Solver facts (read first) | docs/research/solver-facts.md |
+| Orientation for a new reader (read first) | docs/REVIEW-BRIEF.md |
+| Solver facts | docs/research/solver-facts.md |
+| What is already built, parked or dropped (search before proposing a method) | docs/research/built-inventory-2026-12-18.md |
 | Decisions | docs/DECISIONS.md (index: `python scripts/decisions_index.py`) |
-| Solver log §1–§41 (§42 next) | docs/research/opencourant-verification.md; rows in docs/research/opencourant/results/ |
-| Hunches | coldspray-hunches.md (index); recent: cs22b (supported), cs23 (refuted) |
+| Solver log §1–§77 | docs/research/opencourant-verification.md; rows in docs/research/opencourant/results/ |
+| Hunches | coldspray-hunches.md (index); recent: cs20c (open), cs20b (retired, not testable) |
 | Checks | driver-check-2026-11-17.md, switch-check-2026-11-18.md, softening-check-2026-11-20.md, tlsph-temperature-check-2026-11-21.md, slip-check-2026-11-22.md, band-check-2026-11-24.md (frozen) |
 | Ladders (frozen) | sph-contact-ladder.md, sph-tlsph-ladder.md, sph-tlsph-b-ladder.md |
 | Multi-particle brainstorm | multi-particle-spec.md, multi-particle-tried.md, multi-particle-brainstorm-2026-11-18.md |

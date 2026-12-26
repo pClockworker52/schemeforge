@@ -1,0 +1,1612 @@
+=== CWA1tlb against D3n06tlb (case name masked) ===
+ _0000.rad: D-3 069bc52412fbdfa1 (849 lines), deck 4cf3025fd7a3251f (851 lines)
+  ~ /FUNCT/1:
+    @@ -2,5 +2,3 @@
+    -                   0                   0
+    -            1.99e-09                   0
+    -            2.01e-09            30000000
+    -           1.199e-08            30000000
+    -           1.201e-08                   0
+    +                   0            30000000
+    +            9.99e-09            30000000
+    +           1.001e-08                   0
+  ~ /FUNCT/2:
+    @@ -2,5 +2,9 @@
+    -                   0                  -5
+    -            1.99e-09                  -5
+    -            2.01e-09                   0
+    -           1.399e-08                   0
+    -           1.401e-08                   1
+    +                   0                   0
+    +            9.99e-09                   0
+    +           1.001e-08                  -0
+    +           1.099e-08                  -0
+    +           1.101e-08                  -5
+    +           1.299e-08                  -5
+    +           1.301e-08                   0
+    +           1.499e-08                   0
+    +           1.501e-08                   1
+ _0001.rad: D-3 65729841af54824d (9 lines), deck 4c376d46e2736bff (9 lines)
+  ~ /RUN/<NAME>/1:
+    @@ -1 +1 @@
+    -             5.4e-08
+    +             5.5e-08
+  ~ /TFILE/4:
+    @@ -1 +1 @@
+    -             2.7e-10
+    +            2.75e-10
+ _hvi.inp: D-3 9e99a18fd22782ad (17 lines), deck 8e237c1c79ba1b1b (19 lines)
+    @@ -1 +1 @@
+    -# D3: cs12 activation check (SPEC-TL-b 11)
+    +# A1: cohesive-work check (schemeforge task 2026-12-03-a)
+    @@ -10 +10 @@
+    -out.interval = 2.000000e-11
+    +out.interval = 5.000000e-11
+    @@ -11,0 +12 @@
+    +out.pairs = hvi_pairs.bin
+    @@ -12,0 +14 @@
+    +tl.out_interval = 5.000000e-11
+ skin.txt: D-3 b2adcc6054fa93e5 (100 facets), deck b2adcc6054fa93e5 (100 facets) identical
+
+=== CWO1tlb against D3n06tlb (case name masked) ===
+ _0000.rad: D-3 069bc52412fbdfa1 (849 lines), deck cf1f8e6f1ee3db81 (935 lines)
+  ~ /NODE: list card, 288 -> 288 lines, 144 lines differ
+  ~ /FUNCT/1:
+    @@ -2,5 +2,3 @@
+    -                   0                   0
+    -            1.99e-09                   0
+    -            2.01e-09            30000000
+    -           1.199e-08            30000000
+    -           1.201e-08                   0
+    +                   0            30000000
+    +            9.99e-09            30000000
+    +           1.001e-08                   0
+  ~ /FUNCT/2:
+    @@ -2,5 +2,9 @@
+    -                   0                  -5
+    -            1.99e-09                  -5
+    -            2.01e-09                   0
+    -           1.399e-08                   0
+    -           1.401e-08                   1
+    +                   0                   0
+    +            9.99e-09                   0
+    +           1.001e-08      -606.299606299
+    +           1.099e-08      -606.299606299
+    +           1.101e-08      -13.0704373554
+    +           1.299e-08      -13.0704373554
+    +           1.301e-08                   0
+    +           1.499e-08                   0
+    +           1.501e-08                   1
+  ~ /GRNOD/NODE/1000: list card, 6 -> 4 lines, 3 lines differ
+  ~ /GRNOD/NODE/1001: list card, 6 -> 4 lines, 5 lines differ
+  ~ /IMPVEL/2:
+    @@ -3 +3 @@
+    -                   1             1.5e-06                   0                   0
+    +                   1               1e-06                   0                   0
+  ~ /GRNOD/NODE/1002: list card, 6 -> 4 lines, 5 lines differ
+  ~ /IMPVEL/3:
+    @@ -3 +3 @@
+    -                   1             2.5e-06                   0                   0
+    +                   1             1.5e-06                   0                   0
+  ~ /GRNOD/NODE/1003: list card, 6 -> 4 lines, 5 lines differ
+  ~ /IMPVEL/4:
+    @@ -3 +3 @@
+    -                   1             3.5e-06                   0                   0
+    +                   1               2e-06                   0                   0
+  ~ /GRNOD/NODE/1004: list card, 6 -> 4 lines, 5 lines differ
+  ~ /IMPVEL/5:
+    @@ -3 +3 @@
+    -                   1             4.5e-06                   0                   0
+    +                   1             2.5e-06                   0                   0
+  ~ /GRNOD/NODE/1005: list card, 6 -> 4 lines, 5 lines differ
+  ~ /IMPVEL/6:
+    @@ -3 +3 @@
+    -                   1             5.5e-06                   0                   0
+    +                   1               3e-06                   0                   0
+  + /GRNOD/NODE/1006 (4 lines)
+  + /IMPVEL/7 (3 lines): impvel 7 |          1         X         0         0      1006         0         0 |                    1             3.5e-06                   0                   0
+  + /GRNOD/NODE/1007 (4 lines)
+  + /IMPVEL/8 (3 lines): impvel 8 |          1         X         0         0      1007         0         0 |                    1               4e-06                   0                   0
+  + /GRNOD/NODE/1008 (4 lines)
+  + /IMPVEL/9 (3 lines): impvel 9 |          1         X         0         0      1008         0         0 |                    1             4.5e-06                   0                   0
+  + /GRNOD/NODE/1009 (4 lines)
+  + /IMPVEL/10 (3 lines): impvel 10 |          1         X         0         0      1009         0         0 |                    1               5e-06                   0                   0
+  + /GRNOD/NODE/1010 (4 lines)
+  + /IMPVEL/11 (3 lines): impvel 11 |          1         X         0         0      1010         0         0 |                    1             5.5e-06                   0                   0
+  + /GRNOD/NODE/1011 (4 lines)
+  + /IMPVEL/12 (3 lines): impvel 12 |          1         X         0         0      1011         0         0 |                    1               6e-06                   0                   0
+  ~ /GRNOD/NODE/2000: list card, 6 -> 4 lines, 3 lines differ
+  - /IMPVEL/7 (3 lines): impvel 7 |          1         Y         0         0      2000         0         0 |                    1               5e-07                   0                   0
+  + /IMPVEL/13 (3 lines): impvel 13 |          1         Y         0         0      2000         0         0 |                    1               5e-07                   0                   0
+  ~ /GRNOD/NODE/2001: list card, 6 -> 4 lines, 5 lines differ
+  - /IMPVEL/8 (3 lines): impvel 8 |          1         Y         0         0      2001         0         0 |                    1             1.5e-06                   0                   0
+  + /IMPVEL/14 (3 lines): impvel 14 |          1         Y         0         0      2001         0         0 |                    1               1e-06                   0                   0
+  ~ /GRNOD/NODE/2002: list card, 6 -> 4 lines, 5 lines differ
+  - /IMPVEL/9 (3 lines): impvel 9 |          1         Y         0         0      2002         0         0 |                    1             2.5e-06                   0                   0
+  + /IMPVEL/15 (3 lines): impvel 15 |          1         Y         0         0      2002         0         0 |                    1             1.5e-06                   0                   0
+  ~ /GRNOD/NODE/2003: list card, 6 -> 4 lines, 5 lines differ
+  - /IMPVEL/10 (3 lines): impvel 10 |          1         Y         0         0      2003         0         0 |                    1             3.5e-06                   0                   0
+  + /IMPVEL/16 (3 lines): impvel 16 |          1         Y         0         0      2003         0         0 |                    1               2e-06                   0                   0
+  ~ /GRNOD/NODE/2004: list card, 6 -> 4 lines, 5 lines differ
+  - /IMPVEL/11 (3 lines): impvel 11 |          1         Y         0         0      2004         0         0 |                    1             4.5e-06                   0                   0
+  + /IMPVEL/17 (3 lines): impvel 17 |          1         Y         0         0      2004         0         0 |                    1             2.5e-06                   0                   0
+  ~ /GRNOD/NODE/2005: list card, 6 -> 4 lines, 5 lines differ
+  - /IMPVEL/12 (3 lines): impvel 12 |          1         Y         0         0      2005         0         0 |                    1             5.5e-06                   0                   0
+  + /IMPVEL/18 (3 lines): impvel 18 |          1         Y         0         0      2005         0         0 |                    1               3e-06                   0                   0
+  + /GRNOD/NODE/2006 (4 lines)
+  + /IMPVEL/19 (3 lines): impvel 19 |          1         Y         0         0      2006         0         0 |                    1             3.5e-06                   0                   0
+  + /GRNOD/NODE/2007 (4 lines)
+  + /IMPVEL/20 (3 lines): impvel 20 |          1         Y         0         0      2007         0         0 |                    1               4e-06                   0                   0
+  + /GRNOD/NODE/2008 (4 lines)
+  + /IMPVEL/21 (3 lines): impvel 21 |          1         Y         0         0      2008         0         0 |                    1             4.5e-06                   0                   0
+  + /GRNOD/NODE/2009 (4 lines)
+  + /IMPVEL/22 (3 lines): impvel 22 |          1         Y         0         0      2009         0         0 |                    1               5e-06                   0                   0
+  + /GRNOD/NODE/2010 (4 lines)
+  + /IMPVEL/23 (3 lines): impvel 23 |          1         Y         0         0      2010         0         0 |                    1             5.5e-06                   0                   0
+  + /GRNOD/NODE/2011 (4 lines)
+  + /IMPVEL/24 (3 lines): impvel 24 |          1         Y         0         0      2011         0         0 |                    1               6e-06                   0                   0
+  - /IMPVEL/13 (3 lines): impvel 13 |          3         Z         0         0      3001         0         0 |                    1                   1                   0                   0
+  + /IMPVEL/25 (3 lines): impvel 25 |          3         Z         0         0      3001         0         0 |                    1                   1                   0                   0
+  - /IMPVEL/14 (3 lines): impvel 14 |          2         Z         0         0      3002         0         0 |                    1                   1                   0                   0
+  + /IMPVEL/26 (3 lines): impvel 26 |          2         Z         0         0      3002         0         0 |                    1                   1                   0                   0
+ _0001.rad: D-3 65729841af54824d (9 lines), deck e5c0e403603f89f1 (9 lines)
+  ~ /RUN/<NAME>/1:
+    @@ -1 +1 @@
+    -             5.4e-08
+    +    1.1209088723e-07
+  ~ /TFILE/4:
+    @@ -1 +1 @@
+    -             2.7e-10
+    +   5.60454436149e-10
+ _hvi.inp: D-3 9e99a18fd22782ad (17 lines), deck 07c6ac95ac2fce60 (19 lines)
+    @@ -1 +1 @@
+    -# D3: cs12 activation check (SPEC-TL-b 11)
+    +# O1: cohesive-work check (schemeforge task 2026-12-03-a)
+    @@ -10 +10 @@
+    -out.interval = 2.000000e-11
+    +out.interval = 5.000000e-11
+    @@ -11,0 +12 @@
+    +out.pairs = hvi_pairs.bin
+    @@ -12,0 +14 @@
+    +tl.out_interval = 5.000000e-11
+ skin.txt: D-3 b2adcc6054fa93e5 (100 facets), deck bf86167b6985dd58 (100 facets)
+
+=== CWA05tlb against D3n06tlb (case name masked) ===
+ _0000.rad: D-3 069bc52412fbdfa1 (849 lines), deck 59688b7121c65dbf (5779 lines)
+  ~ /NODE: list card, 288 -> 2304 lines, 2304 lines differ
+  ~ /SPHCEL/1: list card, 144 -> 1152 lines, 1008 lines differ
+  ~ /PROP/TYPE34/1:
+    @@ -2,2 +2,2 @@
+    -             2.7e-15                   2                   1                   0         0         0
+    -         0   1.12246204831e-06                   0
+    +           3.375e-16                   2                   1                   0         0         0
+    +         0   5.61231024155e-07                   0
+  ~ /GRNOD/NODE/11: list card, 16 -> 117 lines, 102 lines differ
+  ~ /SPHCEL/2: list card, 144 -> 1152 lines, 1152 lines differ
+  ~ /PROP/TYPE34/2:
+    @@ -2,2 +2,2 @@
+    -             2.7e-15                   2                   1                   0         0         0
+    -         0   1.12246204831e-06                   0
+    +           3.375e-16                   2                   1                   0         0         0
+    +         0   5.61231024155e-07                   0
+  ~ /GRNOD/NODE/12: list card, 16 -> 117 lines, 116 lines differ
+  ~ /FUNCT/1:
+    @@ -2,5 +2,3 @@
+    -                   0                   0
+    -            1.99e-09                   0
+    -            2.01e-09            30000000
+    -           1.199e-08            30000000
+    -           1.201e-08                   0
+    +                   0            30000000
+    +            9.99e-09            30000000
+    +           1.001e-08                   0
+  ~ /FUNCT/2:
+    @@ -2,5 +2,9 @@
+    -                   0                  -5
+    -            1.99e-09                  -5
+    -            2.01e-09                   0
+    -           1.399e-08                   0
+    -           1.401e-08                   1
+    +                   0                   0
+    +            9.99e-09                   0
+    +           1.001e-08                  -0
+    +           1.099e-08                  -0
+    +           1.101e-08                  -5
+    +           1.299e-08                  -5
+    +           1.301e-08                   0
+    +           1.499e-08                   0
+    +           1.501e-08                   1
+  ~ /GRNOD/NODE/1000: list card, 6 -> 21 lines, 18 lines differ
+  ~ /IMPVEL/1:
+    @@ -3 +3 @@
+    -                   1               5e-07                   0                   0
+    +                   1             2.5e-07                   0                   0
+  ~ /GRNOD/NODE/1001: list card, 6 -> 21 lines, 20 lines differ
+  ~ /IMPVEL/2:
+    @@ -3 +3 @@
+    -                   1             1.5e-06                   0                   0
+    +                   1             7.5e-07                   0                   0
+  ~ /GRNOD/NODE/1002: list card, 6 -> 21 lines, 20 lines differ
+  ~ /IMPVEL/3:
+    @@ -3 +3 @@
+    -                   1             2.5e-06                   0                   0
+    +                   1            1.25e-06                   0                   0
+  ~ /GRNOD/NODE/1003: list card, 6 -> 21 lines, 20 lines differ
+  ~ /IMPVEL/4:
+    @@ -3 +3 @@
+    -                   1             3.5e-06                   0                   0
+    +                   1            1.75e-06                   0                   0
+  ~ /GRNOD/NODE/1004: list card, 6 -> 21 lines, 20 lines differ
+  ~ /IMPVEL/5:
+    @@ -3 +3 @@
+    -                   1             4.5e-06                   0                   0
+    +                   1            2.25e-06                   0                   0
+  ~ /GRNOD/NODE/1005: list card, 6 -> 21 lines, 20 lines differ
+  ~ /IMPVEL/6:
+    @@ -3 +3 @@
+    -                   1             5.5e-06                   0                   0
+    +                   1            2.75e-06                   0                   0
+  + /GRNOD/NODE/1006 (21 lines)
+  + /IMPVEL/7 (3 lines): impvel 7 |          1         X         0         0      1006         0         0 |                    1            3.25e-06                   0                   0
+  + /GRNOD/NODE/1007 (21 lines)
+  + /IMPVEL/8 (3 lines): impvel 8 |          1         X         0         0      1007         0         0 |                    1            3.75e-06                   0                   0
+  + /GRNOD/NODE/1008 (21 lines)
+  + /IMPVEL/9 (3 lines): impvel 9 |          1         X         0         0      1008         0         0 |                    1            4.25e-06                   0                   0
+  + /GRNOD/NODE/1009 (21 lines)
+  + /IMPVEL/10 (3 lines): impvel 10 |          1         X         0         0      1009         0         0 |                    1            4.75e-06                   0                   0
+  + /GRNOD/NODE/1010 (21 lines)
+  + /IMPVEL/11 (3 lines): impvel 11 |          1         X         0         0      1010         0         0 |                    1            5.25e-06                   0                   0
+  + /GRNOD/NODE/1011 (21 lines)
+  + /IMPVEL/12 (3 lines): impvel 12 |          1         X         0         0      1011         0         0 |                    1            5.75e-06                   0                   0
+  ~ /GRNOD/NODE/2000: list card, 6 -> 21 lines, 20 lines differ
+  - /IMPVEL/7 (3 lines): impvel 7 |          1         Y         0         0      2000         0         0 |                    1               5e-07                   0                   0
+  + /IMPVEL/13 (3 lines): impvel 13 |          1         Y         0         0      2000         0         0 |                    1             2.5e-07                   0                   0
+  ~ /GRNOD/NODE/2001: list card, 6 -> 21 lines, 20 lines differ
+  - /IMPVEL/8 (3 lines): impvel 8 |          1         Y         0         0      2001         0         0 |                    1             1.5e-06                   0                   0
+  + /IMPVEL/14 (3 lines): impvel 14 |          1         Y         0         0      2001         0         0 |                    1             7.5e-07                   0                   0
+  ~ /GRNOD/NODE/2002: list card, 6 -> 21 lines, 20 lines differ
+  - /IMPVEL/9 (3 lines): impvel 9 |          1         Y         0         0      2002         0         0 |                    1             2.5e-06                   0                   0
+  + /IMPVEL/15 (3 lines): impvel 15 |          1         Y         0         0      2002         0         0 |                    1            1.25e-06                   0                   0
+  ~ /GRNOD/NODE/2003: list card, 6 -> 21 lines, 20 lines differ
+  - /IMPVEL/10 (3 lines): impvel 10 |          1         Y         0         0      2003         0         0 |                    1             3.5e-06                   0                   0
+  + /IMPVEL/16 (3 lines): impvel 16 |          1         Y         0         0      2003         0         0 |                    1            1.75e-06                   0                   0
+  ~ /GRNOD/NODE/2004: list card, 6 -> 21 lines, 20 lines differ
+  - /IMPVEL/11 (3 lines): impvel 11 |          1         Y         0         0      2004         0         0 |                    1             4.5e-06                   0                   0
+  + /IMPVEL/17 (3 lines): impvel 17 |          1         Y         0         0      2004         0         0 |                    1            2.25e-06                   0                   0
+  ~ /GRNOD/NODE/2005: list card, 6 -> 21 lines, 20 lines differ
+  - /IMPVEL/12 (3 lines): impvel 12 |          1         Y         0         0      2005         0         0 |                    1             5.5e-06                   0                   0
+  + /IMPVEL/18 (3 lines): impvel 18 |          1         Y         0         0      2005         0         0 |                    1            2.75e-06                   0                   0
+  + /GRNOD/NODE/2006 (21 lines)
+  + /IMPVEL/19 (3 lines): impvel 19 |          1         Y         0         0      2006         0         0 |                    1            3.25e-06                   0                   0
+  + /GRNOD/NODE/2007 (21 lines)
+  + /IMPVEL/20 (3 lines): impvel 20 |          1         Y         0         0      2007         0         0 |                    1            3.75e-06                   0                   0
+  + /GRNOD/NODE/2008 (21 lines)
+  + /IMPVEL/21 (3 lines): impvel 21 |          1         Y         0         0      2008         0         0 |                    1            4.25e-06                   0                   0
+  + /GRNOD/NODE/2009 (21 lines)
+  + /IMPVEL/22 (3 lines): impvel 22 |          1         Y         0         0      2009         0         0 |                    1            4.75e-06                   0                   0
+  + /GRNOD/NODE/2010 (21 lines)
+  + /IMPVEL/23 (3 lines): impvel 23 |          1         Y         0         0      2010         0         0 |                    1            5.25e-06                   0                   0
+  + /GRNOD/NODE/2011 (21 lines)
+  + /IMPVEL/24 (3 lines): impvel 24 |          1         Y         0         0      2011         0         0 |                    1            5.75e-06                   0                   0
+  ~ /GRNOD/NODE/3001: list card, 16 -> 117 lines, 102 lines differ
+  - /IMPVEL/13 (3 lines): impvel 13 |          3         Z         0         0      3001         0         0 |                    1                   1                   0                   0
+  + /IMPVEL/25 (3 lines): impvel 25 |          3         Z         0         0      3001         0         0 |                    1                   1                   0                   0
+  ~ /GRNOD/NODE/3002: list card, 16 -> 117 lines, 116 lines differ
+  - /IMPVEL/14 (3 lines): impvel 14 |          2         Z         0         0      3002         0         0 |                    1                   1                   0                   0
+  + /IMPVEL/26 (3 lines): impvel 26 |          2         Z         0         0      3002         0         0 |                    1                   1                   0                   0
+ _0001.rad: D-3 65729841af54824d (9 lines), deck 6b960291a9179402 (9 lines)
+  ~ /RUN/<NAME>/1:
+    @@ -1 +1 @@
+    -             5.4e-08
+    +             5.5e-08
+  ~ /TFILE/4:
+    @@ -1 +1 @@
+    -             2.7e-10
+    +            2.75e-10
+ _hvi.inp: D-3 9e99a18fd22782ad (17 lines), deck b96a9aeada0a7aa8 (19 lines)
+    @@ -1 +1 @@
+    -# D3: cs12 activation check (SPEC-TL-b 11)
+    +# A05: cohesive-work check (schemeforge task 2026-12-03-a)
+    @@ -10 +10 @@
+    -out.interval = 2.000000e-11
+    +out.interval = 5.000000e-11
+    @@ -11,0 +12 @@
+    +out.pairs = hvi_pairs.bin
+    @@ -12,0 +14 @@
+    +tl.out_interval = 5.000000e-11
+ skin.txt: D-3 b2adcc6054fa93e5 (100 facets), deck 445f2b5e8aebc3b7 (484 facets)
+
+=== CWA025tlb against D3n06tlb (case name masked) ===
+ _0000.rad: D-3 069bc52412fbdfa1 (849 lines), deck df9ed19c2889399c (44619 lines)
+  ~ /NODE: list card, 288 -> 18432 lines, 18432 lines differ
+  ~ /SPHCEL/1: list card, 144 -> 9216 lines, 9072 lines differ
+  ~ /PROP/TYPE34/1:
+    @@ -2,2 +2,2 @@
+    -             2.7e-15                   2                   1                   0         0         0
+    -         0   1.12246204831e-06                   0
+    +         4.21875e-17                   2                   1                   0         0         0
+    +         0   2.80615512077e-07                   0
+  ~ /GRNOD/NODE/11: list card, 16 -> 923 lines, 908 lines differ
+  ~ /SPHCEL/2: list card, 144 -> 9216 lines, 9216 lines differ
+  ~ /PROP/TYPE34/2:
+    @@ -2,2 +2,2 @@
+    -             2.7e-15                   2                   1                   0         0         0
+    -         0   1.12246204831e-06                   0
+    +         4.21875e-17                   2                   1                   0         0         0
+    +         0   2.80615512077e-07                   0
+  ~ /GRNOD/NODE/12: list card, 16 -> 923 lines, 922 lines differ
+  ~ /FUNCT/1:
+    @@ -2,5 +2,3 @@
+    -                   0                   0
+    -            1.99e-09                   0
+    -            2.01e-09            30000000
+    -           1.199e-08            30000000
+    -           1.201e-08                   0
+    +                   0            30000000
+    +            9.99e-09            30000000
+    +           1.001e-08                   0
+  ~ /FUNCT/2:
+    @@ -2,5 +2,9 @@
+    -                   0                  -5
+    -            1.99e-09                  -5
+    -            2.01e-09                   0
+    -           1.399e-08                   0
+    -           1.401e-08                   1
+    +                   0                   0
+    +            9.99e-09                   0
+    +           1.001e-08                  -0
+    +           1.099e-08                  -0
+    +           1.101e-08                  -5
+    +           1.299e-08                  -5
+    +           1.301e-08                   0
+    +           1.499e-08                   0
+    +           1.501e-08                   1
+  ~ /GRNOD/NODE/1000: list card, 6 -> 78 lines, 75 lines differ
+  ~ /IMPVEL/1:
+    @@ -3 +3 @@
+    -                   1               5e-07                   0                   0
+    +                   1            1.25e-07                   0                   0
+  ~ /GRNOD/NODE/1001: list card, 6 -> 78 lines, 77 lines differ
+  ~ /IMPVEL/2:
+    @@ -3 +3 @@
+    -                   1             1.5e-06                   0                   0
+    +                   1            3.75e-07                   0                   0
+  ~ /GRNOD/NODE/1002: list card, 6 -> 78 lines, 77 lines differ
+  ~ /IMPVEL/3:
+    @@ -3 +3 @@
+    -                   1             2.5e-06                   0                   0
+    +                   1            6.25e-07                   0                   0
+  ~ /GRNOD/NODE/1003: list card, 6 -> 78 lines, 77 lines differ
+  ~ /IMPVEL/4:
+    @@ -3 +3 @@
+    -                   1             3.5e-06                   0                   0
+    +                   1            8.75e-07                   0                   0
+  ~ /GRNOD/NODE/1004: list card, 6 -> 78 lines, 77 lines differ
+  ~ /IMPVEL/5:
+    @@ -3 +3 @@
+    -                   1             4.5e-06                   0                   0
+    +                   1           1.125e-06                   0                   0
+  ~ /GRNOD/NODE/1005: list card, 6 -> 78 lines, 77 lines differ
+  ~ /IMPVEL/6:
+    @@ -3 +3 @@
+    -                   1             5.5e-06                   0                   0
+    +                   1           1.375e-06                   0                   0
+  + /GRNOD/NODE/1006 (78 lines)
+  + /IMPVEL/7 (3 lines): impvel 7 |          1         X         0         0      1006         0         0 |                    1           1.625e-06                   0                   0
+  + /GRNOD/NODE/1007 (78 lines)
+  + /IMPVEL/8 (3 lines): impvel 8 |          1         X         0         0      1007         0         0 |                    1           1.875e-06                   0                   0
+  + /GRNOD/NODE/1008 (78 lines)
+  + /IMPVEL/9 (3 lines): impvel 9 |          1         X         0         0      1008         0         0 |                    1           2.125e-06                   0                   0
+  + /GRNOD/NODE/1009 (78 lines)
+  + /IMPVEL/10 (3 lines): impvel 10 |          1         X         0         0      1009         0         0 |                    1           2.375e-06                   0                   0
+  + /GRNOD/NODE/1010 (78 lines)
+  + /IMPVEL/11 (3 lines): impvel 11 |          1         X         0         0      1010         0         0 |                    1           2.625e-06                   0                   0
+  + /GRNOD/NODE/1011 (78 lines)
+  + /IMPVEL/12 (3 lines): impvel 12 |          1         X         0         0      1011         0         0 |                    1           2.875e-06                   0                   0
+  + /GRNOD/NODE/1012 (78 lines)
+  + /IMPVEL/13 (3 lines): impvel 13 |          1         X         0         0      1012         0         0 |                    1           3.125e-06                   0                   0
+  + /GRNOD/NODE/1013 (78 lines)
+  + /IMPVEL/14 (3 lines): impvel 14 |          1         X         0         0      1013         0         0 |                    1           3.375e-06                   0                   0
+  + /GRNOD/NODE/1014 (78 lines)
+  + /IMPVEL/15 (3 lines): impvel 15 |          1         X         0         0      1014         0         0 |                    1           3.625e-06                   0                   0
+  + /GRNOD/NODE/1015 (78 lines)
+  + /IMPVEL/16 (3 lines): impvel 16 |          1         X         0         0      1015         0         0 |                    1           3.875e-06                   0                   0
+  + /GRNOD/NODE/1016 (78 lines)
+  + /IMPVEL/17 (3 lines): impvel 17 |          1         X         0         0      1016         0         0 |                    1           4.125e-06                   0                   0
+  + /GRNOD/NODE/1017 (78 lines)
+  + /IMPVEL/18 (3 lines): impvel 18 |          1         X         0         0      1017         0         0 |                    1           4.375e-06                   0                   0
+  + /GRNOD/NODE/1018 (78 lines)
+  + /IMPVEL/19 (3 lines): impvel 19 |          1         X         0         0      1018         0         0 |                    1           4.625e-06                   0                   0
+  + /GRNOD/NODE/1019 (78 lines)
+  + /IMPVEL/20 (3 lines): impvel 20 |          1         X         0         0      1019         0         0 |                    1           4.875e-06                   0                   0
+  + /GRNOD/NODE/1020 (78 lines)
+  + /IMPVEL/21 (3 lines): impvel 21 |          1         X         0         0      1020         0         0 |                    1           5.125e-06                   0                   0
+  + /GRNOD/NODE/1021 (78 lines)
+  + /IMPVEL/22 (3 lines): impvel 22 |          1         X         0         0      1021         0         0 |                    1           5.375e-06                   0                   0
+  + /GRNOD/NODE/1022 (78 lines)
+  + /IMPVEL/23 (3 lines): impvel 23 |          1         X         0         0      1022         0         0 |                    1           5.625e-06                   0                   0
+  + /GRNOD/NODE/1023 (78 lines)
+  + /IMPVEL/24 (3 lines): impvel 24 |          1         X         0         0      1023         0         0 |                    1           5.875e-06                   0                   0
+  ~ /GRNOD/NODE/2000: list card, 6 -> 78 lines, 77 lines differ
+  - /IMPVEL/7 (3 lines): impvel 7 |          1         Y         0         0      2000         0         0 |                    1               5e-07                   0                   0
+  + /IMPVEL/25 (3 lines): impvel 25 |          1         Y         0         0      2000         0         0 |                    1            1.25e-07                   0                   0
+  ~ /GRNOD/NODE/2001: list card, 6 -> 78 lines, 77 lines differ
+  - /IMPVEL/8 (3 lines): impvel 8 |          1         Y         0         0      2001         0         0 |                    1             1.5e-06                   0                   0
+  + /IMPVEL/26 (3 lines): impvel 26 |          1         Y         0         0      2001         0         0 |                    1            3.75e-07                   0                   0
+  ~ /GRNOD/NODE/2002: list card, 6 -> 78 lines, 77 lines differ
+  - /IMPVEL/9 (3 lines): impvel 9 |          1         Y         0         0      2002         0         0 |                    1             2.5e-06                   0                   0
+  + /IMPVEL/27 (3 lines): impvel 27 |          1         Y         0         0      2002         0         0 |                    1            6.25e-07                   0                   0
+  ~ /GRNOD/NODE/2003: list card, 6 -> 78 lines, 77 lines differ
+  - /IMPVEL/10 (3 lines): impvel 10 |          1         Y         0         0      2003         0         0 |                    1             3.5e-06                   0                   0
+  + /IMPVEL/28 (3 lines): impvel 28 |          1         Y         0         0      2003         0         0 |                    1            8.75e-07                   0                   0
+  ~ /GRNOD/NODE/2004: list card, 6 -> 78 lines, 77 lines differ
+  - /IMPVEL/11 (3 lines): impvel 11 |          1         Y         0         0      2004         0         0 |                    1             4.5e-06                   0                   0
+  + /IMPVEL/29 (3 lines): impvel 29 |          1         Y         0         0      2004         0         0 |                    1           1.125e-06                   0                   0
+  ~ /GRNOD/NODE/2005: list card, 6 -> 78 lines, 77 lines differ
+  - /IMPVEL/12 (3 lines): impvel 12 |          1         Y         0         0      2005         0         0 |                    1             5.5e-06                   0                   0
+  + /IMPVEL/30 (3 lines): impvel 30 |          1         Y         0         0      2005         0         0 |                    1           1.375e-06                   0                   0
+  + /GRNOD/NODE/2006 (78 lines)
+  + /IMPVEL/31 (3 lines): impvel 31 |          1         Y         0         0      2006         0         0 |                    1           1.625e-06                   0                   0
+  + /GRNOD/NODE/2007 (78 lines)
+  + /IMPVEL/32 (3 lines): impvel 32 |          1         Y         0         0      2007         0         0 |                    1           1.875e-06                   0                   0
+  + /GRNOD/NODE/2008 (78 lines)
+  + /IMPVEL/33 (3 lines): impvel 33 |          1         Y         0         0      2008         0         0 |                    1           2.125e-06                   0                   0
+  + /GRNOD/NODE/2009 (78 lines)
+  + /IMPVEL/34 (3 lines): impvel 34 |          1         Y         0         0      2009         0         0 |                    1           2.375e-06                   0                   0
+  + /GRNOD/NODE/2010 (78 lines)
+  + /IMPVEL/35 (3 lines): impvel 35 |          1         Y         0         0      2010         0         0 |                    1           2.625e-06                   0                   0
+  + /GRNOD/NODE/2011 (78 lines)
+  + /IMPVEL/36 (3 lines): impvel 36 |          1         Y         0         0      2011         0         0 |                    1           2.875e-06                   0                   0
+  + /GRNOD/NODE/2012 (78 lines)
+  + /IMPVEL/37 (3 lines): impvel 37 |          1         Y         0         0      2012         0         0 |                    1           3.125e-06                   0                   0
+  + /GRNOD/NODE/2013 (78 lines)
+  + /IMPVEL/38 (3 lines): impvel 38 |          1         Y         0         0      2013         0         0 |                    1           3.375e-06                   0                   0
+  + /GRNOD/NODE/2014 (78 lines)
+  + /IMPVEL/39 (3 lines): impvel 39 |          1         Y         0         0      2014         0         0 |                    1           3.625e-06                   0                   0
+  + /GRNOD/NODE/2015 (78 lines)
+  + /IMPVEL/40 (3 lines): impvel 40 |          1         Y         0         0      2015         0         0 |                    1           3.875e-06                   0                   0
+  + /GRNOD/NODE/2016 (78 lines)
+  + /IMPVEL/41 (3 lines): impvel 41 |          1         Y         0         0      2016         0         0 |                    1           4.125e-06                   0                   0
+  + /GRNOD/NODE/2017 (78 lines)
+  + /IMPVEL/42 (3 lines): impvel 42 |          1         Y         0         0      2017         0         0 |                    1           4.375e-06                   0                   0
+  + /GRNOD/NODE/2018 (78 lines)
+  + /IMPVEL/43 (3 lines): impvel 43 |          1         Y         0         0      2018         0         0 |                    1           4.625e-06                   0                   0
+  + /GRNOD/NODE/2019 (78 lines)
+  + /IMPVEL/44 (3 lines): impvel 44 |          1         Y         0         0      2019         0         0 |                    1           4.875e-06                   0                   0
+  + /GRNOD/NODE/2020 (78 lines)
+  + /IMPVEL/45 (3 lines): impvel 45 |          1         Y         0         0      2020         0         0 |                    1           5.125e-06                   0                   0
+  + /GRNOD/NODE/2021 (78 lines)
+  + /IMPVEL/46 (3 lines): impvel 46 |          1         Y         0         0      2021         0         0 |                    1           5.375e-06                   0                   0
+  + /GRNOD/NODE/2022 (78 lines)
+  + /IMPVEL/47 (3 lines): impvel 47 |          1         Y         0         0      2022         0         0 |                    1           5.625e-06                   0                   0
+  + /GRNOD/NODE/2023 (78 lines)
+  + /IMPVEL/48 (3 lines): impvel 48 |          1         Y         0         0      2023         0         0 |                    1           5.875e-06                   0                   0
+  ~ /GRNOD/NODE/3001: list card, 16 -> 923 lines, 908 lines differ
+  - /IMPVEL/13 (3 lines): impvel 13 |          3         Z         0         0      3001         0         0 |                    1                   1                   0                   0
+  + /IMPVEL/49 (3 lines): impvel 49 |          3         Z         0         0      3001         0         0 |                    1                   1                   0                   0
+  ~ /GRNOD/NODE/3002: list card, 16 -> 923 lines, 922 lines differ
+  - /IMPVEL/14 (3 lines): impvel 14 |          2         Z         0         0      3002         0         0 |                    1                   1                   0                   0
+  + /IMPVEL/50 (3 lines): impvel 50 |          2         Z         0         0      3002         0         0 |                    1                   1                   0                   0
+ _0001.rad: D-3 65729841af54824d (9 lines), deck 3ecc6b6ed51ce4e4 (9 lines)
+  ~ /RUN/<NAME>/1:
+    @@ -1 +1 @@
+    -             5.4e-08
+    +             5.5e-08
+  ~ /TFILE/4:
+    @@ -1 +1 @@
+    -             2.7e-10
+    +            2.75e-10
+ _hvi.inp: D-3 9e99a18fd22782ad (17 lines), deck 99b81d4d119fe715 (19 lines)
+    @@ -1 +1 @@
+    -# D3: cs12 activation check (SPEC-TL-b 11)
+    +# A025: cohesive-work check (schemeforge task 2026-12-03-a)
+    @@ -10 +10 @@
+    -out.interval = 2.000000e-11
+    +out.interval = 5.000000e-11
+    @@ -11,0 +12 @@
+    +out.pairs = hvi_pairs.bin
+    @@ -12,0 +14 @@
+    +tl.out_interval = 5.000000e-11
+ skin.txt: D-3 b2adcc6054fa93e5 (100 facets), deck 5309c022f87c88a2 (2116 facets)
+
+=== CWO05tlb against D3n06tlb (case name masked) ===
+ _0000.rad: D-3 069bc52412fbdfa1 (849 lines), deck 60f6ce08064c9905 (5923 lines)
+  ~ /NODE: list card, 288 -> 2304 lines, 2304 lines differ
+  ~ /SPHCEL/1: list card, 144 -> 1152 lines, 1008 lines differ
+  ~ /PROP/TYPE34/1:
+    @@ -2,2 +2,2 @@
+    -             2.7e-15                   2                   1                   0         0         0
+    -         0   1.12246204831e-06                   0
+    +           3.375e-16                   2                   1                   0         0         0
+    +         0   5.61231024155e-07                   0
+  ~ /GRNOD/NODE/11: list card, 16 -> 117 lines, 102 lines differ
+  ~ /SPHCEL/2: list card, 144 -> 1152 lines, 1152 lines differ
+  ~ /PROP/TYPE34/2:
+    @@ -2,2 +2,2 @@
+    -             2.7e-15                   2                   1                   0         0         0
+    -         0   1.12246204831e-06                   0
+    +           3.375e-16                   2                   1                   0         0         0
+    +         0   5.61231024155e-07                   0
+  ~ /GRNOD/NODE/12: list card, 16 -> 117 lines, 116 lines differ
+  ~ /FUNCT/1:
+    @@ -2,5 +2,3 @@
+    -                   0                   0
+    -            1.99e-09                   0
+    -            2.01e-09            30000000
+    -           1.199e-08            30000000
+    -           1.201e-08                   0
+    +                   0            30000000
+    +            9.99e-09            30000000
+    +           1.001e-08                   0
+  ~ /FUNCT/2:
+    @@ -2,5 +2,9 @@
+    -                   0                  -5
+    -            1.99e-09                  -5
+    -            2.01e-09                   0
+    -           1.399e-08                   0
+    -           1.401e-08                   1
+    +                   0                   0
+    +            9.99e-09                   0
+    +           1.001e-08       -303.14980315
+    +           1.099e-08       -303.14980315
+    +           1.101e-08      -13.4986596678
+    +           1.299e-08      -13.4986596678
+    +           1.301e-08                   0
+    +           1.499e-08                   0
+    +           1.501e-08                   1
+  ~ /GRNOD/NODE/1000: list card, 6 -> 11 lines, 8 lines differ
+  ~ /IMPVEL/1:
+    @@ -3 +3 @@
+    -                   1               5e-07                   0                   0
+    +                   1             2.5e-07                   0                   0
+  ~ /GRNOD/NODE/1001: list card, 6 -> 11 lines, 10 lines differ
+  ~ /IMPVEL/2:
+    @@ -3 +3 @@
+    -                   1             1.5e-06                   0                   0
+    +                   1               5e-07                   0                   0
+  ~ /GRNOD/NODE/1002: list card, 6 -> 11 lines, 10 lines differ
+  ~ /IMPVEL/3:
+    @@ -3 +3 @@
+    -                   1             2.5e-06                   0                   0
+    +                   1             7.5e-07                   0                   0
+  ~ /GRNOD/NODE/1003: list card, 6 -> 11 lines, 10 lines differ
+  ~ /IMPVEL/4:
+    @@ -3 +3 @@
+    -                   1             3.5e-06                   0                   0
+    +                   1               1e-06                   0                   0
+  ~ /GRNOD/NODE/1004: list card, 6 -> 11 lines, 10 lines differ
+  ~ /IMPVEL/5:
+    @@ -3 +3 @@
+    -                   1             4.5e-06                   0                   0
+    +                   1            1.25e-06                   0                   0
+  ~ /GRNOD/NODE/1005: list card, 6 -> 11 lines, 10 lines differ
+  ~ /IMPVEL/6:
+    @@ -3 +3 @@
+    -                   1             5.5e-06                   0                   0
+    +                   1             1.5e-06                   0                   0
+  + /GRNOD/NODE/1006 (11 lines)
+  + /IMPVEL/7 (3 lines): impvel 7 |          1         X         0         0      1006         0         0 |                    1            1.75e-06                   0                   0
+  + /GRNOD/NODE/1007 (11 lines)
+  + /IMPVEL/8 (3 lines): impvel 8 |          1         X         0         0      1007         0         0 |                    1               2e-06                   0                   0
+  + /GRNOD/NODE/1008 (11 lines)
+  + /IMPVEL/9 (3 lines): impvel 9 |          1         X         0         0      1008         0         0 |                    1            2.25e-06                   0                   0
+  + /GRNOD/NODE/1009 (11 lines)
+  + /IMPVEL/10 (3 lines): impvel 10 |          1         X         0         0      1009         0         0 |                    1             2.5e-06                   0                   0
+  + /GRNOD/NODE/1010 (11 lines)
+  + /IMPVEL/11 (3 lines): impvel 11 |          1         X         0         0      1010         0         0 |                    1            2.75e-06                   0                   0
+  + /GRNOD/NODE/1011 (11 lines)
+  + /IMPVEL/12 (3 lines): impvel 12 |          1         X         0         0      1011         0         0 |                    1               3e-06                   0                   0
+  + /GRNOD/NODE/1012 (11 lines)
+  + /IMPVEL/13 (3 lines): impvel 13 |          1         X         0         0      1012         0         0 |                    1            3.25e-06                   0                   0
+  + /GRNOD/NODE/1013 (11 lines)
+  + /IMPVEL/14 (3 lines): impvel 14 |          1         X         0         0      1013         0         0 |                    1             3.5e-06                   0                   0
+  + /GRNOD/NODE/1014 (11 lines)
+  + /IMPVEL/15 (3 lines): impvel 15 |          1         X         0         0      1014         0         0 |                    1            3.75e-06                   0                   0
+  + /GRNOD/NODE/1015 (11 lines)
+  + /IMPVEL/16 (3 lines): impvel 16 |          1         X         0         0      1015         0         0 |                    1               4e-06                   0                   0
+  + /GRNOD/NODE/1016 (11 lines)
+  + /IMPVEL/17 (3 lines): impvel 17 |          1         X         0         0      1016         0         0 |                    1            4.25e-06                   0                   0
+  + /GRNOD/NODE/1017 (11 lines)
+  + /IMPVEL/18 (3 lines): impvel 18 |          1         X         0         0      1017         0         0 |                    1             4.5e-06                   0                   0
+  + /GRNOD/NODE/1018 (11 lines)
+  + /IMPVEL/19 (3 lines): impvel 19 |          1         X         0         0      1018         0         0 |                    1            4.75e-06                   0                   0
+  + /GRNOD/NODE/1019 (11 lines)
+  + /IMPVEL/20 (3 lines): impvel 20 |          1         X         0         0      1019         0         0 |                    1               5e-06                   0                   0
+  + /GRNOD/NODE/1020 (11 lines)
+  + /IMPVEL/21 (3 lines): impvel 21 |          1         X         0         0      1020         0         0 |                    1            5.25e-06                   0                   0
+  + /GRNOD/NODE/1021 (11 lines)
+  + /IMPVEL/22 (3 lines): impvel 22 |          1         X         0         0      1021         0         0 |                    1             5.5e-06                   0                   0
+  + /GRNOD/NODE/1022 (11 lines)
+  + /IMPVEL/23 (3 lines): impvel 23 |          1         X         0         0      1022         0         0 |                    1            5.75e-06                   0                   0
+  + /GRNOD/NODE/1023 (11 lines)
+  + /IMPVEL/24 (3 lines): impvel 24 |          1         X         0         0      1023         0         0 |                    1               6e-06                   0                   0
+  ~ /GRNOD/NODE/2000: list card, 6 -> 11 lines, 10 lines differ
+  - /IMPVEL/7 (3 lines): impvel 7 |          1         Y         0         0      2000         0         0 |                    1               5e-07                   0                   0
+  + /IMPVEL/25 (3 lines): impvel 25 |          1         Y         0         0      2000         0         0 |                    1             2.5e-07                   0                   0
+  ~ /GRNOD/NODE/2001: list card, 6 -> 11 lines, 10 lines differ
+  - /IMPVEL/8 (3 lines): impvel 8 |          1         Y         0         0      2001         0         0 |                    1             1.5e-06                   0                   0
+  + /IMPVEL/26 (3 lines): impvel 26 |          1         Y         0         0      2001         0         0 |                    1               5e-07                   0                   0
+  ~ /GRNOD/NODE/2002: list card, 6 -> 11 lines, 10 lines differ
+  - /IMPVEL/9 (3 lines): impvel 9 |          1         Y         0         0      2002         0         0 |                    1             2.5e-06                   0                   0
+  + /IMPVEL/27 (3 lines): impvel 27 |          1         Y         0         0      2002         0         0 |                    1             7.5e-07                   0                   0
+  ~ /GRNOD/NODE/2003: list card, 6 -> 11 lines, 10 lines differ
+  - /IMPVEL/10 (3 lines): impvel 10 |          1         Y         0         0      2003         0         0 |                    1             3.5e-06                   0                   0
+  + /IMPVEL/28 (3 lines): impvel 28 |          1         Y         0         0      2003         0         0 |                    1               1e-06                   0                   0
+  ~ /GRNOD/NODE/2004: list card, 6 -> 11 lines, 10 lines differ
+  - /IMPVEL/11 (3 lines): impvel 11 |          1         Y         0         0      2004         0         0 |                    1             4.5e-06                   0                   0
+  + /IMPVEL/29 (3 lines): impvel 29 |          1         Y         0         0      2004         0         0 |                    1            1.25e-06                   0                   0
+  ~ /GRNOD/NODE/2005: list card, 6 -> 11 lines, 10 lines differ
+  - /IMPVEL/12 (3 lines): impvel 12 |          1         Y         0         0      2005         0         0 |                    1             5.5e-06                   0                   0
+  + /IMPVEL/30 (3 lines): impvel 30 |          1         Y         0         0      2005         0         0 |                    1             1.5e-06                   0                   0
+  + /GRNOD/NODE/2006 (11 lines)
+  + /IMPVEL/31 (3 lines): impvel 31 |          1         Y         0         0      2006         0         0 |                    1            1.75e-06                   0                   0
+  + /GRNOD/NODE/2007 (11 lines)
+  + /IMPVEL/32 (3 lines): impvel 32 |          1         Y         0         0      2007         0         0 |                    1               2e-06                   0                   0
+  + /GRNOD/NODE/2008 (11 lines)
+  + /IMPVEL/33 (3 lines): impvel 33 |          1         Y         0         0      2008         0         0 |                    1            2.25e-06                   0                   0
+  + /GRNOD/NODE/2009 (11 lines)
+  + /IMPVEL/34 (3 lines): impvel 34 |          1         Y         0         0      2009         0         0 |                    1             2.5e-06                   0                   0
+  + /GRNOD/NODE/2010 (11 lines)
+  + /IMPVEL/35 (3 lines): impvel 35 |          1         Y         0         0      2010         0         0 |                    1            2.75e-06                   0                   0
+  + /GRNOD/NODE/2011 (11 lines)
+  + /IMPVEL/36 (3 lines): impvel 36 |          1         Y         0         0      2011         0         0 |                    1               3e-06                   0                   0
+  + /GRNOD/NODE/2012 (11 lines)
+  + /IMPVEL/37 (3 lines): impvel 37 |          1         Y         0         0      2012         0         0 |                    1            3.25e-06                   0                   0
+  + /GRNOD/NODE/2013 (11 lines)
+  + /IMPVEL/38 (3 lines): impvel 38 |          1         Y         0         0      2013         0         0 |                    1             3.5e-06                   0                   0
+  + /GRNOD/NODE/2014 (11 lines)
+  + /IMPVEL/39 (3 lines): impvel 39 |          1         Y         0         0      2014         0         0 |                    1            3.75e-06                   0                   0
+  + /GRNOD/NODE/2015 (11 lines)
+  + /IMPVEL/40 (3 lines): impvel 40 |          1         Y         0         0      2015         0         0 |                    1               4e-06                   0                   0
+  + /GRNOD/NODE/2016 (11 lines)
+  + /IMPVEL/41 (3 lines): impvel 41 |          1         Y         0         0      2016         0         0 |                    1            4.25e-06                   0                   0
+  + /GRNOD/NODE/2017 (11 lines)
+  + /IMPVEL/42 (3 lines): impvel 42 |          1         Y         0         0      2017         0         0 |                    1             4.5e-06                   0                   0
+  + /GRNOD/NODE/2018 (11 lines)
+  + /IMPVEL/43 (3 lines): impvel 43 |          1         Y         0         0      2018         0         0 |                    1            4.75e-06                   0                   0
+  + /GRNOD/NODE/2019 (11 lines)
+  + /IMPVEL/44 (3 lines): impvel 44 |          1         Y         0         0      2019         0         0 |                    1               5e-06                   0                   0
+  + /GRNOD/NODE/2020 (11 lines)
+  + /IMPVEL/45 (3 lines): impvel 45 |          1         Y         0         0      2020         0         0 |                    1            5.25e-06                   0                   0
+  + /GRNOD/NODE/2021 (11 lines)
+  + /IMPVEL/46 (3 lines): impvel 46 |          1         Y         0         0      2021         0         0 |                    1             5.5e-06                   0                   0
+  + /GRNOD/NODE/2022 (11 lines)
+  + /IMPVEL/47 (3 lines): impvel 47 |          1         Y         0         0      2022         0         0 |                    1            5.75e-06                   0                   0
+  + /GRNOD/NODE/2023 (11 lines)
+  + /IMPVEL/48 (3 lines): impvel 48 |          1         Y         0         0      2023         0         0 |                    1               6e-06                   0                   0
+  ~ /GRNOD/NODE/3001: list card, 16 -> 117 lines, 102 lines differ
+  - /IMPVEL/13 (3 lines): impvel 13 |          3         Z         0         0      3001         0         0 |                    1                   1                   0                   0
+  + /IMPVEL/49 (3 lines): impvel 49 |          3         Z         0         0      3001         0         0 |                    1                   1                   0                   0
+  ~ /GRNOD/NODE/3002: list card, 16 -> 117 lines, 116 lines differ
+  - /IMPVEL/14 (3 lines): impvel 14 |          2         Z         0         0      3002         0         0 |                    1                   1                   0                   0
+  + /IMPVEL/50 (3 lines): impvel 50 |          2         Z         0         0      3002         0         0 |                    1                   1                   0                   0
+ _0001.rad: D-3 65729841af54824d (9 lines), deck 0cc72a34122c0998 (9 lines)
+  ~ /RUN/<NAME>/1:
+    @@ -1 +1 @@
+    -             5.4e-08
+    +   1.09059986893e-07
+  ~ /TFILE/4:
+    @@ -1 +1 @@
+    -             2.7e-10
+    +   5.45299934467e-10
+ _hvi.inp: D-3 9e99a18fd22782ad (17 lines), deck d9df586fb3bf6f5b (19 lines)
+    @@ -1 +1 @@
+    -# D3: cs12 activation check (SPEC-TL-b 11)
+    +# O05: cohesive-work check (schemeforge task 2026-12-03-a)
+    @@ -10 +10 @@
+    -out.interval = 2.000000e-11
+    +out.interval = 5.000000e-11
+    @@ -11,0 +12 @@
+    +out.pairs = hvi_pairs.bin
+    @@ -12,0 +14 @@
+    +tl.out_interval = 5.000000e-11
+ skin.txt: D-3 b2adcc6054fa93e5 (100 facets), deck 84c3ae8e37fc72d2 (484 facets)
+
+=== CWO025tlb against D3n06tlb (case name masked) ===
+ _0000.rad: D-3 069bc52412fbdfa1 (849 lines), deck 39a32b5e7a380bb4 (44955 lines)
+  ~ /NODE: list card, 288 -> 18432 lines, 18432 lines differ
+  ~ /SPHCEL/1: list card, 144 -> 9216 lines, 9072 lines differ
+  ~ /PROP/TYPE34/1:
+    @@ -2,2 +2,2 @@
+    -             2.7e-15                   2                   1                   0         0         0
+    -         0   1.12246204831e-06                   0
+    +         4.21875e-17                   2                   1                   0         0         0
+    +         0   2.80615512077e-07                   0
+  ~ /GRNOD/NODE/11: list card, 16 -> 923 lines, 908 lines differ
+  ~ /SPHCEL/2: list card, 144 -> 9216 lines, 9216 lines differ
+  ~ /PROP/TYPE34/2:
+    @@ -2,2 +2,2 @@
+    -             2.7e-15                   2                   1                   0         0         0
+    -         0   1.12246204831e-06                   0
+    +         4.21875e-17                   2                   1                   0         0         0
+    +         0   2.80615512077e-07                   0
+  ~ /GRNOD/NODE/12: list card, 16 -> 923 lines, 922 lines differ
+  ~ /FUNCT/1:
+    @@ -2,5 +2,3 @@
+    -                   0                   0
+    -            1.99e-09                   0
+    -            2.01e-09            30000000
+    -           1.199e-08            30000000
+    -           1.201e-08                   0
+    +                   0            30000000
+    +            9.99e-09            30000000
+    +           1.001e-08                   0
+  ~ /FUNCT/2:
+    @@ -2,5 +2,9 @@
+    -                   0                  -5
+    -            1.99e-09                  -5
+    -            2.01e-09                   0
+    -           1.399e-08                   0
+    -           1.401e-08                   1
+    +                   0                   0
+    +            9.99e-09                   0
+    +           1.001e-08      -151.574901575
+    +           1.099e-08      -151.574901575
+    +           1.101e-08      -14.6166679548
+    +           1.299e-08      -14.6166679548
+    +           1.301e-08                   0
+    +           1.499e-08                   0
+    +           1.501e-08                   1
+  ~ /GRNOD/NODE/1000: list card, 6 -> 40 lines, 37 lines differ
+  ~ /IMPVEL/1:
+    @@ -3 +3 @@
+    -                   1               5e-07                   0                   0
+    +                   1            1.25e-07                   0                   0
+  ~ /GRNOD/NODE/1001: list card, 6 -> 40 lines, 39 lines differ
+  ~ /IMPVEL/2:
+    @@ -3 +3 @@
+    -                   1             1.5e-06                   0                   0
+    +                   1             2.5e-07                   0                   0
+  ~ /GRNOD/NODE/1002: list card, 6 -> 40 lines, 39 lines differ
+  ~ /IMPVEL/3:
+    @@ -3 +3 @@
+    -                   1             2.5e-06                   0                   0
+    +                   1            3.75e-07                   0                   0
+  ~ /GRNOD/NODE/1003: list card, 6 -> 40 lines, 39 lines differ
+  ~ /IMPVEL/4:
+    @@ -3 +3 @@
+    -                   1             3.5e-06                   0                   0
+    +                   1               5e-07                   0                   0
+  ~ /GRNOD/NODE/1004: list card, 6 -> 40 lines, 39 lines differ
+  ~ /IMPVEL/5:
+    @@ -3 +3 @@
+    -                   1             4.5e-06                   0                   0
+    +                   1            6.25e-07                   0                   0
+  ~ /GRNOD/NODE/1005: list card, 6 -> 40 lines, 39 lines differ
+  ~ /IMPVEL/6:
+    @@ -3 +3 @@
+    -                   1             5.5e-06                   0                   0
+    +                   1             7.5e-07                   0                   0
+  + /GRNOD/NODE/1006 (40 lines)
+  + /IMPVEL/7 (3 lines): impvel 7 |          1         X         0         0      1006         0         0 |                    1            8.75e-07                   0                   0
+  + /GRNOD/NODE/1007 (40 lines)
+  + /IMPVEL/8 (3 lines): impvel 8 |          1         X         0         0      1007         0         0 |                    1               1e-06                   0                   0
+  + /GRNOD/NODE/1008 (40 lines)
+  + /IMPVEL/9 (3 lines): impvel 9 |          1         X         0         0      1008         0         0 |                    1           1.125e-06                   0                   0
+  + /GRNOD/NODE/1009 (40 lines)
+  + /IMPVEL/10 (3 lines): impvel 10 |          1         X         0         0      1009         0         0 |                    1            1.25e-06                   0                   0
+  + /GRNOD/NODE/1010 (40 lines)
+  + /IMPVEL/11 (3 lines): impvel 11 |          1         X         0         0      1010         0         0 |                    1           1.375e-06                   0                   0
+  + /GRNOD/NODE/1011 (40 lines)
+  + /IMPVEL/12 (3 lines): impvel 12 |          1         X         0         0      1011         0         0 |                    1             1.5e-06                   0                   0
+  + /GRNOD/NODE/1012 (40 lines)
+  + /IMPVEL/13 (3 lines): impvel 13 |          1         X         0         0      1012         0         0 |                    1           1.625e-06                   0                   0
+  + /GRNOD/NODE/1013 (40 lines)
+  + /IMPVEL/14 (3 lines): impvel 14 |          1         X         0         0      1013         0         0 |                    1            1.75e-06                   0                   0
+  + /GRNOD/NODE/1014 (40 lines)
+  + /IMPVEL/15 (3 lines): impvel 15 |          1         X         0         0      1014         0         0 |                    1           1.875e-06                   0                   0
+  + /GRNOD/NODE/1015 (40 lines)
+  + /IMPVEL/16 (3 lines): impvel 16 |          1         X         0         0      1015         0         0 |                    1               2e-06                   0                   0
+  + /GRNOD/NODE/1016 (40 lines)
+  + /IMPVEL/17 (3 lines): impvel 17 |          1         X         0         0      1016         0         0 |                    1           2.125e-06                   0                   0
+  + /GRNOD/NODE/1017 (40 lines)
+  + /IMPVEL/18 (3 lines): impvel 18 |          1         X         0         0      1017         0         0 |                    1            2.25e-06                   0                   0
+  + /GRNOD/NODE/1018 (40 lines)
+  + /IMPVEL/19 (3 lines): impvel 19 |          1         X         0         0      1018         0         0 |                    1           2.375e-06                   0                   0
+  + /GRNOD/NODE/1019 (40 lines)
+  + /IMPVEL/20 (3 lines): impvel 20 |          1         X         0         0      1019         0         0 |                    1             2.5e-06                   0                   0
+  + /GRNOD/NODE/1020 (40 lines)
+  + /IMPVEL/21 (3 lines): impvel 21 |          1         X         0         0      1020         0         0 |                    1           2.625e-06                   0                   0
+  + /GRNOD/NODE/1021 (40 lines)
+  + /IMPVEL/22 (3 lines): impvel 22 |          1         X         0         0      1021         0         0 |                    1            2.75e-06                   0                   0
+  + /GRNOD/NODE/1022 (40 lines)
+  + /IMPVEL/23 (3 lines): impvel 23 |          1         X         0         0      1022         0         0 |                    1           2.875e-06                   0                   0
+  + /GRNOD/NODE/1023 (40 lines)
+  + /IMPVEL/24 (3 lines): impvel 24 |          1         X         0         0      1023         0         0 |                    1               3e-06                   0                   0
+  + /GRNOD/NODE/1024 (40 lines)
+  + /IMPVEL/25 (3 lines): impvel 25 |          1         X         0         0      1024         0         0 |                    1           3.125e-06                   0                   0
+  + /GRNOD/NODE/1025 (40 lines)
+  + /IMPVEL/26 (3 lines): impvel 26 |          1         X         0         0      1025         0         0 |                    1            3.25e-06                   0                   0
+  + /GRNOD/NODE/1026 (40 lines)
+  + /IMPVEL/27 (3 lines): impvel 27 |          1         X         0         0      1026         0         0 |                    1           3.375e-06                   0                   0
+  + /GRNOD/NODE/1027 (40 lines)
+  + /IMPVEL/28 (3 lines): impvel 28 |          1         X         0         0      1027         0         0 |                    1             3.5e-06                   0                   0
+  + /GRNOD/NODE/1028 (40 lines)
+  + /IMPVEL/29 (3 lines): impvel 29 |          1         X         0         0      1028         0         0 |                    1           3.625e-06                   0                   0
+  + /GRNOD/NODE/1029 (40 lines)
+  + /IMPVEL/30 (3 lines): impvel 30 |          1         X         0         0      1029         0         0 |                    1            3.75e-06                   0                   0
+  + /GRNOD/NODE/1030 (40 lines)
+  + /IMPVEL/31 (3 lines): impvel 31 |          1         X         0         0      1030         0         0 |                    1           3.875e-06                   0                   0
+  + /GRNOD/NODE/1031 (40 lines)
+  + /IMPVEL/32 (3 lines): impvel 32 |          1         X         0         0      1031         0         0 |                    1               4e-06                   0                   0
+  + /GRNOD/NODE/1032 (40 lines)
+  + /IMPVEL/33 (3 lines): impvel 33 |          1         X         0         0      1032         0         0 |                    1           4.125e-06                   0                   0
+  + /GRNOD/NODE/1033 (40 lines)
+  + /IMPVEL/34 (3 lines): impvel 34 |          1         X         0         0      1033         0         0 |                    1            4.25e-06                   0                   0
+  + /GRNOD/NODE/1034 (40 lines)
+  + /IMPVEL/35 (3 lines): impvel 35 |          1         X         0         0      1034         0         0 |                    1           4.375e-06                   0                   0
+  + /GRNOD/NODE/1035 (40 lines)
+  + /IMPVEL/36 (3 lines): impvel 36 |          1         X         0         0      1035         0         0 |                    1             4.5e-06                   0                   0
+  + /GRNOD/NODE/1036 (40 lines)
+  + /IMPVEL/37 (3 lines): impvel 37 |          1         X         0         0      1036         0         0 |                    1           4.625e-06                   0                   0
+  + /GRNOD/NODE/1037 (40 lines)
+  + /IMPVEL/38 (3 lines): impvel 38 |          1         X         0         0      1037         0         0 |                    1            4.75e-06                   0                   0
+  + /GRNOD/NODE/1038 (40 lines)
+  + /IMPVEL/39 (3 lines): impvel 39 |          1         X         0         0      1038         0         0 |                    1           4.875e-06                   0                   0
+  + /GRNOD/NODE/1039 (40 lines)
+  + /IMPVEL/40 (3 lines): impvel 40 |          1         X         0         0      1039         0         0 |                    1               5e-06                   0                   0
+  + /GRNOD/NODE/1040 (40 lines)
+  + /IMPVEL/41 (3 lines): impvel 41 |          1         X         0         0      1040         0         0 |                    1           5.125e-06                   0                   0
+  + /GRNOD/NODE/1041 (40 lines)
+  + /IMPVEL/42 (3 lines): impvel 42 |          1         X         0         0      1041         0         0 |                    1            5.25e-06                   0                   0
+  + /GRNOD/NODE/1042 (40 lines)
+  + /IMPVEL/43 (3 lines): impvel 43 |          1         X         0         0      1042         0         0 |                    1           5.375e-06                   0                   0
+  + /GRNOD/NODE/1043 (40 lines)
+  + /IMPVEL/44 (3 lines): impvel 44 |          1         X         0         0      1043         0         0 |                    1             5.5e-06                   0                   0
+  + /GRNOD/NODE/1044 (40 lines)
+  + /IMPVEL/45 (3 lines): impvel 45 |          1         X         0         0      1044         0         0 |                    1           5.625e-06                   0                   0
+  + /GRNOD/NODE/1045 (40 lines)
+  + /IMPVEL/46 (3 lines): impvel 46 |          1         X         0         0      1045         0         0 |                    1            5.75e-06                   0                   0
+  + /GRNOD/NODE/1046 (40 lines)
+  + /IMPVEL/47 (3 lines): impvel 47 |          1         X         0         0      1046         0         0 |                    1           5.875e-06                   0                   0
+  + /GRNOD/NODE/1047 (40 lines)
+  + /IMPVEL/48 (3 lines): impvel 48 |          1         X         0         0      1047         0         0 |                    1               6e-06                   0                   0
+  ~ /GRNOD/NODE/2000: list card, 6 -> 40 lines, 39 lines differ
+  - /IMPVEL/7 (3 lines): impvel 7 |          1         Y         0         0      2000         0         0 |                    1               5e-07                   0                   0
+  + /IMPVEL/49 (3 lines): impvel 49 |          1         Y         0         0      2000         0         0 |                    1            1.25e-07                   0                   0
+  ~ /GRNOD/NODE/2001: list card, 6 -> 40 lines, 39 lines differ
+  - /IMPVEL/8 (3 lines): impvel 8 |          1         Y         0         0      2001         0         0 |                    1             1.5e-06                   0                   0
+  + /IMPVEL/50 (3 lines): impvel 50 |          1         Y         0         0      2001         0         0 |                    1             2.5e-07                   0                   0
+  ~ /GRNOD/NODE/2002: list card, 6 -> 40 lines, 39 lines differ
+  - /IMPVEL/9 (3 lines): impvel 9 |          1         Y         0         0      2002         0         0 |                    1             2.5e-06                   0                   0
+  + /IMPVEL/51 (3 lines): impvel 51 |          1         Y         0         0      2002         0         0 |                    1            3.75e-07                   0                   0
+  ~ /GRNOD/NODE/2003: list card, 6 -> 40 lines, 39 lines differ
+  - /IMPVEL/10 (3 lines): impvel 10 |          1         Y         0         0      2003         0         0 |                    1             3.5e-06                   0                   0
+  + /IMPVEL/52 (3 lines): impvel 52 |          1         Y         0         0      2003         0         0 |                    1               5e-07                   0                   0
+  ~ /GRNOD/NODE/2004: list card, 6 -> 40 lines, 39 lines differ
+  - /IMPVEL/11 (3 lines): impvel 11 |          1         Y         0         0      2004         0         0 |                    1             4.5e-06                   0                   0
+  + /IMPVEL/53 (3 lines): impvel 53 |          1         Y         0         0      2004         0         0 |                    1            6.25e-07                   0                   0
+  ~ /GRNOD/NODE/2005: list card, 6 -> 40 lines, 39 lines differ
+  - /IMPVEL/12 (3 lines): impvel 12 |          1         Y         0         0      2005         0         0 |                    1             5.5e-06                   0                   0
+  + /IMPVEL/54 (3 lines): impvel 54 |          1         Y         0         0      2005         0         0 |                    1             7.5e-07                   0                   0
+  + /GRNOD/NODE/2006 (40 lines)
+  + /IMPVEL/55 (3 lines): impvel 55 |          1         Y         0         0      2006         0         0 |                    1            8.75e-07                   0                   0
+  + /GRNOD/NODE/2007 (40 lines)
+  + /IMPVEL/56 (3 lines): impvel 56 |          1         Y         0         0      2007         0         0 |                    1               1e-06                   0                   0
+  + /GRNOD/NODE/2008 (40 lines)
+  + /IMPVEL/57 (3 lines): impvel 57 |          1         Y         0         0      2008         0         0 |                    1           1.125e-06                   0                   0
+  + /GRNOD/NODE/2009 (40 lines)
+  + /IMPVEL/58 (3 lines): impvel 58 |          1         Y         0         0      2009         0         0 |                    1            1.25e-06                   0                   0
+  + /GRNOD/NODE/2010 (40 lines)
+  + /IMPVEL/59 (3 lines): impvel 59 |          1         Y         0         0      2010         0         0 |                    1           1.375e-06                   0                   0
+  + /GRNOD/NODE/2011 (40 lines)
+  + /IMPVEL/60 (3 lines): impvel 60 |          1         Y         0         0      2011         0         0 |                    1             1.5e-06                   0                   0
+  + /GRNOD/NODE/2012 (40 lines)
+  + /IMPVEL/61 (3 lines): impvel 61 |          1         Y         0         0      2012         0         0 |                    1           1.625e-06                   0                   0
+  + /GRNOD/NODE/2013 (40 lines)
+  + /IMPVEL/62 (3 lines): impvel 62 |          1         Y         0         0      2013         0         0 |                    1            1.75e-06                   0                   0
+  + /GRNOD/NODE/2014 (40 lines)
+  + /IMPVEL/63 (3 lines): impvel 63 |          1         Y         0         0      2014         0         0 |                    1           1.875e-06                   0                   0
+  + /GRNOD/NODE/2015 (40 lines)
+  + /IMPVEL/64 (3 lines): impvel 64 |          1         Y         0         0      2015         0         0 |                    1               2e-06                   0                   0
+  + /GRNOD/NODE/2016 (40 lines)
+  + /IMPVEL/65 (3 lines): impvel 65 |          1         Y         0         0      2016         0         0 |                    1           2.125e-06                   0                   0
+  + /GRNOD/NODE/2017 (40 lines)
+  + /IMPVEL/66 (3 lines): impvel 66 |          1         Y         0         0      2017         0         0 |                    1            2.25e-06                   0                   0
+  + /GRNOD/NODE/2018 (40 lines)
+  + /IMPVEL/67 (3 lines): impvel 67 |          1         Y         0         0      2018         0         0 |                    1           2.375e-06                   0                   0
+  + /GRNOD/NODE/2019 (40 lines)
+  + /IMPVEL/68 (3 lines): impvel 68 |          1         Y         0         0      2019         0         0 |                    1             2.5e-06                   0                   0
+  + /GRNOD/NODE/2020 (40 lines)
+  + /IMPVEL/69 (3 lines): impvel 69 |          1         Y         0         0      2020         0         0 |                    1           2.625e-06                   0                   0
+  + /GRNOD/NODE/2021 (40 lines)
+  + /IMPVEL/70 (3 lines): impvel 70 |          1         Y         0         0      2021         0         0 |                    1            2.75e-06                   0                   0
+  + /GRNOD/NODE/2022 (40 lines)
+  + /IMPVEL/71 (3 lines): impvel 71 |          1         Y         0         0      2022         0         0 |                    1           2.875e-06                   0                   0
+  + /GRNOD/NODE/2023 (40 lines)
+  + /IMPVEL/72 (3 lines): impvel 72 |          1         Y         0         0      2023         0         0 |                    1               3e-06                   0                   0
+  + /GRNOD/NODE/2024 (40 lines)
+  + /IMPVEL/73 (3 lines): impvel 73 |          1         Y         0         0      2024         0         0 |                    1           3.125e-06                   0                   0
+  + /GRNOD/NODE/2025 (40 lines)
+  + /IMPVEL/74 (3 lines): impvel 74 |          1         Y         0         0      2025         0         0 |                    1            3.25e-06                   0                   0
+  + /GRNOD/NODE/2026 (40 lines)
+  + /IMPVEL/75 (3 lines): impvel 75 |          1         Y         0         0      2026         0         0 |                    1           3.375e-06                   0                   0
+  + /GRNOD/NODE/2027 (40 lines)
+  + /IMPVEL/76 (3 lines): impvel 76 |          1         Y         0         0      2027         0         0 |                    1             3.5e-06                   0                   0
+  + /GRNOD/NODE/2028 (40 lines)
+  + /IMPVEL/77 (3 lines): impvel 77 |          1         Y         0         0      2028         0         0 |                    1           3.625e-06                   0                   0
+  + /GRNOD/NODE/2029 (40 lines)
+  + /IMPVEL/78 (3 lines): impvel 78 |          1         Y         0         0      2029         0         0 |                    1            3.75e-06                   0                   0
+  + /GRNOD/NODE/2030 (40 lines)
+  + /IMPVEL/79 (3 lines): impvel 79 |          1         Y         0         0      2030         0         0 |                    1           3.875e-06                   0                   0
+  + /GRNOD/NODE/2031 (40 lines)
+  + /IMPVEL/80 (3 lines): impvel 80 |          1         Y         0         0      2031         0         0 |                    1               4e-06                   0                   0
+  + /GRNOD/NODE/2032 (40 lines)
+  + /IMPVEL/81 (3 lines): impvel 81 |          1         Y         0         0      2032         0         0 |                    1           4.125e-06                   0                   0
+  + /GRNOD/NODE/2033 (40 lines)
+  + /IMPVEL/82 (3 lines): impvel 82 |          1         Y         0         0      2033         0         0 |                    1            4.25e-06                   0                   0
+  + /GRNOD/NODE/2034 (40 lines)
+  + /IMPVEL/83 (3 lines): impvel 83 |          1         Y         0         0      2034         0         0 |                    1           4.375e-06                   0                   0
+  + /GRNOD/NODE/2035 (40 lines)
+  + /IMPVEL/84 (3 lines): impvel 84 |          1         Y         0         0      2035         0         0 |                    1             4.5e-06                   0                   0
+  + /GRNOD/NODE/2036 (40 lines)
+  + /IMPVEL/85 (3 lines): impvel 85 |          1         Y         0         0      2036         0         0 |                    1           4.625e-06                   0                   0
+  + /GRNOD/NODE/2037 (40 lines)
+  + /IMPVEL/86 (3 lines): impvel 86 |          1         Y         0         0      2037         0         0 |                    1            4.75e-06                   0                   0
+  + /GRNOD/NODE/2038 (40 lines)
+  + /IMPVEL/87 (3 lines): impvel 87 |          1         Y         0         0      2038         0         0 |                    1           4.875e-06                   0                   0
+  + /GRNOD/NODE/2039 (40 lines)
+  + /IMPVEL/88 (3 lines): impvel 88 |          1         Y         0         0      2039         0         0 |                    1               5e-06                   0                   0
+  + /GRNOD/NODE/2040 (40 lines)
+  + /IMPVEL/89 (3 lines): impvel 89 |          1         Y         0         0      2040         0         0 |                    1           5.125e-06                   0                   0
+  + /GRNOD/NODE/2041 (40 lines)
+  + /IMPVEL/90 (3 lines): impvel 90 |          1         Y         0         0      2041         0         0 |                    1            5.25e-06                   0                   0
+  + /GRNOD/NODE/2042 (40 lines)
+  + /IMPVEL/91 (3 lines): impvel 91 |          1         Y         0         0      2042         0         0 |                    1           5.375e-06                   0                   0
+  + /GRNOD/NODE/2043 (40 lines)
+  + /IMPVEL/92 (3 lines): impvel 92 |          1         Y         0         0      2043         0         0 |                    1             5.5e-06                   0                   0
+  + /GRNOD/NODE/2044 (40 lines)
+  + /IMPVEL/93 (3 lines): impvel 93 |          1         Y         0         0      2044         0         0 |                    1           5.625e-06                   0                   0
+  + /GRNOD/NODE/2045 (40 lines)
+  + /IMPVEL/94 (3 lines): impvel 94 |          1         Y         0         0      2045         0         0 |                    1            5.75e-06                   0                   0
+  + /GRNOD/NODE/2046 (40 lines)
+  + /IMPVEL/95 (3 lines): impvel 95 |          1         Y         0         0      2046         0         0 |                    1           5.875e-06                   0                   0
+  + /GRNOD/NODE/2047 (40 lines)
+  + /IMPVEL/96 (3 lines): impvel 96 |          1         Y         0         0      2047         0         0 |                    1               6e-06                   0                   0
+  ~ /GRNOD/NODE/3001: list card, 16 -> 923 lines, 908 lines differ
+  - /IMPVEL/13 (3 lines): impvel 13 |          3         Z         0         0      3001         0         0 |                    1                   1                   0                   0
+  + /IMPVEL/97 (3 lines): impvel 97 |          3         Z         0         0      3001         0         0 |                    1                   1                   0                   0
+  ~ /GRNOD/NODE/3002: list card, 16 -> 923 lines, 922 lines differ
+  - /IMPVEL/14 (3 lines): impvel 14 |          2         Z         0         0      3002         0         0 |                    1                   1                   0                   0
+  + /IMPVEL/98 (3 lines): impvel 98 |          2         Z         0         0      3002         0         0 |                    1                   1                   0                   0
+ _0001.rad: D-3 65729841af54824d (9 lines), deck 28b3890c5bc86f82 (9 lines)
+  ~ /RUN/<NAME>/1:
+    @@ -1 +1 @@
+    -             5.4e-08
+    +   1.05769170215e-07
+  ~ /TFILE/4:
+    @@ -1 +1 @@
+    -             2.7e-10
+    +   5.28845851075e-10
+ _hvi.inp: D-3 9e99a18fd22782ad (17 lines), deck e47d76333238e4da (19 lines)
+    @@ -1 +1 @@
+    -# D3: cs12 activation check (SPEC-TL-b 11)
+    +# O025: cohesive-work check (schemeforge task 2026-12-03-a)
+    @@ -10 +10 @@
+    -out.interval = 2.000000e-11
+    +out.interval = 5.000000e-11
+    @@ -11,0 +12 @@
+    +out.pairs = hvi_pairs.bin
+    @@ -12,0 +14 @@
+    +tl.out_interval = 5.000000e-11
+ skin.txt: D-3 b2adcc6054fa93e5 (100 facets), deck 5e51a71d584aeee6 (2116 facets)
+
+=== CWSA05tlb against D3n06tlb (case name masked) ===
+ _0000.rad: D-3 069bc52412fbdfa1 (849 lines), deck 714ddede70a99bab (6043 lines)
+  ~ /NODE: list card, 288 -> 2304 lines, 2304 lines differ
+  ~ /SPHCEL/1: list card, 144 -> 1152 lines, 1008 lines differ
+  ~ /PROP/TYPE34/1:
+    @@ -2,2 +2,2 @@
+    -             2.7e-15                   2                   1                   0         0         0
+    -         0   1.12246204831e-06                   0
+    +           3.375e-16                   2                   1                   0         0         0
+    +         0   5.61231024155e-07                   0
+  ~ /GRNOD/NODE/11: list card, 16 -> 117 lines, 102 lines differ
+  ~ /SPHCEL/2: list card, 144 -> 1152 lines, 1152 lines differ
+  ~ /PROP/TYPE34/2:
+    @@ -2,2 +2,2 @@
+    -             2.7e-15                   2                   1                   0         0         0
+    -         0   1.12246204831e-06                   0
+    +           3.375e-16                   2                   1                   0         0         0
+    +         0   5.61231024155e-07                   0
+  ~ /GRNOD/NODE/12: list card, 16 -> 117 lines, 116 lines differ
+  ~ /FUNCT/1:
+    @@ -2,5 +2,3 @@
+    -                   0                   0
+    -            1.99e-09                   0
+    -            2.01e-09            30000000
+    -           1.199e-08            30000000
+    -           1.201e-08                   0
+    +                   0            30000000
+    +            9.99e-09            30000000
+    +           1.001e-08                   0
+  ~ /FUNCT/2:
+    @@ -2,5 +2,9 @@
+    -                   0                  -5
+    -            1.99e-09                  -5
+    -            2.01e-09                   0
+    -           1.399e-08                   0
+    -           1.401e-08                   1
+    +                   0                   0
+    +            9.99e-09                   0
+    +           1.001e-08                  -0
+    +           1.099e-08                  -0
+    +           1.101e-08                  -5
+    +           1.299e-08                  -5
+    +           1.301e-08                   0
+    +           1.849e-08                   0
+    +           1.851e-08                   1
+  ~ /GRNOD/NODE/1000: list card, 6 -> 11 lines, 9 lines differ
+  ~ /IMPVEL/1:
+    @@ -3 +3 @@
+    -                   1               5e-07                   0                   0
+    +                   1             2.5e-07                   0                   0
+  ~ /GRNOD/NODE/1001: list card, 6 -> 11 lines, 11 lines differ
+  ~ /IMPVEL/2:
+    @@ -3 +3 @@
+    -                   1             1.5e-06                   0                   0
+    +                   1             7.5e-07                   0                   0
+  ~ /GRNOD/NODE/1002: list card, 6 -> 11 lines, 11 lines differ
+  ~ /IMPVEL/3:
+    @@ -3 +3 @@
+    -                   1             2.5e-06                   0                   0
+    +                   1            1.25e-06                   0                   0
+  ~ /GRNOD/NODE/1003: list card, 6 -> 11 lines, 11 lines differ
+  ~ /IMPVEL/4:
+    @@ -3 +3 @@
+    -                   1             3.5e-06                   0                   0
+    +                   1            1.75e-06                   0                   0
+  ~ /GRNOD/NODE/1004: list card, 6 -> 11 lines, 11 lines differ
+  ~ /IMPVEL/5:
+    @@ -3 +3 @@
+    -                   1             4.5e-06                   0                   0
+    +                   1            2.25e-06                   0                   0
+  ~ /GRNOD/NODE/1005: list card, 6 -> 11 lines, 11 lines differ
+  ~ /IMPVEL/6:
+    @@ -3 +3 @@
+    -                   1             5.5e-06                   0                   0
+    +                   1            2.75e-06                   0                   0
+  + /GRNOD/NODE/1006 (11 lines)
+  + /IMPVEL/7 (3 lines): impvel 7 |          1         X         0         0      1006         0         0 |                    1            3.25e-06                   0                   0
+  + /GRNOD/NODE/1007 (11 lines)
+  + /IMPVEL/8 (3 lines): impvel 8 |          1         X         0         0      1007         0         0 |                    1            3.75e-06                   0                   0
+  + /GRNOD/NODE/1008 (11 lines)
+  + /IMPVEL/9 (3 lines): impvel 9 |          1         X         0         0      1008         0         0 |                    1            4.25e-06                   0                   0
+  + /GRNOD/NODE/1009 (11 lines)
+  + /IMPVEL/10 (3 lines): impvel 10 |          1         X         0         0      1009         0         0 |                    1            4.75e-06                   0                   0
+  + /GRNOD/NODE/1010 (11 lines)
+  + /IMPVEL/11 (3 lines): impvel 11 |          1         X         0         0      1010         0         0 |                    1            5.25e-06                   0                   0
+  + /GRNOD/NODE/1011 (11 lines)
+  + /IMPVEL/12 (3 lines): impvel 12 |          1         X         0         0      1011         0         0 |                    1            5.75e-06                   0                   0
+  + /GRNOD/NODE/1500 (11 lines)
+  + /FUNCT/10 (9 lines): f 10 |                    0                 7.5 |             9.99e-09                 7.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/13 (3 lines): impvel 13 |         10         X         0         0      1500         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1501 (11 lines)
+  + /FUNCT/11 (9 lines): f 11 |                    0                22.5 |             9.99e-09                22.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/14 (3 lines): impvel 14 |         11         X         0         0      1501         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1502 (11 lines)
+  + /FUNCT/12 (9 lines): f 12 |                    0                37.5 |             9.99e-09                37.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/15 (3 lines): impvel 15 |         12         X         0         0      1502         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1503 (11 lines)
+  + /FUNCT/13 (9 lines): f 13 |                    0                52.5 |             9.99e-09                52.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/16 (3 lines): impvel 16 |         13         X         0         0      1503         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1504 (11 lines)
+  + /FUNCT/14 (9 lines): f 14 |                    0                67.5 |             9.99e-09                67.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/17 (3 lines): impvel 17 |         14         X         0         0      1504         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1505 (11 lines)
+  + /FUNCT/15 (9 lines): f 15 |                    0                82.5 |             9.99e-09                82.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/18 (3 lines): impvel 18 |         15         X         0         0      1505         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1506 (11 lines)
+  + /FUNCT/16 (9 lines): f 16 |                    0                97.5 |             9.99e-09                97.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/19 (3 lines): impvel 19 |         16         X         0         0      1506         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1507 (11 lines)
+  + /FUNCT/17 (9 lines): f 17 |                    0               112.5 |             9.99e-09               112.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/20 (3 lines): impvel 20 |         17         X         0         0      1507         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1508 (11 lines)
+  + /FUNCT/18 (9 lines): f 18 |                    0               127.5 |             9.99e-09               127.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/21 (3 lines): impvel 21 |         18         X         0         0      1508         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1509 (11 lines)
+  + /FUNCT/19 (9 lines): f 19 |                    0               142.5 |             9.99e-09               142.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/22 (3 lines): impvel 22 |         19         X         0         0      1509         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1510 (11 lines)
+  + /FUNCT/20 (9 lines): f 20 |                    0               157.5 |             9.99e-09               157.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/23 (3 lines): impvel 23 |         20         X         0         0      1510         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1511 (11 lines)
+  + /FUNCT/21 (9 lines): f 21 |                    0               172.5 |             9.99e-09               172.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/24 (3 lines): impvel 24 |         21         X         0         0      1511         0         0 |                    1                   1                   0                   0
+  ~ /GRNOD/NODE/2000: list card, 6 -> 11 lines, 11 lines differ
+  - /IMPVEL/7 (3 lines): impvel 7 |          1         Y         0         0      2000         0         0 |                    1               5e-07                   0                   0
+  + /IMPVEL/25 (3 lines): impvel 25 |          1         Y         0         0      2000         0         0 |                    1             2.5e-07                   0                   0
+  ~ /GRNOD/NODE/2001: list card, 6 -> 11 lines, 11 lines differ
+  - /IMPVEL/8 (3 lines): impvel 8 |          1         Y         0         0      2001         0         0 |                    1             1.5e-06                   0                   0
+  + /IMPVEL/26 (3 lines): impvel 26 |          1         Y         0         0      2001         0         0 |                    1             7.5e-07                   0                   0
+  ~ /GRNOD/NODE/2002: list card, 6 -> 11 lines, 11 lines differ
+  - /IMPVEL/9 (3 lines): impvel 9 |          1         Y         0         0      2002         0         0 |                    1             2.5e-06                   0                   0
+  + /IMPVEL/27 (3 lines): impvel 27 |          1         Y         0         0      2002         0         0 |                    1            1.25e-06                   0                   0
+  ~ /GRNOD/NODE/2003: list card, 6 -> 11 lines, 11 lines differ
+  - /IMPVEL/10 (3 lines): impvel 10 |          1         Y         0         0      2003         0         0 |                    1             3.5e-06                   0                   0
+  + /IMPVEL/28 (3 lines): impvel 28 |          1         Y         0         0      2003         0         0 |                    1            1.75e-06                   0                   0
+  ~ /GRNOD/NODE/2004: list card, 6 -> 11 lines, 11 lines differ
+  - /IMPVEL/11 (3 lines): impvel 11 |          1         Y         0         0      2004         0         0 |                    1             4.5e-06                   0                   0
+  + /IMPVEL/29 (3 lines): impvel 29 |          1         Y         0         0      2004         0         0 |                    1            2.25e-06                   0                   0
+  ~ /GRNOD/NODE/2005: list card, 6 -> 11 lines, 11 lines differ
+  - /IMPVEL/12 (3 lines): impvel 12 |          1         Y         0         0      2005         0         0 |                    1             5.5e-06                   0                   0
+  + /IMPVEL/30 (3 lines): impvel 30 |          1         Y         0         0      2005         0         0 |                    1            2.75e-06                   0                   0
+  + /GRNOD/NODE/2006 (11 lines)
+  + /IMPVEL/31 (3 lines): impvel 31 |          1         Y         0         0      2006         0         0 |                    1            3.25e-06                   0                   0
+  + /GRNOD/NODE/2007 (11 lines)
+  + /IMPVEL/32 (3 lines): impvel 32 |          1         Y         0         0      2007         0         0 |                    1            3.75e-06                   0                   0
+  + /GRNOD/NODE/2008 (11 lines)
+  + /IMPVEL/33 (3 lines): impvel 33 |          1         Y         0         0      2008         0         0 |                    1            4.25e-06                   0                   0
+  + /GRNOD/NODE/2009 (11 lines)
+  + /IMPVEL/34 (3 lines): impvel 34 |          1         Y         0         0      2009         0         0 |                    1            4.75e-06                   0                   0
+  + /GRNOD/NODE/2010 (11 lines)
+  + /IMPVEL/35 (3 lines): impvel 35 |          1         Y         0         0      2010         0         0 |                    1            5.25e-06                   0                   0
+  + /GRNOD/NODE/2011 (11 lines)
+  + /IMPVEL/36 (3 lines): impvel 36 |          1         Y         0         0      2011         0         0 |                    1            5.75e-06                   0                   0
+  + /GRNOD/NODE/2500 (11 lines)
+  + /IMPVEL/37 (3 lines): impvel 37 |          1         Y         0         0      2500         0         0 |                    1             2.5e-07                   0                   0
+  + /GRNOD/NODE/2501 (11 lines)
+  + /IMPVEL/38 (3 lines): impvel 38 |          1         Y         0         0      2501         0         0 |                    1             7.5e-07                   0                   0
+  + /GRNOD/NODE/2502 (11 lines)
+  + /IMPVEL/39 (3 lines): impvel 39 |          1         Y         0         0      2502         0         0 |                    1            1.25e-06                   0                   0
+  + /GRNOD/NODE/2503 (11 lines)
+  + /IMPVEL/40 (3 lines): impvel 40 |          1         Y         0         0      2503         0         0 |                    1            1.75e-06                   0                   0
+  + /GRNOD/NODE/2504 (11 lines)
+  + /IMPVEL/41 (3 lines): impvel 41 |          1         Y         0         0      2504         0         0 |                    1            2.25e-06                   0                   0
+  + /GRNOD/NODE/2505 (11 lines)
+  + /IMPVEL/42 (3 lines): impvel 42 |          1         Y         0         0      2505         0         0 |                    1            2.75e-06                   0                   0
+  + /GRNOD/NODE/2506 (11 lines)
+  + /IMPVEL/43 (3 lines): impvel 43 |          1         Y         0         0      2506         0         0 |                    1            3.25e-06                   0                   0
+  + /GRNOD/NODE/2507 (11 lines)
+  + /IMPVEL/44 (3 lines): impvel 44 |          1         Y         0         0      2507         0         0 |                    1            3.75e-06                   0                   0
+  + /GRNOD/NODE/2508 (11 lines)
+  + /IMPVEL/45 (3 lines): impvel 45 |          1         Y         0         0      2508         0         0 |                    1            4.25e-06                   0                   0
+  + /GRNOD/NODE/2509 (11 lines)
+  + /IMPVEL/46 (3 lines): impvel 46 |          1         Y         0         0      2509         0         0 |                    1            4.75e-06                   0                   0
+  + /GRNOD/NODE/2510 (11 lines)
+  + /IMPVEL/47 (3 lines): impvel 47 |          1         Y         0         0      2510         0         0 |                    1            5.25e-06                   0                   0
+  + /GRNOD/NODE/2511 (11 lines)
+  + /IMPVEL/48 (3 lines): impvel 48 |          1         Y         0         0      2511         0         0 |                    1            5.75e-06                   0                   0
+  ~ /GRNOD/NODE/3001: list card, 16 -> 117 lines, 102 lines differ
+  - /IMPVEL/13 (3 lines): impvel 13 |          3         Z         0         0      3001         0         0 |                    1                   1                   0                   0
+  + /IMPVEL/49 (3 lines): impvel 49 |          3         Z         0         0      3001         0         0 |                    1                   1                   0                   0
+  ~ /GRNOD/NODE/3002: list card, 16 -> 117 lines, 116 lines differ
+  - /IMPVEL/14 (3 lines): impvel 14 |          2         Z         0         0      3002         0         0 |                    1                   1                   0                   0
+  + /IMPVEL/50 (3 lines): impvel 50 |          2         Z         0         0      3002         0         0 |                    1                   1                   0                   0
+ _0001.rad: D-3 65729841af54824d (9 lines), deck 640a65947934f56e (9 lines)
+  ~ /RUN/<NAME>/1:
+    @@ -1 +1 @@
+    -             5.4e-08
+    +   5.81225070746e-08
+  ~ /TFILE/4:
+    @@ -1 +1 @@
+    -             2.7e-10
+    +   2.90612535373e-10
+ _hvi.inp: D-3 9e99a18fd22782ad (17 lines), deck c0f6cda695343714 (20 lines)
+    @@ -1 +1 @@
+    -# D3: cs12 activation check (SPEC-TL-b 11)
+    +# SA05: cohesive-work check (schemeforge task 2026-12-03-a)
+    @@ -10 +10 @@
+    -out.interval = 2.000000e-11
+    +out.interval = 5.000000e-11
+    @@ -11,0 +12,2 @@
+    +out.pairs = hvi_pairs.bin
+    +bond.stick = on
+    @@ -12,0 +15 @@
+    +tl.out_interval = 5.000000e-11
+ skin.txt: D-3 b2adcc6054fa93e5 (100 facets), deck 445f2b5e8aebc3b7 (484 facets)
+
+=== CWSO05tlb against D3n06tlb (case name masked) ===
+ _0000.rad: D-3 069bc52412fbdfa1 (849 lines), deck 80d64158bbed25c3 (6043 lines)
+  ~ /NODE: list card, 288 -> 2304 lines, 2304 lines differ
+  ~ /SPHCEL/1: list card, 144 -> 1152 lines, 1008 lines differ
+  ~ /PROP/TYPE34/1:
+    @@ -2,2 +2,2 @@
+    -             2.7e-15                   2                   1                   0         0         0
+    -         0   1.12246204831e-06                   0
+    +           3.375e-16                   2                   1                   0         0         0
+    +         0   5.61231024155e-07                   0
+  ~ /GRNOD/NODE/11: list card, 16 -> 117 lines, 102 lines differ
+  ~ /SPHCEL/2: list card, 144 -> 1152 lines, 1152 lines differ
+  ~ /PROP/TYPE34/2:
+    @@ -2,2 +2,2 @@
+    -             2.7e-15                   2                   1                   0         0         0
+    -         0   1.12246204831e-06                   0
+    +           3.375e-16                   2                   1                   0         0         0
+    +         0   5.61231024155e-07                   0
+  ~ /GRNOD/NODE/12: list card, 16 -> 117 lines, 116 lines differ
+  ~ /FUNCT/1:
+    @@ -2,5 +2,3 @@
+    -                   0                   0
+    -            1.99e-09                   0
+    -            2.01e-09            30000000
+    -           1.199e-08            30000000
+    -           1.201e-08                   0
+    +                   0            30000000
+    +            9.99e-09            30000000
+    +           1.001e-08                   0
+  ~ /FUNCT/2:
+    @@ -2,5 +2,9 @@
+    -                   0                  -5
+    -            1.99e-09                  -5
+    -            2.01e-09                   0
+    -           1.399e-08                   0
+    -           1.401e-08                   1
+    +                   0                   0
+    +            9.99e-09                   0
+    +           1.001e-08       -303.14980315
+    +           1.099e-08       -303.14980315
+    +           1.101e-08      -13.4986596678
+    +           1.299e-08      -13.4986596678
+    +           1.301e-08                   0
+    +           1.849e-08                   0
+    +           1.851e-08                   1
+  ~ /GRNOD/NODE/1000: list card, 6 -> 11 lines, 9 lines differ
+  ~ /IMPVEL/1:
+    @@ -3 +3 @@
+    -                   1               5e-07                   0                   0
+    +                   1             2.5e-07                   0                   0
+  ~ /GRNOD/NODE/1001: list card, 6 -> 11 lines, 11 lines differ
+  ~ /IMPVEL/2:
+    @@ -3 +3 @@
+    -                   1             1.5e-06                   0                   0
+    +                   1             7.5e-07                   0                   0
+  ~ /GRNOD/NODE/1002: list card, 6 -> 11 lines, 11 lines differ
+  ~ /IMPVEL/3:
+    @@ -3 +3 @@
+    -                   1             2.5e-06                   0                   0
+    +                   1            1.25e-06                   0                   0
+  ~ /GRNOD/NODE/1003: list card, 6 -> 11 lines, 11 lines differ
+  ~ /IMPVEL/4:
+    @@ -3 +3 @@
+    -                   1             3.5e-06                   0                   0
+    +                   1            1.75e-06                   0                   0
+  ~ /GRNOD/NODE/1004: list card, 6 -> 11 lines, 11 lines differ
+  ~ /IMPVEL/5:
+    @@ -3 +3 @@
+    -                   1             4.5e-06                   0                   0
+    +                   1            2.25e-06                   0                   0
+  ~ /GRNOD/NODE/1005: list card, 6 -> 11 lines, 11 lines differ
+  ~ /IMPVEL/6:
+    @@ -3 +3 @@
+    -                   1             5.5e-06                   0                   0
+    +                   1            2.75e-06                   0                   0
+  + /GRNOD/NODE/1006 (11 lines)
+  + /IMPVEL/7 (3 lines): impvel 7 |          1         X         0         0      1006         0         0 |                    1            3.25e-06                   0                   0
+  + /GRNOD/NODE/1007 (11 lines)
+  + /IMPVEL/8 (3 lines): impvel 8 |          1         X         0         0      1007         0         0 |                    1            3.75e-06                   0                   0
+  + /GRNOD/NODE/1008 (11 lines)
+  + /IMPVEL/9 (3 lines): impvel 9 |          1         X         0         0      1008         0         0 |                    1            4.25e-06                   0                   0
+  + /GRNOD/NODE/1009 (11 lines)
+  + /IMPVEL/10 (3 lines): impvel 10 |          1         X         0         0      1009         0         0 |                    1            4.75e-06                   0                   0
+  + /GRNOD/NODE/1010 (11 lines)
+  + /IMPVEL/11 (3 lines): impvel 11 |          1         X         0         0      1010         0         0 |                    1            5.25e-06                   0                   0
+  + /GRNOD/NODE/1011 (11 lines)
+  + /IMPVEL/12 (3 lines): impvel 12 |          1         X         0         0      1011         0         0 |                    1            5.75e-06                   0                   0
+  + /GRNOD/NODE/1500 (11 lines)
+  + /FUNCT/10 (9 lines): f 10 |                    0                  15 |             9.99e-09                  15 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/13 (3 lines): impvel 13 |         10         X         0         0      1500         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1501 (11 lines)
+  + /FUNCT/11 (9 lines): f 11 |                    0                  30 |             9.99e-09                  30 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/14 (3 lines): impvel 14 |         11         X         0         0      1501         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1502 (11 lines)
+  + /FUNCT/12 (9 lines): f 12 |                    0                  45 |             9.99e-09                  45 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/15 (3 lines): impvel 15 |         12         X         0         0      1502         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1503 (11 lines)
+  + /FUNCT/13 (9 lines): f 13 |                    0                  60 |             9.99e-09                  60 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/16 (3 lines): impvel 16 |         13         X         0         0      1503         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1504 (11 lines)
+  + /FUNCT/14 (9 lines): f 14 |                    0                  75 |             9.99e-09                  75 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/17 (3 lines): impvel 17 |         14         X         0         0      1504         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1505 (11 lines)
+  + /FUNCT/15 (9 lines): f 15 |                    0                  90 |             9.99e-09                  90 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/18 (3 lines): impvel 18 |         15         X         0         0      1505         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1506 (11 lines)
+  + /FUNCT/16 (9 lines): f 16 |                    0                 105 |             9.99e-09                 105 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/19 (3 lines): impvel 19 |         16         X         0         0      1506         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1507 (11 lines)
+  + /FUNCT/17 (9 lines): f 17 |                    0                 120 |             9.99e-09                 120 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/20 (3 lines): impvel 20 |         17         X         0         0      1507         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1508 (11 lines)
+  + /FUNCT/18 (9 lines): f 18 |                    0                 135 |             9.99e-09                 135 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/21 (3 lines): impvel 21 |         18         X         0         0      1508         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1509 (11 lines)
+  + /FUNCT/19 (9 lines): f 19 |                    0                 150 |             9.99e-09                 150 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/22 (3 lines): impvel 22 |         19         X         0         0      1509         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1510 (11 lines)
+  + /FUNCT/20 (9 lines): f 20 |                    0                 165 |             9.99e-09                 165 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/23 (3 lines): impvel 23 |         20         X         0         0      1510         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1511 (11 lines)
+  + /FUNCT/21 (9 lines): f 21 |                    0                 180 |             9.99e-09                 180 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/24 (3 lines): impvel 24 |         21         X         0         0      1511         0         0 |                    1                   1                   0                   0
+  ~ /GRNOD/NODE/2000: list card, 6 -> 11 lines, 11 lines differ
+  - /IMPVEL/7 (3 lines): impvel 7 |          1         Y         0         0      2000         0         0 |                    1               5e-07                   0                   0
+  + /IMPVEL/25 (3 lines): impvel 25 |          1         Y         0         0      2000         0         0 |                    1             2.5e-07                   0                   0
+  ~ /GRNOD/NODE/2001: list card, 6 -> 11 lines, 11 lines differ
+  - /IMPVEL/8 (3 lines): impvel 8 |          1         Y         0         0      2001         0         0 |                    1             1.5e-06                   0                   0
+  + /IMPVEL/26 (3 lines): impvel 26 |          1         Y         0         0      2001         0         0 |                    1             7.5e-07                   0                   0
+  ~ /GRNOD/NODE/2002: list card, 6 -> 11 lines, 11 lines differ
+  - /IMPVEL/9 (3 lines): impvel 9 |          1         Y         0         0      2002         0         0 |                    1             2.5e-06                   0                   0
+  + /IMPVEL/27 (3 lines): impvel 27 |          1         Y         0         0      2002         0         0 |                    1            1.25e-06                   0                   0
+  ~ /GRNOD/NODE/2003: list card, 6 -> 11 lines, 11 lines differ
+  - /IMPVEL/10 (3 lines): impvel 10 |          1         Y         0         0      2003         0         0 |                    1             3.5e-06                   0                   0
+  + /IMPVEL/28 (3 lines): impvel 28 |          1         Y         0         0      2003         0         0 |                    1            1.75e-06                   0                   0
+  ~ /GRNOD/NODE/2004: list card, 6 -> 11 lines, 11 lines differ
+  - /IMPVEL/11 (3 lines): impvel 11 |          1         Y         0         0      2004         0         0 |                    1             4.5e-06                   0                   0
+  + /IMPVEL/29 (3 lines): impvel 29 |          1         Y         0         0      2004         0         0 |                    1            2.25e-06                   0                   0
+  ~ /GRNOD/NODE/2005: list card, 6 -> 11 lines, 11 lines differ
+  - /IMPVEL/12 (3 lines): impvel 12 |          1         Y         0         0      2005         0         0 |                    1             5.5e-06                   0                   0
+  + /IMPVEL/30 (3 lines): impvel 30 |          1         Y         0         0      2005         0         0 |                    1            2.75e-06                   0                   0
+  + /GRNOD/NODE/2006 (11 lines)
+  + /IMPVEL/31 (3 lines): impvel 31 |          1         Y         0         0      2006         0         0 |                    1            3.25e-06                   0                   0
+  + /GRNOD/NODE/2007 (11 lines)
+  + /IMPVEL/32 (3 lines): impvel 32 |          1         Y         0         0      2007         0         0 |                    1            3.75e-06                   0                   0
+  + /GRNOD/NODE/2008 (11 lines)
+  + /IMPVEL/33 (3 lines): impvel 33 |          1         Y         0         0      2008         0         0 |                    1            4.25e-06                   0                   0
+  + /GRNOD/NODE/2009 (11 lines)
+  + /IMPVEL/34 (3 lines): impvel 34 |          1         Y         0         0      2009         0         0 |                    1            4.75e-06                   0                   0
+  + /GRNOD/NODE/2010 (11 lines)
+  + /IMPVEL/35 (3 lines): impvel 35 |          1         Y         0         0      2010         0         0 |                    1            5.25e-06                   0                   0
+  + /GRNOD/NODE/2011 (11 lines)
+  + /IMPVEL/36 (3 lines): impvel 36 |          1         Y         0         0      2011         0         0 |                    1            5.75e-06                   0                   0
+  + /GRNOD/NODE/2500 (11 lines)
+  + /IMPVEL/37 (3 lines): impvel 37 |          1         Y         0         0      2500         0         0 |                    1               5e-07                   0                   0
+  + /GRNOD/NODE/2501 (11 lines)
+  + /IMPVEL/38 (3 lines): impvel 38 |          1         Y         0         0      2501         0         0 |                    1               1e-06                   0                   0
+  + /GRNOD/NODE/2502 (11 lines)
+  + /IMPVEL/39 (3 lines): impvel 39 |          1         Y         0         0      2502         0         0 |                    1             1.5e-06                   0                   0
+  + /GRNOD/NODE/2503 (11 lines)
+  + /IMPVEL/40 (3 lines): impvel 40 |          1         Y         0         0      2503         0         0 |                    1               2e-06                   0                   0
+  + /GRNOD/NODE/2504 (11 lines)
+  + /IMPVEL/41 (3 lines): impvel 41 |          1         Y         0         0      2504         0         0 |                    1             2.5e-06                   0                   0
+  + /GRNOD/NODE/2505 (11 lines)
+  + /IMPVEL/42 (3 lines): impvel 42 |          1         Y         0         0      2505         0         0 |                    1               3e-06                   0                   0
+  + /GRNOD/NODE/2506 (11 lines)
+  + /IMPVEL/43 (3 lines): impvel 43 |          1         Y         0         0      2506         0         0 |                    1             3.5e-06                   0                   0
+  + /GRNOD/NODE/2507 (11 lines)
+  + /IMPVEL/44 (3 lines): impvel 44 |          1         Y         0         0      2507         0         0 |                    1               4e-06                   0                   0
+  + /GRNOD/NODE/2508 (11 lines)
+  + /IMPVEL/45 (3 lines): impvel 45 |          1         Y         0         0      2508         0         0 |                    1             4.5e-06                   0                   0
+  + /GRNOD/NODE/2509 (11 lines)
+  + /IMPVEL/46 (3 lines): impvel 46 |          1         Y         0         0      2509         0         0 |                    1               5e-06                   0                   0
+  + /GRNOD/NODE/2510 (11 lines)
+  + /IMPVEL/47 (3 lines): impvel 47 |          1         Y         0         0      2510         0         0 |                    1             5.5e-06                   0                   0
+  + /GRNOD/NODE/2511 (11 lines)
+  + /IMPVEL/48 (3 lines): impvel 48 |          1         Y         0         0      2511         0         0 |                    1               6e-06                   0                   0
+  ~ /GRNOD/NODE/3001: list card, 16 -> 117 lines, 102 lines differ
+  - /IMPVEL/13 (3 lines): impvel 13 |          3         Z         0         0      3001         0         0 |                    1                   1                   0                   0
+  + /IMPVEL/49 (3 lines): impvel 49 |          3         Z         0         0      3001         0         0 |                    1                   1                   0                   0
+  ~ /GRNOD/NODE/3002: list card, 16 -> 117 lines, 116 lines differ
+  - /IMPVEL/14 (3 lines): impvel 14 |          2         Z         0         0      3002         0         0 |                    1                   1                   0                   0
+  + /IMPVEL/50 (3 lines): impvel 50 |          2         Z         0         0      3002         0         0 |                    1                   1                   0                   0
+ _0001.rad: D-3 65729841af54824d (9 lines), deck aa420bb0fe4ca517 (9 lines)
+  ~ /RUN/<NAME>/1:
+    @@ -1 +1 @@
+    -             5.4e-08
+    +   1.35439730479e-07
+  ~ /TFILE/4:
+    @@ -1 +1 @@
+    -             2.7e-10
+    +   6.77198652397e-10
+ _hvi.inp: D-3 9e99a18fd22782ad (17 lines), deck 6d9dd1b2e3e85239 (20 lines)
+    @@ -1 +1 @@
+    -# D3: cs12 activation check (SPEC-TL-b 11)
+    +# SO05: cohesive-work check (schemeforge task 2026-12-03-a)
+    @@ -10 +10 @@
+    -out.interval = 2.000000e-11
+    +out.interval = 5.000000e-11
+    @@ -11,0 +12,2 @@
+    +out.pairs = hvi_pairs.bin
+    +bond.stick = on
+    @@ -12,0 +15 @@
+    +tl.out_interval = 5.000000e-11
+ skin.txt: D-3 b2adcc6054fa93e5 (100 facets), deck 84c3ae8e37fc72d2 (484 facets)
+
+=== CWSAL05tlb against D3n06tlb (case name masked) ===
+ _0000.rad: D-3 069bc52412fbdfa1 (849 lines), deck 7d5dc39d67bc0b86 (6045 lines)
+  ~ /NODE: list card, 288 -> 2304 lines, 2304 lines differ
+  ~ /SPHCEL/1: list card, 144 -> 1152 lines, 1008 lines differ
+  ~ /PROP/TYPE34/1:
+    @@ -2,2 +2,2 @@
+    -             2.7e-15                   2                   1                   0         0         0
+    -         0   1.12246204831e-06                   0
+    +           3.375e-16                   2                   1                   0         0         0
+    +         0   5.61231024155e-07                   0
+  ~ /GRNOD/NODE/11: list card, 16 -> 117 lines, 102 lines differ
+  ~ /SPHCEL/2: list card, 144 -> 1152 lines, 1152 lines differ
+  ~ /PROP/TYPE34/2:
+    @@ -2,2 +2,2 @@
+    -             2.7e-15                   2                   1                   0         0         0
+    -         0   1.12246204831e-06                   0
+    +           3.375e-16                   2                   1                   0         0         0
+    +         0   5.61231024155e-07                   0
+  ~ /GRNOD/NODE/12: list card, 16 -> 117 lines, 116 lines differ
+  + /SPHGLO (1 lines):                  0.6         0       120       240
+  ~ /FUNCT/1:
+    @@ -2,5 +2,3 @@
+    -                   0                   0
+    -            1.99e-09                   0
+    -            2.01e-09            30000000
+    -           1.199e-08            30000000
+    -           1.201e-08                   0
+    +                   0            30000000
+    +            9.99e-09            30000000
+    +           1.001e-08                   0
+  ~ /FUNCT/2:
+    @@ -2,5 +2,9 @@
+    -                   0                  -5
+    -            1.99e-09                  -5
+    -            2.01e-09                   0
+    -           1.399e-08                   0
+    -           1.401e-08                   1
+    +                   0                   0
+    +            9.99e-09                   0
+    +           1.001e-08                  -0
+    +           1.099e-08                  -0
+    +           1.101e-08                  -5
+    +           1.299e-08                  -5
+    +           1.301e-08                   0
+    +           1.849e-08                   0
+    +           1.851e-08                   1
+  ~ /GRNOD/NODE/1000: list card, 6 -> 11 lines, 9 lines differ
+  ~ /IMPVEL/1:
+    @@ -3 +3 @@
+    -                   1               5e-07                   0                   0
+    +                   1             2.5e-07                   0                   0
+  ~ /GRNOD/NODE/1001: list card, 6 -> 11 lines, 11 lines differ
+  ~ /IMPVEL/2:
+    @@ -3 +3 @@
+    -                   1             1.5e-06                   0                   0
+    +                   1             7.5e-07                   0                   0
+  ~ /GRNOD/NODE/1002: list card, 6 -> 11 lines, 11 lines differ
+  ~ /IMPVEL/3:
+    @@ -3 +3 @@
+    -                   1             2.5e-06                   0                   0
+    +                   1            1.25e-06                   0                   0
+  ~ /GRNOD/NODE/1003: list card, 6 -> 11 lines, 11 lines differ
+  ~ /IMPVEL/4:
+    @@ -3 +3 @@
+    -                   1             3.5e-06                   0                   0
+    +                   1            1.75e-06                   0                   0
+  ~ /GRNOD/NODE/1004: list card, 6 -> 11 lines, 11 lines differ
+  ~ /IMPVEL/5:
+    @@ -3 +3 @@
+    -                   1             4.5e-06                   0                   0
+    +                   1            2.25e-06                   0                   0
+  ~ /GRNOD/NODE/1005: list card, 6 -> 11 lines, 11 lines differ
+  ~ /IMPVEL/6:
+    @@ -3 +3 @@
+    -                   1             5.5e-06                   0                   0
+    +                   1            2.75e-06                   0                   0
+  + /GRNOD/NODE/1006 (11 lines)
+  + /IMPVEL/7 (3 lines): impvel 7 |          1         X         0         0      1006         0         0 |                    1            3.25e-06                   0                   0
+  + /GRNOD/NODE/1007 (11 lines)
+  + /IMPVEL/8 (3 lines): impvel 8 |          1         X         0         0      1007         0         0 |                    1            3.75e-06                   0                   0
+  + /GRNOD/NODE/1008 (11 lines)
+  + /IMPVEL/9 (3 lines): impvel 9 |          1         X         0         0      1008         0         0 |                    1            4.25e-06                   0                   0
+  + /GRNOD/NODE/1009 (11 lines)
+  + /IMPVEL/10 (3 lines): impvel 10 |          1         X         0         0      1009         0         0 |                    1            4.75e-06                   0                   0
+  + /GRNOD/NODE/1010 (11 lines)
+  + /IMPVEL/11 (3 lines): impvel 11 |          1         X         0         0      1010         0         0 |                    1            5.25e-06                   0                   0
+  + /GRNOD/NODE/1011 (11 lines)
+  + /IMPVEL/12 (3 lines): impvel 12 |          1         X         0         0      1011         0         0 |                    1            5.75e-06                   0                   0
+  + /GRNOD/NODE/1500 (11 lines)
+  + /FUNCT/10 (9 lines): f 10 |                    0                 7.5 |             9.99e-09                 7.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/13 (3 lines): impvel 13 |         10         X         0         0      1500         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1501 (11 lines)
+  + /FUNCT/11 (9 lines): f 11 |                    0                22.5 |             9.99e-09                22.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/14 (3 lines): impvel 14 |         11         X         0         0      1501         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1502 (11 lines)
+  + /FUNCT/12 (9 lines): f 12 |                    0                37.5 |             9.99e-09                37.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/15 (3 lines): impvel 15 |         12         X         0         0      1502         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1503 (11 lines)
+  + /FUNCT/13 (9 lines): f 13 |                    0                52.5 |             9.99e-09                52.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/16 (3 lines): impvel 16 |         13         X         0         0      1503         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1504 (11 lines)
+  + /FUNCT/14 (9 lines): f 14 |                    0                67.5 |             9.99e-09                67.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/17 (3 lines): impvel 17 |         14         X         0         0      1504         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1505 (11 lines)
+  + /FUNCT/15 (9 lines): f 15 |                    0                82.5 |             9.99e-09                82.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/18 (3 lines): impvel 18 |         15         X         0         0      1505         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1506 (11 lines)
+  + /FUNCT/16 (9 lines): f 16 |                    0                97.5 |             9.99e-09                97.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/19 (3 lines): impvel 19 |         16         X         0         0      1506         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1507 (11 lines)
+  + /FUNCT/17 (9 lines): f 17 |                    0               112.5 |             9.99e-09               112.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/20 (3 lines): impvel 20 |         17         X         0         0      1507         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1508 (11 lines)
+  + /FUNCT/18 (9 lines): f 18 |                    0               127.5 |             9.99e-09               127.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/21 (3 lines): impvel 21 |         18         X         0         0      1508         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1509 (11 lines)
+  + /FUNCT/19 (9 lines): f 19 |                    0               142.5 |             9.99e-09               142.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/22 (3 lines): impvel 22 |         19         X         0         0      1509         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1510 (11 lines)
+  + /FUNCT/20 (9 lines): f 20 |                    0               157.5 |             9.99e-09               157.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/23 (3 lines): impvel 23 |         20         X         0         0      1510         0         0 |                    1                   1                   0                   0
+  + /GRNOD/NODE/1511 (11 lines)
+  + /FUNCT/21 (9 lines): f 21 |                    0               172.5 |             9.99e-09               172.5 |            1.001e-08                   0 |            1.349e-08                   0 |            1.351e-08                   5 |            1.749e-08                   5 |            1.751e-08                   0 |                    1                   0
+  + /IMPVEL/24 (3 lines): impvel 24 |         21         X         0         0      1511         0         0 |                    1                   1                   0                   0
+  ~ /GRNOD/NODE/2000: list card, 6 -> 11 lines, 11 lines differ
+  - /IMPVEL/7 (3 lines): impvel 7 |          1         Y         0         0      2000         0         0 |                    1               5e-07                   0                   0
+  + /IMPVEL/25 (3 lines): impvel 25 |          1         Y         0         0      2000         0         0 |                    1             2.5e-07                   0                   0
+  ~ /GRNOD/NODE/2001: list card, 6 -> 11 lines, 11 lines differ
+  - /IMPVEL/8 (3 lines): impvel 8 |          1         Y         0         0      2001         0         0 |                    1             1.5e-06                   0                   0
+  + /IMPVEL/26 (3 lines): impvel 26 |          1         Y         0         0      2001         0         0 |                    1             7.5e-07                   0                   0
+  ~ /GRNOD/NODE/2002: list card, 6 -> 11 lines, 11 lines differ
+  - /IMPVEL/9 (3 lines): impvel 9 |          1         Y         0         0      2002         0         0 |                    1             2.5e-06                   0                   0
+  + /IMPVEL/27 (3 lines): impvel 27 |          1         Y         0         0      2002         0         0 |                    1            1.25e-06                   0                   0
+  ~ /GRNOD/NODE/2003: list card, 6 -> 11 lines, 11 lines differ
+  - /IMPVEL/10 (3 lines): impvel 10 |          1         Y         0         0      2003         0         0 |                    1             3.5e-06                   0                   0
+  + /IMPVEL/28 (3 lines): impvel 28 |          1         Y         0         0      2003         0         0 |                    1            1.75e-06                   0                   0
+  ~ /GRNOD/NODE/2004: list card, 6 -> 11 lines, 11 lines differ
+  - /IMPVEL/11 (3 lines): impvel 11 |          1         Y         0         0      2004         0         0 |                    1             4.5e-06                   0                   0
+  + /IMPVEL/29 (3 lines): impvel 29 |          1         Y         0         0      2004         0         0 |                    1            2.25e-06                   0                   0
+  ~ /GRNOD/NODE/2005: list card, 6 -> 11 lines, 11 lines differ
+  - /IMPVEL/12 (3 lines): impvel 12 |          1         Y         0         0      2005         0         0 |                    1             5.5e-06                   0                   0
+  + /IMPVEL/30 (3 lines): impvel 30 |          1         Y         0         0      2005         0         0 |                    1            2.75e-06                   0                   0
+  + /GRNOD/NODE/2006 (11 lines)
+  + /IMPVEL/31 (3 lines): impvel 31 |          1         Y         0         0      2006         0         0 |                    1            3.25e-06                   0                   0
+  + /GRNOD/NODE/2007 (11 lines)
+  + /IMPVEL/32 (3 lines): impvel 32 |          1         Y         0         0      2007         0         0 |                    1            3.75e-06                   0                   0
+  + /GRNOD/NODE/2008 (11 lines)
+  + /IMPVEL/33 (3 lines): impvel 33 |          1         Y         0         0      2008         0         0 |                    1            4.25e-06                   0                   0
+  + /GRNOD/NODE/2009 (11 lines)
+  + /IMPVEL/34 (3 lines): impvel 34 |          1         Y         0         0      2009         0         0 |                    1            4.75e-06                   0                   0
+  + /GRNOD/NODE/2010 (11 lines)
+  + /IMPVEL/35 (3 lines): impvel 35 |          1         Y         0         0      2010         0         0 |                    1            5.25e-06                   0                   0
+  + /GRNOD/NODE/2011 (11 lines)
+  + /IMPVEL/36 (3 lines): impvel 36 |          1         Y         0         0      2011         0         0 |                    1            5.75e-06                   0                   0
+  + /GRNOD/NODE/2500 (11 lines)
+  + /IMPVEL/37 (3 lines): impvel 37 |          1         Y         0         0      2500         0         0 |                    1             2.5e-07                   0                   0
+  + /GRNOD/NODE/2501 (11 lines)
+  + /IMPVEL/38 (3 lines): impvel 38 |          1         Y         0         0      2501         0         0 |                    1             7.5e-07                   0                   0
+  + /GRNOD/NODE/2502 (11 lines)
+  + /IMPVEL/39 (3 lines): impvel 39 |          1         Y         0         0      2502         0         0 |                    1            1.25e-06                   0                   0
+  + /GRNOD/NODE/2503 (11 lines)
+  + /IMPVEL/40 (3 lines): impvel 40 |          1         Y         0         0      2503         0         0 |                    1            1.75e-06                   0                   0
+  + /GRNOD/NODE/2504 (11 lines)
+  + /IMPVEL/41 (3 lines): impvel 41 |          1         Y         0         0      2504         0         0 |                    1            2.25e-06                   0                   0
+  + /GRNOD/NODE/2505 (11 lines)
+  + /IMPVEL/42 (3 lines): impvel 42 |          1         Y         0         0      2505         0         0 |                    1            2.75e-06                   0                   0
+  + /GRNOD/NODE/2506 (11 lines)
+  + /IMPVEL/43 (3 lines): impvel 43 |          1         Y         0         0      2506         0         0 |                    1            3.25e-06                   0                   0
+  + /GRNOD/NODE/2507 (11 lines)
+  + /IMPVEL/44 (3 lines): impvel 44 |          1         Y         0         0      2507         0         0 |                    1            3.75e-06                   0                   0
+  + /GRNOD/NODE/2508 (11 lines)
+  + /IMPVEL/45 (3 lines): impvel 45 |          1         Y         0         0      2508         0         0 |                    1            4.25e-06                   0                   0
+  + /GRNOD/NODE/2509 (11 lines)
+  + /IMPVEL/46 (3 lines): impvel 46 |          1         Y         0         0      2509         0         0 |                    1            4.75e-06                   0                   0
+  + /GRNOD/NODE/2510 (11 lines)
+  + /IMPVEL/47 (3 lines): impvel 47 |          1         Y         0         0      2510         0         0 |                    1            5.25e-06                   0                   0
+  + /GRNOD/NODE/2511 (11 lines)
+  + /IMPVEL/48 (3 lines): impvel 48 |          1         Y         0         0      2511         0         0 |                    1            5.75e-06                   0                   0
+  ~ /GRNOD/NODE/3001: list card, 16 -> 117 lines, 102 lines differ
+  - /IMPVEL/13 (3 lines): impvel 13 |          3         Z         0         0      3001         0         0 |                    1                   1                   0                   0
+  + /IMPVEL/49 (3 lines): impvel 49 |          3         Z         0         0      3001         0         0 |                    1                   1                   0                   0
+  ~ /GRNOD/NODE/3002: list card, 16 -> 117 lines, 116 lines differ
+  - /IMPVEL/14 (3 lines): impvel 14 |          2         Z         0         0      3002         0         0 |                    1                   1                   0                   0
+  + /IMPVEL/50 (3 lines): impvel 50 |          2         Z         0         0      3002         0         0 |                    1                   1                   0                   0
+ _0001.rad: D-3 65729841af54824d (9 lines), deck eb593d6c5b44b69d (9 lines)
+  ~ /RUN/<NAME>/1:
+    @@ -1 +1 @@
+    -             5.4e-08
+    +   5.81225070746e-08
+  ~ /TFILE/4:
+    @@ -1 +1 @@
+    -             2.7e-10
+    +   2.90612535373e-10
+ _hvi.inp: D-3 9e99a18fd22782ad (17 lines), deck e71e075c5bc43a0b (20 lines)
+    @@ -1 +1 @@
+    -# D3: cs12 activation check (SPEC-TL-b 11)
+    +# SAL05: cohesive-work check (schemeforge task 2026-12-03-a)
+    @@ -10 +10 @@
+    -out.interval = 2.000000e-11
+    +out.interval = 5.000000e-11
+    @@ -11,0 +12,2 @@
+    +out.pairs = hvi_pairs.bin
+    +bond.stick = on
+    @@ -12,0 +15 @@
+    +tl.out_interval = 5.000000e-11
+ skin.txt: D-3 b2adcc6054fa93e5 (100 facets), deck 445f2b5e8aebc3b7 (484 facets)
+

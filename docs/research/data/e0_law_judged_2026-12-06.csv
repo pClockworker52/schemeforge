@@ -1,0 +1,24 @@
+material,Y_input,subset,n_judged,n_above_window,r_median,r_min,r_max,slope_ln_e_ln_V,result
+Al,Yd_macro,all sizes,46,40,0.8428,0.6292,1.3172,-0.4331,pass
+Al,Yd_macro,14 um,15,40,0.714,0.6292,0.8526,-0.3795,fail
+Al,Yd_macro,30 um,31,40,0.9232,0.6567,1.3172,-0.3864,pass
+Al,JC_A,all sizes,46,40,1.0163,0.7587,1.5883,-0.4331,pass
+Al,JC_A,14 um,15,40,0.861,0.7587,1.0281,-0.3795,pass
+Al,JC_A,30 um,31,40,1.1132,0.7919,1.5883,-0.3864,pass
+Al,Yd_micro,all sizes,46,40,1.5447,1.1532,2.4143,-0.4331,fail
+Al,Yd_micro,14 um,15,40,1.3087,1.1532,1.5627,-0.3795,fail
+Al,Yd_micro,30 um,31,40,1.6921,1.2036,2.4143,-0.3864,fail
+Cu,Yd_macro,all sizes,10,11,0.5912,0.4952,0.7542,-0.3338,fail
+Cu,Yd_macro,14 um,10,11,0.5912,0.4952,0.7542,-0.3338,fail
+Cu,JC_A,all sizes,10,11,0.4486,0.3757,0.5722,-0.3338,fail
+Cu,JC_A,14 um,10,11,0.4486,0.3757,0.5722,-0.3338,fail
+Cu,Yd_micro,all sizes,10,11,1.2265,1.0273,1.5647,-0.3338,pass
+Cu,Yd_micro,14 um,10,11,1.2265,1.0273,1.5647,-0.3338,pass
+Ni,Yd_macro,all sizes,10,16,0.8107,0.6573,0.95,-0.716,pass
+Ni,Yd_macro,10 um,10,16,0.8107,0.6573,0.95,-0.716,pass
+Ni,JC_A,all sizes,10,16,0.5537,0.4489,0.6489,-0.716,fail
+Ni,JC_A,10 um,10,16,0.5537,0.4489,0.6489,-0.716,fail
+Ni,Yd_micro,all sizes,10,16,1.4965,1.2133,1.7537,-0.716,fail
+Ni,Yd_micro,10 um,10,16,1.4965,1.2133,1.7537,-0.716,fail
+Zn,Yd_micro,all sizes,12,14,1.2981,0.9021,1.4514,-0.9588,fail
+Zn,Yd_micro,11 um,12,14,1.2981,0.9021,1.4514,-0.9588,fail

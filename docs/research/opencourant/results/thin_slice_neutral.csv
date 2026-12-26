@@ -1,0 +1,8 @@
+item,case,passed,n_compared,n_identical,differ,only_a,only_b,rst_trailer_only,n_base,missing,failing
+N,N: e78eb43c1 vs 6661b34ac,1,10,8,none,none,none,AL16_0000_0001.rst AL16_0001_0001.rst,,,
+N,control: e78eb43c1 twice,1,10,8,none,none,none,AL16_0000_0001.rst AL16_0001_0001.rst,,,
+T-A0,sph_s0.csv,1,22,22,,,,,22,0,0
+T-A0,sph_s0p.csv,1,8,8,,,,,8,0,0
+T-A0,sph_s1.csv,1,16,16,,,,,16,0,0
+T-A0,sph_twopart.csv,1,9,9,,,,,9,0,0
+T-A0,total,1,,,,,,,55,,0

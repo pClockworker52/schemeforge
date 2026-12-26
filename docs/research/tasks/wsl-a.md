@@ -5,7 +5,1186 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-11-27-a: delete the G1 raw files of task 2026-11-26-a (housekeeping; open)
+## Task 2026-12-25-b (open; spec frozen 2026-12-25): slice bond check
+
+**Basis:** spec [../slice-bond-check-2026-12-25.md](../slice-bond-check-2026-12-25.md) (frozen as drafted in 7d824b8). The spec holds over the task. Never edit the spec. No friction where nothing is bonded, no start time, no stretch limit, no 800 m/s.
+**Answers to §84.12's questions:** no 800 m/s on the sphere; no separate search for the cause of the sliding.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Design note and preflight,** committed before any code: the three keys (`bond.gap_tol`, `bond.stick` in the facet contact, `bond.track`) on a new branch off `cs31-usr1sph` a40ff90bf; what each record slot holds; how the sliding work enters the
+   energy balance; deck lines on §83's H1 slice decks; memory and disk for three R/64 runs side by side. Write your own code; the modeller's scratch build is not a template. If the spec is unclear or wrong, stop and ask; no workaround.
+3. **Rungs B6, B1, B2, B3, B4, B5.** If one fails or cannot be built as written, stop and ask.
+4. **Main runs** of section 2: R/16 and R/32 with B7, then the three R/64. Run and validity rows committed before the formed patch or the strength left is read on R/32 or R/64.
+5. **Class** with `scripts/slice_bond_rule.py`, then the second reading (156 nm).
+6. **Reported items** (section 7), with the map "strength left" on the three meshes and the outlines as pictures.
+7. **Write-up §85:** deviations first, rungs, class, outcome row, prediction against result, what was read. Push and stop.
+
+## Task 2026-12-25-a (done 2026-12-25, §84.12: "spring decides", no stage B; amendment 1 approved by Peter 2026-12-25): sphere at 600 m/s with the softer spring on R/32
+
+**Basis:** amendment 1 at the end of [../sphere-check-2026-12-24.md](../sphere-check-2026-12-24.md). §84's class stands and is not rewritten. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Before the new run is read:** commit the u rows at both readings (linear between the two frames around the own rebound; nearest frame) for S8-5, S16-5, S16-1.25, S32-5 and the R/256 quads at 600 m/s.
+   Check them against `sphere_moment.csv`. Run `scripts/sphere_spring_rule.py` (planted classes right).
+3. **Run S32-1.25-600:** S32-5-600 with α 1.25, nothing else changed (deck difference committed). Alone, about 8 h, 13.4 GB. Run and validity rows committed before u is read.
+4. **Class** with `classify` from `scripts/sphere_spring_rule.py`, both readings.
+5. **Stage B** (800 m/s: R/8, R/16 at α 5 and 1.25, R/32 at α 5) only if the class is "on course". Judged with `scripts/sphere_rule.py`, u interpolated to the own rebound, nearest frame beside it. A guard above 0.05 goes to Peter.
+6. **Reported:** stretch, slip and layer temperatures with their guards on R/32; at 800 m/s the items of section 7.
+7. **Write-up §84.12,** below §84 (stage B as §84.13). Push and stop.
+
+## Task 2026-12-24-c (stage A done, §84; continued by 2026-12-25-a; spec frozen 2026-12-24): sphere check in 3D
+
+**Basis:** spec [../sphere-check-2026-12-24.md](../sphere-check-2026-12-24.md) (frozen as drafted in c3b46e7). The spec holds over the task. Never edit the spec. H1 only; no cap, friction, bond or conduction.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight,** committed before any run: engine `cs31-usr1sph` a40ff90bf; the I1 decks B8, B16, B32 with §83's LAW44 card in all four parts (starter echo); the axisymmetric quad decks (N2D3D = 1, block radius 3.95R);
+   u averaged over direction on the skin's triangles; memory and disk plan for R/32. If a set-up point fails or the spec is wrong, stop and ask; no workaround.
+3. **Rungs S6, S1, S5, S3, S4, and the reference S2.** S2's rows are committed before any sphere run except S3 and S4. If S3 differs, stop and ask.
+4. **Stage A** (600 m/s): R/8, R/16 at α 5 and 1.25, then R/32 alone. Run and validity rows committed before any u of the sphere is read (S3 and S4 excepted). Then the class with `scripts/sphere_rule.py`.
+5. **Stage B** (800 m/s, the same four) only if the class is "right answer" or "on course".
+6. **Reported items** (section 7): u by direction, first, second and third layer separately, outlines, time and memory.
+7. **Write-up §84:** deviations first, rungs, class, outcome row, prediction against result, what was read. Push and stop.
+
+## Task 2026-12-24-b (done 2026-12-24, §83: right answer at 600 and 800 m/s): particle-code heat check on the thin slice
+
+**Basis:** spec [../slice-heat-check-2026-12-24.md](../slice-heat-check-2026-12-24.md) (frozen as drafted in 85316c8). The spec holds over the task. Never edit the spec. H1 only; no H2, cap, friction, bond or conduction.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Engine:** new fork branch from `cs30-law44sph` b87b14848 with one change: `engine/source/output/anim/generate/dfunc0.F`, user variables of particles, `(IUS + 1) < NUVAR` becomes `<=`.
+3. **Preflight,** committed before any run: the heat fields in all four material cards of the slice (starter echo), `USR1` on particles not zero, u code on bins 0–21, the fixed time 38 ns, cost and disk plan.
+   If a set-up point fails or the spec is wrong, stop and ask; no workaround.
+4. **Reference rows:** the quads' u at 38 ns for H1-64-, H1-128- and H1-256-800-t90 from the kept frames, with their steps, committed before any slice run. Frames gone: H1-256-800 again to 40 ns.
+5. **Rungs T4, T1, T2, T3.**
+6. **The eight runs** of section 2, both speeds in any case. Run and validity rows committed before any u of the slice is read. Then the class at 600 and at 800 m/s.
+7. **Reported items** (section 7), outlines with temperature included.
+8. **Write-up §83:** deviations first, rungs, class, outcome row, prediction against result, what was read. Push and stop.
+
+## Task 2026-12-24-a (done 2026-12-24, §82: right answer at 600 and 800 m/s): particle-code rate check on the thin slice
+
+**Start only when §81 of task 2026-12-23-c is written and pushed.**
+**Basis:** spec [../slice-rate-check-2026-12-24.md](../slice-rate-check-2026-12-24.md) (frozen as drafted in 4a324f0, amendments 1 and 2; amendment 2 answers the preflight c14ad7e). The spec holds over the task. Never edit
+the spec. No heat, no cap, no friction, no bond, no new quad run.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight,** committed before any run: LAW44 on Total-Lagrangian particles (starter echo, implicit update reached, contact stiffness of both cards); decks for P1, P2, P4 and stage A;
+   one starter run per deck type; the u code on bins 0–20; `scripts/slice_rate_rule.py` (P5); cost and disk plan. If a set-up point fails or the spec is wrong, stop and ask; no workaround.
+3. **Rungs P5, P3, P1, P2, P4.**
+4. **Stage A** (600 m/s, six runs). Run and validity rows committed before any u is read. Then the class.
+5. **Stage B** (800 m/s, six runs) only if the class is "right answer".
+6. **Reported items** (section 7), the outlines for pictures included.
+7. **Write-up §82:** deviations first, rungs, class, outcome row, prediction against result, what was read. Push and stop.
+
+## Task 2026-12-23-c (done 2026-12-24, §81: H1 passes): heat check on the 2D quads
+
+**Basis:** spec [../heat-check-2026-12-23.md](../heat-check-2026-12-23.md) (frozen as drafted in 90d8960, amendment 1). The spec holds over the task. Never
+edit the spec. Quads only: no friction, no cap, no slice run, no bond.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight,** committed before any run: the diff of the heat build on `cs24-fric2d` (temperature in the free user variable, CT, rate part with and without CT, zero strength at
+   melting, temperature output); card fields, echo, unset = off; decks for H1 and H2; one starter run per deck type; the temperature estimate from §80's L frames (section 3); the
+   rule tried on §80's rows (R6); cost and disk plan. If a set-up point fails or the spec is wrong, stop and ask; no workaround.
+3. **Rungs R1, R2, R3, R4, R6, then R5.**
+4. **Stage A,** then **B** (R/256) for every case that settles. Run rows committed before any u is read. Judged bins fixed per case before any ε.
+5. **Verdicts:** scripts committed before evaluation; then the label "bond inputs settle" and the reported items, temperatures first.
+6. **Write-up §81:** deviations first, rungs, judged table, outcome row, prediction against result, what was read. Push and stop.
+
+**If all rungs pass, go on to the end without stopping. If one fails, push, report and stop.**
+
+## Task 2026-12-23-b (closed 2026-12-23, §80: only the growing law passes; spec frozen 2026-12-23, amendment 1): rate resistance at high speed on the 2D quads
+
+**Basis:** spec [../rate-speed-check-2026-12-23.md](../rate-speed-check-2026-12-23.md) (frozen as drafted in 3c066da, amendment 1). The spec holds over the
+task. Never edit the spec. Quads only: no friction, no slice run, no bond.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight,** committed before any run: how the cap gets into the LAW44 card (field, echo, zero = off) and the diff of the capped update on
+   `cs24-fric2d`; decks for L and C; one starter run per deck type; how bins beyond 18 are read (section 5); whether §79's D frames are still there, and
+   if so the share of plastic work above 3·10⁷ s⁻¹ (section 4); the rule tried on §79's rows (R5); cost and disk plan. If a set-up point fails or the spec
+   is wrong, stop and ask; no workaround.
+3. **Rungs R1, R2, R3, R5,** then **k for C** from rebound times only, committed before any u of C is read, then **R4** (amendment 1).
+4. **Stage A,** then **A2** if its condition is met, then **B** (R/256). Run rows committed before any u is read. Judged bins fixed per case before any ε.
+5. **Verdicts:** scripts committed before evaluation; then the label "bond inputs settle" and the reported items.
+6. **Write-up §80:** deviations first, rungs, k, judged table, outcome row, prediction against result, what was read. Push and stop.
+
+**If all rungs pass, go on to the end without stopping. If one fails, push, report and stop.**
+
+## Task 2026-12-23-a (closed 2026-12-23, §79: friction no, rate term suppresses the flow; spec frozen 2026-12-23, amendments 1 to 3): friction and rate check on the 2D quads
+
+**Basis:** spec [../friction-rate-check-2026-12-23.md](../friction-rate-check-2026-12-23.md) (frozen as drafted in 1005a6a). The spec
+holds over the task. Never edit the spec. Quads only: no slice run, no bond.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight**, committed before any run: every "never read or used before" point of spec section 10; decks for N, F, D, FD (LAW44,
+   `Fcut`, total-rate option); the friction repair in `i3for2.F` on a new fork branch from the build the §78 quads used, with its diff in
+   the note; one starter run per deck type; the class code tried on §78's values (section 5); costs and disk plan. If my reading of
+   `i3for2.F` (spec section 1) is wrong, say so and stop. If a set-up point fails, stop and ask; no workaround.
+3. **Rungs K1–K4,** then N at 200, 300, 400 m/s and **K5.** K3 includes the same slide with the unrepaired build. Then the factor k from
+   rebound times only, committed before any u of D or FD. **Push, report and stop, whatever the result.** Go on only after the
+   modeller's answer.
+4. **Stage A:** F, D, FD at 300 and 400 m/s, R/32–R/128. Run rows committed before any u is read. Then **B** (R/256), then **C**
+   (600 m/s), as the spec's conditions decide, without a further stop.
+5. **Verdicts:** scripts committed before evaluation; then the reported items, with the depth profile of the existing 200 m/s quads.
+6. **Write-up §79:** deviations first, rungs, k, judged table, outcome row, prediction against result, what was read. Push and stop.
+
+**2026-12-23-a, answer to §79.6 (2026-12-23, modeller):** amendment 1 of the spec. Q1: (a), rate option 3 in all D and FD decks; K1 judged again
+with it. Q2: (a), K3 accepted on the prescribed-motion case; new reported check on the elastic slip. Q3: k before K2, confirmed. Q4: (a), the
+writer change, with K4 repeated, ε_p checked on K1 and the N runs repeated with identical u. **If all of that and K2 pass, go on with steps
+4–6 without stopping;** otherwise stop and ask.
+
+**2026-12-23-a, answer to §79.12 (2026-12-23, modeller):** amendment 2 of the spec. Q3: yes, **start F's six stage A runs now** on 03dcdeae0. Q1: none
+of the three; the filtered rate term is unstable at the real strength (1D test), so it is replaced by an implicit update in `sigeps44.F` without a
+filter, with K1, the new column test K6, K4, N64-300, k anew and a new K2 (time step). Q2: D stays 10⁷ s⁻¹, read again after the repair. The present k, K2
+and §79.11 enter no verdict; say so in the write-up. **If all checks pass, go on to the end without stopping;** otherwise stop and ask.
+
+**2026-12-23-a, answer on K1 (2026-12-23, modeller):** amendment 3 of the spec. (a): K1 judged against the exact solution of amendment 2's law, limit 1 %; it
+passes. Go on with k, the new K2, then stages A, B and C without stopping. If k or K2 fails: stop and ask.
+
+## Task 2026-12-22-a (closed 2026-12-23, §78: not only the spring; reference overshoots; spec frozen 2026-12-22, amendments 1 and 2): thin-slice check
+
+**Basis:** spec [../thin-slice-check-2026-12-22.md](../thin-slice-check-2026-12-22.md) (frozen as drafted in d6540c1). The
+spec holds over the task. Never edit the spec. No bond in any run.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight**, committed before any run: every "never read or used before" point of spec section 9; the deck builder; one
+   starter run per deck type; the u, guard and class code with rungs S3 and S4; a cost check on R/16; the disk plan (disk gate
+   before every runner). If a set-up point fails, stop and ask; no workaround.
+3. **Rungs S1, S2, S5.** Any rung failure stops the work.
+4. **Quads** (12 runs, softening off), then V_q by the rule of spec section 2. If no speed qualifies: record "no reference",
+   leave out the slice runs at V_q, go on.
+5. **Control** (R/8, R/16, R/32 at α 5, softening on) and gate G. **Push, report and stop, whatever the result.** Go on only
+   after the modeller's answer.
+6. **Main grid:** R/16 and R/32, then R/64; then the slice at V_q. Run, validity and guard rows committed before any u is
+   read.
+7. **Classes:** scripts committed before evaluation; softening off judged, softening on reported; then the reported items.
+8. **Write-up §78:** deviations first, rungs, gate, judged tables, classes, outcome row, prediction against result, what was
+   read. Push and stop.
+
+**2026-12-22-a, answer to the §78 interim questions (2026-12-22, modeller):** amendment 1 of the spec. Q1: (a), `mw` 40 on a
+new fork branch, neutrality first. Q2: 8 columns. Q3: S3 not required on R/8. Q4: T1, T3 and the quad block confirmed. Read
+items 5–8 too: gate G divides by R/32 and needs an outward drift, new end times and frame spacing for the quads and the V_q
+slice, one uniform quad run at V_q, last judged bin from R/16 and R/32. Update the class and deck code accordingly and commit it
+before any run. Then go on with step 3; the stop after gate G (step 5) stays.
+
+**2026-12-22-a, answer to §78.9 (2026-12-22, modeller):** amendment 2 of the spec. Q1: a limit that follows the contact edge,
+max(3 V, 1.5 v_edge(t)), at every frame. Q2: bin 18 for all runs, with 0–14 as a reported safeguard. Q3: 48 ns for the
+remaining 600 m/s slices, controls not rerun. Commit the rules, re-decide S32-5, read its u, judge gate G. **If the gate
+passes, go on with steps 6–8 without stopping;** otherwise stop and ask. Slices at 300 m/s come last, reported only.
+
+## Task 2026-12-21-a (closed 2026-12-22, §77: floor; spec frozen 2026-12-21, amendment 1): α-ladder check
+
+**Basis:** spec [../alpha-ladder-check-2026-12-21.md](../alpha-ladder-check-2026-12-21.md) (frozen as drafted
+in 380efd9). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight**, committed before any run: engine build and identity with §63's; decks and byte diff; u code with
+   M0; A_hg code and baselines; costs and disk plan.
+3. **M0:** rows committed.
+4. **Runs** (L16-2.5, L16-1.25, L16-0.625, L8-2.5, then L32-2.5): run, validity and guard rows before any u.
+5. **I_k, r_k, C₃, class:** script committed before evaluation.
+6. **Write-up §77.** Push and stop.
+
+**2026-12-21-a, answer to the §77 interim question (2026-12-22, modeller):** option (a), adopted as amendment 1 of
+`alpha-ladder-check-2026-12-21.md`, plus I₁ on the common bins and r₂ (reported). Class floor by §4 row 1. Finish §77
+and push; the task stays open until the modeller verifies.
+
+## Task 2026-12-20-a (closed 2026-12-21, §76: moves only; spec frozen 2026-12-20, amendment 1): VCI impact check (route 1(b) Stage 3)
+
+**Basis:** spec [../vci-impact-check-2026-12-20.md](../vci-impact-check-2026-12-20.md) (frozen as drafted in
+1aeb741 and fdc8e3e). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight**, committed before any run: V / O decks and byte diff; the u code; costs and disk plan.
+3. **M1, M2:** rows committed.
+4. **V8, V16, V32:** run rows before any u; M0 on V16.
+5. **u, S_V, T_V, D_V, class:** script committed before evaluation.
+6. **O8, O16, O32** and the reported items.
+7. **Write-up §76.** Push and stop.
+
+## Task 2026-12-19-c (closed 2026-12-20, §75: R2 both forms, R3 VCIMR only, VCIMR selected, R4 valid; Peter 2026-12-19): VCI rung check continued, R2, R3, selection, R4
+
+**Basis:** spec [../vci-rung-check-2026-12-18.md](../vci-rung-check-2026-12-18.md) (frozen as drafted in a9ee3d8,
+amendment 1 in 30ef47a), section "Continuation (2026-12-19)". The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Decks:** the §73 R2 / R3 deck rows (fa1df83) as they are; if anything must change, a preflight note committed
+   before any run. Disk gate before every runner.
+3. **R2** (three modes), then **R3** (R/8, R/16, R/32; VCI, VCIMR, off): each run row committed before its quantities
+   are read.
+4. **Selection** by the spec's rule, then **R4** for each passing form (validity only; no u read).
+5. **Write-up §75:** deviations first, judged tables, selection, outcome row, the continuation's reported items,
+   prediction against result, what was read. Push and stop.
+
+## Task 2026-12-19-b (closed 2026-12-19, §74: class skin, by construction; spec frozen 2026-12-18): VCI R1 separation check
+
+**Basis:** spec [../vci-r1-separation-check-2026-12-18.md](../vci-r1-separation-check-2026-12-18.md) (frozen as drafted
+in 5dd16df). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight**, committed before any run: X1 / X2 decks and byte diff against the §73 R1 decks; whether `vci.txt` is
+   read without the key; whether the bond output gives positions (edge share); run cost.
+3. **M0, M1:** rows committed.
+4. **X1, then X2:** each run row committed before its ρ is read.
+5. **Class** by the spec's rule (script committed before evaluation).
+6. **Write-up §74.** Push and stop.
+
+## Task 2026-12-19-a (closed 2026-12-18, §73: Stage 2 fails at R1; spec frozen 2026-12-18, amendment 1): VCI rung check (route 1(b) Stage 2)
+
+**Basis:** spec [../vci-rung-check-2026-12-18.md](../vci-rung-check-2026-12-18.md) (frozen as drafted in a9ee3d8).
+The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight**, committed before any code or run: the S0 realisation; the R2 and R3 decks and the elastic cards;
+   B and the momentum bookkeeping with the VCI work; run costs.
+3. **S0** (code on a new fork branch if needed, pushed before building; T-A0 and N-type neutrality), then S0a–S0d.
+   Stop on a failure.
+4. **R1**, **R2**, **R3**: each run row committed before its quantities are read.
+5. **Selection** by the spec's rule, then **R4** (validity only; no u read).
+6. **Write-up §73.** Push and stop.
+
+## Task 2026-12-18-c (closed 2026-12-18, §72: Stage 1 passes; spec frozen 2026-12-18, amendment 1): VCI static check (route 1(b) Stage 1)
+
+**Basis:** spec [../vci-static-check-2026-12-18.md](../vci-static-check-2026-12-18.md) (frozen as drafted in dda2f23).
+The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight P0a–P0d**, committed before any computation (skin particle rule per body, deck realisation or key,
+   engine and `tl.vci` format, the extended Python operator).
+3. If a key is needed: code on a new fork branch, committed and pushed before building; T-A0 neutrality.
+4. Decks, skins and S_I files for B8, B16, B32 (rows committed); **K1′**, **C0**.
+5. **V0′** (one run with `tl.force_dump`, VCI and VCIMR dumps); rows before reading; nothing in spec §4 before it
+   passes.
+6. **T1, T2, T3** (script committed before evaluation; rows before reading). Stop and ask on any failure.
+7. **Write-up §72.** Push and stop.
+
+## Task 2026-12-18-b (closed 2026-12-18, §71: moves only; spec frozen 2026-12-17): skin-weight check (K skin, I1 B8 / B16 / B32)
+
+**Basis:** spec [../skin-weight-check-2026-12-17.md](../skin-weight-check-2026-12-17.md) (frozen as drafted in
+df85ba6). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight**, committed before any code or run: the `facets.txt` format; how K is realised, (a) deck only or (b)
+   engine key, with the reason; that nothing else in the deck depends on absolute z (for (a)); the u formula applied
+   to the M0 rows (within 10⁻⁶ R of `interface_kinematics_ur_rb.csv`).
+3. **(b) only:** code on a new fork branch, committed and pushed before building; neutrality with the key off.
+4. **K1, K0, K2**, rows committed; stop on a failure and ask.
+5. **K8, K16, K32**: validity rows committed before any u is read.
+6. u, S_K, T_K, D_K, class. **Write-up §71.** Push and stop.
+
+## Task 2026-12-18-a (closed 2026-12-17, §70: D3 defect, D2 not confirmed; spec frozen 2026-12-17): diagnostic week (post-processing, offline operator, optional runs)
+
+**Basis:** spec [../diagnostic-week-check-2026-12-17.md](../diagnostic-week-check-2026-12-17.md) (frozen as drafted in
+c91345a; D5 kept). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight**, committed before any computation: frames per run, the dump's contents, the slab construction, the
+   viscosity key.
+3. **D4**, then **D1** (rows committed before reading), then **V0**, then **D2** and **D3** (operator script committed
+   before any evaluation; rows before reading), then **D5** (kept by Peter).
+4. **Write-up §70.** Push and stop.
+
+## Task 2026-12-17-a (closed 2026-12-17, §69: fail; amendment 2 both fail; spec frozen 2026-12-16): viscous hourglass check (build + I1 runs)
+
+**Basis:** spec [../viscous-hourglass-check-2026-12-16.md](../viscous-hourglass-check-2026-12-16.md) (frozen as drafted in
+4c37bdc). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight** (spec §9.1), committed before any code.
+3. **Design note and code** on fork branch `cs16-hgvisc` from c63b488c0; build verification B0–B3, rows committed;
+   stop on a failure.
+4. **V16** first: validity and guard rows committed before any u is read; stop and ask if it fails. Then V16v2,
+   V16v10, VJ16, V8, V32, each row committed before reading.
+5. **Write-up §69** (spec §9.4). Push and stop.
+6. **Amendment 2 (2026-12-17, Peter):** V16 failed its guard. Compute the §67 correlations for V16; run V16v10 and
+   V16v20 (spec amendment 2), guards before any u; judge R_2 only if both pass. §69 covers both, original first.
+
+## Task 2026-12-16-b (closed 2026-12-16, §68: host; spec frozen 2026-12-16): pair-law surface check (existing frames)
+
+**Basis:** spec [../pair-law-surface-check-2026-12-16.md](../pair-law-surface-check-2026-12-16.md) (frozen as drafted in
+6fc378a). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight** (spec §7.1), committed before any frame is read.
+3. **Script** with spec §2–§4 definitions in its docstring, committed before any new quantity is computed. No run.
+4. **Checks M0–M2**, rows committed; stop and ask on a failure.
+5. **Rows** `pair_surface_{checks,bins,verdict}.csv`, committed before any reading.
+6. **Write-up §68:** deviations first, preflight, checks, judged table, class, the §4 row, the §5 prediction against
+   the result, what was read. Push and stop.
+
+## Task 2026-12-16-a (closed 2026-12-16, §67: mixed; spec frozen 2026-12-16): guard-meaning check (existing D0 and G16 frames)
+
+**Basis:** spec [../guard-meaning-check-2026-12-16.md](../guard-meaning-check-2026-12-16.md) (frozen as drafted in
+1074c39; **amendment 1 adopted 2026-12-16**: cutoff 1.06 s, judged on it, C_cross per layer pair). The spec holds
+over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Script**, with spec §2–§3 definitions in its docstring, committed before any new quantity is computed. Reuse
+   `so_check.py`'s particle set, layers and fit. No run.
+3. **Rows** `guard_meaning_{pairs,verdict,growth}.csv` and the layer-2 figure; commit them before any reading.
+4. **Write-up §67:** deviations first, inputs, C_in and C_cross for G16 and D0 (per layer and band), direction
+   shares, growth, the class (including the "fit bias" rule), the §5 row, the §6 prediction against the result, and
+   what was read. Push and stop.
+5. **After amendment 1** (rows d08c886 are the literal 1.05 s reading and stay): amendment rows
+   `guard_meaning_a1_{pairs,verdict}.csv` with the 1.06 s pairs, committed separately before reading; C_cross for
+   layers 1–2 and 2–3 separately; the class judged on them; §67 reports both readings, literal first.
+
+## Task 2026-12-15-a (closed 2026-12-16, §66: fail on G16 (guard); spec frozen 2026-12-15): softening-off switch check (nine I1 runs, no build)
+
+**Basis:** spec [../softoff-switch-check-2026-12-15.md](../softoff-switch-check-2026-12-15.md) (frozen as drafted in
+3e5caab). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight** (spec §8), committed before any run: engine `ocroot_c63b488c0` and the key echo; the nine decks
+   with their byte diff (`MAT_TMELT`, key, α only); the cost.
+3. **Script** (reusing `hs_check.py`) with spec §2–§3 definitions in its docstring, committed before any run is
+   read.
+4. **D0 first:** commit its row; if u differs from §63 V5 by more than 10⁻⁶ R, stop and ask.
+5. **G16 next:** commit its validity, guard and count row before reading any u; if it fails, stop and ask.
+6. Then N16a2, N16a10, G16a2, G16a10, GJ16, G8 and G32; commit each row before reading any u.
+7. **Rows:** `softoff_switch_{decks,runs,guard,bins,verdict}.csv` under `docs/research/opencourant/results/`. Commit
+   the judged rows before any reading.
+8. **Write-up §66:** deviations first, preflight, deck diff, checks, validity and guard, D_E, R_α and ε_G with
+   classes, the reported items, the §5 row, the §7 predictions against the result, and what was read. Push and
+   stop.
+
+## Task 2026-12-14-d (closed 2026-12-15, §65: fail on H16; spec frozen 2026-12-14, amendment 1): hourglass yield-stress switch (build + six I1 runs)
+
+**Basis:** spec [../hourglass-yield-switch-check-2026-12-14.md](../hourglass-yield-switch-check-2026-12-14.md) (frozen
+as drafted in f7826f1). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight** (spec §10), committed before the build.
+3. **Build** (spec §1): a new branch off `cs14-bondpt` 2bcd9546b in `~/sph-hvi-contact`, key `tl.hg_plastic`;
+   `check_untouched.sh` green; commit and push before any run.
+4. **Verification B0–B3** (spec §2); commit the rows; stop at the first failure.
+5. **A_hg script** committed before any run is read. Run **H16 first**; commit its validity and guard row (spec §4);
+   if it fails, stop and ask.
+6. Then H16a2, H16a10, HJ16, H8 and H32; commit each run's validity and guard row before reading any u.
+7. **Rows:** `hg_switch_{build,verify,runs,bins,verdict}.csv` under `docs/research/opencourant/results/`. Commit the
+   judged rows before any reading.
+8. **Write-up §65** of `opencourant-verification.md`: deviations first, preflight, build diff, verification,
+   validity and guard, R_α and ε_H with classes, the reported items, the §7 row, the §9 predictions against the
+   result, and what was read. Push and stop.
+
+## Task 2026-12-14-c (closed 2026-12-14, §64: holds, P1 0.199, P2 0.158; spec frozen 2026-12-14): α·s collapse check (existing rows only)
+
+**Basis:** spec [../alpha-s-collapse-check-2026-12-14.md](../alpha-s-collapse-check-2026-12-14.md) (frozen as drafted in
+c625f2f). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Script**, with spec §2–§3 definitions in its docstring, committed before any C is computed. Inputs:
+   `interface_kinematics_ur_rb.csv` (γ = 0.2; B8, B16, B32) and `substrate_sens_bins.csv` (M0, V4a, V4b).
+   No run and no frame is read.
+3. **Rows:** `alpha_s_collapse_{bins,verdict}.csv`. Commit them before writing any reading.
+4. **Write-up §64:** deviations first, inputs with their commits, C and C_s per pair, the raw V4a–B32 comparison and
+   the interpolation leverage, the verdict, the §5 outcome row, and the §6 prediction against the result. Push and stop.
+
+## Task 2026-12-14-b (closed 2026-12-14, §63: V4 hourglass and V1 skin suspect, V5 partial; spec frozen 2026-12-14): substrate sensitivity check (eight R/16 runs)
+
+**Basis:** spec [../substrate-sensitivity-check-2026-12-14.md](../substrate-sensitivity-check-2026-12-14.md) (frozen as
+drafted in 2adce9a). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+   Fork work on `cs14-bondpt` (or the branch the preflight names) in `~/sph-hvi-contact`.
+2. **Preflight** (spec §10), committed before any run: build and branch; the I1 B16 deck with file:line for
+   `contact.stfac`, `tl.hg_alpha`, `contact.master`, `MAT_TMELT` and their values; the V1 skin build (script, N = 16,
+   weight range, condition number); the byte diff of all eight decks against the baseline; how the coefficient limits
+   (`mw`, `mp`) behave on overflow; the §57.4 I1 B16 wall time and memory. If V1 or V2 would need an engine change,
+   stop and ask.
+3. **Script**, with spec §2–§4 definitions in its docstring, committed before any new run is read. Reuse §61's skin
+   rebuild, cast and u_r per bin.
+4. **M0 first:** commit its row; if u₀ differs from §61's B16 by more than 10⁻⁶ R, stop and ask.
+5. **Runs V1–V5:** commit each run's validity row (spec §3) before reading any u.
+6. **Rows:** `substrate_sens_{decks,runs,bins,verdict}.csv` under `docs/research/opencourant/results/`. Commit the
+   judged rows before writing any reading. Write-up **§63** of `opencourant-verification.md`: deviations first,
+   preflight, deck diff, checks, S and T per variant with class, the reported items, the §6 outcome row(s), the §8
+   predictions against the result, and what was read. Push and stop.
+
+## Task 2026-12-14-a (closed 2026-12-14, §62: row 4, opening not converged; spec frozen 2026-12-14): retrospective law check (post-processing)
+
+**Basis:** spec [../retrospective-law-check-2026-12-14.md](../retrospective-law-check-2026-12-14.md) (frozen as drafted
+in a5f399d). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight**, committed before any frame or array is read beyond what §61 already read:
+   - the N and C sets: run directories, frames, and the stored §61 casts;
+   - the CJ16 and CJ32 casts still to compute;
+   - whether the §48 runs' frames exist (item E);
+   - how σ_B per point is available from the §60 record (C16, CJ16 only).
+3. **Script**, with spec §2–§3 definitions in its docstring, committed before any new quantity is computed. Reuse §61's
+   skin rebuild, frame-0 check, cast and contact interval.
+4. **Rows:** `retro_law_{points,bins,verdict,depth}.csv`.
+   - Commit the judged rows before writing any reading.
+   - Then the §5 row.
+   - Write-up **§62**: deviations first, preflight, checks, items A–E, the §5 row, the §6 predictions against the
+     result, and what was read. Push and stop.
+
+## Task 2026-12-13-b (closed 2026-12-14, §61 merged: "none converged"; amendments 1–2; spec frozen 2026-12-13): interface-kinematics check (slip and opening, no bond, post-processing)
+
+**Basis:** spec [../interface-kinematics-check-2026-12-13.md](../interface-kinematics-check-2026-12-13.md) (frozen as
+drafted in 959ead0). The spec holds over the task. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight** (spec §1), committed before any frame is read:
+   - the §57.4 run directories for B8, B16, J16, B32 and J32, and §59's C16 and C32: frames present, and their
+     times;
+   - the partner ray cast against the skin geometry (file:line of the skin builder).
+
+   If a judged run is missing, stop and ask.
+3. **Script**, with the spec §2 definitions in its docstring, committed before any frame is read. Reuse §60's Part A
+   skin rebuild and its frame-0 check.
+4. **The t₁ gate** (spec §3). Commit its rows. Stop and ask if it fails.
+5. **Judge** by spec §3–§4. Rows go in `interface_kinematics_{points,bins,verdict}.csv`; the write-up is **§61**:
+   deviations first, preflight, the gate, the judged table, the §4 row, the reported items, the §6 predictions against
+   the result, and what was read. Push and stop.
+
+## Task 2026-12-13-a (closed 2026-12-13, §60 merged: R-shear holds, R-normal and R-facet do not; R-strength and R-margin undefined, C32 held by Peter; spec frozen 2026-12-13, amendment 1): bonded-failure diagnostic (why rim bond survival changes with the mesh)
+
+**Basis:** DECISIONS 2026-12-13 (§59 recorded). Spec
+[../bonded-failure-diagnostic-2026-12-13.md](../bonded-failure-diagnostic-2026-12-13.md) (frozen as drafted in
+488a399). The spec holds over the task. `kind = diagnostic`: reported only, no verdict. Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight**, committed before any script or code:
+   - the kept run directories and frame counts for C16, CJ16, C32 and CJ32;
+   - how a skin vertex is built from `facets.txt` / `skin.txt` (file:line of the generator);
+   - where g, δ_t, D and σ_B live per point in `hvi_facet.F90` (file:line);
+   - the size of the extended record at R/32, against free disk.
+3. **Part A** (spec §2 A): the script, with the spec's definitions in its docstring, is committed before it reads any
+   frame. Then the frame-0 check. Then the rows `bonded_failure_{facets,points_a,bins_a}.csv`.
+4. **Part B** (spec §2 B):
+   - build `out.points_ext`;
+   - M1′ on C8;
+   - the reruns C16, CJ16, then C32 (Peter may cut C32). Commit each run row, and the reproduction of §59's
+     A_ever / A_end / t_fail, before reading the extended record.
+
+   Rows: `bonded_failure_{runs,points_b,bins_b,readings}.csv`.
+5. Write-up **§60**: preflight, checks, the spec §3 readings each with its numbers, the §6 prediction against them, what
+   was read, and deviations listed first. Push and stop.
+
+## Task 2026-12-10-b (closed 2026-12-13, §59 merged: Q1 persists, Q2 not converged; A_ever converged, A_end not; spec frozen 2026-12-10, amendments 1–4): bonded-impact check (point rule, CS-22b 30× keys, B/J at R/16, R/32)
+
+**Basis:** DECISIONS 2026-12-10 ("Bonded-impact check frozen"). Spec
+[../bonded-impact-check-2026-12-10.md](../bonded-impact-check-2026-12-10.md), frozen as drafted in 921b71d. The spec holds
+over the task. **Stop and report at the first failure.** Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+   Fork `~/sph-hvi-contact`, branch `cs14-bondpt`, from f11de10c5.
+2. **Preflight** (spec §1), committed before any code. It states, with file:line:
+   - that fy and fsf are defined on the embedded MLS sphere skin (if not, stop and ask);
+   - that B includes the bond work;
+   - the CS-22b key lines in the §31 decks;
+   - the exact reference area of the substrate skin;
+   - the size of the point record at R/32, against free disk.
+3. **Build** the output-only point-state record. Then:
+   - **M0:** with bond none, B16 e = 0.063897 to the last digit;
+   - **M1:** record on against off, byte for byte on the existing outputs (C8 deck);
+   - **M2:** at t = 0 the weights sum to the substrate skin's area to 10⁻⁹.
+
+   Commit the rows; stop if any fails.
+4. **Decks** C8, C16, CJ16, C32, CJ32: the I1 decks of 837f2c1 with only the bond lines changed (spec §2). Commit the
+   card-level diff before any run.
+5. **Runs** in the order C8, C16, CJ16, C32, CJ32; R/32 with the §57.4 settings. Commit each run row (validity per
+   amendment 4, dt and wall time against §57.4) before any area or e is read. An attempt stopped by the harness or an
+   OS restart is recorded and rerun from t = 0. An invalid C16, CJ16, C32 or CJ32 run fails the rung: push and stop.
+6. **Judge** by spec §3:
+   - A_ever, A_end, φ(r), r_in and r_out;
+   - the determinability test;
+   - Q1, Q2 and the §4 branch;
+   - the reported items, including e(on), dR against §57.4's e(off), and the pair-law table.
+
+   Rows go in `bonded_impact_{decks,runs,points,verdict}.csv`; the write-up is **§59** (what was read, and
+   deviations listed before the verdict; the §6 predictions against the result). Push and stop.
+
+## Task 2026-12-10-a (closed 2026-12-10: PASS, §58 merged; spec frozen 2026-12-10, amendment 1): facet bond-rule check (point activation rule, closing-press coupons)
+
+**Basis:** DECISIONS 2026-12-10 ("Facet bond-rule check frozen"). Spec
+[../facet-bond-rule-check-2026-12-10.md](../facet-bond-rule-check-2026-12-10.md), frozen as drafted in aeaedf6. Where
+this task and the spec differ, the spec holds. `kind = check` with a build extension. **Stop and report at the first
+failure.** Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+   Fork `~/sph-hvi-contact`: new branch `cs14-bondpt` from a9d2b18b4.
+2. **Preflight** (spec §1, §2), committed before any code:
+   - the bond-point data layout, the point-in-polygon test, the upper partner when the lower body is not the master,
+     and the cost per cycle;
+   - the closing-press cards: per upper x-plane z velocity, the approach, t_c = 1 ns, the maximum front advance per
+     step (it must be ≤ s/10), and t_c in steps.
+
+   If a definition cannot be built as written, stop and ask.
+3. **Build** `bond.rule = point | pair_first`. Then **M0** (pair mode equals cs12 byte for byte on A05) and **M1**
+   (`pair_first` equals a9d2b18b4 byte for byte on FU05 and FO025). Commit the rows; stop if either fails.
+4. **Decks** K0 (the 14 §56 decks), K1 (A, O, R2 and rot at s = 0.5 and 0.25), K-old (A05, rot05) and K-m3 (O05,
+   m = 3), with a card-level diff against §56, committed before any run. **M3** (the bond-point weights sum to 36 µm²
+   to 10⁻⁹ relative) runs at t = 0 on every deck.
+5. **K-old first.** Commit each run row before any ratio. If either run gives ρ_A > 0.90, the check is not
+   determinable: push and stop.
+6. **K0, K1, K-m3.** Commit each run row (validity, residual, dt, wall time) before any ratio.
+7. **Judge** by spec §3. Rows go in `facet_bond_rule_{decks,runs,verdict}.csv`; the write-up is **§58**:
+   - preflight, build, deck diff, M0–M3;
+   - the judged tables, with ρ_A against M2p (`data/facet_point_rule_model.csv`) and ρ_A(t) during the closing;
+   - the class and the §4 branch;
+   - the §6 predictions against the result;
+   - what was read, and deviations listed before the verdict.
+
+   Push and stop.
+
+## Task 2026-12-06-b (closed 2026-12-10, §57.4 merged: registration removed, drift unchanged; spec frozen 2026-12-06): facet-impact check (free press, no-bond rebound with facet contact)
+
+**Basis:** DECISIONS 2026-12-06 ("Facet-impact check frozen"). Spec
+[../facet-impact-check-2026-12-06.md](../facet-impact-check-2026-12-06.md), frozen as drafted in 536aa0d. Where this
+task and the spec differ, the spec holds. `kind = check` with a build extension. **Bond `none` throughout.** **Stop and
+report at the first failure.** Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p`; merge into `coldspray/opencourant-sph` (never force-push or rebase). Fork
+   `~/sph-hvi-contact`, branch `cs13-facet` (continue from f3d4feb90).
+2. **Preflight**, committed before any code:
+   - the embedded sphere skin: triangulation of the reference sphere of radius R (quarter), facet edge ≈ s;
+   - the linear-exact interpolation used for both vertex motion and force return (file:line, support, whether any
+     weight is negative);
+   - handling of the symmetry planes x = 0, y = 0;
+   - the §53 decks with the /RLINK removed, the force ramp to F₁ on the upper block's top layer, and both blocks
+     deformable;
+   - which §30/§55 decks are the I1 bases;
+   - the jitter generator as §55 (seed 20261205).
+
+   If a definition cannot be built as written, stop and ask.
+3. **Build** the sphere skin. **M0:** with `contact.mode = pair`, B16 reproduces §55's e = 0.064927 to the last digit.
+   **M1:** under a prescribed affine motion (translation plus uniform stretch 1.1), the skin vertices follow to
+   10⁻¹⁰ R, and the reference skin area is within 1 % of the stated exact value. Commit the rows; stop if either fails.
+4. **Decks:** I0 (A05 and U05 free press) and I1:
+   - B at R/8, R/16 and R/32;
+   - J at R/16 and R/32.
+
+   Diff each at card level against its §53 / §30 / §55 base, committed before any run.
+5. **I0 runs:**
+   - commit each run row (t_end reached, minimum dt against the initial dt, energy residual against the work input);
+   - judge by spec §2: the mean facet traction over the last 20 % of the hold against F₁/A_∩;
+   - **if I0 fails, stop**.
+5′. **Amendment 3 (2026-12-07), I0′. Do this now; items 1–5 are done (§57–§57.2).** See the spec, amendment 3 and its
+   implementation notes:
+   - **Preflight**, committed before any deck:
+     - c_L and T₁ = 4 L / c_L for the 8 µm stack (card, file:line);
+     - t_r = 4 T₁ and t_end = t_r + 2.5 T₁;
+     - the half-cosine /FUNCT table (at least 200 points);
+     - the rigid shift that puts the skins at face gap 0;
+     - the constraint groups: lower bottom layer fixed in x, y, z; upper top layer fixed in x, y with z free;
+       everything else free from t = 0; no stretch cards;
+     - the loads F₁′: 1.080·10⁻³ N (A05) and 1.003·10⁻³ N (U05), split equally over the top layer.
+   - **Decks** I0′-A05, I0′-U05, I0′M-A05, I0′M-U05, and I0′-P (A05, `contact.mode = pair`), with a card-level diff
+     against the I0 decks of 50c7cc8. Commit before any run. Check that the initial skin gap is 0 to 10⁻⁹ µm.
+   - **Runs:** commit each run row before any force is read: t_end reached, dt_min / dt_first, R_max / W_in, ε_p,max,
+     and the facet and bulk dt minima. I0′-P is reported only.
+   - **Judge** per amendment 1, against F₁′. Rows go in `facet_impact_i0p_*` and the I0′ rows are added to
+     `facet_impact_verdict.csv`. Write-up **§57.3**. **If any of the four fails, push and stop.**
+6. **I1 runs** (released 2026-12-07; validity per **amendment 4**: normal termination, 2.0 D/V, mass unchanged, B within 0.98–1.02 at every record, |v| ≤ 3 V; an invalid B8 is reported only, an invalid B16/B32/J16/J32 fails the rung): commit each run row (2.0 D/V reached, mass, energy residual, dt and wall time against the pair law)
+   before reading any e.
+7. **Judge** Q1 and Q2 by spec §3. Rows go in `facet_impact_{decks,runs,verdict}.csv`. The write-up is **§57**:
+   - preflight, build summary and deck diff;
+   - M0 and M1;
+   - I0 and I1 tables, Q1 and Q2 classes, and the spec §4 branch;
+   - the spec §7 predictions against the result;
+   - what was read, and deviations listed before the verdict.
+
+   Push and stop.
+
+## Task 2026-12-06-a (closed: PASS, §56, merged): facet-coupon check (facet-overlap interface on flat coupons)
+
+**Basis:** DECISIONS 2026-12-06 ("Facet-coupon check frozen; b23 released"). Spec
+[../facet-coupon-check-2026-12-06.md](../facet-coupon-check-2026-12-06.md), frozen as drafted in 2f654cd, with
+**amendment 1** (skin on the physical surface, M2b, A_∩ committed). Where this task and the spec differ, the spec
+holds. `kind = check` with a prototype build. **Stop and report at the first failure.** Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p`; merge into `coldspray/opencourant-sph` (never force-push or rebase). Fork
+   `sph-hvi-contact`: new branch `cs13-facet` from `cs12`.
+2. **Preflight**, committed before any code:
+   - the `out.skin` builder (file:line), and whether its facets can carry forces;
+   - the amendment-1 skin construction: s/2 offset and edge extension, and how it would extend to a sphere (not built);
+   - normal consistency on both bodies;
+   - how vertex forces enter the TLSPH force sum;
+   - one-sided or two-sided (if one-sided, C3 is run);
+   - the activation keys per quadrature point (D-3 conditions);
+   - how patches are stored and written to the interface file;
+   - whether `/DT` needs a change;
+   - the key name for `contact.mode`.
+
+   If a spec definition cannot be built as written, stop and ask.
+3. **Build** on `cs13-facet`. **M1:** with `contact.mode = pair`, the output equals `cs12` byte for byte on the A05
+   deck. **M0:** the §52 A05 and U05 rows are reproduced with the pair mode. Commit both rows; stop if either fails.
+4. **Decks:**
+   - C1: A, O and R2 at s = 1, 0.5 and 0.25;
+   - C2: rotated 9.6° and the 0° control at s = 0.5 and 0.25;
+   - C3 if one-sided.
+
+   Diff each against its §50/§51/§52 deck at card level, with the interface key and press definition as the only
+   changes. **M2b** on every deck at t = 0. Commit all of this before any run.
+5. **Runs:** commit each run row before any ratio: validity, energy residual against 0.05 G_c A_∩, stop time, time
+   step against the pair law, and run time.
+6. **Judge** by spec §3 with A_∩ from `data/facet_coupon_area.csv` (do not recompute it). Rows go in
+   `facet_coupon_{decks,runs,verdict}.csv`. The write-up is **§56**, covering:
+   - preflight, build summary and deck diff;
+   - M0, M1 and M2b;
+   - the judged table and the verdict;
+   - the spec §6 predictions against the result;
+   - what was read, and deviations listed before the verdict.
+
+   Push and stop.
+
+## Task 2026-12-05-a (closed: E between the bands, §55, merged): alignment check (registration vs the e(off) drift)
+
+**Basis:** DECISIONS 2026-12-05 ("Alignment check and rebound-law check frozen"). Spec
+[../alignment-check-2026-12-05.md](../alignment-check-2026-12-05.md), frozen, with **amendment 1** (H, D and B16f
+as full models, M0f, J re-lifted; answers preflight Q1–Q3). Where this task and the spec differ, the
+spec holds. `kind = check`. **Stop and report at the first failure.** Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p`; merge into `coldspray/opencourant-sph` (never force-push or rebase). Engine
+   `38639859c`, bond `none`.
+2. Preflight, committed before any deck: the §30 off deck and its builder (file:line); how the particle lattice can be
+   shifted, rotated and jittered without touching anything else; the jitter's particle order; symmetry of each
+   variant; particle count, mass and smallest particle distance per variant and mesh.
+3. Decks B16, H16, D16, J16, H8, D8, J8, J32 with a card-level diff against the §30 off decks, committed before any
+   run.
+4. M0: B16 reproduces §30's R/16 e(off) = 0.0649 to round-off; commit its row; stop if it fails.
+5. Runs; commit each run row (termination, t_end, mass) before any e.
+6. Judge by spec §3 on R/16; report the rest. Rows `align_{decks,runs,verdict}.csv`; write-up **§55**: preflight, deck
+   diff, M0, rows, E and the branch, the spec §6 predictions against them, what was read, deviations. Push and stop.
+
+## Task 2026-12-04-c (closed: 5 of 7 converged, §54, merged): switch-radius check 2, κ across speeds and materials
+
+**Basis:** DECISIONS 2026-12-04 ("Switch-radius check 2 frozen"). Spec
+[../switch-check-2-2026-12-04.md](../switch-check-2-2026-12-04.md), frozen as drafted in f286a12; method
+[../switch-check-2026-11-18.md](../switch-check-2026-11-18.md). Where this task and the spec differ, the spec holds.
+`kind = calibration`. **Stop and report at the first failure.** Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p`; merge into `coldspray/opencourant-sph` (never force-push or rebase). Quads
+   host and fork binary as §25 (`d0500106d`) unless the preflight names a reason.
+2. Preflight, committed before any deck: material cards that exist for Cu, Ni, Zn (file:line and named source; none
+   is made up); C₀ = √(B/ρ₀) per case from its EOS card; the per-case deck change against `option1_alal.write`
+   (materials, V, output step (D/V)/400); the binary. Drop and list cases without a sourced card.
+3. Script with the spec §2 definitions in its docstring (reuse `scripts/switch_check.py` logic), committed before any
+   new run is read. **M1:** fed `tl_cal6_p3_series.csv`, it reproduces switch-check §6 (six rows) to round-off;
+   **M0:** Al–Al 600 m/s R/64 rerun gives a_c = 1.440 µm within 0.1 %. Commit both rows; stop if either fails.
+4. Decks with a card-level diff against the §25 deck, committed before any run.
+5. Runs (R/64, R/128, R/256 per case); commit each run row (stop time, stopping cell, number of judged outputs)
+   before any fit.
+6. Fit and judge per case by spec §3. Rows `switch2_{runs,series,fit,verdict}.csv`; write-up **§54**: preflight,
+   deck diff, M0/M1, per-case table, verdicts, κ summary and which spec §4 branch applies, the spec §6 predictions
+   against them, what was read, deviations. Push and stop.
+
+## Task 2026-12-04-b (closed: not determinable, §53, merged): count-area-once amendment 2, pre-check F (load-driven press)
+
+**Basis:** DECISIONS 2026-12-04 ("Pre-check F"). Spec
+[../count-area-once-2026-12-03.md](../count-area-once-2026-12-03.md), **amendments 2 and 3** (end of file) govern; amendment 3
+(upper block rigid from the press start, settling by force balance, rule revised) answers your preflight Q1–Q2. `kind =
+check`, fixed decision rule. **No engine code change.** Stop and report at the first failure.
+
+1. Pull `claude/exciting-fermi-qy077p`; merge into `coldspray/opencourant-sph` (never force-push or rebase). Engine
+   `38639859c`, `pair` law.
+2. Preflight, committed before any deck: the deck key that applies a prescribed force to the upper block's top layer
+   (file:line or manual reference), and how the force on it is ramped and held; how the rigid-body kinetic energy of
+   the upper block and the largest equivalent plastic strain per block are read from existing output. If no key
+   exists without a code change, stop and ask.
+3. Decks FA05, FU05-1, FU05-4, FU025-1, FU025-4 (geometry as A05 / U05 / U025 of §52; load as amendment 2). Card-level
+   diff against A05 / U05 / U025, committed before any run.
+4. Script with the amendment-2 quantities and validity in its docstring, committed before any new run is read.
+5. Run FA05 first; commit its run row and the M-F check. Stop if M-F fails.
+6. U runs; commit each run row (termination, settling, yield) before any count.
+7. Apply the amendment-2 rule. Rows `count_area_f_{decks,runs,judged,verdict}.csv`; write-up **§53**: preflight,
+   deck diff, M-F, rows, f_F and the branch it selects, the amendment-2 predictions against them, what was read,
+   deviations. Push and stop. Keep the run directories.
+
+## Task 2026-12-04-a (closed: f = 0.056, under-count confirmed, §52, merged): count-area-once amendment 1, under-count pre-check U
+
+**Basis:** DECISIONS 2026-12-04 ("Count-area-once amendment 1"). Spec
+[../count-area-once-2026-12-03.md](../count-area-once-2026-12-03.md), frozen as drafted in 36c702b, **amendment 1**
+(end of file). `kind = check`, reported rows with a fixed decision rule. **No engine code change.** Stop and report at
+the first failure.
+
+1. Pull `claude/exciting-fermi-qy077p`; merge into `coldspray/opencourant-sph` (never force-push or rebase). Engine
+   `38639859c`, `pair` law (no `bond.area` key).
+2. Decks U05, U025: the §51 A05 / A025 decks with the upper block rotated in plane by 9.6° about the face centre
+   (deck builder `hvi/decks/cw_cs12.py`; state the rotation centre and how the approach finds the nearest cross
+   pairs). Card-level diff against A05 / A025, committed before any run. If the builder cannot rotate without
+   changing anything else, stop and ask.
+3. Script (or extension of the cohesive-work script) with the amendment-1 quantities in its docstring, committed
+   before any new run is read: bonded pairs, bonded lower / upper face particles, f, ρ_B and ρ_W on both areas, press
+   force at end of press, validity.
+4. Runs; commit each run row (validity, residuals, press condition) before any count or ρ.
+5. Apply the amendment-1 rule on f at s = 0.5 µm. Rows `count_area_u_{decks,runs,verdict}.csv`; write-up **§52** of
+   opencourant-verification.md: deck diff, rows, f and the branch it selects, the amendment-1 prediction against it,
+   what was read, deviations. Push and stop. Keep the run directories.
+
+## Task 2026-12-03-c (closed: not built; amendment-1 rule chose the facet-type route, §52): count-area-once bond, engine change and check
+
+**Basis:** DECISIONS 2026-12-03 ("Count-area-once bond frozen"). Spec
+[../count-area-once-2026-12-03.md](../count-area-once-2026-12-03.md), frozen as drafted in 36c702b. Where this task and
+the spec differ, the spec holds. `kind = check`. **Stop and report at the first failure.** Never edit the spec.
+
+1. Pull `claude/exciting-fermi-qy077p`; merge into `coldspray/opencourant-sph` (never force-push or rebase). Fork work
+   on `cs12` in `~/sph-hvi-contact`, starting from `38639859c`.
+2. Preflight (spec §4), committed before any code: where activation is decided per pair (file:line); whether all
+   activations of one cycle can be collected before any is applied; whether the kernel value at r_ij is available
+   there; the per-pair record layout and where α goes; how ghost pairs map to their original. If D1–D5 cannot be
+   built as written, stop and ask the modeller (via Peter).
+3. Code D1–D5 on `cs12` (key `bond.area`, default `pair`); one commit, hash named in §52. Run **M0** (byte-identical
+   to `38639859c` on D-3 and the §51 O1 deck with `pair`; T-A0 55/55) before any `share` run; commit its rows.
+4. Decks: the §51 decks (amendments 1–4) with `bond.area = share`; registrations A, O, R1–R3 (fractions fixed in spec
+   §2) at s = 1, 0.5, 0.25 µm; the rotation run (9.6°, s = 0.5 µm); item 2 (O and R1, s = 0.5 µm, stick on).
+   Card-level diff against the §51 decks, committed before any run.
+5. Script: spec §2 definitions (A_rep = (6 µm)², overlap reported) and M1, M2 in its docstring; commit before any new
+   run is read. Run M1 (A1 share = A1 pair) and M2 (budgets on O1); commit rows.
+6. Runs; commit each run row (validity, residuals, press condition) before any ρ.
+7. Judge by spec §2 rule on the 15 runs. Rows `count_area_{decks,runs,verdict}.csv`; write-up **§52** of
+   opencourant-verification.md: preflight, code diff summary, model checks, judged table, class, the spec §6
+   prediction against it, what was read, deviations listed before the verdict. Push and stop. Keep the run directories.
+
+## Task 2026-12-03-b (closed: fail, §51, merged): cohesive-work check, offset reruns under amendment 4
+
+**Basis:** DECISIONS 2026-12-03 ("Cohesive-work check not determinable"; Peter chose option 1). Spec
+[../cohesive-work-check-2026-12-02.md](../cohesive-work-check-2026-12-02.md), frozen db912c8, **amendments 1–4** (4 at
+the end of the file). `kind = check`. **Stop and report at the first failure.**
+
+1. Pull `claude/exciting-fermi-qy077p`; merge into `coldspray/opencourant-sph` (never force-push). Engine `38639859c`.
+2. Decks: change only the offset approach in `hvi/decks/cw_cs12.py` (stop at g = +0.01 µm on the nearest cross pairs,
+   then press to −0.01 µm at 5 m/s); new decks O1, O05, O025 and SO05 with a card-level diff against their §50
+   versions, committed before any run.
+3. Script: add the amendment-4 validity condition (press speed × engine step ≤ 0.1 δ_p) and the judging over
+   A1, A05, A025 (§50 runs) + the new O runs; commit before any new run is read.
+4. Runs; commit each run row (validity, residuals) before any ρ.
+5. Judge by spec §3; report everything spec §3 and amendments 1–3 list, the offset label "post hoc", the bonded pair
+   counts, and item 2 (SA05, SAL05 as run; SO05 rerun). Rows `cohesive_work_{runs,verdict}_r2.csv` (and a judged table
+   with ρ_W, ρ_B per run); write-up **§51** on `coldspray/opencourant-sph`. Push and stop. Keep the run directories.
+
+## Task 2026-12-03-a (closed: not determinable, §50, merged): cohesive-work check on a prebonded patch (plan Step 1)
+
+**Basis:** DECISIONS 2026-12-02 ("Scouts filed; plan after the scouts approved"). Spec:
+[../cohesive-work-check-2026-12-02.md](../cohesive-work-check-2026-12-02.md) (frozen as drafted in db912c8). Where
+this task and the spec differ, the spec holds. `kind = check`. **Stop and report at the first failure.**
+
+1. **Set-up.** Pull `claude/exciting-fermi-qy077p`; bring `coldspray/opencourant-sph` up to date (merge, never
+   force-push). Engine `38639859c` (binary as §38), unchanged.
+2. **Preflight (spec §7), committed before any run:** the D-3 deck and keys (file:line); whether a key sets the
+   candidate-list range or padding without a code change; how contact-damping work over an interval is obtained;
+   the six item-1 decks and the item-2 decks with a byte diff against D-3.
+3. **Script** with the spec §2 definitions in its docstring, committed before any new run is read.
+4. **M0–M1** (spec §4); commit their rows; stop if either fails.
+5. **Runs:** item 1 (six runs), then item 2. Per run, commit the run row (validity, residual) before reading ρ.
+6. **Judge** by spec §3; rows `cohesive_work_{decks,runs,verdict}.csv`; write-up **§50** on
+   `coldspray/opencourant-sph` (preflight, deck diff, model checks, judged table, class, prediction against it, what
+   was read, deviations before the verdict). Push and stop.
+
+If a definition turns out ambiguous while coding, stop and ask the modeller before step 6.
+
+## Task 2026-12-02-b (closed: fail, §49, merged 2026-12-02): stretch check on the §45 files (CS-20c option E)
+
+**Basis:** DECISIONS 2026-12-02 ("CS-20c test route"). Spec: [../stretch-check-2026-12-02.md](../stretch-check-2026-12-02.md)
+(frozen as drafted in f348ec8; **amendment 1** at the end of the spec: records matched by index, judged A019, t_L = A050). Where this task and the spec differ, the spec holds. `kind = check`. **Stop and
+report at the first failure.** No engine run.
+
+1. **Set-up.** Pull `claude/exciting-fermi-qy077p`; bring `coldspray/opencourant-sph` up to date (merge, never
+   force-push). Confirm the §45 files under `~/oc_runs/hvi_energy`: `tl_energy.bin` of AL08off, AL16off, AL32off,
+   record counts (50 / 51 / 51), deck hashes as in §45. If any is missing, stop.
+2. **Before computing (spec §2 items 1–2, §7):** state the impact axis and origin from the deck, and the criterion for
+   the particle's outermost layer from the F2 lattice builder (file:line). Print the record times; confirm A019 is at
+   24.0 ns on all three and name t_L. Commit this note.
+3. **Script** `hvi/scripts/stretch_check.py`, definitions in the docstring (spec §2–§3), committed before any record
+   after frame 0 is read. It reads only body id and x (spec §1).
+4. **Model checks** M0–M2 (spec §4); commit `stretch_check_model.csv`. Stop if M0 or M1 fails.
+5. **Compute and judge** by spec §3; rows `stretch_check_{map,verdict}.csv`, including every reported item.
+6. **Write-up:** verification **§49** on `coldspray/opencourant-sph`: set-up note, model checks, judged table, class,
+   prediction against it, what was read, deviations listed before the verdict. Push and stop. Keep the §45 files.
+
+If a definition turns out ambiguous while coding, stop and ask the modeller before step 5.
+
+## Task 2026-12-02-a: delete the raw files of §46, §47 and §48 (housekeeping)
+
+**Basis:** Peter, chat 2026-12-02: "WSL A can delete the raw files." §46, §47 and §48 are merged; every judged
+number is committed as rows. **Stop and report at the first failure.**
+
+1. **Check before deleting.** On `coldspray/opencourant-sph` (up to date with `claude/exciting-fermi-qy077p`), confirm
+   that these rows exist and are committed: `dissipation_sweep_{decks,runs,x,d,g}.csv` and the sweep series
+   (§46), `sweep_r32_verdict.csv` and the θ5 R/32 rows in `dissipation_sweep_{decks,runs}.csv` (§47),
+   `softening_off_{decks,runs,x,verdict}.csv`, `softening_off_deck_diff.txt` and the three series (§48). If any is
+   missing, stop.
+2. **Delete exactly these directories** (list them with sizes first, `du -sh`):
+   - `~/oc_runs/hvi_sweep` (§46 runs and the §47 θ5 R/32 run; about 35 GB);
+   - `~/oc_runs/hvi_softoff` (§48; about 18 GB).
+   Nothing else. **Keep** the engine binary `~/oc_runs/ocroot_f01cf5b79`, the fork, and the §45 `out.energy` files
+   under `~/oc_runs/hvi_energy` (not part of this approval).
+3. **Report** on `coldspray/opencourant-sph`: one dated line under §48 with the deleted directories, their sizes
+   before deletion and the free disk after. Push and stop.
+
+## Task 2026-12-01-a: softening-off check (AL08/16/32off at θ0 with JC thermal softening off) (closed: mixed, §48, merged; keep `~/oc_runs/hvi_softoff` until the modeller says)
+
+**Basis:** DECISIONS 2026-12-01 ("Softening-off check frozen"). Spec, frozen as drafted in 4499588:
+[../softening-off-check-2026-12-01.md](../softening-off-check-2026-12-01.md). Where this task and the spec differ,
+the spec holds. `kind = check`. **Stop and report at the first failure.** No run alongside a big job.
+
+1. **Set-up.** Pull `claude/exciting-fermi-qy077p`; bring `coldspray/opencourant-sph` up to date (merge, never
+   force-push). Engine `f01cf5b79`, unchanged. Decks AL08off, AL16off, AL32off at θ0 (`tl.hg_alpha = 5`,
+   `tl.visc_q1 = 0.1`) as §45. Check free disk (R/32 wrote 16 GB in §47).
+2. **Preflight (source and deck reading only; spec §8 items i–iii).**
+   - How to make CT ≡ 1 for LAW4 on TLSPH particles without a code change: the card field, its parser bounds, the
+     starter echo, and **every use of T_m in the source** (file:line), so nothing else changes with it. Preferred: T_m
+     in the LAW4 card; not `/HEAT/MAT`.
+   - Which output gives the particle temperature in a TLSPH impact run (for T_max).
+   - If a code change is needed, or T_m feeds anything besides CT and the melt cut-off: **stop and report.**
+   - Commit the three decks (and a byte diff against §45 showing the one changed field) before any run.
+3. **Script, committed before any run is read:** the softening-off check of spec §2 (starter echo, T_max, T*ᵐ <
+   10⁻⁶), the §46 validity unchanged, `quantities()` unchanged, and the spec §4 rule as a separate function with
+   the θ0 values of spec §1 from the committed rows. Definitions in the docstring.
+4. **Runs:** R/8, R/16, then R/32 (about 11 h). Per run, decide validity (including the softening-off check) and
+   commit the run row before reading any quantity.
+5. **Judge** by spec §4; report spec §3's items, including the differences to θ0 per mesh. Rows
+   `softening_off_{runs,x,verdict}.csv` and the series.
+6. **Write-up:** verification **§48** on `coldspray/opencourant-sph`: preflight, deck diff, validity, judged table,
+   class, prediction against it, disclosure of what was read, deviations listed before the verdict. Keep raw files
+   until the modeller has merged §48.
+
+If a definition turns out ambiguous while coding, stop and ask the modeller before step 5. The §46/§47 raw files may
+stay until Peter decides on them.
+
+## Task 2026-11-30-a: one AL32off run at θ5 (α 2, q1 0.01); does the substrate's E_int converge? (closed: run invalid, not determinable, §47, merged; keep raw files until the modeller says)
+
+**Basis:** DECISIONS 2026-11-30 (dissipation sweep mixed; Peter chose "A"; spec frozen). Spec:
+[../sweep-r32-check-2026-11-30.md](../sweep-r32-check-2026-11-30.md). Where this task and the spec differ, the spec
+holds. `kind = check`. **Stop and report at the first failure.** No run alongside a big job.
+
+1. **Set-up.**
+   - Pull `claude/exciting-fermi-qy077p`; bring `coldspray/opencourant-sph` up to date (merge, never force-push).
+   - Engine: `f01cf5b79`, unchanged (binary `~/oc_runs/ocroot_f01cf5b79`). Deck: AL32off as §45, sidecar for θ5
+     generated by `hvi/decks/al_sweep.py` (§46). Commit the deck row (as `dissipation_sweep_decks.csv`) before the run;
+     the `.rad` files must be byte-identical to §45's R/32 decks.
+   - Check free disk for about 10 GB of new output before starting (the §46 and §45 files stay).
+2. **Run** AL32off θ5 (about 10 h, 24 threads). Decide validity first (t_end, B within 0.98–1.02 at every record,
+   no particle above 3 V; the §46 readings) and commit the run row before reading any quantity.
+3. **Judge** with `dissipation_sweep.py` unchanged for the quantities. The rule of spec §4 (Δ16,32, D16,32, the 0.8
+   shrink clause) is new: add it as a separate function, committed before step 2's quantities are read, definitions
+   in the docstring. Rows `sweep_r32_{x,verdict}.csv` and the series file.
+4. **Reported** (spec §3), including the θ5 − θ0 difference at R/32 of every quantity.
+5. **Write-up:** verification **§47** on `coldspray/opencourant-sph`: deck check, validity, the judged table, the
+   class, the prediction against it, a disclosure of what was read, deviations listed before the verdict. Keep raw
+   files until the modeller has merged §47.
+
+If a definition turns out ambiguous while coding, stop and ask the modeller before step 3.
+
+## Task 2026-11-29-a: dissipation sweep (α × q1 on AL08off and AL16off), plus a spike-layer diagnostic (closed: mixed, §46, merged; keep `~/oc_runs/hvi_sweep` and the §45 `out.energy` files until the modeller says)
+
+**Basis:** DECISIONS 2026-11-29 (edge-energy r2: nothing converges; Peter: "option 1"). Spec, frozen be13a74 (as
+drafted in 0aed1d6): [../dissipation-sweep-2026-11-29.md](../dissipation-sweep-2026-11-29.md). Where this task and the
+spec differ, the spec holds. `kind = check`. **Stop and report at the first failure.** No run alongside a big job.
+
+1. **Set-up.**
+   - Pull `claude/exciting-fermi-qy077p`; bring `coldspray/opencourant-sph` up to date (merge, never force-push).
+   - Engine: the `out.energy` build `f01cf5b79`, unchanged. Decks: AL08off and AL16off as in §45. Only `tl.hg_alpha`
+     and q1 change.
+2. **Preflight (source and deck reading only; spec §7 items i–iii).**
+   - Name the sidecar key that sets q1 as the §30/§45 decks write it, its parser bounds and its default, and check
+     that α = 0.5 and q1 = 0.01 are inside the bounds (file:line).
+   - If q1 cannot be set from the sidecar without a code change: **stop and report** (a build is not part of this
+     task).
+   - Commit the deck variants (one per setting) before any run.
+3. **Script, committed before any sweep run is read.** It covers:
+   - validity (t_end reached; B within 0.98–1.02 at every `tl_diag` record; no particle speed above 3 V at any
+     `out.energy` frame);
+   - X₁, X₂, X₃ (r2's script for X₃, unchanged);
+   - D(θ), G(θ), θ_min and the outcome rule of spec §4.
+
+   Definitions in the docstring.
+4. **Runs:** the 8 settings θ1 … θ8 on AL08off, then on AL16off (spec §2).
+   - θ0 is the §45 runs, not rerun.
+   - Per run, decide validity before reading any quantity, and write the run row (`dissipation_sweep_runs.csv`: setting,
+     mesh, valid, reason).
+   - An unstable or invalid run is not repeated with other settings.
+5. **Judge** by spec §4: X₁ and X₂ for the outcome; X₃ judged the same way but reported separately.
+   - Rows `dissipation_sweep_{x,d,g}.csv`.
+   - Reported (spec §3): a(A019), W_hg and W_visc per body, the particle's E_int, ΔE_particle(2.5) and ΔE(5), the
+     share of h + q in X₃, the time series.
+6. **Diagnostic, reported only (`kind = diagnostic`, no verdict). Defined here, before any of its numbers are read.**
+   From the **existing** r2 θ0 files (AL08off, AL16off, AL32off `tl_energy.bin` and the A019 animation frames; no
+   new run):
+   - **Stations:** the band check's two substrate stations, r_ref ∈ [r₀ − 0.5 µm, r₀ + 0.5 µm] for r₀ = 5.0 and 7.5 µm.
+   - **Per station, mesh and substrate layer 0–3** (the F2 layers of `edge_energy_f2_layers.csv`): the V⁰-weighted means
+     of ε_p, of w / V⁰ and of (h + q) / V⁰, and the ratio (h + q) / w.
+   - **The question it informs:** whether §41's outermost-layer ε_p spike carries the numerical work. Report the
+     numbers; no reading beyond them.
+   - Rows `spike_layer_diag.csv`. It may run at any time after step 2, since it needs no sweep run.
+7. **Write-up:** verification **§46** on `coldspray/opencourant-sph`.
+   - Include the preflight, the validity table, the judged tables, the outcome, the predictions against the outcome,
+     the diagnostic (labelled), a disclosure of what was read, and any deviation (listed before the verdict).
+   - Keep raw files until the modeller has merged §46.
+
+If a definition turns out ambiguous while coding, stop and ask the modeller before step 5.
+
+## Task 2026-11-28-b: edge-energy check r2 (closed: nothing converges, §45, merged; keep the out.energy files until the modeller says)
+
+**Basis:** DECISIONS 2026-11-28 ("(a), draft r2"; Peter: "Freeze r2"). Spec, frozen 39293db (as drafted in d2c3611):
+[../edge-energy-check-r2-2026-11-28.md](../edge-energy-check-r2-2026-11-28.md). Where this task and the spec differ,
+the spec holds. Unchanged r1 definitions it cites are in
+[../edge-energy-check-2026-11-28.md](../edge-energy-check-2026-11-28.md) §4, with the answers recorded under task
+2026-11-28-a (S0-3, S0-4, W_d). `kind = check`. **Stop and report at the first failure.** The R/32 rerun runs alone on
+the machine.
+
+0. **First, close r1:** write verification §44 for task 2026-11-28-a: Stage 0 passed; the model checks failed, so
+   not determinable. Include the F2 layer rows, and say which A_c the r1 model checks used. Push it before step 1.
+1. **Set-up.**
+   - Pull `claude/exciting-fermi-qy077p`; bring `coldspray/opencourant-sph` up to date (merge, never force-push).
+   - Reuse the `out.energy` build that passed Stage 0 (rows d45073a); name its fork sha in §45. No new solver build.
+2. **Script, committed before any impact profile is read.** Extend the coded stage_a (or a new `hvi/scripts/edge_energy_r2.py`) with every
+   definition of spec §3:
+   - layers by distinct d (within 10⁻³ s), cell boundaries, the geometric volumes G_k (slab and spherical shell
+     sector, quarter model) and the weights V_g;
+   - the cumulative profile with linear interpolation inside a layer;
+   - ε_b(ρ);
+   - the ring-local quadratic excess and its share;
+   - the classes of spec §4.
+
+   Write the definitions in the docstring.
+3. **Model checks** (spec §5; on the frame-0 lattices of the three meshes; centre sampling; fixed A_c = π (5 µm)² / 4).
+   - Run G0, M0, M0L, M0D, M1, M2, M3, M4.
+   - Rows `edge_energy_r2_model_checks.csv`, with the requirement and pass flag per row, both bodies.
+   - Commit the rows. If any required check fails: stop, **not determinable**. No step 4.
+4. **Stage A reruns:** AL08off, AL16off and AL32off with `out.energy` on. If r1's AL08off Stage 0 rerun files are
+   kept and identical in build and deck, they count as the R/8 run.
+   - On each rerun: repeat S0-1 to S0-3 (sums against `tl_diag.csv`; neutrality on written metrics against §30 with
+     the A2 set, W_d included; stress against binary P with the frame floor).
+   - Q1: a(A019) on the three meshes within 5 %.
+   - Rows `edge_energy_r2_s0.csv`. Stop on any failure.
+5. **Compute and judge** by spec §6 at A019, both bodies: item 1 (ε_b(2.5) with Δ and class), then item 2 only if
+   item 1 converges.
+   - Reported (spec §3): ρ = 1.25, 3.75 and 5 µm; r1's quantities; ε without h + q; h + q per layer; the partner
+     share; Part B; Part C; the 0.5 t_p frame and the time series.
+   - Rows `edge_energy_r2_{a,b,c}.csv`.
+6. **Write-up:** verification **§45** on `coldspray/opencourant-sph`.
+   - Include the model checks, the rerun rungs, the tables, the verdict, the predictions against the outcome, a
+     disclosure of what was read, and any deviation (listed before the verdict).
+   - Observations beyond the rule are labelled. Keep the raw `out.energy` files until the modeller has merged §45.
+
+If a definition turns out ambiguous while coding, stop and ask the modeller before step 5.
+
+**Modeller's answers to WSL A's r2 estimator readings (2026-11-29; script fork `f7ba60ad3`, model-check rows 85bc12f;
+no impact profile read):**
+1. **Particle layers: amendment r2-A1 (approved by Peter 2026-11-29; spec section appended).** The particle's
+   interior is a regular cubic lattice, so its weights are V_g,i = V⁰_i. Each particle counts in C(ρ) and in V_ring(ρ)
+   with the ramp f_i(ρ) = clamp((ρ − (d_i − s/2)) / s, 0, 1); the outer conformed layer (d ≈ s/2) uses the same rule
+   with its cell [0, s]. The substrate keeps your layered geometric cells.
+   - M0 on the particle: ε(ρ) within 1 % of the exact shell volume (value reported); the excess stays 0 to round-off.
+   - New required check M1P: M1's band confined to r_ref ≤ 4 µm on both bodies; ε(2.5) converged.
+   - Recompute all model checks (rows replace 85bc12f's, which stay in history), then continue with step 5 if every
+     required check passes.
+   - **Ruling on M0 under r2-A1 (Peter, 2026-11-29: "Confirm"; rows 46742ec):** the 1 % applies at the ρ values that
+     enter the verdict (2.5, 3.75 and 5 µm), which every mesh resolves with at least two cells. **M0 passes.**
+     - Report ε(1.25 µm) with the flag "M0 off by +10 % at R/8 (the outer layer's cell overlaps the first interior
+       ramps); R/8 at 1.25 µm not interpretable", and give it no convergence class.
+     - Do not change the estimator. Continue with step 4 when AL32 finishes.
+   - **Amendment r2-A2 (Peter, 2026-11-29; spec section appended), after your Q1 stop (37203fc):**
+     - First confirm, in §45 and in your next commit message, that no layer energy, excess or ε of an impact run was
+       computed or read before this amendment.
+     - Then step 5 with the judged quantities ΔE_b(2.5) and E_ex,b in J (quarter model) at A019, per body, with the
+       frozen classes. The share |E_ex,b| / ΔE_b(2.5) is unchanged.
+     - Q1 becomes a reported item (your row stays); report ε = ΔE / A_c beside the judged values.
+     - In §45, label any converging result "after three pre-data amendments".
+2. **Grouping by the layer's first member within 10⁻³ s: agreed** (no chaining). It applies to the substrate.
+3. **Cell fraction by geometric volume (constant density in the cell): agreed.** That is what "exact for a
+   piecewise-constant density" means; on the slab it equals linear in z. (On the particle the ramp
+   is linear in d over one cell; the curvature inside one cell, s/R ≤ 0.125, is neglected.)
+4. **V_ring as the ring's sum of V_g with the same fractions: agreed.** A uniform density then gives a zero
+   intercept exactly, on both bodies.
+5. **Lateral limit on the 0.2 bulk only; the depth term over the whole body: agreed.** That is what "M0L + term"
+   means.
+6. **Exactly rounded sums (math.fsum) and round-off read as |ε_ex| ≤ 10⁻¹² ε(2.5): agreed.** Use the same summation
+   on the impact data.
+
+## Task 2026-11-28-a: edge-energy check r1 (closed: Stage 0 passed; model checks failed, r1 not determinable; rows d45073a, 95be908, bb336da; keep the `out.energy` build and the coded stage_a for r2; §44 is step 0 of task 2026-11-28-b)
+
+**Basis:** DECISIONS 2026-11-28 (Peter's priority: "finding something that converges"). Spec, frozen 929afee (as
+drafted in 46a4a53): [../edge-energy-check-2026-11-28.md](../edge-energy-check-2026-11-28.md). Where this task and
+the spec differ, the spec holds. `kind = check`; no hunch, no budget. **Stage 0 must pass before any Stage A run.
+Stop and report at the first failure.** Interleave with nothing big: the R/32 rerun runs alone on the machine.
+
+1. **Set-up.**
+   - Pull `claude/exciting-fermi-qy077p`. Bring `coldspray/opencourant-sph` up to date with it (fast-forward or
+     merge; never force-push).
+   - Fork: a new branch `energy-out` from the §30 engine `27e53d5f0` (spec §4: engine as §30 plus the output change).
+2. **Preflight (source reading only; no build yet).** Report file:line for each item in the commit message of step 3
+   and in §44:
+   - where `tl_diag.csv`'s E_int, W_hg and W_visc are accumulated, and whether each is a sum of per-particle terms. If
+     any is not (for example a global formula), **stop and report** before building: S0-1 cannot be met as written;
+   - where the TL Cauchy stress and det F live per particle at an animation write;
+   - the §30 AL08off, AL16off and AL32off decks and their animation times (frames 1.333 ns apart, A019 = 24.0 ns).
+3. **Build (output only).** A new key, e.g. `out.energy` (default off). At every animation time it writes one record
+   per TL particle, quarter model: id, w_i, h_i, q_i [J] (accumulated stress work V⁰ ∫ P:Ḟ dt, hourglass work, pair
+   viscous work, the per-particle terms of E_int, W_hg, W_visc), Cauchy σ_i (6 components) and J_i.
+   - Document the format and units in the source header and in §44.
+   - T-A0 with the key off: identical on written metrics (55 runs, headers masked). Commit before step 4.
+4. **Stage 0 rung** (spec §3), rows `opencourant/results/edge_energy_s0.csv` here and the same in the fork:
+   - **S0-1:** AL08off rerun with `out.energy` on; per body Σ w, Σ h, Σ q against `tl_diag.csv` E_int, W_hg, W_visc
+     at every frame, ≤ 0.1 % of KE₀;
+   - **S0-2:** the same rerun reproduces the §30 AL08off written metrics (e, `tl_diag.csv`, interface file) bit for
+     bit, headers masked;
+   - **S0-3:** −tr σ_i / 3 against the written P_i, ≤ 10⁻⁶ relative, every particle, every frame;
+   - **S0-4:** the T-B2 deck (§22.1) at R/16 with `out.energy` on. After separation the interface-layer ε_b(ρ) (spec
+     §4 definition, both bodies, all four ρ) returns to ≤ 5 % of its in-contact peak, and Σ (h + q) stays ≤ 1 % of
+     KE₀. If T-B2 has not been run at R/16 before, check its set-up file first (spec §8 item iv).
+   - Commit the rows. If any item fails, stop and report: no step 5.
+5. **Script and model checks, committed before any real profile is read.**
+   - `hvi/scripts/edge_energy.py`: every definition of spec §4 in its docstring (depth, layer sets, A_c, ε_b, ε_ex,
+     partner share, Δ and classes, Part B weight and flux, Part C isothermal Johnson–Cook content).
+   - Run M1–M4 on the frame-0 lattices of the three meshes. Rows `edge_energy_model_checks.csv`. If M1 or M2 misses
+     its class, or M3 comes out converging or converged: stop, **not determinable**.
+6. **Stage A reruns.** AL08off, AL16off, AL32off with `out.energy` on, decks otherwise unchanged (about 100 s, 0.5 h,
+   11–12 h; R/32 near 14.2 GiB plus the new arrays).
+   - Check that each run reproduces its §30 e(off) and `tl_diag.csv`; report any difference, but do not judge it.
+   - **Q1:** a(A019) from the interface file on the three meshes, within 5 % of each other. If not: stop, not
+     determinable.
+7. **Compute and judge** by spec §5 at A019, both bodies: ε_b(ρ) and ε_ex,b with Δ and classes, then the outcome.
+   Reported, not judged: ε_b without h + q, h + q per layer, the partner share, the 0.5 t_p frame and the time series,
+   Part B (F_b(ρ) profile), Part C (plastic content and its excess). Rows `edge_energy_{a,b,c}.csv`.
+8. **Write-up:** verification **§44** on `coldspray/opencourant-sph`.
+   - Include the preflight findings, the rung, the model checks, the tables, the verdict, the predictions against the
+     outcome, a disclosure of what was read, and any deviation from the spec (listed before the verdict).
+   - Observations beyond the rule are labelled. Keep the raw `out.energy` files until the modeller has merged §44;
+     then report their size.
+
+**Modeller's clarifications (2026-11-28; they fix details the spec leaves open, all in reported parts):**
+- **Part B edge point:** (a, z_e), with z_e the mean current z of the particles carrying contact force within one
+  spacing s of r = a, both bodies pooled. ∇q is the analytic gradient of q(ℓ) in the r–z plane. Per unit edge length
+  means divided by π a / 2 (quarter).
+- **Part B u_e:** (ȧ, ż_e) by central differences over animation frames.
+- **Part C:** w_p from ε_p with A 148.4 MPa, B 345.5 MPa, n 0.183 at T_r and CE = 1 (spec r0 definition).
+
+If a definition of the judged part turns out ambiguous while coding, stop and ask the modeller before step 7.
+
+**Modeller's answers to WSL A's questions before step 4 (2026-11-28; clarifications of the frozen spec, not changes):**
+1. **S0-3: accepted as proposed.** Read P_i from the binary animation file (about 7 significant digits; float32
+   quantisation is about 6·10⁻⁸ relative, inside the tolerance), not from the VTK text. Take σ_i from `out.energy`.
+   - Criterion: |−(s11 + s22 + s33)/3 − P_i| ≤ 10⁻⁶ · max_j |P_j| of that frame, for every particle i.
+   - In a frame where max_j |P_j| = 0 (frame 0), both values must be exactly 0.
+   - State in §44 whether `out.energy` writes σ in double or single precision.
+   - The intent is unchanged: the written stress is the stress the solver uses.
+2. **S0-4: your first reading.** Use the numerator. For each body b and each ρ:
+   ΔE_b(ρ, t) = Σ_{i ∈ S_b(ρ)} [(w + k + h + q)_i(t) − (w + k + h + q)_i(0)].
+   - Criterion: |ΔE_b(ρ, t_last)| ≤ 0.05 · max over in-contact frames of |ΔE_b(ρ, t)|, where t_last is the last frame
+     and in-contact frames are those with nonzero contact force.
+   - Report ΔE_b at every frame after separation, not only the last.
+   - If the T-B2 deck ends less than one contact duration after separation, extend t_end (and say so in §44).
+   - A_c is not used in S0-4.
+   - Also report, not judged: the same ratio for the numerator of the interface excess, and for ΔE_b with k_i taken in
+     the body's centre-of-mass frame. Reason: the layer keeps the energy of the body's rebound loss and of its
+     vibration, which are not interface effects.
+   - If S0-4 fails while those two pass, stop and report: that is a decision for Peter, not a pass.
+3. ~~Hold step 5 until the modeller confirms the excess definition.~~ **Step 5 released (2026-11-28):** Peter approved
+   amendment 1 of the spec (DECISIONS 2026-11-28). Use the volume-fitted excess everywhere ε_ex appears (judged ε_ex,
+   partner share, M1–M4, S0-4's reported excess ratio, Part C):
+   E_ex,b = [ΔE_b(2.5) V_b(5) − ΔE_b(5) V_b(2.5)] / (V_b(5) − V_b(2.5)), V_b(ρ) = Σ_{i ∈ S_b(ρ)} V⁰_i,
+   ε_ex,b = E_ex,b / A_c. Write it in the script's docstring. Add one model check row: a uniform density on both bodies
+   must give ε_ex = 0 to round-off.
+
+**Modeller's answers to WSL A's second set of questions (2026-11-28; clarifications, not spec changes):**
+1. **W_d and the A2 round-off set: yes.** W_d is one of the global contact sums (with E_c, A_b and the body forces).
+   It is reduced across threads in varying order, and §38 found it not bit-reproducible even by `27e53d5f0` against
+   its own §30 run (1–3·10⁻¹⁶ relative).
+   - In S0-2, compare it to round-off, as A2 does for the other contact sums, wherever it is such a sum (the interface
+     file).
+   - `tl_diag.csv` was bit-identical in §38, so expect identity there. If its W_d differs only at round-off, report it
+     and count it as round-off, not as a failure. A difference above round-off anywhere is a failure.
+2. **S0-4, Σ(h + q) ≤ 1 % of KE₀: judged on the work remaining after separation, at t_last** (the same frame as the
+   ΔE_b criterion), not at every frame.
+   - The bound is meant for numerical work that is dissipated. Reversible hourglass storage during contact was not
+     foreseen when the spec said "stays".
+   - Report the full time series of Σh and Σq separately, the in-contact maximum, and every post-separation frame.
+   - An in-contact maximum above 1 % is reported, not a failure. If Σh oscillates after separation (the ringing bias
+     of §17), report its range.
+
+**Modeller's answers to WSL A's step-5 questions (2026-11-28; rows `edge_energy_model_checks.csv`, 95be908; no Stage A
+output read):**
+1. **r_ref** was meant as the reference cylindrical radius √(X² + Y²) from the impact axis at frame 0, both bodies:
+   your `lateral8` reading. Reading the rows: a bulk confined laterally is not uniform over the layer, so the
+   volume-fitted excess does not remove it (only M0's uniform bulk cancels). The real bulk is laterally confined too,
+   so `lateral8` is the more relevant failure, not a misreading. Keep both readings in the rows.
+2. **Sample at particle centres, as you did.** The judged quantity uses centre values × V⁰, so the rung must test
+   the same estimator. Volume integration would test a different one.
+3. **"Not determinable" stands for now; no amendment and no Stage A run until Peter decides.** The modeller's reading
+   of why each check missed, for §44:
+   - **M2 misses by design.** A centre-sampled d^−0.5 field has a cut-off error ∝ s^½ (first cell: 2 − √2 ≈ 0.59
+     s^½), so Δ falls by about 0.71 per halving. The spec's contraction bar of 0.6 cannot be met by the field class
+     M2 represents. That is the modeller's error in setting the bar, not your code. Your ratios are 0.68–0.75.
+   - **M1 on body 2 (read as the substrate; please confirm the body numbering) converges far slower than a smooth
+     field should.** Centre-sampled exp(−d / 1 µm) on a uniform lattice gives second-order error (about 6.5 %, 1.6 %,
+     0.4 % at R/8, R/16, R/32). Body 1 behaves that way (whole: Δ_16,32 0.016); body 2 does not (Δ 0.126, 0.095).
+     Your note points to the F2 surface layers. Please report per mesh, for the substrate's outermost 4 layers: the
+     d values, V⁰ against s³, and the layer sums of the M1 field against the exact integral. Facts only, no real
+     profile.
+   - State in §44 which A_c the model checks used (fixed or per mesh).
+
+## Task 2026-11-27-b: kernel completion across a TLSPH contact, Stage A (static model; closed: both forms fail, §43, merged)
+
+**Basis:** DECISIONS 2026-11-27, "Cold-spray track unpaused" (Peter: option 1). Spec, frozen 9369e6c (as drafted in
+eae3ed5): [../kernel-completion-2026-11-27.md](../kernel-completion-2026-11-27.md). Where this task and the spec
+differ, the spec holds. `kind = check`; no hunch, no budget. **Python only: no solver run, no build, no existing
+solver output read.**
+
+1. **Set-up.**
+   - Pull `claude/exciting-fermi-qy077p`.
+   - Recreate `coldspray/opencourant-sph` from it (deleted in the clean-up of 2026-11-27).
+   - Fork: work on `cs12`.
+2. **Script and model checks, committed before any K2–K5 number.**
+   - Write `hvi/scripts/tl_kc_static.py`, built on `tl_endlayer.py`: periodic lateral cell with explicit particles
+     and images, the laws L0, KC-f, KC-full and BCT, and the cases K1–K5, all exactly as the spec defines them.
+     Write every definition in its docstring.
+   - Run only the two model checks:
+     - L0 on K1 against 0.6515 / 0.8397 to 0.002 on both sides;
+     - KC-full on K1 bulk to 1e-9, transmitted force to 1e-9, residual ≤ 1e-10.
+   - Commit the script and the check rows. If a check fails, stop and report; compute nothing else.
+3. **Cases.** Run L0, KC-f, KC-full and BCT on K1–K5.
+   - Rows `hvi/results/tl_kc_static.csv` in the fork and `docs/research/opencourant/results/tl_kc_static.csv` here,
+     `kind = check`.
+   - Per law and case: p_k for layers 1–3 on both sides, e_face, e_bulk, transmitted force / (t · area), residual.
+     Put the full layer profiles in a second file, `_profiles.csv`.
+4. **Verdict** by the spec's rule, separately for KC-f and KC-full: consistent, partial or fails. Name the case that
+   decides each. Report BCT; do not judge it. List any deviation from the spec (none expected) before the verdict.
+5. **Write-up:** verification §43 on `coldspray/opencourant-sph`.
+   - Include the verdicts, the model checks, the full table, the predictions against the outcome, and a disclosure of
+     what was read.
+   - No reading that goes beyond the rule; observations are labelled as such.
+
+Do not start Stage B, and do not edit the spec. If a definition turns out ambiguous while coding, stop and ask the
+modeller before computing K2–K5.
+
+**Step 2 done (fork `8863ccf4`):** both model checks pass, reproduced in the cloud from the committed script (L0 on K1
+0.65151 / 0.83971; KC-full on K1 max |p − 1| 2e-13, T = 1 + 1e-14).
+
+**Modeller's answers to the readings in the script's docstring (2026-11-27, before K2–K5; clarifications, not spec
+changes):**
+1. **K5 lateral alignment:** confirmed. B's lateral lattice contains A's columns (B at (i, j) s_B, i, j = 0, 1). This
+   is "layer planes aligned" plus the same alignment as K1 and K4.
+2. **K5 B-side layer value:** confirmed. p_k is the volume-weighted layer mean, as §17/§22 report layer averages;
+   e_face is judged on the means. Report min and max beside them; they are not judged.
+3. **Hourglass over own pairs only:** confirmed. The spec puts cross pairs into the force sum (and into K and F for
+   KC-full) only. The hvi contact has no hourglass term either.
+4. **L0 point force = t × the particle's lateral area:** confirmed. It is the spec's "+t / −t on every particle", with
+   the area explicit so the two sides balance in K5.
+
+Proceed with step 3.
+
+## Task 2026-11-27-a: delete the G1 raw files of task 2026-11-26-a (housekeeping; closed: done, f785d31, merged e67d639)
+
+**Step 1 result (WSL A, 2026-11-27): stopped, nothing deleted.** Everything judged in §42 rests on committed rows; peak
+RSS is in `~/oc_runs/hvi_seclin/run_g1_*.log` (outside g1, stays). Only in the raw files: the "R/64 output check"
+bullets of §42 / SPEC-TL-b §22.2 (hand-computed from `g1/Q2n032`): 10–14 block edges inside a; p_max/p₀ 1.04–1.08;
+|F_int/F_mom − 1| 0.3–0.9 % and halved cadence ≤ 4·10⁻⁴; a_code/a_F 1.35–1.46 and rim node spacing 1.705 → 2.185 µm;
+time-history spacing median 21.95 ps. g1: 516 files, 4 787 344 304 B (Q2n032, Q2n064, Q2n128); no .vtk left; six
+small files beside it (eval_g1.log, run.log, run_g1_{32,64,128}.log, run_seclin.sh).
+
+**Modeller's decision (2026-11-27): write the R/64-check rows first, then delete all of g1.**
+- **1b.** Add a subcommand to `hvi/scripts/tl_cal10_seclin.py` (or a small committed script beside it) that computes
+  exactly the five bullet items above from `g1/Q2n032`, with the definitions written in its docstring as §42 states
+  them. Reading existing files only; no run, no new quantity, no other mesh. Rows: fork
+  `hvi/results/tl_cal10_seclin_g1_r64check.csv` and here `opencourant/results/tl_cal10_seclin_g1_r64check.csv`
+  (`kind = calibration`; per item: quantity, frame or frame range, value, unit).
+- Compare each value with the §42 text at its stated precision. A difference is reported in the commit message
+  and to the modeller, not fixed: §42's text stays as merged. Add one dated line under §42's R/64 output-check bullets
+  naming the rows file (and any difference), on `coldspray/opencourant-sph`.
+- Then step 2 on the full checked list (all 516 files in g1; the six files beside it stay), and step 3, with the
+  rows commit sha in the message.
 
 **Basis:** DECISIONS 2026-11-26 "Proposal B closed" (G1 raw files kept until §42 is merged) and task 2026-11-26-a's
 closing note ("keep until §42 is merged to main; then report its size, and delete only with the modeller's OK").

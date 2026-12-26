@@ -1,0 +1,26 @@
+item,key,form,judged,passed,result,role,note,n_r,valid,energy_ok,B_VCI_maxdev,end_after_sep_ok,body,body_name,reading,R16,R32,R32_over_R16,limit,ratio_limit,momentum_ok,passing_forms,chosen,normal_termination,v_max_over_V,B_VCI_max_dev,dt_ratio,A_hg,F_max_over_off,contact_time_over_off,contact_time_tl_diag_over_off
+R2,V,V,2,2,pass,form,V-A05: dt 1 R 1 F 1 ; V-U05: dt 1 R 1 F 1,,,,,,,,,,,,,,,,,,,,,,,,
+R2,M,M,2,2,pass,form,M-A05: dt 1 R 1 F 1 ; M-U05: dt 1 R 1 F 1,,,,,,,,,,,,,,,,,,,,,,,,
+R2,O,O,2,2,pass,"VCI off (judged per run, not a form)",O-A05: dt 1 R 1 F 1 ; O-U05: dt 1 R 1 F 1,,,,,,,,,,,,,,,,,,,,,,,,
+R3 run,E8V,V,,1,,,,8,1,1,0.005930168690480686,1,,,,,,,,,,,,,,,,,,,
+R3 run,E16V,V,,1,,,,16,1,1,0.0008230632052090847,1,,,,,,,,,,,,,,,,,,,
+R3 run,E32V,V,,1,,,,32,1,1,0.00038298536348324586,1,,,,,,,,,,,,,,,,,,,
+R3 momentum,V body1,V,,0,,,,,,,,,1,sphere,p_drift_max_over_impulse,0.015970133346780508,0.01213143441152035,0.7596326309927764,0.02,0.6,,,,,,,,,,,
+R3 momentum,V body2,V,,1,,,,,,,,,2,substrate,p_drift_max_over_sphere_impulse,0.00668550302806658,0.0010755931607516838,0.16088440260010486,0.02,0.6,,,,,,,,,,,
+R3 momentum,V body2 (amendment 1 formula),V,,,,,,,,,,,2,substrate,"p_drift_max_over_impulse (reported, amendment 2)",0.13628875918925057,0.018126404884610994,0.13299999935754547,,,,,,,,,,,,,
+R3,V,V,3,3,fail,,,,,,,,,,,,,,,,0,,,,,,,,,,
+R3 run,E8M,M,,1,,,,8,1,1,0.0058511800636471545,1,,,,,,,,,,,,,,,,,,,
+R3 run,E16M,M,,1,,,,16,1,1,0.0007998241337765499,1,,,,,,,,,,,,,,,,,,,
+R3 run,E32M,M,,1,,,,32,1,1,0.0003888413236726729,1,,,,,,,,,,,,,,,,,,,
+R3 momentum,M body1,M,,,,,,,,,,,1,,reported (VCIMR),1.5377672779000543e-15,6.138665801660625e-16,,,,,,,,,,,,,,
+R3 momentum,M body2,M,,,,,,,,,,,2,,reported (VCIMR),5.250212907753133e-16,3.236066522125547e-16,,,,,,,,,,,,,,
+R3,M,M,3,3,pass,,,,,,,,,,,,,,,,,,,,,,,,,,
+selection,selection,,,,,,both pass -> plain VCI; one passes -> that one; none -> Stage 2 fails,,,,,,,,,,,,,,,M,VCIMR,,,,,,,,
+R4,M,M,,,reported (validity only),,,,,,,,,,,,,,,,,,,1,1.3665848277386792,0.003466298510472754,0.46720114472608343,0.04284110379677161,,,
+outcome,outcome,,,,"a form passes R2 and R3: Stage 3 (I1 without bonds) may be drafted with the chosen form; open: the skin's edge loss in bonded area (section 74), the coupon traction drop",,section 73's verdict stands: Stage 2 failed at R1 (continuation 2026-12-19),,,,,,,,,,,,,,,,,,,,,,,,
+reported on/off,E8V/E8O,V,,,,,,8,,,,,,,,,,,,,,,,,,,,,0.9884750176018104,0.9723372410084626,0.9735057664451795
+reported on/off,E8M/E8O,M,,,,,,8,,,,,,,,,,,,,,,,,,,,,1.0089616810526745,0.999676318276342,0.9866883426547829
+reported on/off,E16V/E16O,V,,,,,,16,,,,,,,,,,,,,,,,,,,,,0.9899897222073916,0.9738826205991388,0.9869256217595231
+reported on/off,E16M/E16O,M,,,,,,16,,,,,,,,,,,,,,,,,,,,,0.9983654595780711,1.0001850991121848,1.0001850992718841
+reported on/off,E32V/E32O,V,,,,,,32,,,,,,,,,,,,,,,,,,,,,0.9923209959872273,0.9999196963551917,0.9869211737827135
+reported on/off,E32M/E32O,M,,,,,,32,,,,,,,,,,,,,,,,,,,,,1.000078803659344,0.9998601693396953,1.0000409638231735

@@ -1,0 +1,15 @@
+setting,quantity,X_8,X_16,D,work_abs_end_R16,theta_min,task,fork_sha,kind,class,note
+theta0,X1,0.09362992273674861,0.06492715005684191,0.44207658359835944,4.9023197275600005e-08,0,"schemeforge WSL A task 2026-11-29-a, spec be13a74",f01cf5b79,check,,
+theta0,X2,2.2688101557e-07,2.4410908874e-07,0.07057530409426743,4.9023197275600005e-08,0,"schemeforge WSL A task 2026-11-29-a, spec be13a74",f01cf5b79,check,,
+theta0,X3,4.884048802430084e-08,7.553113366848437e-08,0.3533727662732049,4.9023197275600005e-08,0,"schemeforge WSL A task 2026-11-29-a, spec be13a74",f01cf5b79,check,,
+theta3,X1,0.08619626589442321,0.07089198341157274,0.215881708288502,4.6835251038800005e-08,0,"schemeforge WSL A task 2026-11-29-a, spec be13a74",f01cf5b79,check,,
+theta3,X2,2.5347485704e-07,2.6439103697e-07,0.04128801057366641,4.6835251038800005e-08,0,"schemeforge WSL A task 2026-11-29-a, spec be13a74",f01cf5b79,check,,
+theta3,X3,6.54203240108254e-08,9.311920744165124e-08,0.29745617678481684,4.6835251038800005e-08,0,"schemeforge WSL A task 2026-11-29-a, spec be13a74",f01cf5b79,check,,
+theta4,X1,0.08329929185472006,0.0622070148670779,0.33906589204949805,3.1853288742299997e-08,0,"schemeforge WSL A task 2026-11-29-a, spec be13a74",f01cf5b79,check,,
+theta4,X2,2.6158686369e-07,2.7091534444e-07,0.03443319450687669,3.1853288742299997e-08,0,"schemeforge WSL A task 2026-11-29-a, spec be13a74",f01cf5b79,check,,
+theta4,X3,7.691269571384649e-08,1.045602596665614e-07,0.2644175142724579,3.1853288742299997e-08,0,"schemeforge WSL A task 2026-11-29-a, spec be13a74",f01cf5b79,check,,
+theta5,X1,0.08149311878772489,0.05898589521543628,0.38156958523871976,2.6839411050600003e-08,1,"schemeforge WSL A task 2026-11-29-a, spec be13a74",f01cf5b79,check,,
+theta5,X2,2.6476781853e-07,2.7338698861e-07,0.031527360258888165,2.6839411050600003e-08,1,"schemeforge WSL A task 2026-11-29-a, spec be13a74",f01cf5b79,check,,
+theta5,X3,8.095330710478386e-08,1.0853147820527388e-07,0.25410297138245286,2.6839411050600003e-08,1,"schemeforge WSL A task 2026-11-29-a, spec be13a74",f01cf5b79,check,,
+outcome,"X1, X2 (spec 4)",,,,,theta5,"schemeforge WSL A task 2026-11-29-a, spec be13a74",f01cf5b79,check,mixed,"theta_min theta5 (|work| at t_end on R/16 2.6839e-08 J; signed-sum reading picks theta5); settings valid on both meshes besides theta0: 3; X1: D(theta_min) 0.3816 vs D(theta0) 0.4421, G(theta_min) 0.2389 -> not dissipation-driven; X2: D(theta_min) 0.03153 vs D(theta0) 0.07058, G(theta_min) 0.9706 -> between; X3: D(theta_min) 0.2541 vs D(theta0) 0.3534, G(theta_min) 0.3199 -> between"
+outcome,X3 (reported separately),,,,,theta5,"schemeforge WSL A task 2026-11-29-a, spec be13a74",f01cf5b79,check,between,"judged as X1, X2"

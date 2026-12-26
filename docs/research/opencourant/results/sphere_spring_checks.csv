@@ -1,0 +1,5 @@
+item,case,value,limit,passed
+check,nearest against sphere_moment.csv,0.0,1e-09,1
+check,interpolated against sphere_moment.csv,5.551115123125783e-17,1e-09,1
+check,"nearest against sphere_u.csv, largest bin difference, R",0.0,1e-09,1
+check,planted classes of sphere_spring_rule.py,1.0,1.0,1

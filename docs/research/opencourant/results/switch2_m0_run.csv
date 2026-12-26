@@ -1,0 +1,2 @@
+kind,case,pair,V,n,mesh,name,fork_bin,stop_reason,t_stop_ns,t_stop_over_D_V,dt0,dt_min,stop_cell,stop_cell_part,stop_cell_r_over_R,stop_cell_z_over_R,outputs_before_stop,judged_if_first_stop,engine_s,wall_s,threads
+calibration,Al0600,Al-Al,600.0,32,R/64,S2Al0600n032,ocroot_d0500106d,time-step collapse (dt < dt_min),3.6876420000000003,0.11062926000000001,6.231e-12,2.180049e-13,QUAD 9533,block,0.6064449999999999,-0.015965599999999996,44,42,18.43370595000306,18.96414499400271,1

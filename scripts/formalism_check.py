@@ -79,6 +79,23 @@ def onset(rate: float) -> float:
     return math.nan
 
 
+def kinematics() -> tuple[sp.Expr, sp.Expr]:
+    """Eq. 15-16 (formalism section 5): edge speed u(r) and the rigid switch radius (u = c).
+
+    Lengths in m, speeds in m/s. Returns (u(r) - V sqrt(R^2 - r^2)/r, a_c - R V/sqrt(V^2 + c^2)), both zero if the
+    equations hold.
+    """
+    t, r, rad, vel, c = sp.symbols("t r R V c", positive=True)
+    a = sp.sqrt(2 * rad * vel * t - vel**2 * t**2)
+    t_of_r = sp.solve(sp.Eq(a**2, r**2), t)
+    t_r = [x for x in t_of_r if sp.simplify(x.subs({rad: 1, vel: 1, r: sp.Rational(1, 2)})) < 1][0]
+    u = sp.simplify(sp.diff(a, t).subs(t, t_r))
+    du = sp.simplify(u - vel * sp.sqrt(rad**2 - r**2) / r)
+    r_c = [x for x in sp.solve(sp.Eq(vel**2 * (rad**2 - r**2), c**2 * r**2), r) if x.is_positive is not False][0]
+    dac = sp.simplify(r_c - rad * vel / sp.sqrt(vel**2 + c**2))
+    return du, dac
+
+
 def main() -> None:
     sigma_y, dtdeps, heff = symbolic_heff()
     print("sigma_y =", sigma_y)
@@ -103,6 +120,8 @@ def main() -> None:
     nn = N
     print(f"\nHRR (textbook): sigma ~ r^(-1/(N+1)), eps ~ r^(-N/(N+1)) with N = 1/n = {1 / nn:.3f}:"
           f" sigma ~ r^{-nn / (1 + nn):.3f}, eps ~ r^{-1 / (1 + nn):.3f}")
+    du, dac = kinematics()
+    print(f"\nKinematics (eq. 15-16): u(r) - V sqrt(R^2 - r^2)/r = {du}; a_c - R V/sqrt(V^2 + c^2) = {dac}")
 
 
 if __name__ == "__main__":

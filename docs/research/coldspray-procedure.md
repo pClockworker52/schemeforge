@@ -32,17 +32,20 @@ Not recorded in DECISIONS any more: routine approvals of hunches or rungs. The f
 
 **A detection or decision metric gets its own rung before it decides a verdict,** just as the solver does. A metric
 such as "jetting onset", "bonded area" or "edge convergence" must first be shown, on a case where the answer is
-known (or on an agreed reference case), to detect what it is meant to detect. Origin: CS-11's jet metric J was
-frozen without such a rung, and its non-crossing in setup F could not be interpreted (opencourant-verification.md
-§10.5).
+known (or on an agreed reference case), to detect what it is meant to detect. Before that rung is set, the draft
+states how the metric could pass trivially and how it could fail for reasons unrelated to the claim. Origins:
+- CS-11's jet metric was frozen without a rung (§10.5);
+- CS-26's capped opening field had a trivial pass (Astra's counterexample, 2026-12-14).
 
-## Solver facts check before a freeze (adopted 2026-11-21)
+## Facts and relatives check before a freeze (adopted 2026-11-21, widened 2026-12-14)
 
 Before a spec, hunch, ladder or task is frozen, the modeller checks every output quantity it reads, every parser
-key it sets and every placeholder it relies on against `docs/research/solver-facts.md`, and writes one line in the
-draft: "facts checked; not covered: …" (or "none"). Anything not covered is marked "never read/used before; check
-the output first". Origin: three misses in three days (CS-22's Y′ bound, CS-22's placeholder δ_c, the quad
-temperature output of the softening check), all facts already on record (DECISIONS 2026-11-21).
+key it sets and every placeholder it relies on against `docs/research/solver-facts.md`. The modeller also searches
+for the closest relatives in `multi-particle-tried.md`, the hunch files and `data/*_reading.md`. The draft carries
+one line: "facts checked; not covered: …; closest relatives: …". Anything not covered is marked "never read/used
+before; check the output first". Origins:
+- three facts misses in three days (DECISIONS 2026-11-21);
+- CS-26 missed Profizi 2016 and stale thermal facts (2026-12-14).
 
 ## Unchanged and still required
 
@@ -50,3 +53,6 @@ temperature output of the softening check), all facts already on record (DECISIO
 - **Verification rungs stop the work when they fail** (W0 and H0 did; both stops were right).
 - **Runs outside a protocol are labelled** as diagnostics and carry no verdict.
 - **Negative and inconclusive results are recorded** in the result section and in the hunch index.
+- **A hunch says whether its claim is physical or about solver feasibility.** It gets an outside review before it is
+  registered.
+- **Outcome tables name the next question, not the next law.**

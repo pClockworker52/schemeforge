@@ -1,0 +1,6 @@
+item,key,case,n_r,alpha,dir,base_dir,base_sha256,base_sha256_committed,deck_sha256,diff_NAME_0000.rad,diff_NAME_0001.rad,diff_NAME_hvi.inp,diff_facets.txt
+deck,L16-2.5,L16-2.5,16,2.5,/home/peter/oc_runs/hvi_al/decks/L16-2.5,/home/peter/oc_runs/hvi_fi/decks/B16,60a0e2972b0b6c92,60a0e2972b0b6c92,6c7e6e6bd263ce1f,identical,identical,-tl.hg_alpha = 5 ; +tl.hg_alpha = 2.5,identical
+deck,L16-1.25,L16-1.25,16,1.25,/home/peter/oc_runs/hvi_al/decks/L16-1.25,/home/peter/oc_runs/hvi_fi/decks/B16,60a0e2972b0b6c92,60a0e2972b0b6c92,b7af359e27458558,identical,identical,-tl.hg_alpha = 5 ; +tl.hg_alpha = 1.25,identical
+deck,L16-0.625,L16-0.625,16,0.625,/home/peter/oc_runs/hvi_al/decks/L16-0.625,/home/peter/oc_runs/hvi_fi/decks/B16,60a0e2972b0b6c92,60a0e2972b0b6c92,223169ee2a984252,identical,identical,-tl.hg_alpha = 5 ; +tl.hg_alpha = 0.625,identical
+deck,L8-2.5,L8-2.5,8,2.5,/home/peter/oc_runs/hvi_al/decks/L8-2.5,/home/peter/oc_runs/hvi_fi/decks/B8,8a13025e4db6f2d0,8a13025e4db6f2d0,6e9c82c0ccfa4a70,identical,identical,-tl.hg_alpha = 5 ; +tl.hg_alpha = 2.5,identical
+deck,L32-2.5,L32-2.5,32,2.5,/home/peter/oc_runs/hvi_al/decks/L32-2.5,/home/peter/oc_runs/hvi_fi/decks/B32,90b2c424b8c86b07,90b2c424b8c86b07,ac44c20d1392f5e7,identical,identical,-tl.hg_alpha = 5 ; +tl.hg_alpha = 2.5,identical

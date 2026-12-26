@@ -83,6 +83,10 @@ Interfaces are open access. The rest via Peter.
 | 2026-11-08 | Panova & Schuh 2024 (Acta Mater. 276, 120105; thesis ch. 2) | **Released by Peter**, taken off the blind-list-2 candidates. Already partly exposed (Cu 540 m/s via Panova2026b; the bonded-ring pattern via the literature search). The thesis screen found no oxide-thickness series in it. | decision in chat | Its own values may be read (WSL B task b7). Values it shows from pending blind papers stay excluded (B03 on thesis pp. 56–57). Tiamiyu 2022 remains a blind-list-2 candidate. |
 | 2026-11-08 | B12, B03 | Provenance, citations only (WSL B task b6, merged). **B12-c2 (Al) reuses impacts from HG2018b and HG2019b**, both read: exposed. B12-c1 (Cu) is stated as newly launched, but B03 reproduces B12 data and has the same first author and suppliers, so B03 and B12-c1 are probably not independent. B03 cites HG2018b only for method and comparison. | WSL B b6 | B12-c2 is not a blind test; if scored at all, report it as exposed. B03 and B12-c1 are scored as one partly exposed Cu result, not as two. |
 
+- **B4 log, 2026-12-22:** Astra's answer to the bond brief (scout/astra-2026-12-22.md) cites the held-out Tiamiyu 2022 and
+  states its qualitative conclusion (cracking without successful bonding). No value, no figure; the link was not opened. The
+  conclusion was already exposed on 2026-11-05. It stays held out; its rows are reported separately, as before.
+
 ## Closure of B03, B05 and B12 without a pre-registration (Peter, 2026-11-08)
 
 No frozen model or hunch can be discriminated on these papers, so no predictions are frozen for them:
@@ -98,3 +102,38 @@ B06, B07 and B16 (closed access, with Alex).
 
 **Merged 2026-11-11** (d67f72c, leak-scanned clean): rows B-B03-c1 (588–590 m/s as printed, Cu, D = 12 µm), B-B12-c1 and
 B-B12-c2 (no v_cr printed), all labelled exposed, no verdicts.
+
+## Calibration split (2026-12-01, DECISIONS "Unblind the data needed to calibrate free parameters" and "Held-out split")
+
+Correction to the "Remaining: B06, B07 and B16" line above: list 1 is spent (B06 scored 2026-11-17; B07 and B16
+report no v_cr, `blind_inputs.csv`).
+
+The 13 blind-list-2 candidates with N_v yes or half are split by `scripts/calibration_split.py` (rank by sha256 of the
+DOI; first third held out), committed before any of them is opened:
+[data/calibration_split_2026-12-01.csv](data/calibration_split_2026-12-01.csv). 8 calibration, 5 held out.
+
+- **Calibration sources:** B1 is waived. They may be opened and extracted. Every extracted value is labelled
+  `calibration`, with the parameter it calibrates when used.
+- **Held-out sources:** B1–B6 apply in full. Nobody opens them (abstract or full text) until a hunch's prediction
+  for them is frozen and committed; then they are opened once, as the test. Search snippets showing them are
+  suppressed and logged under B4.
+- Known risk: all five held-out titles are "half" (v_cr plausible, not named), so the test set may hold few or no
+  usable windows. That is only known after opening.
+- **Held-out source already partly exposed (noted 2026-12-02):** Tiamiyu 2022 (held out, rank 4). Its conclusion
+  (oxide delamination below v_cr) reached the record on 2026-11-05 through the external literature answer
+  (coldspray-literature-interface.md exposure header, B4). No value from it was seen. It stays held out; any of its
+  rows is reported separately (B4).
+
+## Ring-radius split (2026-12-02)
+
+`scripts/ring_split.py` splits the 36 ring candidates of b15 part B (`data/ring_candidates.csv`; 4 yes, 32 half) by
+DOI hash within each stratum, a third held out: [data/ring_split_2026-12-02.csv](data/ring_split_2026-12-02.csv),
+13 held out, 23 calibration. Committed before any is opened. Same rules as the v_cr split.
+
+**Hazard (WSL B, b15):** `coldspray-papers/notlisted_Tiamiyu_oxide-delamination_OSTI1976871.pdf` is the held-out
+Tiamiyu 2022 under a wrong name. Not opened. Renamed 2026-12-02 (Peter's request) to
+`coldspray-papers/HELDOUT_Tiamiyu_oxide-delamination_OSTI1976871.pdf`.
+- **B4 log, 2026-12-02 (b16):** Imbriglio 2018 (calibration) cites three held-out ring candidates, Vidaller 2015,
+  Drehmann 2013/14 and Kumar 2016. Their qualitative conclusions (ASI linked to adhesion; interface gapping of single
+  splats and the role of roughness and porosity; bond strength against roughness) reached WSL B and, through its
+  note, the modeller. No value or figure. They stay held out; their rows are reported separately.

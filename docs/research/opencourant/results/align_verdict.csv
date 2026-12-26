@@ -1,0 +1,14 @@
+item,value,reference,diff,limit,pass,task,branch,smaller_than_base
+M0: e_B16 vs section 30 R/16 e(off),0.06492715005684191,0.06492715005684191,0.0,1e-06,1,"schemeforge WSL A task 2026-12-05-a, spec alignment-check-2026-12-05.md (frozen d67f79c)",,
+M0f: |e_B16f - e_B16|,5.169282346548232e-06,,,0.0016,1,"schemeforge WSL A task 2026-12-05-a, spec alignment-check-2026-12-05.md (frozen d67f79c)",,
+"mass clause: total body mass of B16f, H16f, D16f, J16 within 1 % of B16",1,,,,,"schemeforge WSL A task 2026-12-05-a, spec alignment-check-2026-12-05.md (frozen d67f79c)",,
+|e_H16f - e_B16f|,0.0015873500074714275,,,,,"schemeforge WSL A task 2026-12-05-a, spec alignment-check-2026-12-05.md (frozen d67f79c)",,
+|e_D16f - e_B16f|,0.0017406840540549195,,,,,"schemeforge WSL A task 2026-12-05-a, spec alignment-check-2026-12-05.md (frozen d67f79c)",,
+|e_J16 - e_B16|,0.0029948838162861327,,,,,"schemeforge WSL A task 2026-12-05-a, spec alignment-check-2026-12-05.md (frozen d67f79c)",,
+E,0.0029948838162861327,,,,,"schemeforge WSL A task 2026-12-05-a, spec alignment-check-2026-12-05.md (frozen d67f79c)",between: Peter decides,
+|e_H16f - e_B16f| > |e_D16f - e_B16f| (spec 6 prediction 2),0,,,,,"schemeforge WSL A task 2026-12-05-a, spec alignment-check-2026-12-05.md (frozen d67f79c)",,
+reported: jitter mesh step |e_J16 - e_J32| (base 0.0078),0.004558268931571498,,,,,"schemeforge WSL A task 2026-12-05-a, spec alignment-check-2026-12-05.md (frozen d67f79c)",,1
+"reported: |e_H8f - e_B8f| (D_8,16 0.029)",0.006441562560143652,,,,,"schemeforge WSL A task 2026-12-05-a, spec alignment-check-2026-12-05.md (frozen d67f79c)",,
+"reported: |e_D8f - e_B8f| (D_8,16 0.029)",0.0001262629611847449,,,,,"schemeforge WSL A task 2026-12-05-a, spec alignment-check-2026-12-05.md (frozen d67f79c)",,
+"reported: |e_J8 - e_30(R/8) 0.0936| (D_8,16 0.029)",0.0030315853756157363,,,,,"schemeforge WSL A task 2026-12-05-a, spec alignment-check-2026-12-05.md (frozen d67f79c)",,
+reported: |e_B8f - e_30(R/8) 0.0936|,3.033329118673489e-05,,,,,"schemeforge WSL A task 2026-12-05-a, spec alignment-check-2026-12-05.md (frozen d67f79c)",,

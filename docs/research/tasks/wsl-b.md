@@ -4,6 +4,72 @@ Procedure: [../coldspray-procedure.md](../coldspray-procedure.md). Pull `claude/
 newest open task, push to the branch named in the task. Write only the files the task names. Blind rules
 (coldspray-blind-literature.md) bind you as before.
 
+## Task 2026-12-06-b23 (closed: merged 2026-12-06, 29 yes/half, split 10 held out / 19 calibration, switch_split_2026-12-06.csv): title-only search for formation-vs-survival and interface-switch evidence
+
+**Basis:** scout round 2, synthesis [../scout/synthesis-2026-12-06.md](../scout/synthesis-2026-12-06.md) §4 item 2.
+Branch `coldspray/switch-search` from `claude/exciting-fermi-qy077p`. **Opens nothing**: titles and venue metadata
+only, as b13, b15 part B, b19 and b20.
+**Purpose:** find out whether data exist that separate bond formation from bond survival (A_ever(V)) and that show
+when the interface film gives way. Calibration thirds are screened by method later; held-out thirds stay closed for
+any later test of a switch-type capture rule.
+
+1. Crossref (or similar) title and venue search, 2000–2026, single-particle or single-splat impacts of metals (cold
+   spray, LIPIT, micro-ballistic, gas-gun), one `target` per hit:
+   - **T-ever:** interfaces of particles that **rebounded or were detached**: the particle underside and the crater or
+     substrate imaged as a pair, material transferred between them, torn or fractured metallic ligaments, adhesion
+     marks in craters below the critical velocity;
+   - **T-switch:** the state of the interface film across impact velocity on single impacts: oxide fragmentation,
+     extrusion or retention at the interface (TEM, FIB cross-sections), or the onset of material jetting observed
+     during or after impact (high-speed imaging, rim morphology) against velocity;
+   - **T-flat:** final contact, footprint or crater radius against impact velocity for single particles, with particle
+     size stated (listed for completeness; Peter closed the flattening route with model spec 1, so these are
+     recorded and split, not extracted).
+2. Drop every DOI and title already in `docs/research/data/sources.csv` (any role, held-out included) inside the script
+   before anything is printed, as b19 and b20.
+3. Write `docs/research/data/switch_candidates.csv`: title, first author, year, venue, DOI, `target`, `likely`
+   (yes / half / no, from the title only), one-line reason, `seen_values`.
+4. Add the yes/half rows to `sources.csv` with role `blind_list_switch_candidate`, `open_status = closed_held_out`,
+   until the modeller's split is committed.
+5. **Push and stop.** The modeller leak-scans against every held-out list and splits yes/half by DOI hash per target
+   (a third held out, pattern `scripts/param_split.py`) before any is opened.
+
+Commit only those files. **Do not merge.**
+
+## Task 2026-12-05-b22 (closed: merged 2026-12-06, 200 shots): extract measured rebound e(V) for the rebound-law check
+
+**Basis:** DECISIONS 2026-12-05 ("Thornton judged; predictions committed"). Spec
+[../e0-law-check-2026-12-05.md](../e0-law-check-2026-12-05.md), frozen, amendment 1. The predictions are already
+committed (`data/e0_law_predictions_2026-12-05.csv`); **do not open that file or `scripts/e0_law_predict.py`**
+until your rows are pushed. Branch
+`coldspray/e0-extract` from `claude/exciting-fermi-qy077p`.
+
+1. Sources: HG2018b (Scripta Mater. 145 (2018) 9; may_open) and HG2018a (Acta Mater. 158 (2018) 430, read as arXiv
+   1612.08081; may_open). Matched pairs Al–Al (all sizes), Cu–Cu, Ni–Ni; Zn–Zn as reported.
+2. Every rebound point (impact speed V, rebound speed or e = V_r / V) for those pairs, from tables if printed, else
+   digitised from figures. For digitised points: tool, axis calibration points, and an estimated read-off uncertainty
+   per axis. One row per point: source_key, figure/table, pair, particle size, V_mps, e, how obtained, uncertainty.
+   Bonded impacts (e = 0 or marked as adhered) are rows with `bonded = 1`.
+3. If both papers show the same shots, take each shot once (state which source) and say how duplicates were matched.
+4. Write `docs/research/data/e0_law_observed_2026-12-05.csv`; set `read_in_tasks` = b22 and `rows_derived` in
+   `sources.csv`. Push and stop. **Do not merge. Do not compare with any prediction.**
+
+## Task 2026-12-04-b21 (closed: merged 2026-12-04, 12 of 20 screened, 8 not obtained): method screening of the b20 calibration papers
+
+**Basis:** DECISIONS 2026-12-04 ("In-solver bonding parked; reduced-order model next"); draft
+[../rom-draft-2026-12-04.md](../rom-draft-2026-12-04.md) §4. Branch `coldspray/param-screen` from
+`claude/exciting-fermi-qy077p`. Only the 20 rows with role `calibration_param` in `docs/research/data/sources.csv`
+(list: `docs/research/data/param_split_2026-12-03.csv`, role calibration / calibration_exposed). **Held-out rows
+(`held_out_param`) stay closed.**
+
+1. For each calibration paper Peter has supplied: read abstract, methods, figure and table captions only. Papers not
+   supplied are listed with `local_file = none` and `usable = not obtained`.
+2. Write `docs/research/data/param_screen.csv`: source_key, target, material pair, particle size, speed range, oxide
+   state, what is measured (G_c with crack growth / e(V) below v_cr / single-splat map / other), method, whether
+   numbers are in tables or only in figures, `usable` (yes / half / no) with a one-line reason.
+3. **Extract no measured value** (not even in the reason column). Note in `sources.csv` `read_in_tasks` = b21 for each
+   paper screened; `local_file` and sha256 as usual.
+4. Push and stop. **Do not merge.**
+
 ## Task 2026-11-05-b1: Na et al. 2025 (B10), Eq. 6 (closed: done in the cloud session from Peter's PDF, docs/research/coldspray-reading-na2025.md)
 
 B10 is unblinded and scored, so the full text may be read. From your PDF (sha256 a4cdccfe...), extract:
@@ -222,6 +288,279 @@ Use the step-3 prompt (`docs/research/coldspray-extraction-prompt-step3.md`) on 
 
 Commit only `docs/research/data/vcr_lipit.csv` on a new branch `coldspray/b03-b12-outcomes` from
 `claude/exciting-fermi-qy077p`, push, and stop. **Do not merge.**
+
+## Task 2026-12-03-b20 (closed: merged 2026-12-03, 30 yes/half, split 10 held out / 20 calibration, param_split_2026-12-03.csv): title-only search for parameter-fixing observables (plan Step 2)
+
+**Basis:** DECISIONS 2026-12-02 ("Scouts filed; plan after the scouts approved"); synthesis
+[../scout/synthesis-2026-12-02.md](../scout/synthesis-2026-12-02.md) §4. Branch `coldspray/param-search` from
+`claude/exciting-fermi-qy077p`. **Opens nothing**: titles and venue metadata only, as b13, b15 part B and b19.
+
+1. Crossref (or similar) title and venue search, 2000–2026, one `target` per hit:
+   - **T-L2:** single-splat or single-particle adhesion, pull-off or shear strength tests, ideally with a bonded-area
+     or fracture-surface map of the same splat;
+   - **T-Gc:** interfacial fracture toughness of cold-spray or impact-bonded metal interfaces with crack growth
+     (microcantilever, wedge opening, peel, double cantilever);
+   - **T-L7:** single-particle impacts across controlled oxide thickness or oxide state, with interface maps or
+     rebound data;
+   - **T-L8:** single-particle rebound coefficient or crater depth below the critical velocity (LIPIT,
+     micro-ballistic);
+   - **T-mark:** surface markers, grids or registered features across a single-particle interface (material
+     transport);
+   - **T-L1:** rebound coefficient against velocity across the critical velocity.
+2. Drop every DOI and title already in `docs/research/data/sources.csv` (any role) inside the script before anything is
+   printed, as b19.
+3. Write `docs/research/data/param_candidates.csv`: title, first author, year, venue, DOI, `target`, `likely`
+   (yes / half / no, from the title only), one-line reason, `seen_values`.
+4. Add the yes/half rows to `sources.csv` with role `blind_list_param_candidate`, `open_status = closed_held_out`,
+   until the modeller's split is committed.
+5. **Push and stop.** The modeller leak-scans and splits yes/half by DOI hash per target (a third held out) before
+   any is opened.
+
+Commit only those files. **Do not merge.**
+
+## Task 2026-12-02-b19 (closed: merged 2026-12-02, 29 candidates, split 4 held out / 6 calibration): title-only search for whole-interface ring sources (CS-20c option B)
+
+**Basis:** CS-20c registered 2026-12-02 ([../coldspray-hunch-cs20c.md](../coldspray-hunch-cs20c.md)); options note
+[../cs20c-options-2026-12-02.md](../cs20c-options-2026-12-02.md), option B. Branch `coldspray/ring-search-2` from
+`claude/exciting-fermi-qy077p`. **Opens nothing**: titles and venue metadata only, as b13 and b15 part B.
+
+1. Crossref (or similar) title and venue search, 2000–2026, for single-particle impacts (LIPIT, cold-spray splats, wipe
+   tests) whose title points to a **whole-interface** view: 3D / serial FIB, tomography, lift-off, pull-off or adhesion
+   tests of single splats, fracture surfaces of detached particles, bonded-area or interface maps.
+2. Drop every DOI already in `docs/research/data/sources.csv` (any role) inside the script before anything is printed,
+   so no held-out title is displayed again.
+3. Write `docs/research/data/ring_candidates_2.csv`: title, first author, year, venue, DOI, `whole_interface_likely`
+   (yes / half / no, from the title only), one-line reason, `seen_values`.
+4. Add the yes/half rows to `sources.csv` with role `blind_list_ring2_candidate`, `open_status = closed_held_out`
+   until the modeller's split is committed.
+5. **Push and stop.** The modeller splits yes/half by DOI hash (a third held out, per stratum) and commits the split
+   before any is opened.
+
+Commit only those files. **Do not merge.**
+
+## Task 2026-12-02-b18: one source index, `sources.csv` (closed: merged 2026-12-02, 170 sources; conflict 1 fixed)
+
+**Why:** extracted data are spread over several tables (`vcr_lipit.csv`, `blind_inputs.csv`, `ring_radii_calibration.csv`,
+`ring_radii_heldout.csv`, the two split files, `cs20b_screen.csv`) and many task notes. There is no single place that says,
+for one paper: may it be opened, which local file is it, which tasks read it, and which rows came from it. Peter asked
+for such an index (chat 2026-12-02). The source register in [../coldspray-data-and-zoo.md](../coldspray-data-and-zoo.md)
+covers the early v_cr sources only.
+
+**Branch:** `coldspray/sources-index` from `claude/exciting-fermi-qy077p` **after** b17 is merged (it is). Files:
+`docs/research/data/sources.csv` and `docs/research/data/sources_note.md` only.
+
+**Hard rules:**
+- **No new reading.** Build the index only from what the repository already records (data tables, split files, task
+  notes, reading notes, DECISIONS, coldspray-blind-literature.md, the register in coldspray-data-and-zoo.md). Do not open
+  any PDF's content for this task.
+- **Held-out sources stay closed:** the 5 held-out v_cr sources and the 7 never-opened held-out ring candidates are
+  listed from repository metadata only (author, year, DOI, role). Do not hash, open or rename `coldspray-papers/HELDOUT_*`
+  or the zip that may hold Reddy 2022; list them by file name only.
+- Values are not copied into the index: it points to rows, it does not repeat them.
+
+**`sources.csv`, one row per source (paper, thesis, report, preprint), columns:**
+- `source_key`: the key already used in the tables where one exists (e.g. `Hassani2020`, `B03`, `C-Sun2020`), else
+  `<FirstAuthor><Year>[a|b]`;
+- `first_author`, `year`, `title`, `venue`, `doi`, `kind` (journal / proceedings / thesis / report / preprint / review);
+- `role`: one or more of `blind_list1`, `blind_list2_candidate`, `calibration_vcr`, `held_out_vcr`, `calibration_ring`,
+  `held_out_ring_opened` (screened in b17), `held_out_ring_closed` (never opened), `exposed`, `methods_reading`,
+  `not_listed`;
+- `open_status`: `may_open` / `closed_held_out` / `opened_as_test` (with the DECISIONS date that changed it);
+- `local_file` (file name in `coldspray-papers/`, or "none"), `sha256` (as recorded in a note; leave blank if no note
+  records it, do not compute it for held-out files), `version` (published / accepted manuscript / preprint / thesis
+  stand-in for …);
+- `read_in_tasks` (e.g. `b14;b16`), `notes_files` (paths of the notes that describe it);
+- `rows_derived`: row ids or id prefixes in each table, `none` if read but nothing extracted, and why in one phrase;
+- `stand_in_for` / `covered_by`: when one document is read in place of another (Ito 2016 thesis for Ito 2014/2015; Bae
+  2013 thesis for Bae 2008; Drehmann 2017 thesis for Drehmann 2013/14);
+- `logged_exposures`: dates of hard-rule (B4) log entries that mention this source.
+
+**Also list:**
+- files in `coldspray-papers/` that no note mentions, by file name only, with `role = not_listed`,
+  `read_in_tasks = none`; no hashing or opening;
+- sources requested but never obtained (b14, b16, b17), with `local_file = none`.
+
+**`sources_note.md`:** how the index was built (which repo files were used), counts by role and open status, any
+conflict found between notes (two sha256 values for one file, one key for two papers), and "how to keep it current":
+each future WSL B task adds or updates its rows in the same commit as its data.
+
+**Check before committing:** every `primary_source` value in `vcr_lipit.csv` and every source named in the ring tables'
+`notes` resolves to exactly one `source_key`; list the unresolved ones in the note.
+
+Commit only the two files, push, and stop. **Do not merge;** the modeller checks and merges.
+
+## Task 2026-12-02-b17: CS-20b test — screen the 13 held-out ring candidates by method, then extract (closed at Peter's instruction: 6 of 13 screened, none passes C1–C3; merged; CS-20b not testable)
+
+**Basis:** CS-20b registered and frozen 2026-12-02 ([../coldspray-hunch-cs20b.md](../coldspray-hunch-cs20b.md)); DECISIONS
+2026-12-02. The prediction is frozen, so the 13 `held_out` rows of
+[../data/ring_split_2026-12-02.csv](../data/ring_split_2026-12-02.csv) may now be opened, **in two steps**. Branch
+`coldspray/cs20b-test` from `claude/exciting-fermi-qy077p`. Role: extraction only (B2); you do not compute q or judge.
+
+**Still closed:** the 5 held-out v_cr sources (`calibration_split_2026-12-01.csv`), `coldspray-papers/HELDOUT_*`, and the
+zip that may hold Reddy 2022.
+
+### Step 1: method screen (methods section, figure captions and figure layout only; no values read)
+
+For each of the 13 sources: access (file, sha256, or ask Peter). Then answer from the methods section and the figure
+captions only:
+- **C1:** is the whole particle–substrate interface mapped in 3D (serial sectioning, tomography, full lift-off map), or
+  are at least two sections through the impact axis shown for the same particle? (yes / no / unclear)
+- **C2:** microparticles with R about 5–15 µm (d about 10–30 µm), each with its own measured impact speed? (yes / no)
+- **C3:** particle and substrate of the same material? (yes / no)
+- **C4 (reported):** is each particle's own size printed? (yes / no)
+
+Write `docs/research/data/cs20b_screen.csv` (rank, first_author, year, doi, access, sha256, C1, C2, C3, C4, reason per
+criterion with page/figure) and **commit it before step 2**. If a value (a radius, a ratio, a bonded fraction)
+reaches you while screening, log it in the note and do not pass it on.
+
+### Step 2: extract (only sources with C1, C2, C3 all "yes")
+
+For every particle with a visible unbonded centre: one row in `docs/research/data/ring_radii_heldout.csv` with exactly
+the columns and conventions of `ring_radii_calibration.csv` after the b16 amendment (per-side columns; `one-sided` in
+notes; ids `H-<author><year>-<n>`), `label = held_out_test`. Also rows for particles of passing sources whose centre
+is **bonded** (no unbonded centre visible): record each side as `le` with `side_x_um` = the smallest distance you can
+resolve in that figure (the reading error from the scale bar), and write "centre bonded" in notes. Never write 0.
+
+For sources failing C1–C3: if they show an unbonded centre with R and V, extract them too into the same file with
+`label = held_out_failing_C1C3` (reported separately by the hunch), after step 1 is committed.
+
+### Note and commit
+
+`docs/research/data/cs20b_note.md`: per source, access, screen answers, rows, anything logged. Commit only these
+files, push, and stop. **Do not merge;** the modeller leak-checks and scores.
+
+## Task 2026-12-02-b16 amendment (2026-12-02): per-side columns for every row
+
+**Basis:** Peter, chat 2026-12-02 ("fix the rule and add the columns"); rule
+[../ring-k-rule-2026-12-02.md](../ring-k-rule-2026-12-02.md) §1. Applies to **all rows** of
+`ring_radii_calibration.csv`, the b14, b15 and b16 rows included, on the same branch `coldspray/ring-radii-2`.
+
+Add these columns (keep all existing ones; `r_in_um` stays as written):
+- `side_a_um`, `side_a_status`, `side_a_hi_um`, `rim_a_um`, `ratio_a`, and the same for side b.
+- **Sides:** a and b are the two sides of the impact axis in a section (left/right as printed). For a 3D top-down map,
+  side a = the equivalent-area radius, side b = `n/a`.
+- **`side_x_status`:**
+  - `observed`: bonding starts at `side_x_um` from the axis;
+  - `ge`: unbonded out to the rim on that side; `side_x_um` = the rim distance (at least);
+  - `le`: bonding starts no farther than `side_x_um` (at most; e.g. Li 2026's "before 0.47 of the arc", converted
+    to a horizontal distance with the conversion stated in notes);
+  - `interval`: between `side_x_um` and `side_x_hi_um` (e.g. Wu 2026);
+  - `not_visible`: that side is not shown or cut off;
+  - `n/a`.
+- **`rim_x_um`:** contact half-width on that side, where visible.
+- **`ratio_x`:** r / contact half-width when only that ratio is printed (Ito 2016 rows 4–6), with `side_x_um` blank.
+- One-sided rows keep `one-sided` in `notes`.
+
+Read the values from the figures already used. No new source; nothing fitted. Then continue the task as written.
+
+## Task 2026-12-02-b16: ring radii from the 23 calibration candidates (closed at Peter's instruction with 17 rows; merged; leak scan clean)
+
+**Basis:** DECISIONS 2026-12-02 ("Ring-radius candidates split before opening"); Peter, chat 2026-12-02: "yes, build
+the task". Split: [../data/ring_split_2026-12-02.csv](../data/ring_split_2026-12-02.csv). Branch `coldspray/ring-radii-2`
+from `claude/exciting-fermi-qy077p`.
+
+**Hard rules:**
+- Work only on the 23 rows with `role = calibration`. B1 is waived for these; label every value `calibration`.
+- **The 13 `held_out` ring candidates and the 5 held-out v_cr sources stay closed:** no abstract, no full text, no
+  title search. Do not open `coldspray-papers/HELDOUT_*` or the zip that may hold Reddy 2022. If a value from a
+  held-out paper reaches you (snippet, citation, figure reproduced in another paper), log it in the note (paper, what,
+  where) and do not pass it on.
+
+For each of the 23 calibration rows:
+1. **Access:** full text (or ask Peter); file and sha256. If unobtainable, say so and go on.
+2. **Screen:** single-particle impact (LIPIT or cold-spray splat) with a sectioned, lifted-off or mapped interface
+   showing an unbonded centre (yes / no)?
+3. **Extract** every measurable particle into `docs/research/data/ring_radii_calibration.csv` with the b15 columns and
+   conventions unchanged (ids `R-<author><year>-<n>`): R, V (per particle or nominal, say which), r_in (horizontal
+   distance from the impact axis on the final interface; axis = deepest interface point unless marked; 3D maps:
+   equivalent-area radius), r_out if visible, method, through_axis, the paper's "unbonded" criterion quoted,
+   read_from, printed / digitized (scale bar, reading error), bonded. **Mark one-sided bonding** (unbonded from one
+   rim through the axis) in `notes` with the words `one-sided`, as for R-Tiamiyu2021-1, -2.
+4. Do not fit or judge anything.
+
+**Note:** extend `docs/research/data/ring_radii_note.md` with a section "b16": per source, access, sha256, screen,
+rows, what was not measurable and why, and anything logged under the hard rules.
+
+Commit only those two files, push, and stop. **Do not merge;** the modeller leak-scans and merges.
+
+## Task 2026-12-02-b15: ring radii, part A (extract from exposed sources) and part B (title-only search, stop before opening) (closed: part A 7 rows, Tang 2024 Scripta, Bae 2008, King 2010 give none; part B 36 candidates, split ring_split_2026-12-02.csv; merged)
+
+**Basis:** DECISIONS 2026-12-01 ("Unblind the data needed to calibrate free parameters", "Held-out split") and
+2026-12-02 ("Length-scale path closed"). Purpose: calibrate CS-20's k (r_in / R = k sin β_c,
+coldspray-hunch-cs20.md) on measured inner radii of the bonded ring (the radius of the unbonded centre). Branch
+`coldspray/ring-radii` from `claude/exciting-fermi-qy077p`.
+
+**Hard rules:**
+- The five held-out v_cr sources (`calibration_split_2026-12-01.csv`, role `held_out`) stay closed, as in b14. Do
+  not open the zip in `coldspray-papers` that may hold Reddy 2022.
+- Part B opens nothing: titles and venue metadata only, as in b13.
+
+### Part A: extract r_in from sources already exposed (B1 does not apply; label `calibration`)
+
+Sources: Panova & Schuh 2024 (Acta Mater. 276, 120105; released 2026-11-08), Tang et al. 2024 (Scripta Mater. 244)
+and Tang, Ichikawa & Hassani 2025 (PNAS 122, e2424355122), Bae et al. 2008 (Acta Mater. 56, 4858), King et al. 2010
+(J. Therm. Spray Technol. 19, 620), Li 2026 (already in `ring_radii_calibration.csv`, bound only), and any other
+paper already read for this project that shows a sectioned or lifted-off single-particle interface (say which).
+Ask Peter for any full text you lack.
+
+For every particle with a measurable unbonded centre, one row in `docs/research/data/ring_radii_calibration.csv`
+(extend the columns; keep the two Li 2026 rows):
+- id `R-<author><year>-<n>`; particle, substrate, temper/oxide as printed;
+- **R** (initial particle radius, or d/2 as printed), **V** (that particle's impact velocity; if only a nominal or
+  mean velocity is given, say so);
+- **r_in_um**: radius of the unbonded centre, measured from the impact axis, horizontal distance on the final
+  interface. If only an arc length or a diameter is printed, give what is printed and convert in `notes`;
+- **r_out_um** if visible (outer edge of the bonded ring or of the contact), else blank;
+- **method**: TEM, FIB-SEM (serial / 3D), SEM section (etched or not), optical section, lift-off or fracture surface,
+  micro-tensile map;
+- **through_axis**: does the paper say the section passes through the impact axis (yes / no / not stated)? For 3D
+  maps or lift-off surfaces write `n/a`;
+- **r_in_definition**: the paper's criterion for "unbonded" (gap, retained oxide, no dimples, zero strength…), quoted;
+- **read_from** (figure, panel, page) and `extraction`: printed / digitized (with the scale bar used and an estimated
+  reading error in µm);
+- `bonded`: did the particle stay bonded (yes / no / partly).
+
+Do not judge or fit anything. Note per source in `docs/research/data/ring_radii_note.md`: access, sha256, what was
+measurable, what was not and why.
+
+### Part B: search for further ring-radius sources (metadata only), then STOP
+
+1. Crossref (or similar) title and venue search, 2000–2026: single-particle impacts (cold spray splats, LIPIT) whose
+   title points to the bonded interface, bonded area, interfacial microstructure, FIB/TEM of the interface, or
+   adhesion maps. Skip the part A sources, the eight calibration and five held-out sources, and everything listed in
+   coldspray-blind-literature.md.
+2. Write `docs/research/data/ring_candidates.csv`: title, first author, year, venue, DOI, `r_in_likely` (yes / half /
+   no, from the title only), one-line reason, `seen_values`.
+3. **Push and stop.** The modeller splits the yes/half rows by DOI hash (as `calibration_split_2026-12-01.csv`) and
+   commits the split before anyone opens one. A later task extracts the calibration part.
+
+Commit only the files named here, push, and stop. **Do not merge;** the modeller leak-scans and merges.
+
+## Task 2026-12-01-b14: calibration set, screen and extract (8 sources; closed: 7 of 8 screened, merged, leak scan clean; Sugihara 2021 not obtained)
+
+**Basis:** DECISIONS 2026-12-01 ("Unblind the data needed to calibrate free parameters"; "Held-out split").
+Split: [../data/calibration_split_2026-12-01.csv](../data/calibration_split_2026-12-01.csv). Branch
+`coldspray/calibration-set` from `claude/exciting-fermi-qy077p`.
+
+**Hard rule: the five `held_out` rows are not opened**, not even the abstract, and not searched for by title. If a
+value from one of them reaches you (snippet, citation in another paper), log it (paper, what, where) in the note and
+do not pass it on.
+
+For each of the eight `calibration` rows:
+1. **Access:** obtain the full text (or ask Peter); record the file and its sha256. If unobtainable, say so and go on.
+2. **Screen:** does it report a measured critical or bonding velocity for single metallic particles (yes / no)?
+   Does it report the inner radius of a bonded ring or an unbonded centre (yes / no)?
+3. **Extract**, where yes:
+   - v_cr windows into `docs/research/data/vcr_lipit.csv`, ids `C-<author><year>-c<n>`, `extraction = calibration`,
+     all input columns as for the blind rows (materials, temper, oxide state, d_um, substrate, temperature), window
+     exactly as printed (rule B6 for missing bounds), `read_from` with table, figure or page;
+   - ring or unbonded-centre radii, with particle radius, V and materials, into a new
+     `docs/research/data/ring_radii_calibration.csv` (columns: id, particle, substrate, d_um, V_mps, r_in_um,
+     r_in_definition, read_from, notes).
+4. **Note** `docs/research/data/calibration_set_note.md`: per source, access, screen answers, rows written, anything
+   logged under the hard rule.
+
+Commit only those files, push, and stop. **Do not merge;** the modeller leak-scans and merges.
 
 ## Task 2026-11-23-b13: metadata count for a blind list 2 (closed: merged; N_v 7, N_q 1.5, no list 2)
 
