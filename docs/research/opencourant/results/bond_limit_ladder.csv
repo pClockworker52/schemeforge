@@ -7,3 +7,4 @@ share,P16-5-p0.25,16,0.25,62.99999999999999,0.0,torn,start value
 share,P16-5-p0.1,16,0.1,62.99999999999999,0.0,torn,start value
 choice,P16-5-p0.837,16,0.837,63.0,,,"middle of 0.7 (torn) and 1 (holds), ratio 1.4286"
 share,P32-5-p1,32,1.0,62.99999999999999,0.9484906516877897,holds,start value
+share,P32-5-p0.7,32,0.7,62.99999999999999,0.866733624764225,holds,start value
