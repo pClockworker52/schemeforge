@@ -45,3 +45,4 @@ choice,P32-5-p0.579-e100,32,0.579,63.0,,,"middle of 0.567 (torn) and 0.592 (hold
 "share, not in the ladder",P32-5-p0.25-t250-e100,32,0.25,250.0,0.3404120226779322,torn,start value,0.3404120226779322
 "share, not in the ladder",P32-5-p0.1-t250-e100,32,0.1,250.0,0.0,torn,start value,0.0
 share,P32-5-p0.579-e100,32,0.579,62.99999999999999,0.4452216868090817,torn,middle of 0.567 and 0.592,0.4452216868090817
+limit,"R/32, stage A",32,0.5854639186149732,63.0,,,"torn 0.579, holds 0.592, ratio 1.0225",
