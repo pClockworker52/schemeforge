@@ -20,6 +20,23 @@ files or this file. Blind-list papers stay closed.
 7. **Class per case** with `scripts/bond_place_rule.py`; S decides the outcome, W stands next to it. Then the second reading, then the reported items (section 7) with the pictures.
 8. **Write-up §87:** deviations first, rungs, classes, outcome row, prediction against result, what was read. Push and stop.
 
+**Answer to the question on rung D3** (preflight section J, engine 6b187312d; modeller 2026-12-28, valid once Peter passes it on). The spec does not change: D3 stays as written, limit 2 %.
+
+1. **Fix it,** only with one of the three new keys set: the point is inside if its three weights in the partner facet are all at least **-1e-9** (not 0: a point exactly on the edge between two partner facets must not be lost to rounding in both; counting once per cycle and the bonded flag already exclude a double count). Without the keys the old statements run.
+   **One output more, nothing fed back:** per run the number of point-cycles that touch, and of those the number the old polygon test would have missed. So every run on the slice, also R/64, says how often the flaw strikes.
+2. **New build, all rungs D1 to D7 again** as new rows; the rows of 6b187312d stay, with D3 failed. If all seven pass, go straight on to stage A. If one fails, stop and ask. The stops before stage C stay as they are.
+3. **Sections 85 and 86: a note in §87 is enough,** no new runs. Reasons:
+   - The committed maps show no unbonded gap inside the contact in any of the 24 runs with a `form` row (15 in §85, 9 in §86; R/64 included): no point was lost for good.
+   - Lateness, modeller's scratch build (the same old test; R/16, 600 m/s; old and new test side by side to 32 ns; no committed rows):
+
+   | Run | Missed by the old test | Bonded points, old / new | Latest bond through the flaw | Patch |
+   |---|---|---|---|---|
+   | as §86, phi 0.732 | 2 of 478 checks | 476 / 476 | 0.01 ns | identical |
+   | S, Y' 0.091 | 0 of 200 | 200 / 200 | none | identical |
+   | W, w' 0.6 um | 2699 of 1.99 million (0.14 %) | 272 / 272 | 0.7 ns; 11 points by more than 0.1 ns | identical |
+
+   Limits: one mesh, one run each. In §85 and §86 a point is asked once and bonds at once, so the flaw has almost no chance to act; W asks in every cycle.
+
 ## Task 2026-12-26-a (done 2026-12-28, §86: "settles", not in its course; spec frozen 2026-12-26): bond limit check
 
 **Basis:** spec [../bond-limit-check-2026-12-26.md](../bond-limit-check-2026-12-26.md) (frozen as drafted in 6476284). The spec holds over the task. Never edit the spec. No start time, no stretch limit, no friction where nothing is bonded, no 800 m/s.
