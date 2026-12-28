@@ -5,7 +5,37 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-25-b (open; spec frozen 2026-12-25): slice bond check
+## Task 2026-12-28-a (open; spec frozen 2026-12-28): bond place check
+
+**Basis:** spec [../bond-place-check-2026-12-28.md](../bond-place-check-2026-12-28.md) (frozen as drafted in 3535640). The spec holds over the task. Never edit the spec. No friction before bonding, no 800 m/s, no sphere.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Design note and preflight,** committed before any code: the three keys (`bond.full`, `bond.slip_on`, `bond.t_off`) on a new branch off `cs33-bondlimit` 970e6adce; deck lines; memory and disk for two R/64 runs side by side.
+   **Outputs the spec needs and today's point record may not hold** (say in the note where each comes from; output only, nothing fed back): first touch of every point (gap at most 0.2 spacings) for `touch`, also for points that never bond; the path w per point; the stretch of both surfaces per point at 31.17 ns.
+   How the path is summed when a point changes its partner facet: once per cycle, never twice. Write your own code; the modeller's scratch build is not a template. If the spec is unclear or wrong, stop and ask; no workaround.
+3. **Rungs D6, D1, D2, D3, D4, D5, D7.** If one fails or cannot be built as written, stop and ask. D7 uses Y' 0.091 if stage A has not chosen yet; say which.
+4. **Stage A** (R/32 to 32 ns: Y' and w' for half of the contact). Every choice of a limit is a row, with `form` and `touch` of the run.
+5. **Stage B** (S and W on R/16 and R/32 to 100 ns; both on R/32 at alpha 1.25). Validity rows committed before a map is read. **Stop and ask** if S has no part patch on R/16 or R/32, or if alpha 1.25 moves its patch by more than 0.10.
+6. **Stage C** (S and W on R/64, side by side). Validity rows committed before the maps are read.
+7. **Class per case** with `scripts/bond_place_rule.py`; S decides the outcome, W stands next to it. Then the second reading, then the reported items (section 7) with the pictures.
+8. **Write-up §87:** deviations first, rungs, classes, outcome row, prediction against result, what was read. Push and stop.
+
+## Task 2026-12-26-a (done 2026-12-28, §86: "settles", not in its course; spec frozen 2026-12-26): bond limit check
+
+**Basis:** spec [../bond-limit-check-2026-12-26.md](../bond-limit-check-2026-12-26.md) (frozen as drafted in 6476284). The spec holds over the task. Never edit the spec. No start time, no stretch limit, no friction where nothing is bonded, no 800 m/s.
+**Amendment 1** (end of the spec) holds: torn is torn, "holds" is judged at 100 ns on every mesh, all further runs go to 100 ns.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Design note and preflight,** committed before any code: the three keys (`bond.strength`, `bond.normal`, `bond.close`) on a new branch off `cs32-facetbond` a67c2b8ce; how sliding while open enters the energy balance; what the point history holds; deck lines;
+   the ladder script with its choice rule. Write your own code. If the spec is unclear or wrong, stop and ask; no workaround.
+3. **Rungs C6, C1, C2, C3, C4, C5, C7.** If one fails or cannot be built as written, stop and ask.
+4. **Stage A** (R/16 and R/32 ladders, narrowed by the rule). Commit the validity row of a run before its share left is used; every choice of a strength is a row. **Stop and ask** if a weaker bond holds while a stronger one tears, or if a mesh has no limit between 0.1 and 1.
+5. **Stage B1** (three R/64 runs around L32), then **B2** (three more inside the pair) unless all three B1 runs hold or all tear.
+6. **Stage C** (R/16, R/32 at phi_h and phi_t; phi_h on R/32 at alpha 1.25). Commit all validity rows before a map is compared.
+7. **Class** with `scripts/bond_limit_rule.py`, then the second reading, then the reported items (section 7), with the ladder picture and the order of tearing.
+8. **Write-up §86:** deviations first, rungs, class, outcome row, prediction against result, what was read. Push and stop.
+
+## Task 2026-12-25-b (done 2026-12-26, §85: "settles, one-sided"; spec frozen 2026-12-25): slice bond check
 
 **Basis:** spec [../slice-bond-check-2026-12-25.md](../slice-bond-check-2026-12-25.md) (frozen as drafted in 7d824b8). The spec holds over the task. Never edit the spec. No friction where nothing is bonded, no start time, no stretch limit, no 800 m/s.
 **Answers to §84.12's questions:** no 800 m/s on the sphere; no separate search for the cause of the sliding.

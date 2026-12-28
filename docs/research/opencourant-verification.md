@@ -12156,3 +12156,235 @@ indentation 3.45 µm, largest T 560 K inside the sphere (quads 444 mN, 3.46 µm,
 
 **Files:** `results/sphere_spring_{u,checks,class,bond,line}.csv`, `sphere_spring_deck_diff.md`; new rows in `sphere_{runs,guard,u,state,rep,layers,direction,outline_600}.csv`. Code: `sp_spring.py` (before the run), `sp_soft.py` (after the class); rule `scripts/sphere_spring_rule.py`, unchanged.
 **Read:** the task, amendment 1, own rows, §82's rows. No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not edited. **Stopped.**
+
+## 85. A bond on the slice: formed patch and tough bond settle, but the weak bond no longer tears on finer meshes (task 2026-12-25-b; spec slice-bond-check-2026-12-25.md, frozen as drafted in 7d824b8, amendment 1)
+
+**State: finished 2026-12-26.** 600 m/s, heat H1, everything that touches bonds from first contact.
+
+| | Result | Limit |
+|---|---|---|
+| **Class** | **settles, one-sided** | |
+| Formed patch, step R/16 to R/32, R/32 to R/64 | 0.014, **0.000** | 0.10 |
+| Strength left, tough bond (250 nm), same steps | 0.168, **0.025** | 0.10, and falling |
+| Spring guard on R/32: patch, strength left | 0.008, 0.017 | 0.10 |
+| **Second reading (156 nm)** | **also near the limit:** 0.453, **0.051** | 0.10, and falling |
+
+| Share of the formed bond left at 75 ns | R/16 | R/32 | R/64 | Outcome |
+|---|---|---|---|---|
+| Tough, 250 nm | 0.81 | 0.96 | 0.99 | holds, holds, holds |
+| Near, 156 nm | 0.52 | 0.93 | 0.98 | holds, holds, holds |
+| **Weak, 63 nm** | **0.00** | **0.68** | **0.94** | **torn**, holds, holds |
+
+![strength left](opencourant/results/slice_bond_left.png)
+
+- **Outcome row "settles, one-sided":** the limit lies elsewhere than on R/16; two more toughness values around the new limit. Peter decides.
+- **What the class does not say.** With refinement every bond tears less, and all three toughnesses end near "untouched". The tough and the near bond settle on a state in which the bond is hardly used. **How a bond tears has not been shown to settle:** on R/64 none tears.
+- **The weak bond has not settled.** Its strength left changes by 0.279 from R/32 to R/64, almost three times the limit for the tough bond. The rule asks only for its outcome, which is the same on both.
+
+### 85.1 Deviations and weaknesses
+
+1. **B1 failed as first worded** and is judged on amendment 1 (Peter, 2026-12-25), before any bonded slice run: on 8 threads four summed forces differ in the 16th digit, as they do between two runs of the old build.
+2. **Threads:** R/32 ran 4 x 6 and R/64 3 x 8, not 4 x 8 and 3 x 10 as in the preflight. With all 32 threads in use R/16 ran about three times slower than in §83.
+3. **Dead band, as the spec words it.** Most points bond at the full tolerance: median 118 / 59 / 29 nm on R/16 / 32 / 64. They feel no pull until the gap is back at that value. In the middle of the patch the first pull comes at 44.0 / 41.3 / 38.7 ns.
+   It is not the only cause of the trend: without tolerance the strength left still rises from 0.73 (R/16) to 0.94 (R/32).
+4. **B5 does not test the tolerance:** at the K1 decks' p_E a point cannot bond before it is pressed. With p_E = 0 the deck tears its own bond when it tilts open (rho_A 0.125 and 0.107, reported). B2 tests it.
+5. **The strength is the metal's flow stress including its rate part** while it flows. Steps between two records (0.67 ns) are a few MPa in the median.
+6. **sigma_B comes from the first particle layer,** which is too hot (§83.5). Here the effect is small, see 85.4.
+7. **Slip cannot be compared** (85.4): under a sticking bond it is a fifth of §83's, and "touch" is read from contact force that a bonded surface loses and regains.
+8. **Three meshes, one reading of the end state at 75 ns.** On R/64 the cylinder still moves up and down slightly.
+
+### 85.2 Build and rungs
+
+Engine a67c2b8ce, branch `cs32-facetbond` from a40ff90bf. Law, record slots and energies: `results/slice_bond_preflight.md` A, committed before any code. Rows: `results/slice_bond_rungs.csv`.
+
+| Rung | Result | Limit | |
+|---|---|---|---|
+| B6 rule | 5 of 5; with 10 % scatter 0.994-1.0 | all | pass |
+| B1 neutral | K1A05: no byte. H16-5-600: 2.3e-16 relative in four sums on 8 threads, 0 bytes of the interface file on 1 thread | amendment 1 | pass |
+| B2 planted gap | 0.1 s: 3872 of 3872 bond, work 0.9997. 0.3 s: none | 2 %; none | pass |
+| B3 stick | shear stress 1.0000, pulling work 0.9986 (without stick 0: the bond is gone) | 2 % | pass |
+| B4 current strength | largest deviation 0.34 % (without the key 43 %) | 2 % | pass |
+| B5 curved bond | rho_A 1.0000 / 1.0014, rho_W 0.9998 / 1.0014 | 5 % | pass |
+| B7 half time step | patch 0.000, strength left 0.004 | 0.05 | pass |
+
+### 85.3 Runs
+
+All 17 runs are valid (`slice_bond_runs.csv`): energy balance with the bond 1.0000-1.0008, zigzag at 75 ns at most 0.002 s, mass unchanged. The strength left changes by at most 0.002 of the patch from 68 to 75 ns in the judged runs, 0.009 at most in the others.
+R/64: 6.9 h each, three side by side, 1.6 GB each. Run and validity rows were committed (2abacd1, 82c43d6, c537d56) before any map of that mesh was read; B7 read two R/16 maps first, as planned.
+
+### 85.4 Reported
+
+**Where the opening sits.** Tough bond, R/64: 25 nm at the axis, 39 nm at the rim, about 0.2 nm between. 0.2 nm is the elastic stretch of the contact spring at full strength (sigma_B / k), so in the middle the bond is not damaged at all.
+The last step of the tough bond comes almost entirely from three bins: rim 0.17, first two bins 0.13 each; everywhere else at most 0.01.
+
+| | R/16 | R/32 | R/64 |
+|---|---|---|---|
+| Largest pull on the patch, tough, over the patch area | 216 MPa | 222 MPa | 192 MPa |
+| Strength in the middle, about | 244-263 MPa | 270-284 MPa | 276-296 MPa |
+| Tearing work done, weak, mJ/m | 0.170 (all of it) | 0.061 | 0.013 of 0.177 possible |
+| Weak bond torn: first / last point | 18.4 / 48.0 ns | 21.1 / 50.0 ns | 21.8 / 23.5 ns (16 points at the rim) |
+| Speed at 75 ns, tough / weak, in V | 0.020 / 0.021 | 0.016 / 0.016 | -0.003 / -0.002 |
+
+- **Reading, not shown:** on R/64 the average pull stays a third below the strength. Then toughness hardly matters, which fits the three bonds behaving alike there. If so, a lower toughness alone may not find the limit. The weak bond with less *strength* would test it.
+- **Energy check:** the unbonded cylinder leaves with 0.240 mJ/m (R/16) and 0.177 mJ/m (R/32). Tearing the whole weak patch costs 0.163 and 0.169 mJ/m. By that count it should tear on both; on R/32 it does not. So this check does not predict the outcome.
+  (The spec's section 8 gives the same number, 0.24, in J/m; it is mJ/m.)
+- **Patch against the 2D quads** (contact at 28 ns, R/256: half width 0.906 R): 0.969 / 0.980 / 0.980 R, 7-8 % wider. Without tolerance 0.891 / 0.949 R.
+
+| What the new keys do (tough) | Patch, change | Strength left, change | Share left |
+|---|---|---|---|
+| no tolerance, R/16 / R/32 | 0.078 / 0.031 | **0.305** / 0.092 | 0.73 / 0.94 |
+| strength frozen at first damage, R/16 / R/32 | 0.000 / 0.000 | 0.081 / 0.005 | 0.88 / 0.97 |
+
+**Flow under the bond** (at 31.17 ns or the own rebound, bins to 1.0 R)
+
+| Step R/32 to R/64 | Without bond (§83) | Tough bond | Bonded against unbonded, R/64 |
+|---|---|---|---|
+| Edge flow u | 0.043 | 0.035 | 0.30 |
+| Stretch | 0.082 | 0.070 | 0.32 |
+| Plastic strain, first layer | 0.161 | 0.067 | 0.19 |
+| Slip (not comparable, 85.1) | 0.069 | 0.273 | 0.97 |
+
+- **The flow under the bond settles at least as well as without it,** but it is another flow: with everything stuck from first contact, u falls by about 30 %.
+- **Strength left weighted with sigma_B:** 0.80 / 0.96 / 0.99 tough, 0 / 0.66 / 0.94 weak; the same picture. Static strength from the second layer instead of the first: within 6 %, both ways.
+- **Slid while pressed:** 2-60 nm inside 0.8 R, 0.1-0.3 um beyond, on R/64.
+- **Pictures:** `results/slice_bond_left.png`, `results/slice_bond_outlines.png`.
+
+### 85.5 Prediction (modeller)
+
+| Prediction | Probability | Result |
+|---|---|---|
+| settles | 0.42 | no |
+| forms, tearing open | 0.28 | no |
+| invalid | 0.09 | no |
+| **settles, one-sided** | 0.08 | **yes** |
+| spring open / does not form alike | 0.07 / 0.06 | no / no |
+| if "settles": also near the limit | 0.4 | yes (class one-sided) |
+| largest differences at the centre and the rim | 0.8 | **yes** on R/32 to R/64 |
+
+### 85.6 Shown and not shown
+
+- **Shown:** under "whatever touches, bonds" the patch and the strength left of a tough and a 156 nm bond agree on R/32 and R/64, and the spring does not matter.
+- **Not shown:** that a bond *tears* alike on two meshes; where the limit between holding and tearing lies on R/64; why finer meshes tear less. The answer to "does the tearing settle too" is still open.
+- A statement about this calculation, not about aluminium. The strength law, the bond rule and the toughness values are assumptions.
+
+**Files:** `results/slice_bond_{preflight.md,rungs,runs,map,class,points,motion,force,flow,state,steps,width,outline}.csv`. Code: `decks/sb_cs33.py`, `scripts/sb_{rungs,run,post,plot}.py`; rule `scripts/slice_bond_rule.py`, unchanged.
+`sb_run.py` was written before any bonded slice run, `sb_post.py` while the R/16 runs ran; `sb_plot.py`, the no-tolerance comparison and the first-pull times came after the class.
+**Read:** the task, the spec with amendment 1, own rows, §58, §59, §83. No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not edited. **Stopped.**
+
+## 86. At which strength does a bond let go: the limit settles on the slice, how the bond tears does not (task 2026-12-26-a; spec bond-limit-check-2026-12-26.md, frozen as drafted in 6476284, amendment 1)
+
+**State: finished 2026-12-28.** 600 m/s, heat H1, everything that touches bonds, only the opening damages the bond, delta_c 63 nm. phi = bond strength over the metal's current strength.
+
+| | Result | Limit |
+|---|---|---|
+| **Class** | **settles** | |
+| Step of the limit, R/16 to R/32, R/32 to R/64 | 0.301, **0.085** | 0.12, and falling |
+| Formed patch at phi_h = 0.732, same steps | 0.023, **0.002** | 0.10 |
+| Strength left at phi_h, same steps | 1.000, **0.060** | 0.10, and falling |
+| Spring guard on R/32: patch, strength left | 0.004, 0.030 | 0.10 |
+| Class with creeping runs counted as holding | settles (no run was creeping) | |
+| **Second reading** (phi_t = 0.468) | **not in its course:** 5.4, **11.4 ns** | 1 ns |
+
+| Mesh | Torn at (share left) | Holds at (share left) | **Limit phi** | Limit in MPa |
+|---|---|---|---|---|
+| R/16 | 0.782 (0.45) | 0.800 (0.51) | **0.791** | 208 |
+| R/32 | 0.579 (0.45) | 0.592 (0.57) | **0.585** | 160 |
+| R/64 | 0.523 (0.12) | 0.553 (0.58) | **0.538** | 153 |
+
+![ladder](opencourant/results/bond_limit_ladder.png)
+
+- **Outcome row "settles":** under this rule a bond forms, holds and lets go alike on the two finest meshes. Next would be the physical question: which places bond, and how strong. Peter decides.
+- **"Lets go alike" holds for the strength, not for the course.** At phi_t the middle tears at about the same time on R/32 and R/64 (47 and 48 ns), but on R/64 the outer strips stay bonded for another 35 ns.
+- **For the first time a bond has torn on R/64.**
+
+### 86.1 Deviations and weaknesses
+
+1. **Amendment 1 (Peter, 2026-12-26) came during stage A.** R/16 at 0.837 was still tearing at 75 ns, and the spec had no rule for it. Since then "holds" is judged at 100 ns. The share of that run was not read before the amendment.
+   The repeats to 100 ns equal the runs to 75 ns digit for digit (R/16 and R/32 at phi 1; positions at 28, 45 and 74.7 ns). No limit would be another if judged at 75 ns.
+2. **The rule's demand that the strength left approaches is met for free.** phi_h comes from R/32 and lies below the limit of R/16, so the bond is gone there and the first step is 1.000. Only the bound of 0.10 tests the map.
+3. **"Torn" means: less than half the strength left. It does not mean "gone".** On R/16 at 0.782 and R/32 at 0.579 only 11 % and 2 % of the bonded length are broken. Everything is broken only at 0.732 and below on R/16, 0.544 on R/32, 0.495 on R/64.
+4. **The step 0.085 is known to 0.046-0.124** (brackets). The upper end is just above the limit of 0.12; the rule allows for that.
+5. **Apparent opening from sliding (preflight C) is above 10 % of delta_c in the outermost bins of the patch** at phi_h. Median, recorded gap minus the gap straight above: -8 / -21 / -49 nm at 0.875 / 0.925 / 0.975 R on R/32, -6 / -17 / -52 nm on R/64; further in at most 4 nm.
+   These bins enter the class with 0.020 of the 0.060. Without all bins beyond 0.85 R the limits are 0.773 / 0.585 / 0.538, the step stays 0.085 and the strength left steps by 0.040.
+   The recorded gap is the smaller one, so at the rim the bond may be more damaged than stated.
+6. **Damage comes in pulls** as the cylinder swings: about 44-55, 68-75 and 85-90 ns. "Changed by less than 0.02 between 93 and 100 ns" can fall between two pulls. No holding run lost anything after 75 ns; a later pull is not excluded.
+7. **Threads** differ from the preflight (R/16 1-3, R/32 3-8, stage C 5 x 5, R/64 8). The C7 pair ran beside the rungs, before C1 was judged. R/32 at 0.592 started before its turn (preflight J); its share was read when the rule asked for it.
+8. **The order label of `bl_post.py` was fixed before the runs and is poor:** its "rim" contains the outermost bins, which break at 20-23 ns for another reason. Both readings are given in 86.4.
+
+### 86.2 Build and rungs
+
+Engine 970e6adce, branch `cs33-bondlimit` from a67c2b8ce, three keys: `bond.strength`, `bond.normal`, `bond.close`. Design note `results/bond_limit_preflight.md`, committed before any code. Rows: `results/bond_limit_rungs.csv`.
+
+| Rung | Result | Limit | |
+|---|---|---|---|
+| C6 rule | 6 of 6; with 10 % scatter 0.995-1.0 | all | pass |
+| C1 neutral | K1A05 no difference. T16-5: 2.6e-16 relative in six sums on 8 threads (old build against itself 3.8e-16), 0 bytes on 1 thread | amendment 1 of §85's spec | pass |
+| C2 sliding while open | shear stress 1.0034, pulling work 0.9997 | 2 % | pass |
+| C3 strength 0.5 | pull 0.5002, work 0.5000 | 2 % | pass |
+| C4 smallest gap | pull 1.0034, work 0.9997 (without the key no pull there) | 2 % | pass |
+| C5 curved bond | rho_A 1.0000 / 1.0014; rho_W 0.9998 / 1.0014 | 5 % | pass |
+| C7 half time step | patch 0.0000, strength left 0.0003 | 0.05 | pass |
+
+### 86.3 Runs
+
+48 runs (14 to 75 ns, 34 to 100 ns). All are valid but one: R/16 at 0.837 to 75 ns, by the limit that amendment 1 removed; its repeat is valid. In the runs to 100 ns the energy balance with the bond is 1.0000-1.0009, the zigzag at the end at most 0.002 s, and no share left changes between 93 and 100 ns.
+R/64: 9.4-9.6 h each, three side by side. Each validity row was committed before the share of that run was read, all of them before the maps (C7 read two maps of R/16 first, as planned), and the class (98b7fb0) before the reported items.
+
+### 86.4 Reported
+
+**The middle goes first, the strips beside it hold longer** (Peter's question). Strength left just at the limit:
+
+| | Middle, 0-0.35 R | Outer part, 0.35-0.95 R |
+|---|---|---|
+| R/16, 0.782 / 0.800 | 0.47 / 0.58 | 0.45 / 0.48 |
+| R/32, 0.579 / 0.592 | 0.21 / 0.41 | 0.60 / 0.68 |
+| **R/64, 0.523** / 0.553 | **0.00** / 0.35 | **0.20** / 0.74 |
+
+- **On R/64 at 0.523 the middle is torn out to 0.35 R and the strips outside are still bonded at 100 ns,** weakly. R/32 at 0.567 looks the same (0.00 and 0.07). On R/16 there is no such pattern at the limit.
+- **Order of tearing at phi_t.** By the label fixed before: rim, rim, middle first on R/16, R/32, R/64. By bins: apart from the outermost one or two, every mesh tears from the middle outwards: 43 to 47 ns, 47 to 53 ns, 48 to 52 ns, and on R/64 the part beyond 0.7 R at 86 ns.
+- **Why the course differs:** inside 0.7 R the times differ by 1.5 ns between R/32 and R/64, between 0.7 and 0.95 R by 35 ns, one swing of the cylinder. On R/32 the same delay appears at a slightly higher strength (0.544: half is torn at 55 ns, the rest between 80 and 99 ns).
+  0.468 is 0.80 of the limit on R/32 but 0.87 on R/64. This fits a shifted limit rather than another mechanism; it is not shown.
+
+**Is it the pull or the energy?**
+
+| Run that just holds | R/16 | R/32 | R/64 |
+|---|---|---|---|
+| Bond strength, mean over the patch | 211 MPa | 162 MPa | 158 MPa |
+| Largest pull over the patch area | 154 MPa | 134 MPa | 135 MPa |
+| Pull / strength | 0.73 | 0.83 | 0.85 |
+| Work to tear the whole patch | 0.128 mJ/m | 0.100 mJ/m | 0.098 mJ/m |
+| Rebound energy without bond (§85) | 0.240 mJ/m | 0.177 mJ/m | not run |
+
+- **With delta_c 250 nm** (four times the toughness) R/16 and R/32 both tear at 0.35 and hold at 0.5. Against 63 nm the limit falls to 0.44-0.63 of its value on R/16 and to 0.60-0.85 on R/32. If energy alone decided, it would fall to 0.25.
+- **So mostly the pull decides, but not alone.** At 63 nm the tearing work at the limit is 0.53-0.56 of the rebound energy on both meshes; at 250 nm it is 0.9-1.9. Neither number predicts the limit for both toughnesses.
+
+**Flow under the bond at phi_h** (steps R/16 to R/32, R/32 to R/64): edge flow 0.079 / 0.026, stretch 0.111 / 0.048, plastic strain in the first layer 0.138 / 0.072, slip 0.458 / 0.058.
+
+- **Slid while pressed:** from 4-7 nm at the axis to 0.8 um at the rim on R/32 and R/64.
+- **Strength from the second layer** instead of the first: 0.94-1.04 of it in every bin. Strength left weighted with sigma_B: 0.88 / 0.94 on R/32 / R/64, as without weights.
+- **In the outlines a torn bond hardly shows.** At 0.468 the cylinder has lifted visibly by 75 ns on R/16 only. "Torn" is not "flown off".
+
+![outlines](opencourant/results/bond_limit_outlines.png)
+
+### 86.5 Prediction (modeller)
+
+| Prediction | Probability | Result |
+|---|---|---|
+| **settles** | 0.33 | **yes** |
+| limit open | 0.30 | no |
+| limit settles, map open | 0.17 | no |
+| invalid / no single limit / spring open / does not form alike | 0.06 / 0.05 / 0.05 / 0.04 | no |
+| the limit is lower on finer meshes | 0.75 | **yes** |
+| the middle tears first on all meshes | 0.7 | no by the label fixed before (R/64 only); yes by bins without the rim (86.4) |
+| if "settles": also in its course | 0.6 | **no** |
+
+### 86.6 Shown and not shown
+
+- **Shown:** on the slice at 600 m/s, with "whatever touches, bonds" and a bond that only opening damages, the strength at which it lets go changes by 8 % from R/32 to R/64, and the spring does not matter.
+- **Not shown:** the limit on still finer meshes (it has fallen at every step so far); that the bond tears in the same course; whether a bond at the limit survives after 100 ns; other speeds.
+- **A slice is not a sphere.** On the sphere the middle carries less area. From §84 and §85 the unbonded sphere rises faster than the unbonded cylinder (0.085 against 0.034 V on R/32), so its bond may have to be stronger; not tested.
+- A statement about this calculation, not about aluminium. Strength law, bond rule and toughness are assumptions.
+
+**Files:** `results/bond_limit_{preflight.md,rungs,runs,ladder,map,class,points,motion,force,flow,state,outline,gap,order,steps,limits,checks}.csv`, two pictures. Code: `decks/bl_cs34.py`, `scripts/bl_{eng,rungs,run,post,plot,checks}.py` and `bl_*.sh`; rule `scripts/bond_limit_rule.py`, unchanged.
+`bl_post.py` was written before any slice share was read (outlines at 45 ns added during B1); `bl_checks.py` came after the class. The force table ends at 75 ns.
+**Read:** the task, the spec with amendment 1, own rows, §58, §83, §84, §85. No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not edited. **Stopped.**

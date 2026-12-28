@@ -5,7 +5,7 @@ Earlier versions: docs/handoff-archive.md (verbatim copies, the latest from 2026
 **Start the next session with:** "Read docs/HANDOFF.md." Then read **docs/REVIEW-BRIEF.md** (orientation: goals,
 rules, what converges, what was tried, open questions), docs/STATUS.md (top) and the newest DECISIONS entries.
 
-Branch: `claude/exciting-fermi-qy077p` (`main` is behind; no instruction to keep it in step). Two sessions may write:
+Branch: `claude/exciting-fermi-qy077p` (`main` holds the state of 2026-12-26, PR 1; after each finished step the cloud session offers Peter a pull request, merged with a merge commit; WSL A opens none). Two sessions may write:
 `git fetch` and fast-forward before every commit; never force-push. WSL results arrive on `coldspray/opencourant-sph`
 and are merged into this branch, then verified from the committed rows.
 
@@ -60,8 +60,8 @@ and are merged into this branch, then verified from the committed rows.
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §84 merged and recomputed; §84.12 merged and recomputed; slice bond check drafted (`docs/research/slice-bond-check-2026-12-25.md`, second version with sticking bonds from first contact), **frozen 2026-12-25**, WSL A task 2026-12-25-b, §85 |
-| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | 2026-12-24-c stage A done (§84: spring open, by 0.0004); 2026-12-25-a done (§84.12); **running: 2026-12-25-b** (slice bond check, §85; rungs B1 to B6 pass, B1 by amendment 1) |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §84 merged and recomputed; §84.12 merged and recomputed; slice bond check drafted (`docs/research/slice-bond-check-2026-12-25.md`, second version with sticking bonds from first contact), **done: §85 merged and recomputed, "settles, one-sided"** (forms and holds alike; no bond tears on R/64, so tearing not shown to settle); **bond limit check done: §86 merged and recomputed, "settles", but "not in its course"** (`docs/research/bond-limit-check-2026-12-26.md`: limit 0.791 / 0.585 / 0.538 of the metal's strength; opening-only damage; when the outer part tears still differs by 35 ns); **next proposed, Peter decides: which places bond**, rule `scripts/bond_limit_rule.py` |
+| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | 2026-12-24-c stage A done (§84: spring open, by 0.0004); 2026-12-25-a done (§84.12); 2026-12-25-b done (slice bond check, §85); 2026-12-26-a done (bond limit check, §86); **2026-12-28-a open (bond place check: which places bond; stretch rule decides, sliding is the comparison; §87)** |
 | WSL B | — | none open |
 
 ## Open for Peter
@@ -73,6 +73,10 @@ and are merged into this branch, then verified from the committed rows.
 ## Hunch budget
 
 **3 of 5:** CS-10, CS-17, CS-20c.
+- **Deferred review (Peter, 2026-12-28): what would have been the most direct path to today's model?** Do it once the place of the bond is settled or refuted. Dates checked so far: rate dependence as the cure for mesh dependence is in the literature note of
+  2026-11-07 (Needleman 1988); two of the methods read by 2026-11-13 use a strength law with high-rate hardening (PTW); the quads, a second method, failed earlier with every refinement (§8, §25, by 2026-11-17); "C = 0.001 cannot set a width" was written on 2026-11-22;
+  rate resistance was first run on 2026-12-23 (§79, §80).
+  **Earlier still:** CS-13 (2026-11-04) named the missing length scale as the problem and, as its counter-mechanism, "the regularising scale is mechanical (rate sensitivity, inertia)". Conduction was refuted on 2026-11-05 (§13); the named alternative was not run next.
 - Parked: CS-26 (2026-12-14, opening does not converge), CS-25 (2026-11-28, not scorable), CS-20 (2026-11-24), CS-14/14b.
 - Supported: CS-22b (§31; caveat DECISIONS 2026-11-23).
 - Retired: CS-20b (2026-12-02, superseded by CS-20c), CS-12.

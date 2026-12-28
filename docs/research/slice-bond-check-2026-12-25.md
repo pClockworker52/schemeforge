@@ -191,3 +191,14 @@ and on 1 thread every byte of that file must agree. Particle values, `tl_diag.cs
 
 **Noted, not changed:** a point that bonds at a gap and is then pressed flat feels no pull until it is back at that gap (preflight A: up to 125 / 62 / 31 nm on R/16 / 32 / 64). The spec says so and the trials of section 8 had it too. It shrinks with the mesh; the runs without
 tolerance show its size.
+
+## Result (2026-12-26, §85; class recomputed by the modeller from `slice_bond_map.csv`: same)
+
+- **Class: "settles, one-sided".** Formed patch 0.014 / 0.000, strength left (tough) 0.168 / 0.025, spring guard 0.008 / 0.017. Second reading: "also near the limit" (156 nm: 0.453 / 0.051). All 17 runs valid.
+- **Share left on R/16 / R/32 / R/64:** tough 0.81 / 0.96 / 0.99, 156 nm 0.52 / 0.93 / 0.98, weak **0.00 / 0.68 / 0.94**. On R/64 no bond tears, so the judged runs settle on a bond that is hardly used.
+- **Shown:** a bond forms alike and holds alike on R/32 and R/64. **Not shown:** that it tears alike. The weak bond's strength left still changes by 0.279 from R/32 to R/64.
+- **What the rule missed (modeller):** for the weak bond it asks only for the same outcome on R/32 and R/64, so "settles, one-sided" can be reached with a weak bond whose map has not settled. The class is not rewritten.
+- **What the design got wrong (modeller):** the toughness values were chosen on R/16, and R/16 overstates the tearing. Two known reasons: the unbonded rebound carries more energy there (0.240 mJ/m against 0.177 on R/32), and the dead band
+  (118 / 59 / 29 nm median) lets the cylinder start moving before the bond pulls. Without tolerance R/16 to R/32 still goes from 0.73 to 0.94, so the dead band is not the only cause.
+- **Why nothing tears on R/64 (reading, not shown):** the largest average pull is 192 MPa, the bond's strength about 280 MPa. A bond that is stronger than the pull barely opens, whatever its toughness. The limit then depends on strength first.
+- **Correction to section 8:** the energies there are in mJ/m, not J/m.
