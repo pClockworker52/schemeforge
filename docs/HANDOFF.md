@@ -66,6 +66,7 @@ and are merged into this branch, then verified from the committed rows.
 
 ## Open for Peter
 
+- **Freeze or change:** the draft `docs/research/bond-place-check-2026-12-28.md` (which places bond; stretch, sliding, sliding with friction). Two trials on R/32 are to be added before the freeze.
 - The 11 held-out PDFs for the CS-20c test; the calibration PDFs not yet obtained (pdf-wishlist-2026-12-04.md).
 - The upstream `quadtemp` fix (goal 1, tier 1).
 - Later: Phase 7 (Arena 2 search) against further cold-spray work.
