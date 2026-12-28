@@ -12388,3 +12388,115 @@ R/64: 9.4-9.6 h each, three side by side. Each validity row was committed before
 **Files:** `results/bond_limit_{preflight.md,rungs,runs,ladder,map,class,points,motion,force,flow,state,outline,gap,order,steps,limits,checks}.csv`, two pictures. Code: `decks/bl_cs34.py`, `scripts/bl_{eng,rungs,run,post,plot,checks}.py` and `bl_*.sh`; rule `scripts/bond_limit_rule.py`, unchanged.
 `bl_post.py` was written before any slice share was read (outlines at 45 ns added during B1); `bl_checks.py` came after the class. The force table ends at 75 ns.
 **Read:** the task, the spec with amendment 1, own rows, §58, §83, §84, §85. No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not edited. **Stopped.**
+
+## 87. Which places bond: the stretch rule settles on the slice, but only just at this limit; the sliding rule stays open (task 2026-12-28-a; spec bond-place-check-2026-12-28.md, frozen as drafted in 3535640)
+
+**State: finished 2026-12-28.** 600 m/s, heat H1, full strength (phi 1) from the first moment, no new bonds after 31.17 ns, delta_c 63 nm, no friction before bonding.
+**S** (decides): a place bonds once both surfaces are stretched by more than Y' = 0.091. **W** (comparison): once it has slid w' = 0.72 um while touching.
+
+| | S, stretch | W, sliding | Limit |
+|---|---|---|---|
+| **Class** | **place settles** | **place open** | |
+| Step of the patch, R/16 to R/32, R/32 to R/64 | 0.130, **0.064** | 0.187, **0.1035** | 0.10, and at most 0.8 x the step before |
+| Bonded share of the contact, R/16 / R/32 / R/64 | 0.450 / 0.506 / 0.474 | 0.485 / 0.472 / 0.433 | 0.2 to 0.8 |
+| Spring guard on R/32 (alpha 1.25) | 0.008 | 0.060 | 0.10 |
+| Shape on all meshes | middle | ring | |
+| **Second reading** | **holds alike** (strength left: step 0.063) | "tears alike", not used: the class is open | |
+| Share left at 100 ns, R/16 / R/32 / R/64 | **0.00** / 0.90 / 0.92 | 0.00 / 0.00 / 0.00 | |
+
+![maps](opencourant/results/bond_place_maps.png)
+
+- **Outcome row "place settles":** S goes to the sphere; before any comparison with experiments, the strength literature. Peter decides.
+- **Read 87.1, item 1 first.** Beside the edge of S's patch the stretch is almost flat and lies just below the limit. A limit 3 % lower would probably have missed the class.
+- **W misses by less than one column of points.** Its inner edge moves by the same amount at each refinement.
+
+### 87.1 Deviations and weaknesses
+
+1. **S settles at this limit, not in general.** On R/64 the smaller of the two stretches reaches 0.086 to 0.090 (bin medians 0.087 to 0.090) nearly everywhere between 0.45 and 0.65 R, just below the limit. Points that would have met a lower limit in the same runs (`bond_place_sensitivity.csv`):
+
+   | Y' | Bonded share R/16 / R/32 / R/64 | Step R/32 to R/64 |
+   |---|---|---|
+   | **0.091 (run)** | 0.450 / 0.506 / 0.474 | **0.064** |
+   | 0.088 | 0.450 / 0.506 / 0.566 | 0.110 |
+   | 0.085 | 0.450 / 0.506 / 0.693 | 0.272 |
+   | 0.075 | 0.508 / 0.759 / 0.803 | 0.105 |
+
+   This is an estimate: the runs were not repeated, and an earlier bond would change the flow. **The check was chosen after the class was read.** It does not change the class. Higher limits cannot be read from these runs.
+2. **The patch of S does not approach from one side:** its edge lies at 0.419, 0.489, 0.455 R. The step halves, but three meshes with a reversal show no trend.
+3. **W is open by 0.0035.** One column of points on R/64 is 0.0048 of the patch. At lower limits (same estimate) the step is 0.109 at 0.70 um, 0.099 at 0.68, 0.081 at 0.65 and 0.057 at 0.60.
+4. **Rung D3 failed on the first build** (6b187312d). The old test "is the point inside the overlap" lost points at a polygon side of rounding length. Fixed in e693ed270 for the new keys only, on the modeller's answer passed on by Peter; all rungs were run again. Rows of both builds are kept (preflight J, K).
+   In the judged runs the old test would have missed 0.06 to 0.49 % of the checks, most on R/64.
+5. **The first maps were read after stage A,** before stage B had ended, from runs with committed validity rows. Both limits were fixed by then.
+6. **S's limit is the start value of the spec** (0.506 at the first run). D7 therefore ran at the final limit.
+7. **The path w ends when a point bonds.** Its steps in the table of W are therefore no test of the path inside the ring.
+
+**Note on sections 85 and 86.** They used the old inside test. The committed maps show no unbonded gap inside the contact in any of the 24 runs with a `form` row, so no point was lost for good.
+How late a bond could form, from the modeller's scratch build (R/16 only, one run each, **no committed rows**): as §86 at phi 0.732, 2 of 478 checks missed, latest bond 0.01 ns, same patch; S 0 of 200; W 0.14 % of 1.99 million, up to 0.7 ns late, 11 points by more than 0.1 ns, same patch. No new runs were made.
+
+### 87.2 Build and rungs
+
+Engine e693ed270, branch `cs34-bondplace` from 970e6adce. Keys `bond.full`, `bond.slip_on`, `bond.t_off`; record `<out.points>.place` with first touch, path and stretch of both surfaces for every point, bonded or not. Design note `results/bond_place_preflight.md`, committed before any code.
+
+| Rung | Result (e693ed270) | Limit | |
+|---|---|---|---|
+| D6 rule | 5 of 5 without scatter; edges shifted by 0.005 R: 0.9975 to 1.0 | all | pass |
+| D1 neutral | K1A05 no difference. P16-5-p0.7: 2.6e-16 relative in six sums on 8 threads (old build against itself 2.6e-16), 0 bytes on 1 thread | amendment 1 of §85's spec | pass |
+| D2 stretch | both stretched: all 3872 points bond, 0.5 % off; one alone: none | 2 % | pass |
+| D3 path | all 3608 points that must bond do, 0.05 % off. **First build: 111 late, 48 never** | 2 % | pass (first build **fail**) |
+| D4 full strength | pull 1.0000 of §86's C3 (without the key 0.0099) | 2 % | pass |
+| D5 late touch | 0 of 3872 bond (with a later `bond.t_off`: all) | 0 | pass |
+| D7 half time step | patch 0.000 at Y' 0.091, R/16 | 0.05 | pass |
+
+### 87.3 Runs
+
+Stage A: one run for S, two for W (0.60 um gave 0.553, 0.72 um gave 0.472). Stage B: six runs, stage C: two, 6.5 h each with 12 threads side by side. All 15 slice runs are valid. Energy balance with the bond 1.0000 to 1.0009, zigzag at the end at most 0.003 s, no share left changes between 93 and 100 ns.
+Each validity row was committed before its map was read. No stop condition applied before stage C.
+
+### 87.4 Reported
+
+| | S R/16 | S R/32 | S R/64 | W R/16 | W R/32 | W R/64 |
+|---|---|---|---|---|---|---|
+| Bonded, x/R | 0-0.419 | 0-0.489 | 0-0.455 | 0.419-0.875 | 0.461-0.911 | 0.502-0.917 |
+| Bonds formed, ns | 7.1-12.0 | 8.4-13.5 | 8.0-16.9 | 18.0-30.1 | 20.8-31.1 | 21.7-31.1 |
+| Torn, inner / centre / outer third, ns | 44.8 / 44.6 / 44.7 | none | none | 45.3 / 47.0 / 44.2 | 73.8 / 84.9 / 84.3 | 85.3 / 85.2 / 84.5 |
+| Mean sigma_B at 31 ns, MPa | 257 | 285 | 291 | 214 | 313 | 379 |
+| Tearing work, J/m2 | 8.1 | 9.0 | 9.2 | 6.8 | 9.9 | 11.9 |
+| Tearing zone (formalism 8(s)), um | 9.4 | 8.5 | 8.3 | 11.3 | 7.8 | 6.4 |
+| Upward speed at 100 ns / largest, % of 600 m/s | 2.2 / 4.1 | 0.9 / 3.5 | 0.9 / 3.4 | 2.0 / 4.1 | 1.1 / 3.6 | 1.0 / 3.4 |
+| Path in the bin at the axis, um | 0.071 | 0.028 | 0.025 | 0.113 | 0.065 | 0.059 |
+
+- **The cylinder's surface decides S:** it is the less stretched one in 18, 18 and 19 of the 19 touched bins. The block is stretched above 0.091 almost everywhere.
+- **Both surfaces settle better than the patch edge suggests.** Mean change inside 0.9 R, S runs: block 0.024 then 0.014, cylinder 0.023 then 0.008 (24 % then 9 % of its value). The edge moves because the cylinder's stretch is flat there.
+- **W's inner edge does not slow down:** 0.419, 0.461, 0.502 R, 0.041 each time. The outer edge does: 0.875, 0.911, 0.917 R.
+- **A middle patch holds, a ring of nearly the same length does not.** On R/32 and R/64 the lengths differ by 7 and 9 %, and S keeps 90 and 92 % while W tears completely. On R/16 both tear. The ring is even the stronger one on the fine meshes (313 and 379 against 285 and 291 MPa).
+  Why was not tested. The ring also forms later, at 21 to 31 ns, close to the turn.
+- **The speed at 100 ns does not tell a held from a torn bond** on the fine meshes (R/64: 0.92 and 0.96 %). The held cylinder is still swinging.
+- **Noise in the path:** where nothing should slide, the innermost bin collects 0.06 to 0.11 um in W, 8 to 16 % of the limit. Part of it is real, because the bin reaches out to 0.05 R.
+- **The tearing zone is as long as the patch or longer** (S on R/64: 8.3 um against a half-width of 4.6 um), as in the formalism.
+
+![outlines](opencourant/results/bond_place_outlines.png)
+
+### 87.5 Prediction (modeller)
+
+| Prediction | Probability | Result |
+|---|---|---|
+| **S: place settles** | 0.47 | **yes** |
+| S: place open / no part patch / spring open / invalid | 0.35 / 0.04 / 0.09 / 0.05 | no |
+| W: place settles | 0.65 | no |
+| **W: place open** | 0.20 | **yes** |
+| W: no part patch / spring open / invalid | 0.03 / 0.07 / 0.05 | no |
+| S bonds the middle, W a ring, on all meshes | 0.95 | **yes** |
+| S's patch tears completely by 100 ns on R/64 | 0.55 | **no** (0.92 left) |
+| neither settles | 0.2 | no |
+
+### 87.6 Shown and not shown
+
+- **Shown:** on the slice at 600 m/s, with Y' = 0.091 and full strength, the stretch rule bonds the same places on R/32 and R/64 within 0.064 of the patch, and the bond holds alike.
+- **Not shown:** that the place settles for another limit (87.1, item 1 speaks against it for limits just below); that it settles on finer meshes; that S's bond tears alike, because on R/32 and R/64 none tears; other speeds, other strengths, friction.
+- **Suggested before the sphere, not run:** S at Y' 0.085 on R/32 and R/64. It would turn the estimate of 87.1 into a result.
+- **A slice is not a sphere.** On the sphere the edge carries more area and the surface stretches in two directions.
+- A statement about this calculation, not about aluminium. Strength law, bond rule, limits and toughness are assumptions.
+
+**Files:** `results/bond_place_{preflight.md,rungs,runs,choice,map,class,summary,steps,sensitivity,points,motion,force,flow,state,outline}.csv`, two pictures. Code (branch `cs14-bondpt`): `decks/bp_cs36.py`, `scripts/bp_{eng,rungs,run,post,plot,plot_a,sens,edge,clip}.py` and `bp_*.sh`; rule `scripts/bond_place_rule.py`, unchanged.
+`bp_post.py` and `bp_plot.py` were written after the maps of stage B and before the R/64 runs ended; `bp_sens.py` came after the class.
+**Read:** the task with the answer on D3, the spec, problem-formalism 8(s), own rows, §85, §86. No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not edited. **Stopped.**
