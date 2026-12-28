@@ -5,7 +5,7 @@ Earlier versions: docs/handoff-archive.md (verbatim copies, the latest from 2026
 **Start the next session with:** "Read docs/HANDOFF.md." Then read **docs/REVIEW-BRIEF.md** (orientation: goals,
 rules, what converges, what was tried, open questions), docs/STATUS.md (top) and the newest DECISIONS entries.
 
-Branch: `claude/exciting-fermi-qy077p` (`main` holds the state of 2026-12-26, PR 1; after each finished step the cloud session offers Peter a pull request, merged with a merge commit; WSL A opens none). Two sessions may write:
+Branch: `claude/exciting-fermi-qy077p` (`main` holds the state of 2026-12-28, PR 2; after each finished step the cloud session offers Peter a pull request, merged with a merge commit; WSL A opens none). Two sessions may write:
 `git fetch` and fast-forward before every commit; never force-push. WSL results arrive on `coldspray/opencourant-sph`
 and are merged into this branch, then verified from the committed rows.
 
@@ -61,7 +61,7 @@ and are merged into this branch, then verified from the committed rows.
 | Session | Where | Open task |
 |---|---|---|
 | Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §84 merged and recomputed; §84.12 merged and recomputed; slice bond check drafted (`docs/research/slice-bond-check-2026-12-25.md`, second version with sticking bonds from first contact), **done: §85 merged and recomputed, "settles, one-sided"** (forms and holds alike; no bond tears on R/64, so tearing not shown to settle); **bond limit check done: §86 merged and recomputed, "settles", but "not in its course"** (`docs/research/bond-limit-check-2026-12-26.md`: limit 0.791 / 0.585 / 0.538 of the metal's strength; opening-only damage; when the outer part tears still differs by 35 ns); **next proposed, Peter decides: which places bond**, rule `scripts/bond_limit_rule.py` |
-| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | 2026-12-24-c stage A done (§84: spring open, by 0.0004); 2026-12-25-a done (§84.12); 2026-12-25-b done (slice bond check, §85); 2026-12-26-a done (bond limit check, §86); **2026-12-28-a open (bond place check: which places bond; stretch rule decides, sliding is the comparison; §87)** |
+| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | 2026-12-24-c stage A done (§84: spring open, by 0.0004); 2026-12-25-a done (§84.12); 2026-12-25-b done (slice bond check, §85); 2026-12-26-a done (bond limit check, §86); **2026-12-28-a open (bond place check: which places bond; stretch rule decides, sliding is the comparison; §87)**; **stopped at rung D3** (engine flaw in the inside test, not the spec); modeller's answer in `docs/research/tasks/wsl-a.md`, waits for Peter to pass it on |
 | WSL B | — | none open |
 
 ## Open for Peter
