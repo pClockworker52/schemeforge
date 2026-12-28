@@ -76,6 +76,7 @@ and are merged into this branch, then verified from the committed rows.
 - **Deferred review (Peter, 2026-12-28): what would have been the most direct path to today's model?** Do it once the place of the bond is settled or refuted. Dates checked so far: rate dependence as the cure for mesh dependence is in the literature note of
   2026-11-07 (Needleman 1988); two of the methods read by 2026-11-13 use a strength law with high-rate hardening (PTW); the quads, a second method, failed earlier with every refinement (§8, §25, by 2026-11-17); "C = 0.001 cannot set a width" was written on 2026-11-22;
   rate resistance was first run on 2026-12-23 (§79, §80).
+  **Earlier still:** CS-13 (2026-11-04) named the missing length scale as the problem and, as its counter-mechanism, "the regularising scale is mechanical (rate sensitivity, inertia)". Conduction was refuted on 2026-11-05 (§13); the named alternative was not run next.
 - Parked: CS-26 (2026-12-14, opening does not converge), CS-25 (2026-11-28, not scorable), CS-20 (2026-11-24), CS-14/14b.
 - Supported: CS-22b (§31; caveat DECISIONS 2026-11-23).
 - Retired: CS-20b (2026-12-02, superseded by CS-20c), CS-12.
