@@ -61,12 +61,11 @@ and are merged into this branch, then verified from the committed rows.
 | Session | Where | Open task |
 |---|---|---|
 | Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §84 merged and recomputed; §84.12 merged and recomputed; slice bond check drafted (`docs/research/slice-bond-check-2026-12-25.md`, second version with sticking bonds from first contact), **done: §85 merged and recomputed, "settles, one-sided"** (forms and holds alike; no bond tears on R/64, so tearing not shown to settle); **bond limit check done: §86 merged and recomputed, "settles", but "not in its course"** (`docs/research/bond-limit-check-2026-12-26.md`: limit 0.791 / 0.585 / 0.538 of the metal's strength; opening-only damage; when the outer part tears still differs by 35 ns); **next proposed, Peter decides: which places bond**, rule `scripts/bond_limit_rule.py` |
-| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | 2026-12-24-c stage A done (§84: spring open, by 0.0004); 2026-12-25-a done (§84.12); 2026-12-25-b done (slice bond check, §85); 2026-12-26-a done (bond limit check, §86); none open |
+| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | 2026-12-24-c stage A done (§84: spring open, by 0.0004); 2026-12-25-a done (§84.12); 2026-12-25-b done (slice bond check, §85); 2026-12-26-a done (bond limit check, §86); **2026-12-28-a open (bond place check: which places bond; stretch rule decides, sliding is the comparison; §87)** |
 | WSL B | — | none open |
 
 ## Open for Peter
 
-- **Freeze or change:** the draft `docs/research/bond-place-check-2026-12-28.md` (which places bond; stretch is the main case, sliding without friction the comparison, no friction parameter: Peter, 2026-12-28).
 - The 11 held-out PDFs for the CS-20c test; the calibration PDFs not yet obtained (pdf-wishlist-2026-12-04.md).
 - The upstream `quadtemp` fix (goal 1, tier 1).
 - Later: Phase 7 (Arena 2 search) against further cold-spray work.

@@ -1,6 +1,6 @@
-# Bond place check, 2026-12-28: which places bond on the thin slice, and does that settle? (draft)
+# Bond place check, 2026-12-28: which places bond on the thin slice, and does that settle? (frozen)
 
-Status: **DRAFT, not frozen.** `kind = check`. No hunch, no budget slot. Asked for by Peter, 2026-12-28: "Draft the test on which places bond". Friction was added at Peter's request, tried, and taken out again: "Take friction out and make stretch the main case". Follows the bond limit check (§86).
+Status: **Frozen 2026-12-28 (Peter: "Freeze it and write the prompt for WSL A"), as drafted in 3535640.** At the freeze only the trials of section 8 had been run, none on R/64. `kind = check`. No hunch, no budget slot. Asked for by Peter, 2026-12-28: "Draft the test on which places bond". Friction was added at Peter's request, tried, and taken out again: "Take friction out and make stretch the main case". Follows the bond limit check (§86).
 
 ## In plain words
 

@@ -270,7 +270,7 @@ Per bond point (eq. 12a) and per area. n = normal of the block facet, d = vector
 | 34 | **Opening:** g_n = g − g_b, g_b = smallest max(0, g) since bonding; κ = largest g_n so far; d₀ = σ_B/k. **Share left** S = 1 for κ ≤ d₀, else (δ_c − κ)/(δ_c − d₀). **Pull** along n: k g_n for κ ≤ d₀, else S σ_B g_n/κ. **Shear,** pressed or open: elastic with k up to **S σ_B/√3,** then it slides at that stress. Shear never changes κ. κ ≥ δ_c: torn for good | **read in source** (as eq. 33); coupons C2, C4 (within 0.4 %) |
 | 35 | **Work to tear:** G_c = ½ σ_B δ_c per area at constant strength; the sliding work is booked apart | area under eq. 34; coupons C2 to C4 (0.9997) |
 | 36 | **Limit:** φ* = the φ at which half of the strength is left at the end (share Σ`left`/Σ`form` = 0.5) | definition (bond-limit-check spec, section 2) |
-| 37 | **Candidate S, stretch:** a point bonds once Y = 1 − A₀/A exceeds Y′ on **both** surfaces, then with full strength (not with f_B of eq. 12) | **trial only,** modeller's scratch build, R/16 and R/32; main case of the bond place check (draft) |
+| 37 | **Candidate S, stretch:** a point bonds once Y = 1 − A₀/A exceeds Y′ on **both** surfaces, then with full strength (not with f_B of eq. 12) | **trial only,** modeller's scratch build, R/16 and R/32; main case of the bond place check (frozen 2026-12-28) |
 | 38 | **Candidate W, sliding:** a point bonds once w = ∫ \|v_t\| dt, taken while g ≤ 0.2 s, exceeds w′ | **trial only,** as eq. 37 |
 
 §85 differs from eq. 34: the opening counted from the gap at bonding, and sliding while open used the bond up as well.
