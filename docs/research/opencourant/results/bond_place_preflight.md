@@ -102,3 +102,17 @@ The two cases run at the same time and do not see each other.
 
 - The smaller of the two stretches is noisy from facet to facet. If neighbouring points of one bin bond and others do not, `form` shows it as a part-filled bin; it is not smoothed.
 - W measures against the material spot opposite. If the cylinder rolls, that is sliding too.
+
+## J. Rung D3 fails: finding (added 2026-12-28, after the rung rows, before stage A)
+
+Engine 6b187312d. D2, D4, D5, D6 pass. **D3 fails:** 3449 points bond within 2 % of w', 111 bond late (up to 0.74 instead of 0.60 um), and 48 that had to bond do not. Rows: `bond_place_rungs.csv`.
+
+- **What happens:** the path of these points stands still while they cross one partner facet, although they touch. 0.6 % of the records of points inside the contact are concerned.
+- **First guess, refuted:** points exactly on an edge between two partner facets. They lie 0.04 um (median) from the nearest edge.
+- **Cause:** the test "point inside the overlap" in `point_test` runs along the sides of the clipped polygon. Where edges of the two facets coincide, clipping leaves a side about 1e-22 m long. Its direction is rounding, and it can reject points in the middle of the overlap.
+  A replica in Python misses 0.26 % of the covered points on the D3 blocks, always at such a side (`bp_clip.py`).
+- **It can happen on the slice too:** cylinder and block share the edges at the two faces of the slice. Replica on the start geometry, block shifted at random: 0.20 % (R/16) and 0.25 % (R/32) of the covered points at any moment.
+- **Older than this task:** the test is unchanged from 970e6adce. In sections 85 and 86 a point hit by it is only found later, once the pair of facets changes. The effect there has not been measured.
+- **Proposed, not built:** with one of the three new keys, test the point directly against the partner facet (its three weights there >= 0); it lies in its own facet anyway. In the replica this finds every point of D3 exactly once. Without the keys the old statements stay. Then a new build and all rungs D1 to D7 again.
+
+Stopped here as the task says; Peter decides.
