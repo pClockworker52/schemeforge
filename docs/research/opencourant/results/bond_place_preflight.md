@@ -116,3 +116,10 @@ Engine 6b187312d. D2, D4, D5, D6 pass. **D3 fails:** 3449 points bond within 2 %
 - **Proposed, not built:** with one of the three new keys, test the point directly against the partner facet (its three weights there >= 0); it lies in its own facet anyway. In the replica this finds every point of D3 exactly once. Without the keys the old statements stay. Then a new build and all rungs D1 to D7 again.
 
 Stopped here as the task says; Peter decides.
+
+## K. Fix and second pass of the rungs (2026-12-28, answer of the modeller passed on by Peter)
+
+- **Engine e693ed270** (`cs34-bondplace`): with one of the three keys a point is inside if its three weights in the partner facet are all >= -1e-9. Without the keys the old statements run.
+- **Counter:** `.place` (now version 2) holds the number of point-cycles that touch and of those the number the old polygon test misses. Only points not yet bonded are tested, so only they are counted. A point found in two partner facets in one cycle counts once, and as missed only if the old test finds it in neither. Both numbers stand in the run rows.
+- **Rows:** the new rung rows carry `[e693ed270]` in the case name, the two D7 runs `-b2`. The rows of 6b187312d stay. The two runs of the old engine for D1 are the same as in the first pass.
+- **D3:** all 3608 points that must bond do, 0.05 % off. The old test would have missed 0.53 % of the point-cycles there.
