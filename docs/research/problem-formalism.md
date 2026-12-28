@@ -10,6 +10,7 @@ only if every equation is checked). Each equation carries a status:
 **Updated 2026-12-23** (section 6): the table now describes the facet contact, the bond points and the spring as they run today;
 readings (d), (h) and (i) are corrected. Older wording is struck through or marked.
 **Section 7, same day: the rate laws of the 2D checks (§79, §80, heat check),** with heat and what they change.
+**Section 8, 2026-12-28: the bond as it runs today (§85, §86)** and the two candidate rules for which places bond. It replaces eq. 12 and 12a for the slice runs.
 
 Checks run in the cloud: `scripts/formalism_check.py` (sympy and scipy; output quoted in §3).
 
@@ -62,7 +63,7 @@ onset for most of its length. JC's rate term (C = 0.001) gives far too little vi
 With a length ℓ in eq. 7 (ε̄ − ℓ²∇²ε̄ = ε_p), the band width becomes about ℓ and fields read
 q(…; ℓ/R, s/ℓ): convergent as s/ℓ → 0 but dependent on ℓ/R.
 
-**(c) The bond boundary is a crack tip.** Where bonded meets unbonded, the boundary of the bonded patch is the tip
+**(c) The bond boundary is a crack tip.** *(With today's bond numbers the tearing zone is as large as the particle, section 8(s).)* Where bonded meets unbonded, the boundary of the bonded patch is the tip
 of an interface crack. For a power-law hardening material (σ ∝ ε_pⁿ, N = 1/n) the near-tip fields are HRR-type:
 σ ∼ r^(−1/(N+1)), ε ∼ r^(−N/(N+1)) (textbook: Hutchinson 1968; Rice & Rosengren 1968; not re-derived; interface and
 dynamic corrections ignored). For n = 0.183: **σ ∼ r^(−0.155), ε ∼ r^(−0.845)**. (Corrected from the chat, where the
@@ -80,13 +81,13 @@ meshes are not in that regime yet, or the slip itself is unresolved. (Reasoning,
 v_cr per material and condition. With fewer independent observations than parameters a fitted law predicts nothing.
 Tang's strength-versus-radius profile adds a function of r per impact. (Counting argument.)
 
-**(f) The bond is weakest where it forms.** Eq. 12 sets σ_B ∝ σ_y(T), and eq. 7 sets σ_y → 0 as T → T_m. The 2D edge
+**(f) The bond is weakest where it forms.** *(Section 8: the strength is no longer frozen, and nothing melts at 600 and 800 m/s with today's law, §83.)* Eq. 12 sets σ_B ∝ σ_y(T), and eq. 7 sets σ_y → 0 as T → T_m. The 2D edge
 exceeds T_m in the §25 window (§33). So the law makes bonds weakest at the hot jetting edge, where the clean, hot
 metal is thought to bond. Qualifier (§35): below T_m an existing bond weakens with σ_flow; at T ≥ T_m σ_B is frozen at its last positive value
 and no new bond can form there. That is a modelling choice in cs12, not physics, and worth questioning before any
 further bond-law work.
 
-**(g) Bonded pairs do not stick under compression** (§35, eq. 12). A bonded pair carries cohesive traction only while
+**(g) Bonded pairs do not stick under compression** (§35, eq. 12). *(No longer so: eq. 34.)* A bonded pair carries cohesive traction only while
 it is open (g > 0). Under contact pressure it transmits no shear, and its tangential opening δ_t keeps accumulating.
 When it reopens, δ = √(g² + |δ_t|²) includes the whole slip. During jetting the interface slides by up to microns
 while compressed, so a bond formed in compression may reopen with δ ≫ δ_c and fail at once, for any δ_c below the
@@ -253,3 +254,42 @@ longer scales with the particle size alone (V/(D R) contains R).
 | Does it survive heat? | yes on quads at 600 and 800 m/s, H1 and H2, confirmed on R/256; largest temperature 733 K, nothing melts (§81). Not shown at speeds where metal melts |
 | In the particle code? | yes on the thin slice with L, no heat: settles at 600 and 800 m/s within 1.7 % of the quads on R/64, three meshes (§82). With heat (H1): yes, within 2.3 % (§83); the outermost particle layer gets too hot. Sphere: **open**; §84 at 600 m/s "spring open" by 0.0004, gap falls to 0.15 on R/32, then "spring decides" (§84.12); spring effect on R/32 0.011, u 14–15 % off, not shown to arrive. A bond on the slice under this law (whatever touches bonds): forms and holds alike on R/32 and R/64 (steps 0.000 and 0.025, §85); the strength at which it lets go settles (opening-only damage: 0.791 / 0.585 / 0.538 of the flow stress, last step 0.085, §86); **the course of tearing does not** (11 ns between R/32 and R/64); which places bond: **open** |
 | For a sphere, with a bond? | **open**, not built |
+
+## 8. The bond today (2026-12-28): law, and which places bond
+
+Added at Peter's request ("Is our formalism markdown up to date?"). It was not: the results were entered, the bond equations were not.
+
+**In plain words:** a spot on the block's surface bonds to the spot of the particle it touches. Pulling it apart uses the bond up; sliding shears the metal but does not harm the bond.
+
+Per bond point (eq. 12a) and per area. n = normal of the block facet, d = vector between the two bonded spots, g = d·n, d_t = tangential part, k = k_p of eq. 10a, δ_c = opening at which the bond is gone.
+
+| # | Equation | Status |
+|---|---|---|
+| 32 | **Forms** once, when g ≤ 0.2 s. In §85 and §86 no other condition ("whatever touches, bonds"); Y′ and p_E of eq. 12 are switched off | set-up of §85, §86 (`bond.gap_tol`) |
+| 33 | **Strength:** σ_B = φ × current flow stress (eq. 29, smaller of the two sides), followed all the time, 0 < φ ≤ 1 | **read in source** (`hvi_facet.F90` at 970e6adce, `patches_cs32`); coupon C3 |
+| 34 | **Opening:** g_n = g − g_b, g_b = smallest max(0, g) since bonding; κ = largest g_n so far; d₀ = σ_B/k. **Share left** S = 1 for κ ≤ d₀, else (δ_c − κ)/(δ_c − d₀). **Pull** along n: k g_n for κ ≤ d₀, else S σ_B g_n/κ. **Shear,** pressed or open: elastic with k up to **S σ_B/√3,** then it slides at that stress. Shear never changes κ. κ ≥ δ_c: torn for good | **read in source** (as eq. 33); coupons C2, C4 (within 0.4 %) |
+| 35 | **Work to tear:** G_c = ½ σ_B δ_c per area at constant strength; the sliding work is booked apart | area under eq. 34; coupons C2 to C4 (0.9997) |
+| 36 | **Limit:** φ* = the φ at which half of the strength is left at the end (share Σ`left`/Σ`form` = 0.5) | definition (bond-limit-check spec, section 2) |
+| 37 | **Candidate S, stretch:** a point bonds once Y = 1 − A₀/A exceeds Y′ on **both** surfaces, then with full strength (not with f_B of eq. 12) | **trial only,** modeller's scratch build, R/16; in no spec yet |
+| 38 | **Candidate W, sliding:** a point bonds once w = ∫ \|v_t\| dt, taken while g ≤ 0.2 s, exceeds w′ | **trial only,** as eq. 37 |
+
+§85 differs from eq. 34: the opening counted from the gap at bonding, and sliding while open used the bond up as well.
+
+**(s) Fracture energy: included, but strength matters more.** Eq. 35 is the fracture energy. Whether energy or strength decides depends on the length of the zone in which the bond gives way (textbook form: Hillerborg, Dugdale-Barenblatt; not re-derived):
+
+ℓ_z ≈ E′ G_c/σ_B² = E′ δ_c/(2 σ_B).
+
+With E′ about 77 GPa, δ_c 63 nm: **9 µm** at 285 MPa (φ = 1) and **16 µm** at 153 MPa (φ* on R/64). The particle's radius is 10 µm. So the zone is as large as the bond, and the methods for a sharp crack (J-integral, energy release rate at the tip) do not apply.
+- It fits §86: with four times the energy (δ_c 250 nm) the limit falls to 0.44–0.85 of its value, not to 0.25.
+- It also means that the zone is well resolved (50 to 100 spacings on R/64). The singular fields of (c) are cut off at ℓ_z.
+- With a much smaller δ_c or a much larger σ_B this changes.
+
+**Energy as the trigger for bonding** (a moving edge as a crack tip) is a different idea. Its input, the energy that reaches the interface layer, did not settle in the block (§45, old strength law).
+
+**(t) What decides the place.** In the trials on R/16:
+- Eq. 37 bonds the **middle,** where the stretch is largest. Same as §26.
+- Eq. 38 bonds a **ring:** by symmetry w = 0 on the axis, so for any w′ > 0 the middle stays free.
+- **Both inputs settle better than before, but less well than u.** Unbonded slice, H1, 600 m/s, step R/32 to R/64: stretch 0.082, slip 0.069 (§83.6). With the old law neither settled (§27, §49, §61). That slip is a displacement at the end of the impact, not the path w.
+- **Open:** whether the bonded place itself settles once the bond acts on the flow, what Y′ and w′ are, and whether either rule is right for real aluminium.
+
+**(u) Identifiability, recounted.** Assumed today: the strength law (D), φ, δ_c, and Y′ or w′ for the place. None is measured for our case. Until then, results are statements about the calculation.
