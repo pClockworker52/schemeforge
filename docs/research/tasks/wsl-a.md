@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-28-a (open; spec frozen 2026-12-28): bond place check
+## Task 2026-12-28-a (done 2026-12-28, §87: S "place settles", but only just at this limit; W "place open"; spec frozen 2026-12-28): bond place check
 
 **Basis:** spec [../bond-place-check-2026-12-28.md](../bond-place-check-2026-12-28.md) (frozen as drafted in 3535640). The spec holds over the task. Never edit the spec. No friction before bonding, no 800 m/s, no sphere.
 
