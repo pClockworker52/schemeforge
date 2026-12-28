@@ -170,3 +170,14 @@ strength; that is allowed and every choice is a row.
 Seen before this amendment: the shares of stage A listed above, no share of φ = 0.837, nothing on R/64.
 
 **Noted, not changed:** the preflight's point C (after sliding, a tilted or curved surface shows an apparent opening of nanometres to tens of nanometres, against δ_c = 63 nm). It is reported at φ_h as planned there. If it is above 10 % of δ_c in the median of any bin that decides the class, say so next to the class.
+
+## Result (2026-12-28, §86; class recomputed by the modeller from `bond_limit_ladder.csv` and `bond_limit_map.csv`: same)
+
+- **Class: "settles".** Limit φ on R/16 / R/32 / R/64: 0.791 / 0.585 / **0.538**, steps 0.301 / **0.085** (limit 0.12). Formed patch 0.023 / 0.002, strength left at φ_h 1.000 / 0.060, spring guard 0.004 / 0.030. No creeping run.
+- **Second reading: "not in its course"** (5.4 / 11.4 ns against 1 ns). At φ_t = 0.468 the middle tears at 47 to 48 ns on both fine meshes; beyond 0.7 R it tears at 50 to 52 ns on R/32 and at 86 ns on R/64.
+- **How firm (modeller, after the class):** the brackets allow a last step of 0.046 to 0.124. The 50 % line for "holds" is a choice. Limits interpolated at other lines: steps R/32 to R/64 0.08 / 0.07 / 0.07 / 0.07 / 0.08 / 0.11 / 0.12 at 20 / 30 / 40 / 50 / 60 / 70 / 75 %. So the class does not hang on 50 %, but it would be lost at 75 % (0.121).
+- **What the rule missed (modeller):** φ_h comes from R/32 and lies below R/16's limit, so the bond is torn there and "the step must fall" is met for free (1.000 to 0.060). Only the bound of 0.10 tests the map. The class is not rewritten.
+- **Shown:** on the slice at 600 m/s, with whatever touches bonding and only the opening damaging, a bond forms alike, holds alike, and lets go at nearly the same strength on R/32 and R/64.
+- **Not shown:** the same course of tearing; the limit on finer meshes (it fell at every step); other speeds; the sphere; anything about real aluminium.
+- **Prediction:** "settles" had 0.33; "lower on finer meshes" (0.75) right; "also in its course" (0.6) wrong.
+- **CS-26 stays parked** until Peter decides.

@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-26-a (open; spec frozen 2026-12-26): bond limit check
+## Task 2026-12-26-a (done 2026-12-28, §86: "settles", not in its course; spec frozen 2026-12-26): bond limit check
 
 **Basis:** spec [../bond-limit-check-2026-12-26.md](../bond-limit-check-2026-12-26.md) (frozen as drafted in 6476284). The spec holds over the task. Never edit the spec. No start time, no stretch limit, no friction where nothing is bonded, no 800 m/s.
 **Amendment 1** (end of the spec) holds: torn is torn, "holds" is judged at 100 ns on every mesh, all further runs go to 100 ns.
