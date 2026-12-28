@@ -270,7 +270,7 @@ Per bond point (eq. 12a) and per area. n = normal of the block facet, d = vector
 | 34 | **Opening:** g_n = g − g_b, g_b = smallest max(0, g) since bonding; κ = largest g_n so far; d₀ = σ_B/k. **Share left** S = 1 for κ ≤ d₀, else (δ_c − κ)/(δ_c − d₀). **Pull** along n: k g_n for κ ≤ d₀, else S σ_B g_n/κ. **Shear,** pressed or open: elastic with k up to **S σ_B/√3,** then it slides at that stress. Shear never changes κ. κ ≥ δ_c: torn for good | **read in source** (as eq. 33); coupons C2, C4 (within 0.4 %) |
 | 35 | **Work to tear:** G_c = ½ σ_B δ_c per area at constant strength; the sliding work is booked apart | area under eq. 34; coupons C2 to C4 (0.9997) |
 | 36 | **Limit:** φ* = the φ at which half of the strength is left at the end (share Σ`left`/Σ`form` = 0.5) | definition (bond-limit-check spec, section 2) |
-| 37 | **Candidate S, stretch:** a point bonds once Y = 1 − A₀/A exceeds Y′ on **both** surfaces, then with full strength (not with f_B of eq. 12) | **trial only,** modeller's scratch build, R/16; in no spec yet |
+| 37 | **Candidate S, stretch:** a point bonds once Y = 1 − A₀/A exceeds Y′ on **both** surfaces, then with full strength (not with f_B of eq. 12) | **trial only,** modeller's scratch build, R/16 and R/32; main case of the bond place check (draft) |
 | 38 | **Candidate W, sliding:** a point bonds once w = ∫ \|v_t\| dt, taken while g ≤ 0.2 s, exceeds w′ | **trial only,** as eq. 37 |
 
 §85 differs from eq. 34: the opening counted from the gap at bonding, and sliding while open used the bond up as well.
@@ -290,6 +290,7 @@ With E′ about 77 GPa, δ_c 63 nm: **9 µm** at 285 MPa (φ = 1) and **16 µm**
 - Eq. 37 bonds the **middle,** where the stretch is largest. Same as §26.
 - Eq. 38 bonds a **ring:** by symmetry w = 0 on the axis, so for any w′ > 0 the middle stays free.
 - **Both inputs settle better than before, but less well than u.** Unbonded slice, H1, 600 m/s, step R/32 to R/64: stretch 0.082, slip 0.069 (§83.6). With the old law neither settled (§27, §49, §61). That slip is a displacement at the end of the impact, not the path w.
+- **Added the same day: eq. 38 needs an unknown.** w depends on the resistance to sliding before bonding, which is zero here. With half or all of the metal's shear strength as resistance, w falls with every finer mesh (bond place check, section 8). Eq. 37 has no such input and is the main case of that check.
 - **Open:** whether the bonded place itself settles once the bond acts on the flow, what Y′ and w′ are, and whether either rule is right for real aluminium.
 
 **(u) Identifiability, recounted.** Assumed today: the strength law (D), φ, δ_c, and Y′ or w′ for the place. None is measured for our case. Until then, results are statements about the calculation.
