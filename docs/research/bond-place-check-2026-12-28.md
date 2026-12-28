@@ -1,6 +1,6 @@
 # Bond place check, 2026-12-28: which places bond on the thin slice, and does that settle? (draft)
 
-Status: **DRAFT, not frozen.** `kind = check`. No hunch, no budget slot. Asked for by Peter, 2026-12-28: "Draft the test on which places bond", "Add the friction check to the draft". Follows the bond limit check (§86).
+Status: **DRAFT, not frozen; case WF is being revised (section 8, last point).** `kind = check`. No hunch, no budget slot. Asked for by Peter, 2026-12-28: "Draft the test on which places bond", "Add the friction check to the draft". Follows the bond limit check (§86).
 
 ## In plain words
 
@@ -133,7 +133,8 @@ Modeller's scratch build, 600 m/s, δ_c 63 nm, full strength. Patch counted up t
 - **Friction moves the ring outwards:** 0.35 of the patch at the same limit (0.29 with μ 0.3). **The coefficient matters little:** μ 0.3 against the largest possible 0.08, because the pressure is so high that the metal's own strength is the limit over much of the contact.
 - **In the 0.2 µm run on R/16 a few spots bonded at 43 and 63 ns,** long after the impact. Hence the last moment to bond.
 - **Not checked in the trials:** the energy balance with friction, and the friction law on blocks (D5, D6 do that).
-- **Still running at the time of writing,** to be added before the freeze: stretch 0.091 on R/32; sliding 0.2 µm with the largest friction on R/32.
+- **Added later the same day, R/32:** stretch 0.091: middle, 0.49 R (R/16: 0.42). Sliding 0.2 µm with the largest friction: ring, **0.32 R; 0.63 to 0.96 R, against 0.50 R; 0.40 to 0.93 R on R/16. Not the same ring.**
+- **Under investigation, so not ready to freeze:** with friction at the metal's full strength it may be undecided whether the surfaces slide or the topmost layer shears (in the first 14 ns the surfaces do about five times more friction work per area on R/16). Runs without bonding, at no, half and full friction, are under way. Case WF will probably change.
 
 **Read before the draft:** these, and all of §83 and §86. From §83's unbonded runs the patch was estimated by applying a limit afterwards. Bonded half-width R/16 / R/32 / R/64: stretch above 0.20: 0.760 / 0.794 / 0.723 R; slid **displacement** above 0.04 R: 0.535 / 0.641 / 0.639 R. That is without the bond acting back and without friction, and displacement is not the path w. **Nothing on R/64 has been run with either rule.**
 
