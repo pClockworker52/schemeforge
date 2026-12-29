@@ -5,6 +5,17 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-29-a (open; spec frozen 2026-12-29): bond place limits check
+
+**Basis:** spec [../bond-place-limits-check-2026-12-29.md](../bond-place-limits-check-2026-12-29.md) (frozen as drafted in 975d67e). The spec holds over the task. Never edit the spec. No new code in the engine, no further limit, no 800 m/s, no sphere.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Rungs E1 and E2** with engine e693ed270: planted classes of `scripts/bond_place_limits_rule.py`; every deck against §87's deck of the same mesh and alpha (only `bond.Yp`, the end time and the run name differ). Rows committed before any run. If one fails, stop and ask.
+3. **Step A** (6 runs to 32 ns): Y' 0.085 and 0.100 on R/16, on R/32, and on R/32 at alpha 1.25. Validity rows committed before a map is read. **Stop and ask** if a run is invalid, if alpha 1.25 moves a patch by more than 0.10, or if less than 0.2 or more than 0.8 of the contact bonds on R/32.
+4. **Step B** (2 runs to 32 ns): Y' 0.085 and 0.100 on R/64, side by side. Validity rows committed before the maps are read.
+5. **Class** with `scripts/bond_place_limits_rule.py`; next to it the class by §87's rule (with the condition 0.8 x). Then the reported items (section 6), with one picture: patch and stretch of both surfaces at 0.085, 0.091 (§87) and 0.100 on R/32 and R/64.
+6. **Short write-up §88:** deviations first, rungs, class, outcome row, prediction against result, what was read. Push and stop.
+
 ## Task 2026-12-28-a (done 2026-12-28, §87: S "place settles", but only just at this limit; W "place open"; spec frozen 2026-12-28): bond place check
 
 **Basis:** spec [../bond-place-check-2026-12-28.md](../bond-place-check-2026-12-28.md) (frozen as drafted in 3535640). The spec holds over the task. Never edit the spec. No friction before bonding, no 800 m/s, no sphere.

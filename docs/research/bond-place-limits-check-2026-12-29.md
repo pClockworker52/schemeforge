@@ -1,6 +1,6 @@
-# Bond place limits check, 2026-12-29: does the bonded place still settle when the stretch limit is a little lower or higher? (draft)
+# Bond place limits check, 2026-12-29: does the bonded place still settle when the stretch limit is a little lower or higher? (frozen)
 
-Status: **DRAFT, not frozen.** `kind = check`. No hunch, no budget slot. Asked for by Peter, 2026-12-29: "Draft it". Follows the bond place check (§87).
+Status: **Frozen 2026-12-29 (Peter: "Freeze it and write the prompt for WSL A"), as drafted in 975d67e.** At the freeze nothing had been run on R/64 at another limit. Two further scratch runs on R/32 (Y′ 0.074 and 0.110) were under way and unread. `kind = check`. No hunch, no budget slot. Asked for by Peter, 2026-12-29: "Draft it". Follows the bond place check (§87).
 
 ## In plain words
 
