@@ -5,7 +5,38 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-28-a (open; spec frozen 2026-12-28): bond place check
+## Task 2026-12-29-b (open; spec frozen 2026-12-29): sphere bond check
+
+**Basis:** spec [../sphere-bond-check-2026-12-29.md](../sphere-bond-check-2026-12-29.md) (frozen as drafted in d6a96ae). The spec holds over the task. Never edit the spec. Engine e693ed270 as it is: no new code in the engine, no other limit, no other toughness than named, no 800 m/s.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight note,** committed before any run: deck lines, memory, disk and time for R/32 to 60 ns; where each quantity of section 4 and each reported item of section 9 comes from. If the engine's output does not hold one of them, or the spec is unclear or wrong, stop and ask; no workaround.
+3. **Rungs F1 to F6.** F4 runs as long as S8-5-600; for F5 22 ns are enough (no bond forms after 21.08 ns). **F6's 2D map is committed before any bonded run of stage A.** F5 is a bonded run: read from it only the area that lies elsewhere between the two time steps. If a rung fails, stop and ask.
+4. **Stage A** (to 60 ns): R/8 and R/16 at 500 nm; R/16 at 500 nm with alpha 1.25; reported only: R/16 at 250 nm. Run and validity rows, with the engine's misses, are committed before a patch is read. **Stop and ask Peter** if a run is invalid, if alpha 1.25 moves the patch on R/16 by more than 0.10, or if the misses exceed 0.1 % of the touching points. A torn bond on R/16 is no reason to stop.
+5. **Stage B:** R/32 at 500 nm to 60 ns, 24 threads, alone on the machine (about 16 h, 13 to 16 GB). Save restart files on the way if the engine offers them. Run and validity rows are committed before the patch is read.
+6. **Class** with `scripts/sphere_bond_rule.py`: place first (decides), then the hold. Then the reported items (section 9), with one picture: the 2D map and the patches on R/8, R/16 and R/32, and the stretch of both surfaces against the quads.
+7. **Short write-up §89:** deviations first, rungs, classes, outcome row, prediction against result, what was read. Push and stop.
+
+**Answer to the three points of the preflight note** (ba4a4d5; modeller 2026-12-29, valid once Peter passes it on): amendment 1 at the end of the spec.
+
+1. F4 with `bond.Yp` 0.999: yes.
+2. A256-600 for the 2D map, A128-600 and A256-600 for F6: yes. The name in the spec was the modeller's error.
+3. Reading A, made tighter: gap at most 0.1 spacings, in two frames in a row, with the engine's own projection; stop only above 0.1 % **and** more than 2 points. The engine's counter is reported only.
+
+Name amendment 1 in §89 under "deviations". Then go on with the rungs.
+
+## Task 2026-12-29-a (done 2026-12-29, §88: "firm above only"; spec frozen 2026-12-29): bond place limits check
+
+**Basis:** spec [../bond-place-limits-check-2026-12-29.md](../bond-place-limits-check-2026-12-29.md) (frozen as drafted in 975d67e). The spec holds over the task. Never edit the spec. No new code in the engine, no further limit, no 800 m/s, no sphere.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Rungs E1 and E2** with engine e693ed270: planted classes of `scripts/bond_place_limits_rule.py`; every deck against §87's deck of the same mesh and alpha (only `bond.Yp`, the end time and the run name differ). Rows committed before any run. If one fails, stop and ask.
+3. **Step A** (6 runs to 32 ns): Y' 0.085 and 0.100 on R/16, on R/32, and on R/32 at alpha 1.25. Validity rows committed before a map is read. **Stop and ask** if a run is invalid, if alpha 1.25 moves a patch by more than 0.10, or if less than 0.2 or more than 0.8 of the contact bonds on R/32.
+4. **Step B** (2 runs to 32 ns): Y' 0.085 and 0.100 on R/64, side by side. Validity rows committed before the maps are read.
+5. **Class** with `scripts/bond_place_limits_rule.py`; next to it the class by §87's rule (with the condition 0.8 x). Then the reported items (section 6), with one picture: patch and stretch of both surfaces at 0.085, 0.091 (§87) and 0.100 on R/32 and R/64.
+6. **Short write-up §88:** deviations first, rungs, class, outcome row, prediction against result, what was read. Push and stop.
+
+## Task 2026-12-28-a (done 2026-12-28, §87: S "place settles", but only just at this limit; W "place open"; spec frozen 2026-12-28): bond place check
 
 **Basis:** spec [../bond-place-check-2026-12-28.md](../bond-place-check-2026-12-28.md) (frozen as drafted in 3535640). The spec holds over the task. Never edit the spec. No friction before bonding, no 800 m/s, no sphere.
 
@@ -19,6 +50,23 @@ files or this file. Blind-list papers stay closed.
 6. **Stage C** (S and W on R/64, side by side). Validity rows committed before the maps are read.
 7. **Class per case** with `scripts/bond_place_rule.py`; S decides the outcome, W stands next to it. Then the second reading, then the reported items (section 7) with the pictures.
 8. **Write-up §87:** deviations first, rungs, classes, outcome row, prediction against result, what was read. Push and stop.
+
+**Answer to the question on rung D3** (preflight section J, engine 6b187312d; modeller 2026-12-28, valid once Peter passes it on). The spec does not change: D3 stays as written, limit 2 %.
+
+1. **Fix it,** only with one of the three new keys set: the point is inside if its three weights in the partner facet are all at least **-1e-9** (not 0: a point exactly on the edge between two partner facets must not be lost to rounding in both; counting once per cycle and the bonded flag already exclude a double count). Without the keys the old statements run.
+   **One output more, nothing fed back:** per run the number of point-cycles that touch, and of those the number the old polygon test would have missed. So every run on the slice, also R/64, says how often the flaw strikes.
+2. **New build, all rungs D1 to D7 again** as new rows; the rows of 6b187312d stay, with D3 failed. If all seven pass, go straight on to stage A. If one fails, stop and ask. The stops before stage C stay as they are.
+3. **Sections 85 and 86: a note in §87 is enough,** no new runs. Reasons:
+   - The committed maps show no unbonded gap inside the contact in any of the 24 runs with a `form` row (15 in §85, 9 in §86; R/64 included): no point was lost for good.
+   - Lateness, modeller's scratch build (the same old test; R/16, 600 m/s; old and new test side by side to 32 ns; no committed rows):
+
+   | Run | Missed by the old test | Bonded points, old / new | Latest bond through the flaw | Patch |
+   |---|---|---|---|---|
+   | as §86, phi 0.732 | 2 of 478 checks | 476 / 476 | 0.01 ns | identical |
+   | S, Y' 0.091 | 0 of 200 | 200 / 200 | none | identical |
+   | W, w' 0.6 um | 2699 of 1.99 million (0.14 %) | 272 / 272 | 0.7 ns; 11 points by more than 0.1 ns | identical |
+
+   Limits: one mesh, one run each. In §85 and §86 a point is asked once and bonds at once, so the flaw has almost no chance to act; W asks in every cycle.
 
 ## Task 2026-12-26-a (done 2026-12-28, §86: "settles", not in its course; spec frozen 2026-12-26): bond limit check
 

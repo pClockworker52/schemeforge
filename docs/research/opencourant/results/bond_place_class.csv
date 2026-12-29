@@ -1,0 +1,5 @@
+item,case,value,limit,spring,step_16_32,step_32_64,part16,part32,part64,shape16,shape32,shape64,note,share_left16,share_left32,share_left64,left_step_16_32,left_step_32_64
+class,S,place settles,0.091,0.007936507936507978,0.13038548752834453,0.06418918918918862,0.45038167938931295,0.5060240963855421,0.47360000000000035,middle,middle,middle,,,,,,
+second reading,S,holds alike,,,,,,,,,,,,0.0,0.9009272876299091,0.9245027125434716,1.0,0.06267011348072396
+class,W,place open,0.72,0.059829059829059915,0.18742368742368765,0.10351201478743004,0.4847328244274809,0.4717741935483871,0.4328,ring,ring,ring,,,,,,
+second reading,W,tears alike,,,,,,,,,,,the spec uses it only when the class is 'place settles',0.0,0.0,0.0,inf,inf

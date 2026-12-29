@@ -5,7 +5,7 @@ Earlier versions: docs/handoff-archive.md (verbatim copies, the latest from 2026
 **Start the next session with:** "Read docs/HANDOFF.md." Then read **docs/REVIEW-BRIEF.md** (orientation: goals,
 rules, what converges, what was tried, open questions), docs/STATUS.md (top) and the newest DECISIONS entries.
 
-Branch: `claude/exciting-fermi-qy077p` (`main` holds the state of 2026-12-26, PR 1; after each finished step the cloud session offers Peter a pull request, merged with a merge commit; WSL A opens none). Two sessions may write:
+Branch: `claude/exciting-fermi-qy077p` (`main` holds the state of 2026-12-28, PR 2; after each finished step the cloud session offers Peter a pull request, merged with a merge commit; WSL A opens none). Two sessions may write:
 `git fetch` and fast-forward before every commit; never force-push. WSL results arrive on `coldspray/opencourant-sph`
 and are merged into this branch, then verified from the committed rows.
 
@@ -50,6 +50,8 @@ and are merged into this branch, then verified from the committed rows.
   done, next item: `docs/research/sphere-check-2026-12-24.md`, rule `scripts/sphere_rule.py`, reference = axisymmetric quads. R/64 in 3D does not fit WSL A's 23 GB.
 - **Sphere check (§84, §84.12, done 2026-12-25, 600 m/s): "spring open", then "spring decides".** No stage B, no bond work on the sphere until Peter decides. The second class rests on a badly designed condition (modeller's error, spec
   Result): measured is a spring effect of only 1.1 % on R/32. u is 14–15 % off on R/32, slip 56–62 %; the slip error equals the slice's in µm, so it looks like resolution.
+- **Sphere with a bond (2026-12-29): spec frozen (Peter, 2026-12-29), WSL A task 2026-12-29-b open, write-up §89:** `docs/research/sphere-bond-check-2026-12-29.md`, rule `scripts/sphere_bond_rule.py`. Stretch limit 0.100 (Peter); toughness 500 nm (assumed number), because the sphere's
+  rebound carries about four times the slice's energy per bonded area. Scratch trials on R/8: 63 to 375 nm tear, 500 nm holds. No bonded run on R/32 before the freeze. Amendment 1 (F4 value, name of the 2D run, count of lost points) is in force once Peter passes it on.
 - **Papers (Peter, 2026-12-24):** whether one or two papers, and on what, is decided only once there is a bonding model. No paper work before that.
 - **Also open (Peter):** the stopping rule is **parked, not accepted (2026-12-25); do not press**; draft `docs/research/stopping-rule-2026-12-25.md`
   (three attempts at a converged bond on the slice; replaces section 6 of the bond note once accepted); the reduced-order model
@@ -60,8 +62,8 @@ and are merged into this branch, then verified from the committed rows.
 
 | Session | Where | Open task |
 |---|---|---|
-| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §84 merged and recomputed; §84.12 merged and recomputed; slice bond check drafted (`docs/research/slice-bond-check-2026-12-25.md`, second version with sticking bonds from first contact), **done: §85 merged and recomputed, "settles, one-sided"** (forms and holds alike; no bond tears on R/64, so tearing not shown to settle); **bond limit check done: §86 merged and recomputed, "settles", but "not in its course"** (`docs/research/bond-limit-check-2026-12-26.md`: limit 0.791 / 0.585 / 0.538 of the metal's strength; opening-only damage; when the outer part tears still differs by 35 ns); **next proposed, Peter decides: which places bond**, rule `scripts/bond_limit_rule.py` |
-| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | 2026-12-24-c stage A done (§84: spring open, by 0.0004); 2026-12-25-a done (§84.12); 2026-12-25-b done (slice bond check, §85); 2026-12-26-a done (bond limit check, §86); **2026-12-28-a open (bond place check: which places bond; stretch rule decides, sliding is the comparison; §87)** |
+| Cloud (modeller) | schemeforge, `claude/exciting-fermi-qy077p` | §84 merged and recomputed; §84.12 merged and recomputed; slice bond check drafted (`docs/research/slice-bond-check-2026-12-25.md`, second version with sticking bonds from first contact), **done: §85 merged and recomputed, "settles, one-sided"** (forms and holds alike; no bond tears on R/64, so tearing not shown to settle); **bond limit check done: §86 merged and recomputed, "settles", but "not in its course"** (`docs/research/bond-limit-check-2026-12-26.md`: limit 0.791 / 0.585 / 0.538 of the metal's strength; opening-only damage; when the outer part tears still differs by 35 ns); rule `scripts/bond_limit_rule.py`; **bond place check done: §87 merged and recomputed, stretch rule "place settles", sliding rule "place open"** (`docs/research/bond-place-check-2026-12-28.md`); the stretch result hangs on where the limit lies (flat stretch beside the edge); **next proposed, Peter decides: one short check of the same rule at other limits on R/64 (trials on R/16 and R/32: the patch hardly depends on the limit), then the sphere**; **drafted 2026-12-29: `docs/research/bond-place-limits-check-2026-12-29.md` (Y′ 0.085 and 0.100, to 32 ns), frozen by Peter the same day**, **done: §88 merged and recomputed, "firm above only"** (stays at 0.100, moves at 0.085); **next, Peter decides: a strength that grows gradually with the stretch (modeller's advice), or the sphere at 0.100** |
+| WSL A | fork `sph-hvi-contact`; results to `coldspray/opencourant-sph` | 2026-12-24-c stage A done (§84: spring open, by 0.0004); 2026-12-25-a done (§84.12); 2026-12-25-b done (slice bond check, §85); 2026-12-26-a done (bond limit check, §86); 2026-12-28-a done (bond place check, §87); 2026-12-29-a done (bond place limits check, §88); **2026-12-29-b open (sphere bond check, §89)** |
 | WSL B | — | none open |
 
 ## Open for Peter

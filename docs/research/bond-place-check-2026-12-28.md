@@ -176,3 +176,42 @@ S bonds the middle, W a ring, on all meshes: 0.95. S's patch tears completely by
 ## 12. Who computes
 
 WSL A, after the freeze: design note and preflight, the keys on a new branch, D6, D1 to D5, D7, stages A, B, C, validity rows before the maps of each stage are read, class per case, second reading, reported items, write-up as §87. Stage A needs `form` and `touch` of each run to choose the next limit; that is allowed, and every choice is a row.
+
+## Result (2026-12-28, §87; both classes recomputed by the modeller from `bond_place_map.csv`: same)
+
+- **S (decides): "place settles", second reading "holds alike".** Step of the patch 0.130, then **0.064** (limit 0.10); bonded share of the contact 0.450 / 0.506 / 0.474; spring guard 0.008; strength left at 100 ns 0.00 / 0.90 / 0.92, step 0.063. Middle on all meshes.
+- **W (comparison): "place open".** Step 0.187, then **0.1035**: over the limit by less than one column of points on R/64. Spring guard 0.060. Ring on all meshes; torn completely on all meshes.
+- **Rung D3** failed on the first engine (inside test, a programming flaw); fixed for the new keys, all rungs repeated and passed. The spec did not change.
+- **How firm is S? Not firm (WSL A §87.1, agreed).** Beside the edge of the patch the particle's stretch is almost flat and just below the limit: 0.087 to 0.090 from 0.45 to 0.65 R on R/64, but 0.079 to 0.080 on R/32. WSL A's estimate from the same runs: at a limit of 0.088 the step is 0.110, at 0.085 it is 0.272. Chosen after the class was read; the class is not rewritten.
+- **Added by the modeller, after the class:**
+  - **The stretch settles better than the edge of the patch.** Largest smaller-of-two stretch, difference per bin over the sum: 0.266, then **0.079** in the S runs. An edge that is cut out of a flat curve by a sharp limit moves by (change of the stretch) / (slope), and the slope is almost zero there.
+  - **A gradual limit would not have this weakness.** Strength rising linearly between two stretches, applied afterwards to the S runs: last step 0.057 (0 to 0.15), 0.059 (0.03 to 0.13), 0.063 (0.05 to 0.10), 0.080 (0.06 to 0.12); but 0.18 for the narrow 0.08 to 0.10 and 0.115 for 0.09 to 0.14. An estimate, not a run: bonded points stop counting at 0.091, and a bond acts back on the flow.
+  - **The estimate for lower limits is uncertain in both directions.** In the W runs, where the middle never bonds, the particle's stretch at 0.45 to 0.60 R reaches 0.09 to 0.12 on R/32 and R/64. So the bond itself lowers the stretch beside it, and with another limit the flat part may lie elsewhere. Only a run can tell.
+- **Shown:** on the slice at 600 m/s, for this one rule and this one limit, the same places bond on R/32 and R/64 and the bond holds alike.
+- **Not shown:** the same for another limit, finer meshes (the edge goes 0.42, 0.49, 0.46 R: not from one side), other speeds, the sphere, anything about real aluminium.
+- **Unexpected:** a middle patch holds and a ring of nearly the same length, formed later and at a higher strength, tears completely (R/32, R/64). Not explained.
+- **Prediction:** S settles had 0.47, right; W settles 0.65, wrong; middle and ring (0.95) right; "S tears completely on R/64" (0.55) wrong.
+- **Outcome row:** S to the sphere, then the strength literature before any comparison with experiments. **The modeller advises one short step before the sphere:** the same rule at another limit, next to a gradual limit. Peter decides.
+
+### Trials at other limits (modeller's scratch build, 2026-12-29, after the result; no committed rows, to 32 ns)
+
+Bonded half-width by 31.17 ns, in R. "Estimate": WSL A's reading of points that would have met a lower limit, from the runs at 0.091, share of the contact turned into length.
+
+| Y′ | R/16 run | R/32 run | R/32 estimate | Step R/16 to R/32 (runs) |
+|---|---|---|---|---|
+| 0.078 | 0.475 | **0.488** | 0.58 (at 0.079) to 0.73 (at 0.075) | 0.028 |
+| 0.085 | 0.421 | 0.485 | 0.485 | 0.130 |
+| 0.091 | 0.421 | 0.485 | (run) | 0.130 |
+| 0.100 | 0.421 | 0.454 | cannot be read | 0.071 |
+
+- **On these two meshes the patch hardly depends on the limit:** a limit 22 % lower (0.100 to 0.078) makes it 13 % (R/16) and 7 % (R/32) longer.
+- **The estimate from finished runs overstates the effect of a lower limit** at 0.078 on R/32. Checked the same day: a bond does lower the stretch beside it (0.01 to 0.03 against a run without any bond), but the flat zone hardly depends on **which** limit is used (0.002 to 0.005). On R/64 that zone lies at 0.087 to 0.090, so WSL A's estimate for 0.085 there is more likely right than wrong. Details: bond place limits check (2026-12-29), section 7.
+- **Not known:** R/64 at another limit. There the flat part lies closest to the limit.
+- **Added 2026-12-29, after the freeze of the bond place limits check (R/32 only, same build):**
+
+  | Y′ | R/32, half-width | Remark |
+  |---|---|---|
+  | 0.074 | **0.603** | reaches into the flat zone (to 0.65 R), with a gap: 38 % at 0.50 to 0.55 R, 67 % at 0.60 to 0.65 R |
+  | 0.110 | 0.415 | outer end at 0.45 R, but with holes inside: 85 / 77 / 69 % at 0.20 to 0.35 R |
+
+  The jump at 0.074 was expected before the run was read (flat zone at 0.074 to 0.081). **The holes at 0.110 were not:** the stretch inside the patch is nearly flat too, at 0.11 to 0.12 from 0.25 to 0.50 R. So on R/32 a limit has a **window:** it bonds one closed patch of about the same length from 0.078 to 0.100, and is touchy at 0.074 and at 0.110. No committed rows; R/64 not run.
