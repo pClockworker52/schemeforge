@@ -207,3 +207,11 @@ Bonded half-width by 31.17 ns, in R. "Estimate": WSL A's reading of points that 
 - **On these two meshes the patch hardly depends on the limit:** a limit 22 % lower (0.100 to 0.078) makes it 13 % (R/16) and 7 % (R/32) longer.
 - **The estimate from finished runs overstates the effect of a lower limit** at 0.078 on R/32. Checked the same day: a bond does lower the stretch beside it (0.01 to 0.03 against a run without any bond), but the flat zone hardly depends on **which** limit is used (0.002 to 0.005). On R/64 that zone lies at 0.087 to 0.090, so WSL A's estimate for 0.085 there is more likely right than wrong. Details: bond place limits check (2026-12-29), section 7.
 - **Not known:** R/64 at another limit. There the flat part lies closest to the limit.
+- **Added 2026-12-29, after the freeze of the bond place limits check (R/32 only, same build):**
+
+  | Y′ | R/32, half-width | Remark |
+  |---|---|---|
+  | 0.074 | **0.603** | reaches into the flat zone (to 0.65 R), with a gap: 38 % at 0.50 to 0.55 R, 67 % at 0.60 to 0.65 R |
+  | 0.110 | 0.415 | outer end at 0.45 R, but with holes inside: 85 / 77 / 69 % at 0.20 to 0.35 R |
+
+  The jump at 0.074 was expected before the run was read (flat zone at 0.074 to 0.081). **The holes at 0.110 were not:** the stretch inside the patch is nearly flat too, at 0.11 to 0.12 from 0.25 to 0.50 R. So on R/32 a limit has a **window:** it bonds one closed patch of about the same length from 0.078 to 0.100, and is touchy at 0.074 and at 0.110. No committed rows; R/64 not run.
