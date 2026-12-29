@@ -133,3 +133,19 @@ Place: agrees 0.40, close 0.33, off 0.19, invalid 0.05, spring open 0.03. Hold o
 
 WSL A, after the freeze: preflight, F1 to F6, stage A, stage B, class, write-up as §89. Run and validity rows are committed before any patch of stage A or B is read. Only one R/32 run at a time.
 Blind rules hold: simulation output only; nothing from `~/.schemeforge/`; CS-20c stays sealed.
+
+## Amendment 1, 2026-12-29 (in force once Peter passes it on to WSL A)
+
+Asked by WSL A in the preflight note (ba4a4d5), before any run of this check. Points 1 and 2 correct the modeller's errors. Rule, limits of the class, bond parameters, runs and prediction do not change.
+
+1. **Rung F4:** `bond.Yp` **0.999** instead of 9. The engine refuses values from 1 up. Comparison and limit stay.
+2. **2D prediction:** the run meant is **A256-600** (§84's axisymmetric quads, rebound 21.084 ns), not H1-256-600 (§81's cylinder). F6 compares A128-600 with A256-600.
+3. **Engine misses (section 3):** counted are points that are really lost. The engine's own counter says what the old, replaced test would have missed; it is reported only.
+   - **Lost** is a point of the block that, in two frames in a row up to 21.08 ns, lies inside a facet of the sphere with a gap of at most **0.1** spacings, while the engine has no first touch for it by the second of the two frames.
+   - The geometry repeats the engine's: projection and gap along the normal of the contact's master facet, weights at least -1e-9, facets facing each other, vertices on the symmetry planes set onto them.
+   - **Stop and ask** if more than 0.1 % of the points that touch are lost **and** these are more than 2 points. (0.1 % is about one point on R/16 and less than one on R/8.)
+   - **Reported beside it:** the points that touch in a frame up to 21.08 ns with both surfaces above 0.101 and are not bonded. Only these could change the patch.
+   - **Why 0.1 and not 0.2 spacings, and two frames:** on the modeller's scratch run R/16 (250 nm) 6 to 14 of 1000 to 1350 touching points change sides when the gap is measured along the other body's normal. That is up to 1 %, ten times the limit, without any point being lost. In 16 frames of the same run no touching point with both surfaces above 0.101 was left unbonded.
+   - Not seen: a point found late between two frames.
+
+Accepted from the note: `left` is the mean weighted with area, the median stands beside it; no restart files.

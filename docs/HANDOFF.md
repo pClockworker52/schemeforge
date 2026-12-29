@@ -51,7 +51,7 @@ and are merged into this branch, then verified from the committed rows.
 - **Sphere check (§84, §84.12, done 2026-12-25, 600 m/s): "spring open", then "spring decides".** No stage B, no bond work on the sphere until Peter decides. The second class rests on a badly designed condition (modeller's error, spec
   Result): measured is a spring effect of only 1.1 % on R/32. u is 14–15 % off on R/32, slip 56–62 %; the slip error equals the slice's in µm, so it looks like resolution.
 - **Sphere with a bond (2026-12-29): spec frozen (Peter, 2026-12-29), WSL A task 2026-12-29-b open, write-up §89:** `docs/research/sphere-bond-check-2026-12-29.md`, rule `scripts/sphere_bond_rule.py`. Stretch limit 0.100 (Peter); toughness 500 nm (assumed number), because the sphere's
-  rebound carries about four times the slice's energy per bonded area. Scratch trials on R/8: 63 to 375 nm tear, 500 nm holds. No bonded run on R/32 before the freeze.
+  rebound carries about four times the slice's energy per bonded area. Scratch trials on R/8: 63 to 375 nm tear, 500 nm holds. No bonded run on R/32 before the freeze. Amendment 1 (F4 value, name of the 2D run, count of lost points) is in force once Peter passes it on.
 - **Papers (Peter, 2026-12-24):** whether one or two papers, and on what, is decided only once there is a bonding model. No paper work before that.
 - **Also open (Peter):** the stopping rule is **parked, not accepted (2026-12-25); do not press**; draft `docs/research/stopping-rule-2026-12-25.md`
   (three attempts at a converged bond on the slice; replaces section 6 of the bond note once accepted); the reduced-order model

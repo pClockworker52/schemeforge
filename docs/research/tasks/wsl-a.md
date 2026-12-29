@@ -17,6 +17,14 @@ files or this file. Blind-list papers stay closed.
 6. **Class** with `scripts/sphere_bond_rule.py`: place first (decides), then the hold. Then the reported items (section 9), with one picture: the 2D map and the patches on R/8, R/16 and R/32, and the stretch of both surfaces against the quads.
 7. **Short write-up §89:** deviations first, rungs, classes, outcome row, prediction against result, what was read. Push and stop.
 
+**Answer to the three points of the preflight note** (ba4a4d5; modeller 2026-12-29, valid once Peter passes it on): amendment 1 at the end of the spec.
+
+1. F4 with `bond.Yp` 0.999: yes.
+2. A256-600 for the 2D map, A128-600 and A256-600 for F6: yes. The name in the spec was the modeller's error.
+3. Reading A, made tighter: gap at most 0.1 spacings, in two frames in a row, with the engine's own projection; stop only above 0.1 % **and** more than 2 points. The engine's counter is reported only.
+
+Name amendment 1 in §89 under "deviations". Then go on with the rungs.
+
 ## Task 2026-12-29-a (done 2026-12-29, §88: "firm above only"; spec frozen 2026-12-29): bond place limits check
 
 **Basis:** spec [../bond-place-limits-check-2026-12-29.md](../bond-place-limits-check-2026-12-29.md) (frozen as drafted in 975d67e). The spec holds over the task. Never edit the spec. No new code in the engine, no further limit, no 800 m/s, no sphere.
