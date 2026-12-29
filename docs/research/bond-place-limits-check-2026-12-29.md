@@ -84,7 +84,16 @@ Modeller's scratch build, 2026-12-29, to 32 ns, no committed rows. Bonded half-w
 
 - On these meshes the patch hardly depends on the limit. The estimate from finished runs gave 0.58 to 0.73 R near 0.078 on R/32; the run gave 0.49 R.
 - **No run on R/64 at another limit exists,** and none is made before the freeze.
-- Read before the draft: §87 with all its rows, and these trials.
+- **Why the limit lies so close to the stretch beside the patch** (added at Peter's question, before the freeze; same trials, R/32 at 32 ns; stretch of the particle's surface in %, median per 0.05 R of the current distance from the middle):
+
+  | | 0.02 | 0.22 | 0.42 | 0.47 | 0.52 | 0.57 | 0.62 | 0.67 | 0.72 | 0.87 |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | nothing bonds | 13.7 | 11.1 | 10.4 | 11.1 | 11.1 | 10.5 | 7.9 | 8.0 | 8.5 | 7.9 |
+  | Y′ 0.078 | 16.0 | 13.4 | 11.6 | 11.6 | 9.8 | 8.4 | 5.8 | 6.0 | 7.6 | 7.5 |
+  | Y′ 0.100 | 15.6 | 12.7 | 10.7 | 10.8 | 9.6 | 8.6 | 6.4 | 7.0 | 8.0 | 7.7 |
+
+  Without a bond the particle is stretched evenly, 8 to 14 % over nearly the whole contact, so every limit that bonds only a part must lie close to a wide zone. With a bond the stretch rises inside the patch and falls beside it. That separates the two on R/32. On R/64 (§87) the zone beside the patch stayed at 8.7 to 9.0 %; whether the bond stopped it there or by chance is not known.
+- Read before the draft: §87 with all its rows, and these trials with their stretch.
 
 ## 8. Self-attack
 
