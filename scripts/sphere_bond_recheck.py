@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Modeller's recomputation of the sphere bond check (§89) from the committed rows, written before any bonded map exists.
+"""Modeller's recomputation of the sphere bond check (§89) from the committed rows, written before any bonded map.
 
 Reads the 2D map (`sphere_bond_map2d.csv`, A256-600) and the ring maps of the bonded runs (rows `form,<case>` and
 `left,<case>` with bin0..bin23, rings of 0.05 R of the original radius) and applies the frozen rule. Beside the class it
