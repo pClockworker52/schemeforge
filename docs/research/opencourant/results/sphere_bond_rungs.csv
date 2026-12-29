@@ -1,10 +1,11 @@
-item,case,status,value,limit,passed,note
-F1,planted classes,judged,1.0,1,1,"edges shifted by 0.005 R: {'place agrees': 1.0, 'place close': 1.0, 'place off': 1.0, 'spring open': 1.0}"
-F2,N8 vs S8-5-600,judged,18,18,1,bond lines and end time only; new file skin.txt; run name only in ts_meta.json
-F2,B8-500-e22 vs S8-5-600,judged,20,20,1,bond lines and end time only; new file skin.txt; run name only in ts_meta.json
-F2,B8-500-d0.5-e22 vs S8-5-600-d0.5,judged,20,20,1,bond lines and end time only; new file skin.txt; run name only in ts_meta.json
-F2,B8-500 vs S8-5-600,judged,20,20,1,bond lines and end time only; new file skin.txt; run name only in ts_meta.json
-F2,B16-500 vs S16-5-600,judged,20,20,1,bond lines and end time only; new file skin.txt; run name only in ts_meta.json
-F2,B16-500-a1.25 vs S16-1.25-600,judged,20,20,1,bond lines and end time only; new file skin.txt; run name only in ts_meta.json
-F2,B16-250 vs S16-5-600,judged,20,20,1,bond lines and end time only; new file skin.txt; run name only in ts_meta.json
-F2,B32-500 vs S32-5-600,judged,20,20,1,bond lines and end time only; new file skin.txt; run name only in ts_meta.json
+item,case,status,value,limit,passed,note,radius_128,radius_256
+F1,planted classes,judged,1.0,1,1,"edges shifted by 0.005 R: {'place agrees': 1.0, 'place close': 1.0, 'place off': 1.0, 'spring open': 1.0}",,
+F2,N8 vs S8-5-600,judged,18,18,1,bond lines and end time only; new file skin.txt; run name only in ts_meta.json,,
+F2,B8-500-e22 vs S8-5-600,judged,20,20,1,bond lines and end time only; new file skin.txt; run name only in ts_meta.json,,
+F2,B8-500-d0.5-e22 vs S8-5-600-d0.5,judged,20,20,1,bond lines and end time only; new file skin.txt; run name only in ts_meta.json,,
+F2,B8-500 vs S8-5-600,judged,20,20,1,bond lines and end time only; new file skin.txt; run name only in ts_meta.json,,
+F2,B16-500 vs S16-5-600,judged,20,20,1,bond lines and end time only; new file skin.txt; run name only in ts_meta.json,,
+F2,B16-500-a1.25 vs S16-1.25-600,judged,20,20,1,bond lines and end time only; new file skin.txt; run name only in ts_meta.json,,
+F2,B16-250 vs S16-5-600,judged,20,20,1,bond lines and end time only; new file skin.txt; run name only in ts_meta.json,,
+F2,B32-500 vs S32-5-600,judged,20,20,1,bond lines and end time only; new file skin.txt; run name only in ts_meta.json,,
+F6,A128-600 vs A256-600,judged,0.009501134296174845,0.05,1,,0.8281249999999999,0.8242187499999999
