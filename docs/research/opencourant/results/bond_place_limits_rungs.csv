@@ -1,0 +1,10 @@
+item,case,status,value,limit,passed,note
+E1,planted classes,judged,1.0,1,1,"edges shifted by 0.005 R: {'firm': 0.9925, 'firm above only': 0.996, 'firm below only': 0.997, 'fragile': 1.0, 'spring open': 1.0, 'no part patch': 1.0}"
+E2,S16-5-0.085-e32 vs S16-5-0.091,judged,4,4,1,TS16_0001.rad: -               1e-07 | TS16_0001.rad: +             3.2e-08 | TS16_hvi.inp: -bond.Yp = 0.091 | TS16_hvi.inp: +bond.Yp = 0.085
+E2,S32-5-0.085-e32 vs S32-5-0.091,judged,4,4,1,TS32_0001.rad: -               1e-07 | TS32_0001.rad: +             3.2e-08 | TS32_hvi.inp: -bond.Yp = 0.091 | TS32_hvi.inp: +bond.Yp = 0.085
+E2,S32-1.25-0.085-e32 vs S32-1.25-0.091,judged,4,4,1,TS32_0001.rad: -               1e-07 | TS32_0001.rad: +             3.2e-08 | TS32_hvi.inp: -bond.Yp = 0.091 | TS32_hvi.inp: +bond.Yp = 0.085
+E2,S16-5-0.1-e32 vs S16-5-0.091,judged,4,4,1,TS16_0001.rad: -               1e-07 | TS16_0001.rad: +             3.2e-08 | TS16_hvi.inp: -bond.Yp = 0.091 | TS16_hvi.inp: +bond.Yp = 0.1
+E2,S32-5-0.1-e32 vs S32-5-0.091,judged,4,4,1,TS32_0001.rad: -               1e-07 | TS32_0001.rad: +             3.2e-08 | TS32_hvi.inp: -bond.Yp = 0.091 | TS32_hvi.inp: +bond.Yp = 0.1
+E2,S32-1.25-0.1-e32 vs S32-1.25-0.091,judged,4,4,1,TS32_0001.rad: -               1e-07 | TS32_0001.rad: +             3.2e-08 | TS32_hvi.inp: -bond.Yp = 0.091 | TS32_hvi.inp: +bond.Yp = 0.1
+E2,S64-5-0.085-e32 vs S64-5-0.091,judged,4,4,1,TS64_0001.rad: -               1e-07 | TS64_0001.rad: +             3.2e-08 | TS64_hvi.inp: -bond.Yp = 0.091 | TS64_hvi.inp: +bond.Yp = 0.085
+E2,S64-5-0.1-e32 vs S64-5-0.091,judged,4,4,1,TS64_0001.rad: -               1e-07 | TS64_0001.rad: +             3.2e-08 | TS64_hvi.inp: -bond.Yp = 0.091 | TS64_hvi.inp: +bond.Yp = 0.1
