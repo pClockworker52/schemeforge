@@ -192,3 +192,18 @@ WSL A, after the freeze: design note and preflight, the keys on a new branch, D6
 - **Unexpected:** a middle patch holds and a ring of nearly the same length, formed later and at a higher strength, tears completely (R/32, R/64). Not explained.
 - **Prediction:** S settles had 0.47, right; W settles 0.65, wrong; middle and ring (0.95) right; "S tears completely on R/64" (0.55) wrong.
 - **Outcome row:** S to the sphere, then the strength literature before any comparison with experiments. **The modeller advises one short step before the sphere:** the same rule at another limit, next to a gradual limit. Peter decides.
+
+### Trials at other limits (modeller's scratch build, 2026-12-29, after the result; no committed rows, to 32 ns)
+
+Bonded half-width by 31.17 ns, in R. "Estimate": WSL A's reading of points that would have met a lower limit, from the runs at 0.091, share of the contact turned into length.
+
+| Y′ | R/16 run | R/32 run | R/32 estimate | Step R/16 to R/32 (runs) |
+|---|---|---|---|---|
+| 0.078 | 0.475 | **0.488** | 0.58 (at 0.079) to 0.73 (at 0.075) | 0.028 |
+| 0.085 | 0.421 | 0.485 | 0.485 | 0.130 |
+| 0.091 | 0.421 | 0.485 | (run) | 0.130 |
+| 0.100 | 0.421 | 0.454 | cannot be read | 0.071 |
+
+- **On these two meshes the patch hardly depends on the limit:** a limit 22 % lower (0.100 to 0.078) makes it 13 % (R/16) and 7 % (R/32) longer.
+- **The estimate from finished runs overstates the effect of a lower limit** at 0.078 on R/32. Likely reason (not tested): the bond forms earlier and holds back the stretching beside it. So the estimates for R/64 at 0.085 and for a gradual limit are both doubtful.
+- **Not known:** R/64 at another limit. There the flat part lies closest to the limit.
