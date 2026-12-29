@@ -1,6 +1,6 @@
-# Sphere bond check, 2026-12-29: does the stretch rule put the bond in the right place on a real sphere, and does the bond hold? (draft)
+# Sphere bond check, 2026-12-29: does the stretch rule put the bond in the right place on a real sphere, and does the bond hold? (frozen)
 
-Status: **DRAFT, not frozen.** `kind = check`. No hunch, no budget slot. Asked for by Peter, 2026-12-29: "Sphere at 10 %".
+Status: **Frozen 2026-12-29 (Peter: "Freeze"), as drafted in d6a96ae.** At the freeze nothing bonded had been run on R/32. The scratch run R/16 at 250 nm (section 7) was still under way and unread. `kind = check`. No hunch, no budget slot. Asked for by Peter, 2026-12-29: "Sphere at 10 %".
 Follows the bond place limits check (§88) and the sphere check without a bond (§84). §84.12's outcome row said "no bond work on the sphere; Peter decides". **This is that decision.**
 
 ## In plain words

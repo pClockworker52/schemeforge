@@ -5,6 +5,18 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2026-12-29-b (open; spec frozen 2026-12-29): sphere bond check
+
+**Basis:** spec [../sphere-bond-check-2026-12-29.md](../sphere-bond-check-2026-12-29.md) (frozen as drafted in d6a96ae). The spec holds over the task. Never edit the spec. Engine e693ed270 as it is: no new code in the engine, no other limit, no other toughness than named, no 800 m/s.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Preflight note,** committed before any run: deck lines, memory, disk and time for R/32 to 60 ns; where each quantity of section 4 and each reported item of section 9 comes from. If the engine's output does not hold one of them, or the spec is unclear or wrong, stop and ask; no workaround.
+3. **Rungs F1 to F6.** F4 runs as long as S8-5-600; for F5 22 ns are enough (no bond forms after 21.08 ns). **F6's 2D map is committed before any bonded run of stage A.** F5 is a bonded run: read from it only the area that lies elsewhere between the two time steps. If a rung fails, stop and ask.
+4. **Stage A** (to 60 ns): R/8 and R/16 at 500 nm; R/16 at 500 nm with alpha 1.25; reported only: R/16 at 250 nm. Run and validity rows, with the engine's misses, are committed before a patch is read. **Stop and ask Peter** if a run is invalid, if alpha 1.25 moves the patch on R/16 by more than 0.10, or if the misses exceed 0.1 % of the touching points. A torn bond on R/16 is no reason to stop.
+5. **Stage B:** R/32 at 500 nm to 60 ns, 24 threads, alone on the machine (about 16 h, 13 to 16 GB). Save restart files on the way if the engine offers them. Run and validity rows are committed before the patch is read.
+6. **Class** with `scripts/sphere_bond_rule.py`: place first (decides), then the hold. Then the reported items (section 9), with one picture: the 2D map and the patches on R/8, R/16 and R/32, and the stretch of both surfaces against the quads.
+7. **Short write-up §89:** deviations first, rungs, classes, outcome row, prediction against result, what was read. Push and stop.
+
 ## Task 2026-12-29-a (done 2026-12-29, §88: "firm above only"; spec frozen 2026-12-29): bond place limits check
 
 **Basis:** spec [../bond-place-limits-check-2026-12-29.md](../bond-place-limits-check-2026-12-29.md) (frozen as drafted in 975d67e). The spec holds over the task. Never edit the spec. No new code in the engine, no further limit, no 800 m/s, no sphere.
