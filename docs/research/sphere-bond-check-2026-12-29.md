@@ -149,3 +149,21 @@ Asked by WSL A in the preflight note (ba4a4d5), before any run of this check. Po
    - Not seen: a point found late between two frames.
 
 Accepted from the note: `left` is the mean weighted with area, the median stands beside it; no restart files.
+
+### Correction to the reasons in amendment 1, 2026-12-29 (modeller; definition and limits unchanged)
+
+- My count used 4 points per facet; the engine has 16. Repeated with 16 on the same run (R/16, 250 nm, 16 frames to 21.3 ns): 14 to 54 of 1300 to 5392 touching points change sides with the other normal, 0.7 to 1.1 %. So the reason for the tighter definition stands.
+- **Wrong was:** "0.1 % is about one point on R/16 and less than one on R/8". It is about **5 points on R/16** and about 1 on R/8. "More than 2 points" therefore matters on R/8 only.
+- No touching point with both surfaces above 0.100 was left unbonded in any of the 16 frames.
+
+## Read after the freeze: the scratch run R/16 at 250 nm (2026-12-29)
+
+No committed rows; judges nothing and changes nothing. Finished to 44.7 ns.
+
+| R/16, Y′ 0.100 | Patch by 21.08 ns | Hold | Speed at the end |
+|---|---|---|---|
+| 63 nm (section 7) | 0.77 R | torn at 28 to 31 ns | 40 m/s |
+| **250 nm** | the same, 0.77 R | **torn at 37 to 38 ns** | **21 m/s** (R/8: 32) |
+
+- Of the 14.9 nJ of upward motion at 25 ns, 2.6 are left at 250 nm and 9.2 at 63 nm. Drawn on as a straight line, the particle on R/16 would stop at about 320 nm. So 500 nm should hold there, with roughly a third of its strength left.
+- **For the record, before any bonded R/32 run is read:** by this estimate "partly" is now somewhat more likely than "holds". The registered prediction (section 10) stays.
