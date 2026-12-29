@@ -27,8 +27,23 @@ By the frozen rule, a weaker spring may move the patch on R/16 by at most 0.10. 
 
 ![sphere](opencourant/sphere_spring_place.png)
 
-- **Likely reason:** the spec's section 7 noted that on R/16 the sphere's stretch is almost constant from 0.55 to 0.90 R, just above the limit (0.105 to 0.108). A small loss of stretch with the weaker spring is enough to lose most of that zone. The stretch maps with α 1.25 are not read yet.
+- **Likely reason:** the spec's section 7 noted that on R/16 the sphere's stretch is almost constant from 0.55 to 0.90 R, just above the limit (0.105 to 0.108). A small loss of stretch with the weaker spring is enough to lose most of that zone. WSL A confirms it from the records (preflight F): from 0.45 to 0.80 R the median is 0.104 to 0.113 with α 5 and 0.075 to 0.092 with α 1.25; the limit lies between.
 - **Hold at 500 nm:** 33 % of the strength left on R/16 with α 5, nothing with α 1.25, nothing on R/8. The modeller's R/8 trial had kept 18 %; the difference is not explained yet (that trial had no `bond.t_off`, so more area had bonded).
 - **The modeller's prediction for "spring open" was 0.03.** Too low: §84 had already found the sphere without a bond to be sensitive to the spring.
+
+## Does the spring matter less on R/32? Estimate from §84's outlines, no new run
+
+From the committed outlines of the sphere without a bond at rebound (`sphere_outline_600.csv`, two directions, smooth fit), stretch of the sphere's surface, mean from 0.45 to 0.80 R:
+
+| | α 5 | α 1.25 | Difference |
+|---|---|---|---|
+| R/16 | 0.100 / 0.107 | 0.076 / 0.091 | 0.024 / 0.017 |
+| R/32 | 0.104 / 0.104 | 0.097 / 0.101 | **0.007 / 0.004** |
+
+- The R/16 values agree with WSL A's records of the bonded runs. The spring's effect falls to about a quarter on R/32, as for the flow (§84.12).
+- **But the zone lies at 0.097 to 0.104 on R/32, on both sides of the limit 0.100.** A sharp limit there is a coin toss: the estimate gives a patch that the spring still moves by about 0.4 on R/32. With a gradual strength it gives 0.21 / 0.12 / 0.06 (narrow / medium / wide).
+- From R/16 to R/32 the gradual strengths would differ by 0.24 / 0.22 / 0.14, the sharp one by 0.13. So on the sphere the gain would be against the spring, not between the meshes.
+- **Rough:** no bond in these runs (a bond lowers the stretch beside it), rings of 0.05 R, two directions. Script in the scratch build, not committed.
+- A lower or higher sharp limit is not proposed: the limit belongs to the material, and moving it to where the mesh behaves would be hindsight.
 
 **Running (scratch):** the ramp 5 to 15 % on the R/16 sphere with α 5 and α 1.25 to 21.5 ns. It asks whether a gradual strength makes the sphere's bond less sensitive to the spring.
