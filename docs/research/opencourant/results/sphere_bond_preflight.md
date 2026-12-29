@@ -69,3 +69,21 @@ B16-250 187333bc2114feda, 09677794e4441560. B32-500 76629aa4e21ead22, 8e03160519
 ## E. Read so far
 
 The spec, the task, the rule script, section 84 and its decks, the engine's source. Of section 84's sphere runs only the geometry count of section A. No patch and no 2D map.
+
+## F. Stop after stage A (2026-12-30)
+
+Rungs F1 to F6 passed. Four runs of stage A, all valid: 0 lost points in each, energy balance with the bond 1.0000 to 1.0019. **Alpha 1.25 moves the patch on R/16 by 0.505 (limit 0.10). Stage B was not started.**
+By the rule the place is "spring open" whatever R/32 gives, because that class comes first.
+
+| Run | Radius of the equal disc | e against the 2D map (0.824 R) | Strength left at 60 ns | Bond torn |
+|---|---|---|---|---|
+| B8-500 | 0.744 R | 0.186 | 0 | all, 46 to 56 ns |
+| B16-500 | 0.766 R | 0.135 | 0.33 | none |
+| B16-500-a1.25 | 0.541 R | 0.572 | 0 | all, 40 to 42 ns |
+| B16-250 (reported) | 0.766 R | 0.135 | 0 | all, 36 to 37 ns |
+
+Cause, seen in the records (median per ring at 21.08 ns, original radius 0.45 to 0.80 R): the sphere's surface is stretched by 0.104 to 0.113 with alpha 5 and by 0.075 to 0.092 with alpha 1.25. The limit 0.100 lies between.
+The block's surface is far above the limit in both runs (0.21 to 0.30). This is the flat zone of the spec's section 7: a change of about 0.02 to 0.03 in the sphere's stretch switches the zone from 0.45 to 0.80 R on or off.
+
+On R/8 the bond tears at 500 nm. In the modeller's trial without `bond.t_off` it held with 18 % left. The patch has the same radius here (0.74 R).
+Script: `hvi/scripts/bs_diag.py`. Read: stage A only, nothing from R/32.
