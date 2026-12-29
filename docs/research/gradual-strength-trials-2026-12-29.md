@@ -1,0 +1,34 @@
+# Gradual bond strength on the slice: trials, 2026-12-29
+
+**Status: modeller's trials in a scratch build. No committed rows, no run ids, nothing judged.** Assumed strength law with heat, 600 m/s, toughness length 63 nm, end at 31 to 32 ns (formation only, the hold to 100 ns was not run).
+
+**Question.** A sharp stretch limit is fragile, because a wide zone of almost constant stretch lies beside the patch (§88). Does the bond depend less on the mesh if its strength grows with the stretch instead of jumping to full?
+
+**Answer so far: no, not from R/16 to R/32.** The sharp limit differs least.
+
+| Share of full strength grows from … to … stretch | Meshes differ, R/16 to R/32 | Total strength changes |
+|---|---|---|
+| sharp, at 10 % | **0.071** | +8 % |
+| 8 to 12 % | 0.097 | +10 % |
+| 5 to 15 % | 0.288 | +27 % |
+| 0 to 20 % | 0.211 | +23 % |
+
+"Differ" = area between the two strength maps over the total strength on R/32. R/8 to R/16 gives 0.33 to 0.58 for all four; R/8 is too coarse.
+
+![maps](opencourant/gradual_strength_trials.png)
+
+- **Reason:** the stretch in the zone beside the patch (0.50 to 0.75 R) itself rises, from 0.048 on R/16 to 0.081 on R/32 (§88's rows, runs at 0.100). The sharp limit at 0.100 lies above it and does not see it. A gradual strength counts it.
+- **Why this is not the last word:** on R/64 the zone is at 0.085, so it rises much less. From §88's stretch maps, the outer part (beyond 0.5 R) of the next step would be about 0.04 for the two wider ramps, after 0.15 to 0.16 in the runs. The part inside 0.5 R cannot be estimated this way (0.13 and 0.06 from R/16 to R/32). For the narrow ramp the same estimate gives 0.06 outside, more than before. **An estimate, no run.**
+- **Check of the build:** a ramp from 0.100 to 0.1001 repeats the sharp run on R/16.
+
+## Sphere, read from WSL A's rows of stage A (before the write-up §89)
+
+By the frozen rule, a weaker spring may move the patch on R/16 by at most 0.10. It moves it by **0.505** (radius of the equal disc 0.766 R with α 5, 0.541 R with α 1.25). All four runs are valid. The class is therefore "spring open", whatever R/32 gives, and the spec asks to **stop before stage B and ask Peter**.
+
+![sphere](opencourant/sphere_spring_place.png)
+
+- **Likely reason:** the spec's section 7 noted that on R/16 the sphere's stretch is almost constant from 0.55 to 0.90 R, just above the limit (0.105 to 0.108). A small loss of stretch with the weaker spring is enough to lose most of that zone. The stretch maps with α 1.25 are not read yet.
+- **Hold at 500 nm:** 33 % of the strength left on R/16 with α 5, nothing with α 1.25, nothing on R/8. The modeller's R/8 trial had kept 18 %; the difference is not explained yet (that trial had no `bond.t_off`, so more area had bonded).
+- **The modeller's prediction for "spring open" was 0.03.** Too low: §84 had already found the sphere without a bond to be sensitive to the spring.
+
+**Running (scratch):** the ramp 5 to 15 % on the R/16 sphere with α 5 and α 1.25 to 21.5 ns. It asks whether a gradual strength makes the sphere's bond less sensitive to the spring.

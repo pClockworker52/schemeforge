@@ -1,6 +1,6 @@
 # STATUS
 Phase: 6 — Gate 6 PASSED 2026-11-27; cold-spray track UNPAUSED 2026-11-27 (resumes with the kernel-completion probe, Stage A FAILS, §43; next for the track: Peter); Phase 7 not started  Judges: euler1d-v1.6 (2590e3e), contact-v1.0 (6eef4c9, tag)  Plan: v1.2 + docs/plans/2026-10-30-phase6.md
-Last session: 2026-12-29 (cloud) — §87 and §88 merged and recomputed; sphere bond check drafted and frozen (Peter), WSL A runs it (task 2026-12-29-b, §89).
+Last session: 2026-12-29 (cloud) — §87 and §88 merged and recomputed; sphere bond check drafted and frozen (Peter), WSL A runs it (task 2026-12-29-b, §89). Stage A rows in: "spring open", stage B waits for Peter. Gradual-strength trials on the slice: no better from R/16 to R/32 (`docs/research/gradual-strength-trials-2026-12-29.md`).
 Earlier: 2026-12-22 (cloud) — outside review read, two main claims recomputed (triage not recorded); Peter: bonding continues, target a
 converged local bond; formal question and two-pass brief drafted (DECISIONS 2026-12-22). Earlier the same day: §77 merged and verified: α-ladder check class floor (L16-0.625 guard 2.58; floor
 α 1.25; reported r₂ 0.90, no limit); amendment 1 (a797543) answered the interim question; REVIEW-BRIEF updated with
