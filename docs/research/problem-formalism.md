@@ -293,6 +293,7 @@ With E′ about 77 GPa, δ_c 63 nm: **9 µm** at 285 MPa (φ = 1) and **16 µm**
 - **Added the same day: eq. 38 needs an unknown.** w depends on the resistance to sliding before bonding, which is zero here. With half or all of the metal's shear strength as resistance, w falls with every finer mesh (bond place check, section 8). Eq. 37 has no such input and is the main case of that check.
 - **Judged (§87, 2026-12-28):** eq. 37 at Y′ 0.091 "place settles" (last step 0.064, holds alike), eq. 38 at w′ 0.72 µm "place open" (0.1035).
 - **Why a sharp limit is fragile here.** The edge x_e solves Y(x_e) = Y′, so δx_e ≈ δY/|dY/dx|. Beside the edge dY/dx is almost zero, so a settled Y does not give a settled x_e. The stretch settles (last step 0.079), the edge only for some Y′. A strength that rises gradually with Y has no such division; estimated from the same runs, not run.
-- **Open:** whether the bonded place settles for other limits, what Y′ and w′ are, and whether either rule is right for real aluminium.
+- **Other limits (§88, 2026-12-29):** the place stays at Y′ 0.100 (0.075, not shrinking) and moves at 0.085 (0.129), because Y is flat at 0.084 to 0.091 beside the edge on R/64. A sharp limit is usable only clear of such zones.
+- **Open:** whether a strength that grows gradually with Y settles without that restriction, what Y′ and w′ are, and whether either rule is right for real aluminium.
 
 **(u) Identifiability, recounted.** Assumed today: the strength law (D), φ, δ_c, and Y′ or w′ for the place. None is measured for our case. Until then, results are statements about the calculation.

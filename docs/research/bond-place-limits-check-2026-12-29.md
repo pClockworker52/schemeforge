@@ -131,3 +131,15 @@ Place stays at 0.085: 0.28; at 0.100: 0.66. The patch on R/64 at 0.085 ends beyo
 ## 11. Who computes
 
 WSL A, after the freeze: E1, E2, step A, validity rows before its maps are read, step B, validity rows before its maps are read, class with `scripts/bond_place_limits_rule.py`, reported items, a short write-up as §88. Three meshes, no 800 m/s, no sphere. Stop after the push.
+
+## Result (2026-12-29, §88; class recomputed by the modeller from `bond_place_limits_map.csv`: same)
+
+- **Class: "firm above only".** Place moves at 0.085 (step R/32 to R/64 **0.129**), stays at 0.100 (**0.075**, limit 0.10). Spring guard 0.008 / 0.068. All 8 runs valid, E1 and E2 passed.
+- **Bonded half-width on R/16 / R/32 / R/64:** 0.421 / 0.485 / **0.556** R at 0.085; 0.421 / 0.485 / 0.455 at 0.091 (§87); 0.421 / 0.454 / 0.422 at 0.100.
+- **By §87's rule both limits would be open** (at 0.100 the step does not fall: 0.071, then 0.075). The condition was dropped before the freeze, with the R/16 and R/32 trials known. So "stays" at 0.100 means small, not shrinking.
+- **The flat zone behaves as section 7 said:** on R/64 it lies at 0.084 to 0.091 and moves by about 0.004 between the limits. Mean at 0.100 on the three meshes 0.050 / 0.082 / 0.089; continued with the same ratio about 0.091, below 0.100.
+- **At 0.085 the patch on R/64 is in pieces** beyond 0.50 R (50, 20, 42 %). WSL A's estimate had the right direction and was too large (step 0.272, length 0.67 R).
+- **The margin at 0.100 is not wide (modeller, after the class).** On R/64 the largest stretch falls slowly outside the patch: 0.098 / 0.093 / 0.091 at 0.42 / 0.47 / 0.52 R. A change of the stretch by 0.003 moves the edge by about 0.03 R, 7 % of the patch. The steep part of R/32 is less steep on R/64.
+- **Prediction:** "firm above only" had 0.44, right; stays at 0.100 (0.66) right; stays at 0.085 (0.28) right in that it does not; patch beyond 0.56 R at 0.085 (0.65): 0.556 by length, just wrong; 0.650 by the outermost bonded point.
+- **Not shown:** how the bond holds at 0.100; finer meshes; limits above 0.100 on R/64; the sphere; anything about real aluminium.
+- **Outcome row:** Peter decides: the sphere with 0.100, or first a strength that grows gradually with the stretch. **The modeller advises the gradual strength first:** a sharp limit has only a narrow usable range, and full strength at 9 to 10 % stretch is hard to justify physically (if the oxide does not stretch, only that share of the surface is fresh metal).
