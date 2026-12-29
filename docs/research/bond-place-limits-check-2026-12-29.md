@@ -18,7 +18,7 @@ Rule S of the bond place check, unchanged: decks of §87 with **one line changed
 | **A** | Y′ 0.085 and 0.100 on R/16, on R/32, and on R/32 at spring α 1.25 (6 runs) | about 1 h |
 | **B** | Y′ 0.085 and 0.100 on **R/64,** side by side | about 2 h (§87: 6.5 h for 100 ns) |
 
-**Why these two limits:** 0.085 lies below the whole flat zone of R/64 at 0.45 to 0.65 R (largest stretch before bonding, median per bin: 0.087 to 0.090), so every spot of it would bond if a bond did not act on its surroundings. 0.100 lies clearly above the zone.
+**Why these two limits:** 0.085 lies below the whole flat zone of R/64 at 0.45 to 0.65 R (largest stretch before bonding, median per bin: 0.087 to 0.090), so the patch should jump outwards there unless the zone moves by more than it does on R/32 (section 7). 0.100 lies clearly above the zone. **The two limits test opposite sides of it.**
 **The limits are fixed now** and not chosen from the runs. No further limit is added after a result.
 **Stop and ask Peter** before step B if a run is invalid, if α 1.25 moves a patch by more than 0.10, or if less than 0.2 or more than 0.8 of the contact bonds on R/32.
 
@@ -67,7 +67,7 @@ As in the bond place check: bins of 0.05 R, `touch` and `form` up to 31.17 ns, s
 ## 6. Reported, not judged
 
 - Patch length against the limit on each mesh, with §87's 0.091 in the middle.
-- **Stretch of both surfaces** at 31.17 ns per bin: does the flat zone stay at 8.7 to 9.0 %, or does it move with the limit? That tests the modeller's explanation that a bond holds back the stretching beside it.
+- **Stretch of both surfaces** at 31.17 ns per bin: does the flat zone stay at 8.7 to 9.0 %, or does it move with the limit? On R/32 it hardly moves (section 7).
 - WSL A's estimate for 0.085 (step 0.272, patch about 0.66 R) against the run.
 - Time of bonding per bin; class by the old rule (with the condition 0.8 ×).
 
@@ -93,6 +93,11 @@ Modeller's scratch build, 2026-12-29, to 32 ns, no committed rows. Bonded half-w
   | Y′ 0.100 | 15.6 | 12.7 | 10.7 | 10.8 | 9.6 | 8.6 | 6.4 | 7.0 | 8.0 | 7.7 |
 
   Without a bond the particle is stretched evenly, 8 to 14 % over nearly the whole contact, so every limit that bonds only a part must lie close to a wide zone. With a bond the stretch rises inside the patch and falls beside it. That separates the two on R/32. On R/64 (§87) the zone beside the patch stayed at 8.7 to 9.0 %; whether the bond stopped it there or by chance is not known.
+- **What follows from it** (same day; the table above recomputed, a frame 1.7 ns earlier gives the same picture):
+  - **A bond lowers the stretch beside its patch** by about 0.01 to 0.03 (R/32, 0.50 to 0.65 R). That is why 0.078 bonds only 0.49 R and not nearly the whole contact.
+  - **But the flat zone does not follow the limit.** Between Y′ 0.078 and 0.100 it moves by 0.002 to 0.005 only (0.70 to 0.90 R: 0.074 to 0.081 in all bonded runs). So nothing keeps it just below whatever limit is chosen.
+  - On R/32 all four limits lie on the steep part, between about 0.12 inside and 0.08 outside. That the patch hardly moves there says nothing about a limit **inside** the flat zone, which is where 0.085 to 0.090 lies on R/64.
+  - **The flat zone rises with the mesh:** largest stretch before bonding (smaller of the two surfaces, §87's S runs, mean of 0.45 to 0.65 R) 0.056 / 0.082 / 0.088. Continued with the same ratio it ends at **0.090 to 0.091, the judged limit itself.** Three meshes, a rough extrapolation. If it holds, the patch at 0.091 could still jump outwards on a finer mesh. 0.100 lies clear of it.
 - Read before the draft: §87 with all its rows, and these trials with their stretch.
 
 ## 8. Self-attack
@@ -108,13 +113,14 @@ Modeller's scratch build, 2026-12-29, to 32 ns, no committed rows. Bonded half-w
 
 | Class | Probability |
 |---|---|
-| **firm** | **0.42** |
-| firm above only | 0.24 |
-| firm below only | 0.16 |
-| fragile | 0.12 |
+| firm | 0.22 |
+| **firm above only** | **0.44** |
+| firm below only | 0.06 |
+| fragile | 0.22 |
 | spring open or invalid | 0.06 |
 
-Place stays at 0.085: 0.58; at 0.100: 0.66. The patch on R/64 at 0.085 ends before 0.56 R (WSL A's estimate: about 0.66 R): 0.7.
+Place stays at 0.085: 0.28; at 0.100: 0.66. The patch on R/64 at 0.085 ends beyond 0.56 R (WSL A's estimate: about 0.66 R): 0.65.
+**Changed before any run on R/64:** the first draft (d08e33e) had 0.42 / 0.24 / 0.16 / 0.12. It assumed that the flat zone gives way when the limit is lowered; section 7 shows that it hardly does on R/32.
 
 ## 10. Facts and relatives
 

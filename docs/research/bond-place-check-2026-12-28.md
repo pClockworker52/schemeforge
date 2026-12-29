@@ -205,5 +205,5 @@ Bonded half-width by 31.17 ns, in R. "Estimate": WSL A's reading of points that 
 | 0.100 | 0.421 | 0.454 | cannot be read | 0.071 |
 
 - **On these two meshes the patch hardly depends on the limit:** a limit 22 % lower (0.100 to 0.078) makes it 13 % (R/16) and 7 % (R/32) longer.
-- **The estimate from finished runs overstates the effect of a lower limit** at 0.078 on R/32. Likely reason (not tested): the bond forms earlier and holds back the stretching beside it. So the estimates for R/64 at 0.085 and for a gradual limit are both doubtful.
+- **The estimate from finished runs overstates the effect of a lower limit** at 0.078 on R/32. Checked the same day: a bond does lower the stretch beside it (0.01 to 0.03 against a run without any bond), but the flat zone hardly depends on **which** limit is used (0.002 to 0.005). On R/64 that zone lies at 0.087 to 0.090, so WSL A's estimate for 0.085 there is more likely right than wrong. Details: bond place limits check (2026-12-29), section 7.
 - **Not known:** R/64 at another limit. There the flat part lies closest to the limit.
