@@ -12500,3 +12500,82 @@ Each validity row was committed before its map was read. No stop condition appli
 **Files:** `results/bond_place_{preflight.md,rungs,runs,choice,map,class,summary,steps,sensitivity,points,motion,force,flow,state,outline}.csv`, two pictures. Code (branch `cs14-bondpt`): `decks/bp_cs36.py`, `scripts/bp_{eng,rungs,run,post,plot,plot_a,sens,edge,clip}.py` and `bp_*.sh`; rule `scripts/bond_place_rule.py`, unchanged.
 `bp_post.py` and `bp_plot.py` were written after the maps of stage B and before the R/64 runs ended; `bp_sens.py` came after the class.
 **Read:** the task with the answer on D3, the spec, problem-formalism 8(s), own rows, §85, §86. No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, hunch, spec and task files are not edited. **Stopped.**
+
+## 88. The stretch rule at a lower and a higher limit: the place stays at 0.100 and moves at 0.085 (task 2026-12-29-a; spec bond-place-limits-check-2026-12-29.md, frozen as drafted in 975d67e)
+
+**State: finished 2026-12-29.** Section 87's S runs with only the limit changed, to 32 ns. Engine e693ed270, no new code.
+
+| | Y' 0.085 | 0.091 (§87) | Y' 0.100 | Limit |
+|---|---|---|---|---|
+| **This limit alone** | **place moves** | (place settles) | **place stays** | |
+| Step R/32 to R/64 | **0.129** | 0.064 | **0.075** | 0.10 |
+| Step R/16 to R/32 | 0.130 | 0.130 | 0.071 | reported |
+| Spring guard on R/32 | 0.008 | 0.008 | 0.068 | 0.10 |
+| Bonded share of the contact, R/32 / R/64 | 0.506 / 0.578 | 0.506 / 0.474 | 0.474 / 0.439 | 0.2 to 0.8 |
+| By §87's rule (with 0.8 x the step before) | place open | place settles | **place open** (0.075 > 0.057) | reported |
+
+- **Class of the check: "firm above only".**
+- **Outcome row:** §87 holds, but only from about 0.091 upwards. Peter decides: the sphere with a limit of 0.100, or first a strength that grows gradually with the stretch.
+- §87's class is not rewritten.
+
+![limits](opencourant/results/bond_place_limits.png)
+
+### 88.1 Deviations and weaknesses
+
+1. **No deviation from the spec.** The step script judged the stops before step B and the class by itself.
+2. **By §87's rule 0.100 would be "place open" as well.** The condition was dropped in the spec before the freeze, with the R/16 and R/32 trials known. The step at 0.100 does not fall: 0.071, then 0.075.
+3. **On R/64 the patch at 0.085 is not one piece.** From 0.50 to 0.65 R three bins are bonded to 50, 20 and 42 %, and bonds still form there at 26 ns. "Length" is then a sum, not an edge.
+4. **"From about 0.091 upwards" rests on three limits.** Nothing was run between 0.085 and 0.091 or above 0.100 on R/64.
+5. **32 ns only:** nothing is said about how these bonds hold.
+
+### 88.2 Rungs and runs
+
+| Rung | Result | |
+|---|---|---|
+| E1 rule | 6 of 6 without scatter; edges shifted by 0.005 R: 0.9925 to 1.0 | pass |
+| E2 decks | all 8 differ from §87's deck of the same mesh and alpha only in `bond.Yp` and the end time (`ts_meta.json`, labels, left out) | pass |
+
+Rows committed before any run. Eight runs, all valid: energy balance with the bond 1.0000 to 1.0009, zigzag at most 0.003 s. R/64: 2.25 h side by side with 12 threads each. Validity rows were committed before the maps of each step were read. No stop condition applied. The old inside test would have missed 0.11 to 0.44 % of the checks.
+
+### 88.3 Reported
+
+**Bonded length in R**
+
+| Y' | R/16 | R/32 | R/64 | Outermost bonded point on R/64 |
+|---|---|---|---|---|
+| 0.085 | 0.421 | 0.485 | **0.556** | 0.650 |
+| 0.091 (§87) | 0.421 | 0.485 | 0.455 | 0.495 |
+| 0.100 | 0.421 | 0.454 | 0.422 | 0.421 |
+
+- **R/16 does not feel the limit in this range, R/32 hardly, R/64 clearly.** The committed runs on R/16 and R/32 give the modeller's trial lengths.
+- **The flat zone hardly moves with the limit.** Largest stretch before bonding (smaller of the two surfaces, median per bin) in the bins from 0.50 to 0.65 R:
+
+  | Y' | R/32 | R/64 |
+  |---|---|---|
+  | 0.085 | 0.077 / 0.079 / 0.079 | 0.085 / 0.084 / 0.085, partly bonded |
+  | 0.091 | 0.079 / 0.080 / 0.080 | 0.089 / 0.087 / 0.087 |
+  | 0.100 | 0.082 / 0.082 / 0.081 | 0.091 / 0.088 / 0.088 |
+
+  So 0.085 lies inside the zone of R/64 and 0.100 above it. 0.091 lies at its upper end. This confirms section 7 of the spec with runs on R/64.
+- **The zone still rises with the mesh:** at 0.100 its mean is 0.050 / 0.082 / 0.089 on R/16 / R/32 / R/64. Continued with the same ratio it ends near 0.091, below 0.100. Three meshes, a rough extrapolation.
+- **WSL A's estimate for 0.085 (§87.1) had the right direction and was too large:** step 0.272 estimated, 0.129 run; length 0.67 R estimated, 0.56 R run. The bond holds the stretch beside it down.
+- **Time of bonding on R/64,** first / median / last: 6.8 / 11.6 / 26.3 ns at 0.085, 8.0 / 11.9 / 16.9 at 0.091, 9.1 / 13.4 / 15.4 at 0.100.
+
+### 88.4 Prediction (modeller)
+
+| Prediction | Probability | Result |
+|---|---|---|
+| **firm above only** | 0.44 | **yes** |
+| firm / fragile / firm below only / spring open or invalid | 0.22 / 0.22 / 0.06 / 0.06 | no |
+| place stays at 0.085 | 0.28 | no |
+| place stays at 0.100 | 0.66 | **yes** |
+| the patch on R/64 at 0.085 ends beyond 0.56 R | 0.65 | depends on the reading: by length 0.556, just not; by the outermost bonded point 0.650, yes |
+
+### 88.5 Shown and not shown
+
+- **Shown:** on the slice at 600 m/s the place of the stretch rule changes by at most 0.10 from R/32 to R/64 at 0.091 and 0.100, and by more at 0.085. The reason is a wide zone beside the patch whose stretch lies between 0.084 and 0.091 on R/64.
+- **Not shown:** that the place settles at 0.100 in the sense of §87 (its step does not fall); finer meshes; limits above 0.100; whether the patch at 0.100 holds to 100 ns; the sphere.
+- A statement about this calculation, not about aluminium. The limits are assumptions.
+
+**Files:** `results/bond_place_limits_{rungs,runs,map,class,summary}.csv`, `results/bond_place_limits.png`. Code (branch `cs14-bondpt`): `scripts/bq_run.py`, `bq_all.sh`, `bq_post.py` (written after the class was read); rule `scripts/bond_place_limits_rule.py`, unchanged.
+**Read:** the task, the spec, own rows, §87. No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, spec and task files are not edited. **Stopped.**
