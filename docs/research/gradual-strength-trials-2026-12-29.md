@@ -80,3 +80,9 @@ Strength grows from 5 to 15 % stretch, state at 32 ns, scratch build. Difference
 ## Hold on the slice (trial, finished 2026-12-30)
 
 5 to 15 %, R/32, α 5, toughness length 63 nm, to 100 ns: **69 % of the strength left** (62 ns: 73 %). The middle keeps about 90 %, the part outside 0.4 R less than half. For comparison, the sharp limit of §87 kept 90 % on R/32. One mesh, scratch build.
+
+### Why WSL A gets 20 % (open, 2026-12-30)
+
+§90 keeps 20 % on R/32 at 100 ns, this trial 69 %. §90 named the missing `bond.t_off` (last moment to bond, 31.17 ns) as the untested difference. **It is not the reason:** the same trial with `bond.t_off` keeps **67 %** (strength map 0.010 from the run without it); on R/16 both tear completely.
+
+The modeller's scratch engine and WSL A's engine are two separate implementations of the gradual strength. The strength formed at 32 ns agrees (§90: 0.48 R wide at full strength; trial 0.47 R); the hold does not. Running now: WSL A's engine 5777fa897 on exactly the trial's input. If it keeps about 20 %, the difference is in the engine; if about 67 %, it is in the input, the threads or the machine. **Until this is explained, no number for the hold on R/32 counts.**
