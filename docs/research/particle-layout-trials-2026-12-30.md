@@ -53,3 +53,22 @@ Same runs with the bond switched off (no bond strength anywhere, checked). Cylin
 - **More than half of what is left sits at 0.75 to 0.85 R,** where the shells give too little stretch (0.036 and -0.023 against 0.064 and 0.051).
 - The split at 0.75 R was chosen after seeing the curves.
 - Finer depth is worse than normal depth here too, and the correction again helps a little.
+
+## 4. Shells on R/32
+
+![shells on R/32](opencourant/particle_layout_shells_r32.png)
+
+| | square net | shells |
+|---|---|---|
+| **Bond map, step R/16 to R/32** | 0.280 (§90) | **0.126** |
+| Total strength, R/16 to R/32 | +27 % | +4 % |
+| Bond map on R/32 against §90's R/64 (square net) | 0.106 | **0.062** |
+| Stretch against the 2D mesh, no bond, to 0.85 R: R/16 | 0.238 | 0.100 |
+| the same on R/32 | not run | **0.056** |
+| the same on R/64 | 0.067 | not run |
+
+- **The gain holds on R/32.** Without a bond, R/32 with shells is as close to the 2D mesh as the square net on R/64, with a quarter of the particles.
+- **The edge improves with the mesh:** the share of the error from 0.75 to 0.85 R falls from 0.059 to 0.016.
+- **Inside 0.75 R nothing improves from R/16 to R/32** (0.044, then 0.043): the shells stay about 5 % below the 2D mesh nearly everywhere. The square net on R/64 also lies low (mean -3.4 %). Cause open; a finer mesh alone may not remove it.
+- **Not shown:** that the last step falls below 0.10. If the step halves again, R/32 to R/64 would be about 0.06 (modeller's guess, 75 % for below 0.10). R/64 with shells and bond is running.
+- Weak spring with shells, a sphere with shells, and the combination with the grading are not tried.
