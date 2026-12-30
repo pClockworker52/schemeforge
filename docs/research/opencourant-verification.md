@@ -12634,3 +12634,82 @@ Four runs, all valid: energy balance with the bond 1.0000 to 1.0019, zigzag at m
 
 **Files:** `results/sphere_bond_{rungs,runs,map,map2d,class}.csv`, `results/sphere_bond_preflight.md`. Code (branch `cs14-bondpt`): `decks/bs_cs37.py`, `scripts/bs_run.py`, `bq_diff.py`, `bs_diag.py`; rule `scripts/sphere_bond_rule.py`, unchanged.
 **Read:** the task, the spec, own rows, §84 to §88. No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, spec and task files are not edited. **Closed.**
+
+## 90. A bond strength that grows with the stretch: on the slice it just misses "settles" (task 2026-12-30-a; spec gradual-strength-check-2026-12-30.md, frozen as drafted in 3858814)
+
+**State: finished 2026-12-30.** Strength grows from nothing at 5 % stretch to full at 15 %. Slice, 600 m/s, engine 5777fa897 (`cs35-bondgrow`, new key `bond.Yf`).
+
+| | 5 to 15 % | Limit |
+|---|---|---|
+| **Class** | **strength open** | |
+| Step R/32 to R/64 | **0.106** | **0.10** |
+| Step R/16 to R/32 | 0.280 | the last step at most 0.8 of it: met |
+| Weak spring on R/64 | **0.067** | 0.10: met |
+| Weak spring on R/32 (reported) | 0.138 | |
+| Mean strength over the contact, R/16 / R/32 / R/64 | 0.39 / 0.48 / 0.50 | 0.2 to 0.8: met |
+| Inner minus outer half, R/32 / R/64 | 0.60 / 0.61 | at least 0.2: met |
+
+- **It fails on one condition, by 0.006.** All others are met.
+- **Outcome row "open":** a softer border does not cure it, the stretch does not settle well enough. Next, by the spec: finer meshes near the contact, or another trigger than the stretch. Peter decides.
+- No B2 (R/64 to 100 ns), as the task says. Stage C (sphere) was not part of the task.
+
+![gradual](opencourant/results/gradual_strength.png)
+
+### 90.1 Deviations and weaknesses
+
+1. **No deviation from the spec.** The stops before B1 were checked by the driver; none applied.
+2. **The miss is smaller than the difference between two builds of the same rule.** On R/16 this build and the modeller's differ by 0.018 (G4, limit 0.05). So 0.106 against 0.10 does not separate the two classes firmly. The class follows the rule.
+3. **The hold does not repeat the modeller's trial.** R/32 keeps **20 %** of the strength at 100 ns; the trial had 69 %. At 62 ns it is 44 % against 73 %. The trial had no `bond.t_off`; whether that explains it was not tested. The bond opens in steps with each swing of the cylinder, so it is near its limit there and small differences count.
+4. `left` is the mean of strength times undamaged share, not section 85's median (preflight B).
+5. The class of the 0 to 20 % runs cannot be given: its R/64 run belonged to B2.
+
+### 90.2 Rungs and runs
+
+| Rung | Result | Limit | |
+|---|---|---|---|
+| G1 neutral | section 88's run repeated without any difference in map or energy balance | 1e-6 | pass |
+| G2 sharp, growth from 0.100 to 0.1001 | same map as `bond.full` | 0.02 | pass |
+| G3 law on pressed blocks, three cases | strength within 0.0004, pull within 0.003 of the formula; no growth while open, none after `bond.t_off`, never falls, stops at 1 | 0.02 | pass |
+| G4 against the modeller's map | 0.018; this build is 1.8 % weaker, mostly near the middle | 0.05 | pass |
+| G5 half the time step | 0.0002 | 0.05 | pass |
+| G6 rule | all planted classes right without scatter | | pass |
+
+Seven runs for stages A and B1, all valid: energy balance with the bond 1.0000 to 1.0009, zigzag at most 0.003 s. Validity rows were committed before the maps of each stage were read. R/64 to 32 ns: 2.9 h side by side with 14 threads each, 1.8 GB each. R/32 to 100 ns: 0.8 h.
+
+### 90.3 Reported
+
+| Step | Difference | inside 0.5 R | outside 0.5 R | Total strength |
+|---|---|---|---|---|
+| R/16 to R/32 | 0.280 | 0.121 | 0.160 | +27 % |
+| **R/32 to R/64** | **0.106** | **0.064** | 0.042 | **+4 %** |
+| Weak spring, R/32 | 0.138 | 0.065 | 0.073 | -2 % |
+| Weak spring, R/64 | 0.067 | 0.050 | 0.017 | -1 % |
+| 0 to 20 %, R/16 to R/32 | 0.209 | 0.058 | 0.150 | +24 % |
+
+- **The flat zone behaves as the modeller had estimated** (0.04 outside 0.5 R). On R/64 the cylinder's stretch falls there from 0.087 to 0.069 (0.50 to 0.80 R). **The part inside 0.5 R tips the class:** per bin the two meshes differ there by up to 0.15, some up and some down, while the total changes little.
+- **The cylinder decides the strength,** as before: the block is stretched by 0.16 to 0.25 in the bonded part, above the band.
+- **When the strength is final** (median per bin, R/64): 17 to 20 ns in most bins, but 30 ns between 0.10 and 0.25 R, shortly before the rebound at 31.3 ns.
+- **Hold to 100 ns:** R/16 torn completely, from 43.7 ns on; R/32 not one point torn, 20 % of the strength left.
+- **Pull after the rebound,** largest value over the largest push: 0.043 on R/16 and 0.065 on R/32, at 41 and 44 ns.
+- **Sharp limit at 10 % (section 88):** last step 0.075, "place stays"; by section 87's rule "place open", because that step does not fall. The gradual strength falls clearly (0.280 to 0.106) but ends higher.
+
+### 90.4 Prediction (modeller)
+
+| Prediction | Probability | Result |
+|---|---|---|
+| strength settles | 0.37 | no |
+| **strength open** | 0.23 | **yes** |
+| spring open | 0.33 | no |
+| no pattern / invalid | 0.02 / 0.05 | no |
+| spring step on R/64 between 0.07 and 0.11 | expected | 0.067, just below |
+| last mesh step 0.08 to 0.09 | estimate | 0.106, higher |
+| last mesh step below 0.075 | 0.3 | no |
+
+### 90.5 Shown and not shown
+
+- **Shown:** on the slice a strength growing from 5 to 15 % stretch changes by 0.106 from R/32 to R/64, a third of the step before, and on R/64 the spring moves it by less than 0.10.
+- **Not shown:** that it settles; whether R/128 would bring the step below 0.10; the hold on R/64; the sphere.
+- A statement about this calculation, not about aluminium. 5 % and 15 % are assumptions.
+
+**Files:** `results/gradual_strength_{rungs,runs,map,class,summary}.csv`, `results/gradual_strength_preflight.md`, `results/gradual_strength.png`. Code (branch `cs14-bondpt`): `decks/gs_cs38.py`, `scripts/gs_run.py`, `gs_post.py` (written after the class was read); rule `scripts/gradual_strength_rule.py`, unchanged.
+**Read:** the task, the spec, the trials note, own rows, §85 to §89. No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, spec and task files are not edited. **Stopped.**
