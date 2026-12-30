@@ -86,3 +86,9 @@ Strength grows from 5 to 15 % stretch, state at 32 ns, scratch build. Difference
 §90 keeps 20 % on R/32 at 100 ns, this trial 69 %. §90 named the missing `bond.t_off` (last moment to bond, 31.17 ns) as the untested difference. **It is not the reason:** the same trial with `bond.t_off` keeps **67 %** (strength map 0.010 from the run without it); on R/16 both tear completely.
 
 The modeller's scratch engine and WSL A's engine are two separate implementations of the gradual strength. The strength formed at 32 ns agrees (§90: 0.48 R wide at full strength; trial 0.47 R); the hold does not. Running now: WSL A's engine 5777fa897 on exactly the trial's input. If it keeps about 20 %, the difference is in the engine; if about 67 %, it is in the input, the threads or the machine. **Until this is explained, no number for the hold on R/32 counts.**
+
+**Found (2026-12-30, evening): the engine, not the input.** WSL A's engine on the trial's exact input keeps 44 % at 57 ns, as in §90 (44 % at 62 ns; the trial had 73 %). Both runs are identical to about 42 ns and part when the particle swings back.
+
+**Likely cause:** in the modeller's scratch engine a partly torn bond also loses its sideways stiffness, so the surfaces can slide up to about 20 nm elastically. The frozen rule (design note of §87, `bond.normal`) keeps the full sideways stiffness and lowers only its limit; WSL A's engine does that. So **§90's 20 % is the value of the rule as written, and the trial's 69 % is not.** The test (scratch engine with only this line changed) is running.
+
+If it is confirmed, the hold on R/32 hangs on how stiff a damaged bond is sideways, a choice no check has looked at yet.
