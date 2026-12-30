@@ -76,3 +76,12 @@ The bond uses the smaller stretch of the two surfaces. From §84 (no bond, area 
 | A1 within 0.03 | 85 % |
 | A2 map | 0.17 (0.12 to 0.24); at most 0.19: 60 % |
 | B map | 0.10 (0.06 to 0.16); at most 0.10: 45 % |
+
+## 7. Step A: go-ahead and preparation (2026-12-30)
+
+- **Peter: "Yes, run step A when the hold test is done".** Steps B and C stay open.
+- **Builder checked:** with today's sphere and a uniform block it gives §84's R/16 deck again (154,797 particles at the same places, the same surface to 3·10⁻¹² R, the same masses and kernel sizes).
+- **Decks:** A1 49,899 particles, A2 and A3 50,122.
+- **Change to section 3:** the runs end at 24 ns instead of 30. Everything judged is read at the rebound (about 21 ns).
+- **Reading fixed before the runs** (`sphY.py` in the scratch build): own rebound from the sphere's momentum, nearest frame (frames every 1/3 ns), the sphere's stretch from the outlines along the axis and at 45 degrees as in section 1, the block's from u and its height. For §84's runs it returns section 1's numbers.
+- For comparison with A3: §84's weak spring on R/16 has a strength map 0.427 off.
