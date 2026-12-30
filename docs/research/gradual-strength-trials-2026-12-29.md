@@ -46,4 +46,16 @@ From the committed outlines of the sphere without a bond at rebound (`sphere_out
 - **Rough:** no bond in these runs (a bond lowers the stretch beside it), rings of 0.05 R, two directions. Script in the scratch build, not committed.
 - A lower or higher sharp limit is not proposed: the limit belongs to the material, and moving it to where the mesh behaves would be hindsight.
 
-**Running (scratch):** the ramp 5 to 15 % on the R/16 sphere with α 5 and α 1.25 to 21.5 ns. It asks whether a gradual strength makes the sphere's bond less sensitive to the spring.
+## Gradual strength on the R/16 sphere (trials, finished 2026-12-30)
+
+Strength grows from 5 to 15 % stretch, toughness length 500 nm, state at 21.3 ns, scratch build.
+
+| R/16 | Weak spring moves the strength map by | Total strength with the weak spring |
+|---|---|---|
+| Sharp at 10 % (WSL A's rows) | 0.505 | −50 % (bonded area) |
+| **5 to 15 %** | **0.268** | **−22 %** |
+
+- About half as sensitive to the spring as the sharp limit, but still above 0.10. The estimate above had given 0.34.
+- The bond now covers nearly the same area with both springs (0.040); what differs is its strength from 0.45 to 0.80 R (0.51 to 0.62 against 0.34 to 0.41 of full).
+- If the effect falls to a quarter on R/32, as the stretch does, about 0.07 would remain. **An extrapolation, no run.**
+- Open: with α 5 the innermost ring (0.25 % of a disc of radius R) reaches only 0.08 of full strength, with α 1.25 0.77. Not explained; too small an area to matter for the totals.
