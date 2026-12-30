@@ -2,6 +2,13 @@
 
 Status: **Draft, not frozen.** `kind = check`. No hunch, no budget slot. Asked for by Peter, 2026-12-30: "Drop the 16-hour run and draft the gradual-strength check". Follows the bond place limits check (§88) and the stop of the sphere bond check after stage A. Nothing with a gradual strength has been run on R/64.
 
+**Not ready to freeze (2026-12-30, 08:40 UTC).** The spring trial is in: the weak spring moves the map on the R/32 slice by **0.14, limit 0.10**. As written below, the check would stop after stage A as "spring open", a result known in advance. The rule and the plan below are unchanged until Peter chooses:
+
+| | Way | For | Against |
+|---|---|---|---|
+| **1** | Drop this check; first make the stretch better with finer particles near the contact only | treats the cause: on R/32 the stretch itself is uncertain by about 0.01, whatever the bond rule | new development in the particle code, no result for some time |
+| **2** | Judge the spring on R/64 instead of R/32 (one more R/64 run, about 3 h) | answers whether the slice settles on the finest mesh | loosens a rule after seeing it fail; about 0.35 that it passes; the sphere has no R/64, so a yes would not carry over |
+
 ## In plain words
 
 - **Where we stand:** until now a spot bonds fully or not at all, with the border at 10 % stretch. Beside the bond lies a wide zone that is stretched almost evenly, on the sphere by almost exactly 10 %. A tiny change then switches the whole zone on or off. On the sphere the numerical spring alone does that.
@@ -118,7 +125,9 @@ Modeller's scratch build, no committed rows; note `gradual-strength-trials-2026-
 - **Sphere, R/16, 5 to 15 %:** the weak spring moves the map by 0.268 (sharp limit: 0.505).
 - **Sphere, R/32, estimated from §84's outlines without a bond:** the spring moves the map by about 0.12, by scaling the R/16 run about 0.07. Again close to the limit.
 - **Reference for G4,** R/16, 5 to 15 %, φ per bin from 0 to 0.55 R: 0.608, 0.950, 1.000, 0.947, 0.929, 0.834, 0.725, 0.627, 0.476, 0.237, 0.046; beyond that below 0.001.
-- **Running, unread:** 5 to 15 % on R/32 to 100 ns (does it hold?) and on R/32 with α 1.25 (spring). They will be added here before a freeze.
+- **Slice, weak spring, 5 to 15 % (read 2026-12-30):** R/16 0.19, **R/32 0.14**; sharp limit on R/32 0.060. §88's stretch maps would have given 0.15 to 0.16. For R/64 a rough guess of 0.07 to 0.10.
+- **Sphere, R/32, with the slice's trend instead of the estimates above:** about 0.20.
+- **Still running:** 5 to 15 % on R/32 to 100 ns (does it hold?). At 62 ns 73 % of the strength is left.
 
 ## 8. Self-attack
 
@@ -135,6 +144,8 @@ Modeller's scratch build, no committed rows; note `gradual-strength-trials-2026-
 The 0 to 20 % runs with the same class; stretch of both surfaces per bin; the class a sharp limit at 10 % gets from §88; when φ reaches its final value per bin; pull over time; total strength per mesh; the sphere's patch by direction; time and memory.
 
 ## 10. Prediction (modeller)
+
+**Written before the spring trial was read, and overtaken by it:** "spring open" on the slice had 0.05 and is now nearly certain under the rule as written; on the sphere it had 0.20 and is now about 0.6. New predictions follow with the way Peter chooses.
 
 | Slice | Probability |
 |---|---|

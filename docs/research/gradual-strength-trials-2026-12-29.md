@@ -59,3 +59,20 @@ Strength grows from 5 to 15 % stretch, toughness length 500 nm, state at 21.3 ns
 - The bond now covers nearly the same area with both springs (0.040); what differs is its strength from 0.45 to 0.80 R (0.51 to 0.62 against 0.34 to 0.41 of full).
 - If the effect falls to a quarter on R/32, as the stretch does, about 0.07 would remain. **An extrapolation, no run.**
 - Open: with α 5 the innermost ring (0.25 % of a disc of radius R) reaches only 0.08 of full strength, with α 1.25 0.77. Not explained; too small an area to matter for the totals.
+
+## Weak spring on the slice (trials, 2026-12-30)
+
+Strength grows from 5 to 15 % stretch, state at 32 ns, scratch build. Difference divided by the strength of the normal spring (α 5).
+
+| Slice | Weak spring moves the map by: sharp at 10 % | 5 to 15 % |
+|---|---|---|
+| R/16 | not run | 0.19 |
+| **R/32** | 0.060 (§88) | **0.14** |
+| R/64 | not run | not run; rough guess 0.07 to 0.10 |
+
+- **Above the limit of 0.10 on R/32.** On the slice the gradual strength is more sensitive to the spring than the sharp limit. On the R/16 sphere it was the other way round.
+- **It could have been known before the runs.** §88's stretch maps with both springs give 0.15 to 0.16 for this rule (0 to 20 %: 0.09). The modeller had put "spring open" on the slice at 0.05 without looking there.
+- **Why:** the total strength hardly changes (−2 %), but it is distributed differently. The stretch differs by about 0.009 per bin on R/32, up and down along the contact. A gradual strength passes on every one of these differences, a sharp limit only those at its border. Averaging over 0.15 R lowers 0.14 only to 0.12, so it is not just noise from bin to bin.
+- **On R/64** the unbonded, unheated slice (§82's outlines, both springs) differs by about 0.004 per bin, half as much. Hence the guess of about 0.07; the trend of the bonded runs, R/16 to R/32, gives about 0.10.
+- **For the sphere:** 0.268 on R/16, times the slice's 0.75 from R/16 to R/32, is 0.20 on R/32. The estimates above gave 0.07 and 0.12. So "spring open" on the R/32 sphere is now more likely than not.
+- **Common cause of the sharp and the gradual rule's trouble:** on R/32 the stretch at the surface is itself uncertain by about 0.01, on R/64 by about half of that. No bond rule based on the stretch can remove this.
