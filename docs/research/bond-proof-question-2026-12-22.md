@@ -225,3 +225,27 @@ Peter asked for a check against the full record. Beyond heat conduction (section
 
 **Holds after the audit:** the lemma and its proof, conditions C1–C5, the correction of problem-formalism.md §2(c), and the
 answer "not shown possible, not shown impossible".
+
+## 8. Where we stand, 2026-12-30 (assessment asked for by Peter, after §90; no new run)
+
+| Condition | Slice (R/64) | Sphere (R/32 at most) |
+|---|---|---|
+| C1 stops changing with the mesh | borderline: last step 0.064 (§87), 0.075 (§88), 0.106 (§90), limit 0.10; total strength +4 % (§90) | not shown |
+| C2 no numerical choice decides | met for the gradual strength on R/64 (0.067), not on R/32 (0.138) | failed on R/16 (0.505), R/32 not run |
+| C3 local | yes | yes |
+| C4 a speed below which nothing bonds; bonded and unbonded part above | second half yes; first half never tested with a stretch rule (all at 600 m/s) | not tested |
+| C5 3D, usable as the next target | no (slice) | not reached |
+
+**Main cause: the stretch at the surface is not accurate enough.** On §90's R/64 map (mean stretch 0.106, mean strength 0.56 over 0.85 R) a map step of 0.10 allows a mean stretch error of 0.0056, about **5 %**. Measured:
+
+| Stretch against the independent 2D mesh, no bond, 600 m/s | R/16 | R/32 | R/64 |
+|---|---|---|---|
+| Slice (§82 / §83) | | | 0.045 / 0.056 |
+| **Sphere (§84.7)** | 0.511 | **0.259** | about 100 GB, does not fit |
+
+- So the slice sits at the edge of what is needed on R/64, which is why three checks ended close to the limit. The sphere is five times too inaccurate. **These numbers were known since 2026-12-25; the modeller did not do this sum before drafting the bond checks.**
+- **The error sits in the outermost layer.** Sphere, R/32: temperature rise 0.43 to 0.48 off in the first layer, 0.02 to 0.05 in the second; plastic strain 0.18 to 0.21 against 0.03 to 0.04. Force, indentation and rebound are within 1 to 2 %.
+- **Consequence for finer particles near the contact:** if the sphere's gap halves again, local R/64 gives about 0.13, not 0.05. Needed, but by this estimate not enough for a 10 % map; R/128 or a better surface layer would be. Extrapolated, not run.
+- **Second cause: no reference with a bond.** The 2D mesh has only been run without one. So far a bonded result is compared only with itself on other meshes.
+- **Third: the hold is not settled.** Gradual strength: R/16 torn, R/32 keeps 20 % (§90) or 69 % (modeller's trial), R/64 not run.
+- **Not a cause, but a price:** the flow settles only with a strength law that keeps growing beyond the measured rates (§80). With the capped law even the 2D mesh does not settle at 600 m/s. The bond numbers are assumed as well.
