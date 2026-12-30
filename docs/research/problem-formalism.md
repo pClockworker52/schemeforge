@@ -10,10 +10,26 @@ only if every equation is checked). Each equation carries a status:
 **Updated 2026-12-23** (section 6): the table now describes the facet contact, the bond points and the spring as they run today;
 readings (d), (h) and (i) are corrected. Older wording is struck through or marked.
 **Section 7, same day: the rate laws of the 2D checks (§79, §80, heat check),** with heat and what they change.
-**Section 9, 2026-12-30: all assumptions in one table and one picture.**
 **Section 8, 2026-12-28: the bond as it runs today (§85, §86)** and the two candidate rules for which places bond. It replaces eq. 12 and 12a for the slice runs.
+**Updated 2026-12-30:** section 0 (which equations hold today), eq. 39 to 41 (strength that grows with the stretch, zero point of sliding), readings (r), (t), (u), and section 9
+(all assumptions in one table and one picture). In sections 1 to 7 "today's law" means the law of their date, eq. 7, not the one that runs now.
 
 Checks run in the cloud: `scripts/formalism_check.py` (sympy and scipy; output quoted in §3).
+
+## 0. What runs today (2026-12-30)
+
+Everything else below is history or reasoning. Checked against WSL A's source (5777fa897) and the input files of the running trials.
+
+| Part | In force | Replaced |
+|---|---|---|
+| Motion, mass, momentum, start | 1 to 4, 9; plane strain slice 21 | |
+| Pressure | **p = K μ,** K = E/(3(1 − 2ν)) = 77.8 GPa, μ = ρ/ρ₀ − 1, straight line, no heating by compression (`sigeps44.F`) | 5 |
+| Strength | 6 with **24** (rate) and **29, H1** (heat 28); update 30 | 7, 8, 25, 31 |
+| Contact | **10a** with B = K = 77.8 GPa, factor 3; no friction (11) | 10 |
+| Bond | forms and grows by **39,** pulls and slides by **34** with the zero point of **41;** ends growing by **40;** energy 35 | 12, 12a (the points and their areas stay), 19, 32, 33 with constant φ, 37, 38 |
+| Discretisation | 14, spring α 5 | |
+
+**The straight pressure line costs little:** against eq. 5 (without its heat term) it is within 2 % up to 6 GPa (μ 0.08); the plane impact pressure at 600 m/s is about 4.3 GPa.
 
 ## 1. Governing equations
 
@@ -253,8 +269,9 @@ longer scales with the particle size alone (V/(D R) contains R).
 | With C? | no: ε₂ 0.021 without decrease at 600, breaks at 800 m/s (§80) |
 | Is L true up to 1.4·10⁸ s⁻¹, the largest rate it produces? | **open**; data end near 3·10⁷ s⁻¹ (section 10 of the triage) |
 | Does it survive heat? | yes on quads at 600 and 800 m/s, H1 and H2, confirmed on R/256; largest temperature 733 K, nothing melts (§81). Not shown at speeds where metal melts |
-| In the particle code? | yes on the thin slice with L, no heat: settles at 600 and 800 m/s within 1.7 % of the quads on R/64, three meshes (§82). With heat (H1): yes, within 2.3 % (§83); the outermost particle layer gets too hot. Sphere: **open**; §84 at 600 m/s "spring open" by 0.0004, gap falls to 0.15 on R/32, then "spring decides" (§84.12); spring effect on R/32 0.011, u 14–15 % off, not shown to arrive. A bond on the slice under this law (whatever touches bonds): forms and holds alike on R/32 and R/64 (steps 0.000 and 0.025, §85); the strength at which it lets go settles (opening-only damage: 0.791 / 0.585 / 0.538 of the flow stress, last step 0.085, §86); **the course of tearing does not** (11 ns between R/32 and R/64); which places bond: **open** |
-| For a sphere, with a bond? | **open**, not built |
+| In the particle code? | yes on the thin slice with L, no heat: settles at 600 and 800 m/s within 1.7 % of the quads on R/64, three meshes (§82). With heat (H1): yes, within 2.3 % (§83); the outermost particle layer gets too hot. Sphere: **open**; §84 at 600 m/s "spring open" by 0.0004, gap falls to 0.15 on R/32, then "spring decides" (§84.12); spring effect on R/32 0.011, u 14–15 % off, not shown to arrive. A bond on the slice under this law (whatever touches bonds): forms and holds alike on R/32 and R/64 (steps 0.000 and 0.025, §85); the strength at which it lets go settles (opening-only damage: 0.791 / 0.585 / 0.538 of the flow stress, last step 0.085, §86); **the course of tearing does not** (11 ns between R/32 and R/64); the rule for the place: see (t) and (v) |
+| Which places bond? | **open,** see (t) and (v) |
+| For a sphere, with a bond? | built. Sharp limit of 10 %: "spring open" on R/16, the spring moves the patch by 0.505 (§89); R/32 not run. Gradual strength on the sphere: not run in a check |
 
 ## 8. The bond today (2026-12-28): law, and which places bond
 
@@ -262,7 +279,7 @@ Added at Peter's request ("Is our formalism markdown up to date?"). It was not: 
 
 **In plain words:** a spot on the block's surface bonds to the spot of the particle it touches. Pulling it apart uses the bond up; sliding shears the metal but does not harm the bond.
 
-Per bond point (eq. 12a) and per area. n = normal of the block facet, d = vector between the two bonded spots, g = d·n, d_t = tangential part, k = k_p of eq. 10a, δ_c = opening at which the bond is gone.
+Per bond point (eq. 12a) and per area. n = normal of the **particle's** facet the point has met (corrected 2026-12-30, the note said the block's; body 1 is the particle in all decks, the points sit on the block), d = vector between the two bonded spots, g = d·n, d_t = tangential part, k = k_p of eq. 10a, δ_c = opening at which the bond is gone.
 
 | # | Equation | Status |
 |---|---|---|
@@ -295,9 +312,27 @@ With E′ about 77 GPa, δ_c 63 nm: **9 µm** at 285 MPa (φ = 1) and **16 µm**
 - **Judged (§87, 2026-12-28):** eq. 37 at Y′ 0.091 "place settles" (last step 0.064, holds alike), eq. 38 at w′ 0.72 µm "place open" (0.1035).
 - **Why a sharp limit is fragile here.** The edge x_e solves Y(x_e) = Y′, so δx_e ≈ δY/|dY/dx|. Beside the edge dY/dx is almost zero, so a settled Y does not give a settled x_e. The stretch settles (last step 0.079), the edge only for some Y′. A strength that rises gradually with Y has no such division; estimated from the same runs, not run.
 - **Other limits (§88, 2026-12-29):** the place stays at Y′ 0.100 (0.075, not shrinking) and moves at 0.085 (0.129), because Y is flat at 0.084 to 0.091 beside the edge on R/64. A sharp limit is usable only clear of such zones.
-- **Open:** whether a strength that grows gradually with Y settles without that restriction (trials 2026-12-29: not from R/16 to R/32; R/64 not run), what Y′ and w′ are, and whether either rule is right for real aluminium.
+- **Then tested:** a strength that grows gradually with Y, see (v). **Still open:** what Y′, Y_f and w′ are, and whether any of these rules is right for real aluminium.
 
-**(u) Identifiability, recounted.** Assumed today: the strength law (D), φ, δ_c, and Y′ or w′ for the place. None is measured for our case. Until then, results are statements about the calculation.
+**(u) Identifiability, recounted.** Assumed today: the strength law (k, D), the ramp Y′ to Y_f, full strength = flow stress, δ_c, and the sideways rule of eq. 34. None is measured for our case. Until then, results are statements about the calculation.
+
+### Added 2026-12-30: strength that grows with the stretch
+
+**In plain words:** no border any more. A spot starts to bond at 5 % stretch and has full strength at 15 %.
+
+| # | Equation | Status |
+|---|---|---|
+| 39 | **Share of full strength:** φ(Y) = (Y − Y′)/(Y_f − Y′), kept within 0 and 1; Y′ = 0.05, Y_f = 0.15; Y = 1 − A₀/A, the smaller of the two surfaces. A point forms once at g ≤ 0.2 s with Y > Y′; its φ is raised to φ(Y) in every step in which it is closed (g_n ≤ σ_B/k) and never falls. σ_B = φ × current flow stress | **read in source** (5777fa897, `phi_y`, `patches_cs32`); rung G3 within 0.0004 (§90) |
+| 40 | **Last moment:** after t_off (slice 31.17 ns, sphere 21.08 ns) no point forms and no φ grows | **read in source;** rung G3 |
+| 41 | **Zero point of sliding** (left open by eq. 34): the tangential part is d_t = d − g n − t₀, t₀ = c₁ e₁ + c₂ e₂ with e₁, e₂ two edges of the particle's facet. So t₀ turns and stretches with the surface. When the limit S σ_B/√3 is passed, t₀ moves on and c₁, c₂ are set anew | **read in source** (`edge_coef`) |
+
+**(v) What came out.**
+- **Place on the slice (§90):** last step 0.106 against a limit of 0.10, the step before 0.280; weak spring on R/64 0.067. "Strength open", by 0.006.
+- **Why it is not better than the sharp limit:** δφ = δY/(Y_f − Y′) everywhere, so an error of 0.01 in the stretch costs 0.1 in φ on the whole contact instead of only at an edge. With Y uncertain by δY, no rule on Y can be surer than δY allows.
+- **So the stretch itself has to improve.** Much of its error comes from particles in straight rows under a curved surface. Trials with layers that follow the surface: step R/16 to R/32 0.126 instead of 0.280; R/64 running ([particle layout trials](particle-layout-trials-2026-12-30.md)).
+- **On the sphere** the particle's own surface is the less stretched one up to 0.9 R (computed from §84), so its layout decides the place there too.
+- **Hold: open.** On R/32 20 % of the strength is left at 100 ns (§90), one mesh. The modeller's scratch engine gave 67 to 69 %; it departs from eq. 34 (sideways stiffness fell with the damage) and from eq. 41 (t₀ fixed in space). Mending the first alone gives 63 % at 62 ns against 44 % in WSL A's engine; the second is being tested.
+- **Lesson for the note:** eq. 34 stood here since 2026-12-28. A new build is to be compared with section 0 line by line before its first run.
 
 ## 9. The assumptions at a glance (2026-12-30)
 
@@ -319,5 +354,6 @@ Added at Peter's request ("list our current necessary model assumptions … and 
 | 10 | Contact stiffness | factor 3 | numerical | not varied with a bond |
 | 11 | Artificial damping | 0.1 | numerical | about a tenth of the spring's effect (§70, old law) |
 | 12 | Particle size and layout | rows; shells in test | numerical | **being tested** (particle layout trials) |
+| 13 | Pressure (not in the picture) | straight line, K 77.8 GPa | elastic values of the card | within 2 % of eq. 5 at our pressures, section 0 |
 
 Left out altogether: oxide skin, roughness, other speeds than 600 m/s with this bond. The surface stretch of 5 stands in for the broken oxide.
