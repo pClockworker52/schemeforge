@@ -1,6 +1,6 @@
-# Gradual strength check, 2026-12-30: does a bond whose strength grows with the stretch settle, and does it free the sphere from the spring? (draft)
+# Gradual strength check, 2026-12-30: does a bond whose strength grows with the stretch settle, and does it free the sphere from the spring? (frozen)
 
-Status: **Draft, not frozen.** `kind = check`. No hunch, no budget slot. Asked for by Peter, 2026-12-30: "Drop the 16-hour run and draft the gradual-strength check". Follows the bond place limits check (§88) and the stop of the sphere bond check after stage A. Nothing with a gradual strength has been run on R/64.
+Status: **Frozen 2026-12-30 (Peter: "Freeze and write prompt"), as drafted in 3858814.** At the freeze nothing with a gradual strength had been run on R/64; all scratch runs were finished and are listed in section 7. Stage C (sphere) is frozen in its rule but starts only on Peter's word. `kind = check`. No hunch, no budget slot. Asked for by Peter, 2026-12-30: "Drop the 16-hour run and draft the gradual-strength check". Follows the bond place limits check (§88) and the stop of the sphere bond check after stage A.
 
 **Second version, 2026-12-30:** the weak spring moves the map on the R/32 slice by 0.14 (trial, limit 0.10), so the first version would have ended as "spring open" before R/64. Peter, asked for a way on: "Test spring on R/64". The spring is now judged on R/64. **This loosens a rule after its failure was seen.** The limit 0.10 stays.
 

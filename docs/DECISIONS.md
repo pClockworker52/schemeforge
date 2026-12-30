@@ -3913,4 +3913,5 @@ WSL A §77, recomputed by the modeller (spec Results).
 ## 2026-12-30 — Cold spray: the slice's spring test for the gradual strength moves to R/64 (Peter)
 - **Decision (Peter, "Test spring on R/64"):** the draft judges the spring on R/64 instead of R/32. In the trial on R/32 the weak spring moved the strength map by 0.14 (limit 0.10, unchanged). The rule is looser and was changed after seeing the failure; the draft says so.
 - **Modeller's advice was the other way:** finer particles only near the contact first. It stays the next step if R/64 fails.
-- **Order:** both springs on R/64 to 32 ns decide (about 2.5 h); the 100 ns run follows only after "strength settles". Prediction: settles 0.37, spring open 0.33, strength open 0.23. Second version, not frozen.
+- **Order:** both springs on R/64 to 32 ns decide (about 2.5 h); the 100 ns run follows only after "strength settles". Prediction: settles 0.37, spring open 0.33, strength open 0.23.
+- **Frozen the same day** (Peter, "Freeze and write prompt"), as drafted in 3858814. Task 2026-12-30-a for WSL A; the sphere (stage C) only on Peter's word.
