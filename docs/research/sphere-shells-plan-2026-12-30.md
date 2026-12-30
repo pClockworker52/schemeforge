@@ -85,3 +85,4 @@ The bond uses the smaller stretch of the two surfaces. From §84 (no bond, area 
 - **Change to section 3:** the runs end at 24 ns instead of 30. Everything judged is read at the rebound (about 21 ns).
 - **Reading fixed before the runs** (`sphY.py` in the scratch build): own rebound from the sphere's momentum, nearest frame (frames every 1/3 ns), the sphere's stretch from the outlines along the axis and at 45 degrees as in section 1, the block's from u and its height. For §84's runs it returns section 1's numbers.
 - For comparison with A3: §84's weak spring on R/16 has a strength map 0.427 off.
+- **Hold (22:42 UTC):** the test before step A explains only a third of the difference (scratch engine corrected 63 %, WSL A's engine 44 %, before 73 %). C still asks for the place only. Step A has no bond and is not affected.

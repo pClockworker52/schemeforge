@@ -89,6 +89,18 @@ The modeller's scratch engine and WSL A's engine are two separate implementation
 
 **Found (2026-12-30, evening): the engine, not the input.** WSL A's engine on the trial's exact input keeps 44 % at 57 ns, as in §90 (44 % at 62 ns; the trial had 73 %). Both runs are identical to about 42 ns and part when the particle swings back.
 
-**Likely cause:** in the modeller's scratch engine a partly torn bond also loses its sideways stiffness, so the surfaces can slide up to about 20 nm elastically. The frozen rule (design note of §87, `bond.normal`) keeps the full sideways stiffness and lowers only its limit; WSL A's engine does that. So **§90's 20 % is the value of the rule as written, and the trial's 69 % is not.** The test (scratch engine with only this line changed) is running.
+**Likely cause:** in the modeller's scratch engine a partly torn bond also loses its sideways stiffness, so the surfaces can slide up to about 20 nm elastically. The frozen rule (design note of §87, `bond.normal`) keeps the full sideways stiffness and lowers only its limit; WSL A's engine does that. So **§90's 20 % is the value of the rule as written, and the trial's 69 % is not.** The test (scratch engine with only this line changed) followed.
 
-If it is confirmed, the hold on R/32 hangs on how stiff a damaged bond is sideways, a choice no check has looked at yet.
+**Test result (22:42 UTC): only a third of it.** Strength left on the trial's input at 62.7 ns:
+
+| Program | Left |
+|---|---|
+| Scratch engine as in the trial (62 ns) | 73 % |
+| Scratch engine, full sideways stiffness of a damaged bond | **63 %** |
+| WSL A's engine 5777fa897 | **44 %** |
+
+The modeller had expected about 44 % from this one change. That is refuted; at least one more difference counts.
+
+**Next candidate, from comparing the two sources line by line:** a point that has slid remembers its sideways zero position. WSL A's engine stores it on the edges of the surface triangle, so it turns and stretches with the metal; the scratch engine stores it as a fixed direction in space, which is wrong once the surface turns. The other differences found look too small (the shear limit right after damage starts, the closing test for growth). A run with this change on top is queued behind step A of the sphere plan.
+
+**For now:** WSL A's engine follows the design note in both places, so §90's 20 % stands as the value of the rule as written, on one mesh. Hold trials with the scratch engine do not count. The hold on R/32 depends strongly on details of the side force that no check has examined.
