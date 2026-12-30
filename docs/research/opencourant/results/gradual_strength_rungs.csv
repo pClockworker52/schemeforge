@@ -1,2 +1,3 @@
-item,case,status,value,limit,passed,note,engine
-G6,planted classes,judged,1.0,1,1,"zone +- 0.001: [('strength settles', 1.0), ('strength open', 1.0), ('strength open', 0.828), ('spring open', 0.9005), ('no pattern', 1.0), ('place agrees', 1.0), ('spring open', 1.0), ('place off', 1.0)]",5777fa897
+item,case,status,value,limit,passed,note,engine,largest_map_difference,balance_difference
+G6,planted classes,judged,1.0,1,1,"zone +- 0.001: [('strength settles', 1.0), ('strength open', 1.0), ('strength open', 0.828), ('spring open', 0.9005), ('no pattern', 1.0), ('place agrees', 1.0), ('spring open', 1.0), ('place off', 1.0)]",5777fa897,,
+G1,S16-5-0.1-e32 vs section 88,judged,0.0,1e-06,1,,5777fa897,0.0,0.0
