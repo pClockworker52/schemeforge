@@ -34,3 +34,22 @@ Stretch: per 0.05 R of the cylinder's own original distance to 0.85 R, sum of di
 - **Left over with shells:** too much stretch in the middle (0.15 against 0.12) and too little beyond 0.75 R.
 - **Weak points:** one mesh; the best of four variants was picked after seeing them; R/64 is itself not settled. R/32 with shells decides, with the 2D mesh as judge.
 - The idea to let the grading follow the body is Peter's. Body-fitted particle layers are a known technique, not a new one.
+
+## 3. The same variants without a bond (fair comparison with the 2D mesh)
+
+Same runs with the bond switched off (no bond strength anywhere, checked). Cylinder's stretch against the 2D mesh R/256, at about 31 ns:
+
+| No bond | to 0.85 R | inside 0.75 R only |
+|---|---|---|
+| R/16 square net | 0.238 | 0.206 |
+| **R/16 shells** | **0.100** | **0.044** |
+| R/16 square net, correction off | 0.246 | 0.207 |
+| R/16 shells, correction off | 0.116 | 0.053 |
+| R/16 shells, finer depth, correction off | 0.157 | 0.103 |
+| R/64 square net (section 83's outline) | 0.067 | 0.066 |
+
+- **The gain of the shells is confirmed without a bond.** Inside 0.75 R, R/16 with shells is as close to the 2D mesh as the square net on R/64.
+- **Too high in the middle was the bond, not the mesh:** without a bond the shells give 0.126 there against 0.118, with a bond 0.151. So the numbers "with a bond against the 2D mesh" in section 2 contain a real effect of the bond and are not pure errors.
+- **More than half of what is left sits at 0.75 to 0.85 R,** where the shells give too little stretch (0.036 and -0.023 against 0.064 and 0.051).
+- The split at 0.75 R was chosen after seeing the curves.
+- Finer depth is worse than normal depth here too, and the correction again helps a little.
