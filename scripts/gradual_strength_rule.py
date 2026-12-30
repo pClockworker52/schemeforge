@@ -3,7 +3,8 @@
 
 Maps per 0.05 R bin of the block's original coordinate, shape (bins,): `touch` = share that ever touched, `form` =
 largest share of full bond strength reached (0 where nothing bonded), `left` = share of full strength left at the end.
-Slice: R/16, R/32, R/64 at spring alpha 5, R/32 at alpha 1.25. Sphere: rings instead of bins, weighted with their area.
+Slice: R/16, R/32, R/64 at spring alpha 5, R/64 at alpha 1.25 (R/32 at alpha 1.25 is reported only).
+Sphere: rings instead of bins, weighted with their area; the spring is judged on R/32, its finest mesh.
 """
 
 import numpy as np
@@ -21,10 +22,12 @@ def contrast(r: Run) -> float:
 
 
 def slice_class(r: dict[int, Run], soft: Run, valid: bool = True) -> str:
-    """'invalid', 'spring open', 'no pattern', 'strength settles' or 'strength open'."""
-    c = classify(r, soft, valid)
-    if c in ("invalid", "spring open"):
-        return c
+    """soft: R/64 at alpha 1.25. 'invalid', 'spring open', 'no pattern', 'strength settles' or 'strength open'."""
+    if not valid:
+        return "invalid"
+    if diff(soft["form"], r[64]["form"]) > STEP:
+        return "spring open"
+    c = classify(r, r[32])  # its own spring test sits on R/32 and is switched off here
     if c == "no part patch" or min(contrast(r[32]), contrast(r[64])) < CONTRAST:
         return "no pattern"
     return "strength settles" if c == "place settles" else "strength open"
@@ -53,12 +56,12 @@ def planted(zone: float, top: float = 0.155, lo: float = 0.05, hi: float = 0.15,
     return {"touch": touch, "form": form, "left": form * (1 - used)}
 
 
-# height of the flat zone on R/16, 32, 64 and on R/32 at alpha 1.25 | class
+# height of the flat zone on R/16, 32, 64 and on R/64 at alpha 1.25 | class
 PLANTED = [
-    ((0.050, 0.081, 0.086, 0.080), "strength settles"),
-    ((0.050, 0.081, 0.105, 0.080), "strength open"),
-    ((0.070, 0.080, 0.090, 0.080), "strength open"),
-    ((0.050, 0.081, 0.086, 0.065), "spring open"),
+    ((0.050, 0.081, 0.086, 0.084), "strength settles"),
+    ((0.050, 0.081, 0.105, 0.103), "strength open"),
+    ((0.070, 0.080, 0.090, 0.088), "strength open"),
+    ((0.050, 0.081, 0.086, 0.070), "spring open"),
 ]
 
 
@@ -82,7 +85,8 @@ def self_test(scatter: float = 0.0, trials: int = 1, seed: int = 1) -> list[tupl
 def window(z16: float = 0.050, z32: float = 0.081) -> tuple[float, float]:
     """Zone heights on R/64 that give 'strength settles' if R/16 and R/32 repeat the trials."""
     r = {16: planted(z16), 32: planted(z32)}
-    ok = [z for z in np.arange(0.05, 0.14, 0.0005) if slice_class({**r, 64: planted(z)}, r[32]) == "strength settles"]
+    zones = {z: planted(z) for z in np.arange(0.05, 0.14, 0.0005)}
+    ok = [z for z, p in zones.items() if slice_class({**r, 64: p}, p) == "strength settles"]
     return round(float(min(ok)), 4), round(float(max(ok)), 4)
 
 

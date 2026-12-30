@@ -2,18 +2,13 @@
 
 Status: **Draft, not frozen.** `kind = check`. No hunch, no budget slot. Asked for by Peter, 2026-12-30: "Drop the 16-hour run and draft the gradual-strength check". Follows the bond place limits check (§88) and the stop of the sphere bond check after stage A. Nothing with a gradual strength has been run on R/64.
 
-**Not ready to freeze (2026-12-30, 08:40 UTC).** The spring trial is in: the weak spring moves the map on the R/32 slice by **0.14, limit 0.10**. As written below, the check would stop after stage A as "spring open", a result known in advance. The rule and the plan below are unchanged until Peter chooses:
-
-| | Way | For | Against |
-|---|---|---|---|
-| **1** | Drop this check; first make the stretch better with finer particles near the contact only | treats the cause: on R/32 the stretch itself is uncertain by about 0.01, whatever the bond rule | new development in the particle code, no result for some time |
-| **2** | Judge the spring on R/64 instead of R/32 (one more R/64 run, about 3 h) | answers whether the slice settles on the finest mesh | loosens a rule after seeing it fail; about 0.35 that it passes; the sphere has no R/64, so a yes would not carry over |
+**Second version, 2026-12-30:** the weak spring moves the map on the R/32 slice by 0.14 (trial, limit 0.10), so the first version would have ended as "spring open" before R/64. Peter, asked for a way on: "Test spring on R/64". The spring is now judged on R/64. **This loosens a rule after its failure was seen.** The limit 0.10 stays.
 
 ## In plain words
 
 - **Where we stand:** until now a spot bonds fully or not at all, with the border at 10 % stretch. Beside the bond lies a wide zone that is stretched almost evenly, on the sphere by almost exactly 10 %. A tiny change then switches the whole zone on or off. On the sphere the numerical spring alone does that.
 - **Idea:** no border. **The bond's strength grows with the stretch,** from nothing at 5 % to full at 15 %. A small change in the stretch then changes the strength a little, not all at once.
-- **Question 1 (slice):** does the strength map settle on the two finest meshes?
+- **Question 1 (slice):** does the strength map settle on the two finest meshes, and does the spring lose its influence on the finest one?
 - **Question 2 (sphere, only if 1 is a yes and Peter agrees):** does the spring lose its influence on R/32, and is the bond where the 2D mesh puts it?
 - **What it cannot do:** say which numbers are right for aluminium. 5 % and 15 % are assumed.
 
@@ -37,13 +32,14 @@ Share of full strength of a point: **φ = (Y − 0.05) / (0.15 − 0.05), at lea
 | Stage | Runs | Time (WSL A) |
 |---|---|---|
 | Engine and rungs | section 3 | half a day |
-| **A** slice | 5 to 15 % on R/16 and R/32 to 100 ns; on R/32 with α 1.25 to 32 ns; 0 to 20 % on R/16 and R/32 to 32 ns | about 2 h |
-| **B** slice | **5 to 15 % on R/64 to 100 ns**; beside it 0 to 20 % on R/64 to 32 ns | about 7 h |
+| **A** slice | 5 to 15 % on R/16 and R/32 to 100 ns; on R/32 with α 1.25 to 32 ns (reported); 0 to 20 % on R/16 and R/32 to 32 ns (reported) | about 2 h |
+| **B1** slice, **decides** | **5 to 15 % on R/64 with α 5 and with α 1.25, both to 32 ns,** side by side | about 2.5 h |
+| **B2** slice, only after "strength settles" | 5 to 15 % on R/64, α 5, to 100 ns (does it hold?); beside it 0 to 20 % to 32 ns (reported) | about 6.5 h |
 | **Stop. Peter decides on C.** | | |
 | **C** sphere | 5 to 15 % on R/16 and R/32, each with α 5 and α 1.25, to 22 ns | about 13 h (two runs of 5.5 h on R/32, one after the other) |
 
-Times scaled from §87 (R/64 to 100 ns: 6.5 h) and §84 (R/32 to 30 ns: 7.4 to 7.9 h).
-**Stop and ask Peter** before stage B if a run is invalid, if α 1.25 moves the map on R/32 by more than 0.10, or if there is "no pattern" on R/32 (section 5).
+Times scaled from §87 (R/64 to 100 ns: 6.4 h), §88 (R/64 to 32 ns: 2.25 h) and §84 (R/32 to 30 ns: 7.4 to 7.9 h).
+**Stop and ask Peter** before B1 if a run is invalid or if there is "no pattern" on R/32 (section 5). After B1 the class is final; any class but "strength settles" ends the check there. B2 starts afresh, so its first 32 ns must repeat B1's map (at most 0.02).
 **Stage C asks only for the place.** Whether the sphere's bond holds needs 60 ns (16 h on R/32) and gets its own decision.
 
 ## 3. Rungs (all must pass; a failure stops the work)
@@ -74,7 +70,7 @@ WSL A writes its own code. The modeller's scratch build is not a template, but G
 | Class | Rule |
 |---|---|
 | invalid | a run fails validity |
-| **spring open** | α 1.25 moves the map on R/32 by more than 0.10 |
+| **spring open** | α 1.25 moves the map **on R/64** by more than 0.10 |
 | **no pattern** | the mean φ over the contact is below 0.2 or above 0.8 on any mesh, or the inner half of the contact is less than 0.2 stronger than the outer half on R/32 or R/64 |
 | **strength settles** | step R/32 to R/64 at most **0.10** and at most 0.8 × the step before |
 | **strength open** | anything else |
@@ -82,7 +78,7 @@ WSL A writes its own code. The modeller's scratch build is not a template, but G
 "No pattern" keeps the rule honest: a map that is the same everywhere would settle easily and say nothing about where a bond forms.
 **In lengths:** if R/16 and R/32 repeat the trials, the flat zone on R/64 must lie between 6.9 and 9.5 % stretch. In §88's runs it lies at 8.4 to 9.1 %.
 
-**Hold, second reading (slice):** "holds alike" if R/32 and R/64 keep at least half of their strength at 100 ns and the maps of what is left settle too; "tears alike" if both keep less than a tenth; else "outcome open". Same code as §87.
+**Hold, second reading (slice, after B2):** "holds alike" if R/32 and R/64 keep at least half of their strength at 100 ns and the maps of what is left settle too; "tears alike" if both keep less than a tenth; else "outcome open". Same code as §87.
 
 **Sphere** (first that applies):
 
@@ -95,17 +91,19 @@ WSL A writes its own code. The modeller's scratch build is not a template, but G
 | **place off** | anything else |
 
 The spring is judged on R/32, not on R/16 as in the sphere check: **on R/16 the trial already fails (0.27),** and §84.12 showed that its effect falls strongly towards R/32. This is looser than the frozen sphere rule, and it is chosen knowing the trial.
+**The slice's spring result does not carry over:** the slice is judged on R/64, the sphere has no R/64.
 
 ## 6. Outcome (Peter decides)
 
 | Slice | Sphere | Reading | Next |
 |---|---|---|---|
-| **settles** | not run yet | a local bond that settles on the slice without a lucky limit | stage C |
+| **settles** | not run yet | a local bond that settles on the slice without a lucky limit, **but only from R/64 on** | B2; then Peter: stage C, or finer particles near the contact first |
 | settles | **agrees** | place and strength of the bond on a real sphere, twice confirmed. **Not a converged bond:** two useful meshes | does it hold (60 ns)? then several particles |
 | settles | **close** | roughly right, known error on R/32 | tables to Peter |
 | settles | **spring open** or **off** | the stretch itself is not good enough on R/32 | finer particles only near the contact |
 | **open** | not run | a softer border does not cure it: the stretch does not settle well enough | finer meshes near the contact, or another trigger than the stretch |
-| no pattern, spring open, invalid | not run | | tables to Peter |
+| **spring open** | not run | even R/64 does not free the bond from the spring | finer particles only near the contact, or another way to stabilise them |
+| no pattern, invalid | not run | | tables to Peter |
 
 Sections 87 and 88 and the class of the sphere check are not rewritten.
 
@@ -127,10 +125,12 @@ Modeller's scratch build, no committed rows; note `gradual-strength-trials-2026-
 - **Reference for G4,** R/16, 5 to 15 %, φ per bin from 0 to 0.55 R: 0.608, 0.950, 1.000, 0.947, 0.929, 0.834, 0.725, 0.627, 0.476, 0.237, 0.046; beyond that below 0.001.
 - **Slice, weak spring, 5 to 15 % (read 2026-12-30):** R/16 0.19, **R/32 0.14**; sharp limit on R/32 0.060. §88's stretch maps would have given 0.15 to 0.16. For R/64 a rough guess of 0.07 to 0.10.
 - **Sphere, R/32, with the slice's trend instead of the estimates above:** about 0.20.
-- **Still running:** 5 to 15 % on R/32 to 100 ns (does it hold?). At 62 ns 73 % of the strength is left.
+- **Hold, 5 to 15 % on R/32 to 100 ns:** holds, **69 % of the strength left** (62 ns: 73 %). After 32 ns the strength formed grows by 1 % more (the trial had no `bond.t_off`). The outer part loses more than half, the middle about a tenth.
+- **Read before this version:** all trials above. Nothing gradual has been run on R/64.
 
 ## 8. Self-attack
 
+- **The spring rule was moved to R/64 after R/32 had failed.** Reason: a class about the two finest meshes should judge the spring on the finest. But it is hindsight, and "settles" is worth less for it: on R/32, the finest mesh a sphere can have today, the bond is not free of the spring.
 - **The class can be won by width alone.** The wider the growth, the smaller every step. That is why 5 to 15 % decides, 0 to 20 % is only reported, and "no pattern" exists. It does not remove the point.
 - **Two assumed numbers instead of one.** The sharp limit had one.
 - **Even a clear "settles" is a small gain over the sharp limit on the slice** (0.075 there). The gain is that the step falls, and that no zone sits on a border.
@@ -145,23 +145,23 @@ The 0 to 20 % runs with the same class; stretch of both surfaces per bin; the cl
 
 ## 10. Prediction (modeller)
 
-**Written before the spring trial was read, and overtaken by it:** "spring open" on the slice had 0.05 and is now nearly certain under the rule as written; on the sphere it had 0.20 and is now about 0.6. New predictions follow with the way Peter chooses.
+Second version, after the spring trial. The first gave "spring open" on the slice 0.05 and was wrong; §88's maps would have shown it.
 
 | Slice | Probability |
 |---|---|
-| **strength settles** | **0.55** |
-| strength open | 0.33 |
-| spring open | 0.05 |
+| **strength settles** | **0.37** |
+| strength open | 0.23 |
+| **spring open** | **0.33** |
 | no pattern / invalid | 0.02 / 0.05 |
 
-Last step below that of the sharp limit (0.075): 0.3. If it settles, "holds alike": 0.5.
+Expected spring step on R/64: 0.07 to 0.11. Last mesh step below that of the sharp limit (0.075): 0.3. If it settles, "holds alike": 0.6.
 
 | Sphere, if run | Probability |
 |---|---|
-| place agrees | 0.17 |
-| **place close** | **0.38** |
-| place off | 0.22 |
-| spring open | 0.20 |
+| place agrees | 0.08 |
+| place close | 0.18 |
+| place off | 0.11 |
+| **spring open** | **0.60** |
 | invalid | 0.03 |
 
 ## 11. Facts and relatives
@@ -171,4 +171,4 @@ Last step below that of the sharp limit (0.075): 0.3. If it settles, "holds alik
 
 ## 12. Who computes
 
-WSL A, after the freeze: design note, engine key, G1 to G6, stage A, validity rows before its maps are read, stage B, validity rows before its maps are read, class, reported items, write-up as §90 (§89 is the sphere bond check, closed after stage A). Then stop. Stage C only on Peter's word.
+WSL A, after the freeze: design note, engine key, G1 to G6, stage A, validity rows before its maps are read, B1, validity rows before its maps are read, class, B2 if it settles, reported items, write-up as §90 (§89 is the sphere bond check, closed after stage A). Then stop. Stage C only on Peter's word.

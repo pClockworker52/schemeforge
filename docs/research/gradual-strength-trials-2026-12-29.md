@@ -76,3 +76,7 @@ Strength grows from 5 to 15 % stretch, state at 32 ns, scratch build. Difference
 - **On R/64** the unbonded, unheated slice (§82's outlines, both springs) differs by about 0.004 per bin, half as much. Hence the guess of about 0.07; the trend of the bonded runs, R/16 to R/32, gives about 0.10.
 - **For the sphere:** 0.268 on R/16, times the slice's 0.75 from R/16 to R/32, is 0.20 on R/32. The estimates above gave 0.07 and 0.12. So "spring open" on the R/32 sphere is now more likely than not.
 - **Common cause of the sharp and the gradual rule's trouble:** on R/32 the stretch at the surface is itself uncertain by about 0.01, on R/64 by about half of that. No bond rule based on the stretch can remove this.
+
+## Hold on the slice (trial, finished 2026-12-30)
+
+5 to 15 %, R/32, α 5, toughness length 63 nm, to 100 ns: **69 % of the strength left** (62 ns: 73 %). The middle keeps about 90 %, the part outside 0.4 R less than half. For comparison, the sharp limit of §87 kept 90 % on R/32. One mesh, scratch build.
