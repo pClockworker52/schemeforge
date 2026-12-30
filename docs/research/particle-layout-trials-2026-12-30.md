@@ -8,7 +8,8 @@ Modeller's scratch build, no committed rows, `kind = trial`: nothing here is jud
 
 Tensor grading: fine to 1.2 R sideways and 0.6 R deep, then in steps of 2^(1/3) to twice the size. Kernel size from the cell (geometric mean). Five layers instead of three.
 
-- **R/16 at the contact: bond map 0.007 from the uniform slice** (7160 instead of 15435 particles). The uniform slice rebuilt by the new builder gives the old map (0.000). R/32 is running.
+- **R/16 at the contact: bond map 0.007 from the uniform slice** (7160 instead of 15435 particles). The uniform slice rebuilt by the new builder gives the old map (0.000).
+- **R/32 at the contact: bond map 0.021 from the uniform slice**, total strength +2.1 % (nearly every place slightly higher, so a small bias, not scatter). For comparison: the step R/16 to R/32 is 0.29, R/32 to R/64 0.106. The stretch against the 2D mesh is the same (0.157 against 0.154).
 - **Paper estimate for the sphere:** R/64 at the contact and four times coarser far away: 1.0 million particles, 11 to 16 GB, about 12 h to 30 ns. Four times coarser is not tested. R/128 at the contact does not fit (80 GB or more).
 
 ## 2. Layers that follow the cylinder's surface ("shells"), finer depth, block's surface weights
