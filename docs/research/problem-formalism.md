@@ -10,6 +10,7 @@ only if every equation is checked). Each equation carries a status:
 **Updated 2026-12-23** (section 6): the table now describes the facet contact, the bond points and the spring as they run today;
 readings (d), (h) and (i) are corrected. Older wording is struck through or marked.
 **Section 7, same day: the rate laws of the 2D checks (§79, §80, heat check),** with heat and what they change.
+**Section 9, 2026-12-30: all assumptions in one table and one picture.**
 **Section 8, 2026-12-28: the bond as it runs today (§85, §86)** and the two candidate rules for which places bond. It replaces eq. 12 and 12a for the slice runs.
 
 Checks run in the cloud: `scripts/formalism_check.py` (sympy and scipy; output quoted in §3).
@@ -297,3 +298,26 @@ With E′ about 77 GPa, δ_c 63 nm: **9 µm** at 285 MPa (φ = 1) and **16 µm**
 - **Open:** whether a strength that grows gradually with Y settles without that restriction (trials 2026-12-29: not from R/16 to R/32; R/64 not run), what Y′ and w′ are, and whether either rule is right for real aluminium.
 
 **(u) Identifiability, recounted.** Assumed today: the strength law (D), φ, δ_c, and Y′ or w′ for the place. None is measured for our case. Until then, results are statements about the calculation.
+
+## 9. The assumptions at a glance (2026-12-30)
+
+Added at Peter's request ("list our current necessary model assumptions … and draw them"). None of the physical values is measured for our case.
+
+![The twelve assumptions of the model in three groups: metal, bond, calculation](opencourant/model_assumptions.png)
+
+| # | Assumption | Value today | Where from | State |
+|---|---|---|---|---|
+| 1 | Base strength | 148.4 + 345.5 ε^0.183 MPa, times 0.857 | aluminium card; the factor matches the rebound time of the old law (§79) | assumed |
+| 2 | Rate resistance | × (1 + rate/10⁷ s⁻¹) | assumed; eq. 24 | without it, or with a cap, the edge flow does not settle (§79, §80) |
+| 3 | Softening by heat | H1, none left at 933 K; all plastic work becomes heat, no conduction | assumed; eq. 28, 29 | H1 and H2 both settle on the 2D mesh (§81) |
+| 4 | Friction before bonding | none | Peter, 2026-12-28 | decided |
+| 5 | Where it bonds | from 5 % stretch of the less stretched surface, full at 15 %; only while closed, not after the rebound | assumed | place on the slice almost settled (last step 0.106, limit 0.10, §90) |
+| 6 | Bond strength (pull) | share from 5 × the metal's current flow stress | assumed; eq. 33 | upper value about 285 MPa after the impact |
+| 7 | Sideways force | limit = strength/√3 × share left; full stiffness also when damaged; sliding never damages | assumed; eq. 34 | **not checked, and the hold depends on it** (trials note, 2026-12-30) |
+| 8 | Opening at which it is torn | 63 nm slice, 500 nm sphere | assumed | two values because the sphere's bond tears at 63 nm on R/8 (trial) |
+| 9 | Spring between particles | α 5, test 1.25 | numerical | slice R/64 0.067 (§90); **sphere open** (§89) |
+| 10 | Contact stiffness | factor 3 | numerical | not varied with a bond |
+| 11 | Artificial damping | 0.1 | numerical | about a tenth of the spring's effect (§70, old law) |
+| 12 | Particle size and layout | rows; shells in test | numerical | **being tested** (particle layout trials) |
+
+Left out altogether: oxide skin, roughness, other speeds than 600 m/s with this bond. The surface stretch of 5 stands in for the broken oxide.
