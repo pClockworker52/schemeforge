@@ -12579,3 +12579,58 @@ Rows committed before any run. Eight runs, all valid: energy balance with the bo
 
 **Files:** `results/bond_place_limits_{rungs,runs,map,class,summary}.csv`, `results/bond_place_limits.png`. Code (branch `cs14-bondpt`): `scripts/bq_run.py`, `bq_all.sh`, `bq_post.py` (written after the class was read); rule `scripts/bond_place_limits_rule.py`, unchanged.
 **Read:** the task, the spec, own rows, §87. No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, spec and task files are not edited. **Stopped.**
+
+## 89. The stretch rule on a real sphere: on R/16 the spring decides where the bond forms (task 2026-12-29-b; spec sphere-bond-check-2026-12-29.md, frozen as drafted in d6a96ae, amendment 1)
+
+**State: closed 2026-12-30 after stage A. R/32 was not run** (Peter dropped the 16 h run). Section 84's spheres at 600 m/s with the sharp limit of 10 % stretch, engine e693ed270, no new code.
+
+- **Place: "spring open".** Alpha 1.25 instead of 5 moves the patch on R/16 by **0.505** (limit 0.10). This class comes first in the rule, so R/32 could not have changed it.
+- **Hold: not judged.** It is read on R/32.
+- **Outcome row:** spring open, tables to Peter. Peter went on with the gradual strength check (section 90).
+
+| Run (to 60 ns) | Radius of the equal disc | e against the 2D map (0.824 R) | Strength left | Torn | Particle at the end |
+|---|---|---|---|---|---|
+| R/8, 500 nm | 0.744 R | 0.186 | 0 | all, 46 to 56 ns | 15.5 m/s up |
+| R/16, 500 nm | 0.766 R | 0.135 | **0.33** | none | 8.5 m/s down |
+| R/16, 500 nm, alpha 1.25 | **0.541 R** | 0.572 | 0 | all, 40 to 42 ns | 36.4 m/s up |
+| R/16, 250 nm (reported) | 0.766 R | 0.135 | 0 | all, 36 to 37 ns | 26.6 m/s up |
+
+**Cause.** From 0.45 to 0.80 R the sphere's surface is stretched almost evenly, right at the limit (median per ring at 21.08 ns): 0.104 to 0.113 with alpha 5, 0.075 to 0.092 with alpha 1.25. The block lies far above it in both runs (0.21 to 0.30). A change of 0.02 to 0.03 in the sphere's stretch therefore switches the whole zone. Section 7 of the spec had named this zone as the risk.
+
+### 89.1 Deviations and weaknesses
+
+1. **Amendment 1** (asked before any run): rung F4 with `bond.Yp` 0.999, the engine refuses 9; the 2D run is A256-600, the spec named a run of the cylinder; "engine misses" are counted as points really lost, in two frames in a row.
+2. **Stage B was not run.** Everything the spec reads on R/32 is missing: the last mesh step, the hold, the stretch there. Most reported items of section 9 were not evaluated.
+3. **The 2D map is larger than in the spec:** 0.824 R on R/256, 0.828 on R/128, 0.813 on R/64. The modeller's trial had 0.80 on R/64; the reason was not looked for. The lengths quoted in the spec (0.76 to 0.83 R) shift with it, the rule does not.
+4. **R/8 tears at 500 nm.** The modeller's trial without `bond.t_off` held with 18 % left and the same radius (0.74 R). The spec had expected the key to make the bond slightly smaller.
+5. **The cause was looked up after the stop** (`bs_diag.py`), from stage A runs only.
+
+### 89.2 Rungs and runs
+
+| Rung | Result | |
+|---|---|---|
+| F1 rule | all planted classes right | pass |
+| F2 decks | 8 decks: only bond lines and end time differ from section 84's, plus the file `skin.txt` | pass |
+| F3 point weights | below 1e-15 on R/8, R/16, R/32 (limit 1e-9) | pass |
+| F4 bond that cannot form | identical to section 84's run (limit 1e-4) | pass |
+| F5 half the time step | 0.002 (limit 0.05) | pass |
+| F6 2D map, R/128 against R/256 | 0.0095 (limit 0.05), committed before any bonded run | pass |
+
+Four runs, all valid: energy balance with the bond 1.0000 to 1.0019, zigzag at most 0.003 s. **Lost points: 0 in every run,** of 1166 (R/8) and 5388 to 5480 (R/16) that touch. No touching point with both surfaces above 0.101 was left unbonded. Engine time 0.3 h (R/8) and 2.0 to 2.2 h (R/16, 8 threads each, side by side).
+
+### 89.3 Prediction (modeller)
+
+| Prediction | Probability | Result |
+|---|---|---|
+| place agrees / close / off / invalid | 0.40 / 0.33 / 0.19 / 0.05 | no |
+| **spring open** | 0.03 | **yes** |
+| hold; radius on R/32 | | not run |
+
+### 89.4 Shown and not shown
+
+- **Shown:** with a sharp limit of 10 % the place of the bond on the R/16 sphere is set by a numerical spring.
+- **Not shown:** whether that is still so on R/32; whether a bond holds there.
+- A statement about this calculation, not about aluminium. Limit and toughness are assumptions.
+
+**Files:** `results/sphere_bond_{rungs,runs,map,map2d,class}.csv`, `results/sphere_bond_preflight.md`. Code (branch `cs14-bondpt`): `decks/bs_cs37.py`, `scripts/bs_run.py`, `bq_diff.py`, `bs_diag.py`; rule `scripts/sphere_bond_rule.py`, unchanged.
+**Read:** the task, the spec, own rows, §84 to §88. No measured data, no CS-20c, no blind-list paper, nothing from `~/.schemeforge/`. STATUS, HANDOFF, DECISIONS, spec and task files are not edited. **Closed.**
