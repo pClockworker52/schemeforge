@@ -5,7 +5,9 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-29-b (open; spec frozen 2026-12-29): sphere bond check
+## Task 2026-12-29-b (stage B dropped by Peter 2026-12-30; only the short write-up is open; spec frozen 2026-12-29): sphere bond check
+
+**Closing (2026-12-30):** no R/32 run. Pull, then write §89 from stage A only: deviations (amendment 1), rungs, class "spring open", the table and the cause from the preflight note, prediction against result, and that R/32 was not run. Push and stop. The next task follows once its spec is frozen.
 
 **Basis:** spec [../sphere-bond-check-2026-12-29.md](../sphere-bond-check-2026-12-29.md) (frozen as drafted in d6a96ae). The spec holds over the task. Never edit the spec. Engine e693ed270 as it is: no new code in the engine, no other limit, no other toughness than named, no 800 m/s.
 
