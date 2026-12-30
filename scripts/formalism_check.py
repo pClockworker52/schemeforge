@@ -1,4 +1,4 @@
-"""Checks for docs/research/problem-formalism.md (2026-11-22).
+"""Checks for docs/research/problem-formalism-archive.md (2026-11-22).
 
 1. Symbolic adiabatic hardening modulus h_eff of the Johnson-Cook law with LAW4's plastic-work heating
    (beta = 1, no compression or q heating), and its sign along an adiabatic path for P-HG-Al.

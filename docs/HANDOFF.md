@@ -116,5 +116,5 @@ Index: docs/research/coldspray-hunches.md.
 | Multi-particle brainstorm | multi-particle-spec.md, multi-particle-tried.md, multi-particle-brainstorm-2026-11-18.md |
 | Readings | data/ge2026_reading.md, data/tang2024_reading.md, data/bonding_methods_reading.md, data/boundary_integration_reading.md, data/profizi2016_reading.md |
 | Tasks | docs/research/tasks/wsl-a.md, wsl-b.md |
-| Problem as equations (working note) | docs/research/problem-formalism.md (checks: scripts/formalism_check.py) |
+| Problem as equations | docs/research/problem-formalism.md (what runs today; compare every new build with its section 2) · history and reasoning: docs/research/problem-formalism-archive.md (checks: scripts/formalism_check.py) |
 | Archives | docs/handoff-archive.md, docs/status-archive.md |
