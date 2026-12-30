@@ -172,3 +172,14 @@ Expected spring step on R/64: 0.07 to 0.11. Last mesh step below that of the sha
 ## 12. Who computes
 
 WSL A, after the freeze: design note, engine key, G1 to G6, stage A, validity rows before its maps are read, B1, validity rows before its maps are read, class, B2 if it settles, reported items, write-up as §90 (§89 is the sphere bond check, closed after stage A). Then stop. Stage C only on Peter's word.
+
+## Result (2026-12-30, §90; class recomputed by the modeller from `gradual_strength_map.csv`: same)
+
+- **Class: "strength open", by 0.006.** Step R/32 to R/64 **0.106** (limit 0.10). Everything else is met: 0.38 of the step before (at most 0.8), weak spring on R/64 **0.067** (0.10), mean strength 0.39 / 0.48 / 0.50, inner minus outer half 0.60 / 0.61. All 11 runs valid, G1 to G6 passed. A miss is a miss; the limit is not moved.
+- **What is steady is the total, not the map.** Total strength 7.25 / 9.18 / 9.56 (+27 %, **+4 %**); the weak spring changes it by 1 to 2 %. The map of 0.05 R bins still moves by about a tenth, half of it up and down inside 0.5 R.
+- **Read after the class, judges nothing:** averaged over 0.15 R (1.5 µm) the last step is 0.063 and the spring step 0.040. With 0.15 R as the resolution from the start it would have passed; choosing that now would be hindsight.
+- **Read after the class, against the result:** comparing the two weak-spring runs with each other, the step R/32 to R/64 is **0.240**, not 0.106. So the small step belongs to the normal spring; with the weak one R/32 is still far off. R/64 itself depends little on the spring.
+- **Hold: R/32 keeps 20 % at 100 ns, the modeller's trial had 69 %.** Not explained in §90. See the trials note.
+- **Prediction:** "strength open" had 0.23, "settles" 0.37, "spring open" 0.33. Last step expected at 0.08 to 0.09, was 0.106: too optimistic, because the estimate came from stretch maps of a sharp limit and missed the up and down inside 0.5 R. Spring step expected at 0.07 to 0.11, was 0.067.
+- **Outcome row "open":** finer meshes near the contact, or another trigger than the stretch. Peter decides. No B2, no sphere.
+- **Not shown:** that a finer mesh brings the step below 0.10; the hold on R/64; the sphere; anything about real aluminium.

@@ -5,7 +5,7 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-30-a (open; spec frozen 2026-12-30): gradual strength check on the slice
+## Task 2026-12-30-a (done 2026-12-30, §90: "strength open"; spec frozen 2026-12-30): gradual strength check on the slice
 
 **Basis:** spec [../gradual-strength-check-2026-12-30.md](../gradual-strength-check-2026-12-30.md) (frozen as drafted in 3858814). The spec holds over the task. Never edit the spec. No other start or end of the growth than named, no friction, no 800 m/s. **No sphere run:** stage C and rung G7 are not part of this task.
 
@@ -19,7 +19,7 @@ files or this file. Blind-list papers stay closed.
 8. **Reported items** (section 9) as far as the runs exist, with one picture: phi per bin on the three meshes and at alpha 1.25 on R/32 and R/64, below it the stretch of both surfaces.
 9. **Short write-up §90:** deviations first, rungs, class, outcome row, prediction against result, what was read. Push and stop.
 
-## Task 2026-12-29-b (stage B dropped by Peter 2026-12-30; only the short write-up is open; spec frozen 2026-12-29): sphere bond check
+## Task 2026-12-29-b (closed 2026-12-30, §89; stage B dropped by Peter; spec frozen 2026-12-29): sphere bond check
 
 **Closing (2026-12-30):** no R/32 run. Pull, then write §89 from stage A only: deviations (amendment 1), rungs, class "spring open", the table and the cause from the preflight note, prediction against result, and that R/32 was not run. Push, then go on with task 2026-12-30-a.
 
