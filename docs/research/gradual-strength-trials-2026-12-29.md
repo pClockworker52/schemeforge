@@ -127,4 +127,17 @@ The modeller had expected about 44 % from this one change. That is refuted; at l
 - **It cannot settle with the mesh in this case either:** the total strength changes by 4 to 6 % between R/32 and R/64 (§90; shells: particle layout note, section 5), more than the 1.7 % that decides here.
 - **Not affected:** where the bond forms and how strong it is at 32 ns; that is measured before the pull back.
 - **Better question for the hold:** how strong must the bond be to hold, and how far is a case from that edge. That is a proposal, not a planned run.
-- One mesh, one strength step. The second run (scratch engine, growth rule as written) is still running.
+- One mesh, one strength step.
+
+**Result, growth rule as written (2026-12-31): the two programs now agree.** Scratch engine with full sideways stiffness, zero position on the triangle's edges, and growth only while closed by the point's own strength, at 62.7 ns:
+
+| | Total strength formed | Left | Largest opening at the axis |
+|---|---|---|---|
+| Scratch engine, corrected | 0.1311 | **44.0 %** | 30.3 nm |
+| WSL A's engine 5777fa897 | 0.1311 | **44.2 %** | 30.2 nm |
+| Scratch engine before this correction | 0.1335 | 62.7 % | 9.2 nm |
+
+- **The difference between the programs is explained:** three deviations in the scratch engine, the growth rule being the last and largest one for the final step from 63 to 44 %. As expected before the run ("close to 44 %").
+- **Which points gained too much:** those at the axis (0.95 instead of 0.79 of full strength in the first 0.05 R); everywhere else the maps are equal.
+- **Earlier layout trials used the uncorrected growth rule.** For the slice on R/32 this moves the bond map by 0.018. Their steps (0.126, 0.054) are compared within the same program; they were not repeated.
+- New bond trials use the corrected scratch engine.

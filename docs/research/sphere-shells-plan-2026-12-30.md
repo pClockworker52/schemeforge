@@ -139,3 +139,11 @@ Second particle layer (0.09 R deep) against the same material line in the 2D mes
 - **In lengths the error is small:** rim points end 0.010 to 0.016 R too close to the axis, a sixth to a quarter of a particle spacing on R/16.
 - **It builds up between about 6 and 16 ns,** while the sphere flattens, and then stays. Up to 5 ns the runs agree within 0.004 in either direction. The weak spring changes little of it at this depth.
 - **Reading (inference):** the sphere as a whole flattens slightly too little on R/16. With rows the rim's part of the map error falls from 0.199 to 0.125 on R/32, so this is at least partly a matter of particle size. Shells were not run on R/32.
+
+## 9. Proposal after the R/64 slice (2026-12-31, Peter decides)
+
+- **New since step A:** on the slice the shells pass the last mesh step (0.054, limit 0.10), and the rim improves with every mesh (particle layout note, section 5).
+- **Estimate for the R/32 sphere with shells, no bond:** map 0.12 to 0.14 off the 2D mesh (0.211 times 0.56, the slice's shells without a bond, or times 0.68, the sphere's rows). So step B's limit of 0.10 is more likely missed than met (modeller's guess: 25 % to meet it).
+- **Therefore not a frozen check now, but one trial:** R/32, shells, graded block, spring 5, no bond, on the modeller's machine, about 8 h. Weak spring only if the map comes near 0.10.
+- **What it decides:** map 0.14 or less with the rim improved: finer particles are the way, and the question is how fine the sphere must be. Map above 0.17: the rim needs another cure than finer particles.
+- **The hold waits.** At 600 m/s the slice's hold sits at the edge (gradual strength trials note), so step C can ask for the place of the bond and not for the share left.
