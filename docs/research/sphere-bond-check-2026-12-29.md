@@ -167,3 +167,12 @@ No committed rows; judges nothing and changes nothing. Finished to 44.7 ns.
 
 - Of the 14.9 nJ of upward motion at 25 ns, 2.6 are left at 250 nm and 9.2 at 63 nm. Drawn on as a straight line, the particle on R/16 would stop at about 320 nm. So 500 nm should hold there, with roughly a third of its strength left.
 - **For the record, before any bonded R/32 run is read:** by this estimate "partly" is now somewhat more likely than "holds". The registered prediction (section 10) stays.
+
+## Result (2026-12-30, stage A only; recomputed by the modeller from `sphere_bond_map.csv`: same)
+
+- **Class: "spring open".** α 1.25 moves the patch on R/16 by **0.505** (limit 0.10). This class comes first in the rule, so R/32 could not change it. All four runs valid, no lost points.
+- **Stage B was not run (Peter, 2026-12-30: "Drop the 16-hour run and draft the gradual-strength check").** So nothing is known about the bond on R/32, neither its place nor its hold.
+- **Cause (WSL A's records):** from 0.45 to 0.80 R the sphere's surface is stretched by 0.104 to 0.113 with α 5 and by 0.075 to 0.092 with α 1.25. The limit 0.100 lies between.
+- **Bond radius / difference to the 2D map / strength left:** R/8 0.744 R / 0.186 / 0; R/16 0.766 R / 0.135 / 0.33; R/16 with α 1.25 0.541 R / 0.572 / 0; R/16 at 250 nm 0.766 R / 0.135 / 0.
+- **Prediction:** "spring open" had 0.03. Too low: §84 had shown the sphere to be sensitive to the spring, and section 7 had named the flat zone just above the limit.
+- **Next:** `gradual-strength-check-2026-12-30.md` (draft).

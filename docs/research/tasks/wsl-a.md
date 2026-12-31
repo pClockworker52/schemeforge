@@ -5,7 +5,23 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
-## Task 2026-12-29-b (open; spec frozen 2026-12-29): sphere bond check
+## Task 2026-12-30-a (done 2026-12-30, §90: "strength open"; spec frozen 2026-12-30): gradual strength check on the slice
+
+**Basis:** spec [../gradual-strength-check-2026-12-30.md](../gradual-strength-check-2026-12-30.md) (frozen as drafted in 3858814). The spec holds over the task. Never edit the spec. No other start or end of the growth than named, no friction, no 800 m/s. **No sphere run:** stage C and rung G7 are not part of this task.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **First close task 2026-12-29-b:** the short §89 from stage A only (its note "Closing"). Commit and push, then go on without waiting.
+3. **Design note and preflight,** committed before any code: the key `bond.Yf` on a new branch off e693ed270; how phi grows while the bond is closed, what "closed" is in the engine, and that `bond.t_off` ends both new bonds and growth; what happens to the damage already taken when phi grows; deck lines; memory and disk for two R/64 runs side by side; where `form`, `touch`, `left` and each reported item of section 9 come from (new outputs only, nothing fed back). Write your own code; the modeller's scratch build is not a template. If the spec is unclear or wrong, stop and ask; no workaround.
+4. **Rungs G1 to G6.** If one fails or cannot be built as written, stop and ask.
+5. **Stage A** (R/16 and R/32): 5 to 15 % to 100 ns; R/32 at alpha 1.25 to 32 ns; 0 to 20 % to 32 ns. Run and validity rows committed before a map is read. **Stop and ask** if a run is invalid or if there is "no pattern" on R/32. **A spring step above 0.10 on R/32 is expected (trial: 0.14) and no reason to stop.**
+6. **Stage B1, decides:** 5 to 15 % on R/64 with alpha 5 and with alpha 1.25, both to 32 ns, side by side. Run and validity rows committed before the maps are read. Then the class with `scripts/gradual_strength_rule.py` (`slice_class`; `soft` is the R/64 run at alpha 1.25), committed at once.
+7. **Stage B2, only if the class is "strength settles":** 5 to 15 % on R/64, alpha 5, to 100 ns; beside it 0 to 20 % to 32 ns. Check first that B2 repeats B1's map (at most 0.02), then the second reading "hold". With any other class: no B2.
+8. **Reported items** (section 9) as far as the runs exist, with one picture: phi per bin on the three meshes and at alpha 1.25 on R/32 and R/64, below it the stretch of both surfaces.
+9. **Short write-up §90:** deviations first, rungs, class, outcome row, prediction against result, what was read. Push and stop.
+
+## Task 2026-12-29-b (closed 2026-12-30, §89; stage B dropped by Peter; spec frozen 2026-12-29): sphere bond check
+
+**Closing (2026-12-30):** no R/32 run. Pull, then write §89 from stage A only: deviations (amendment 1), rungs, class "spring open", the table and the cause from the preflight note, prediction against result, and that R/32 was not run. Push, then go on with task 2026-12-30-a.
 
 **Basis:** spec [../sphere-bond-check-2026-12-29.md](../sphere-bond-check-2026-12-29.md) (frozen as drafted in d6a96ae). The spec holds over the task. Never edit the spec. Engine e693ed270 as it is: no new code in the engine, no other limit, no other toughness than named, no 800 m/s.
 

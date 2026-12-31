@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Numbers behind problem-formalism.md section 7: linear stability of simple shear with a growing rate term.
+"""Numbers behind problem-formalism-archive.md section 7: linear stability of simple shear with a growing rate term.
 
 Laws, S0 = k (A + B p^n), CT = 1 - T*^m, r = plastic rate / D:
   L  S0 (1 + r)        H1  S0 CT (1 + r)        H2  S0 (CT + r)

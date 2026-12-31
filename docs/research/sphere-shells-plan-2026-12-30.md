@@ -1,0 +1,151 @@
+# Plan: a sphere with shells (draft, 2026-12-30, not frozen)
+
+Asked for by Peter: "Draft the plan for the sphere with shells meanwhile". `kind = check`, no hunch. Assumed strength law with heat, 600 m/s, head-on, R = 10 µm. Nothing here has run yet; numbers marked "from §84" are computed by the modeller from committed rows.
+
+![layouts](opencourant/sphere_shells_layout.png)
+
+## In plain words
+
+- **On the slice** layers that follow the cylinder's surface halved the error (`particle-layout-trials-2026-12-30.md`). The sphere is what we need for several particles.
+- **Question:** do shells bring the stretch of the sphere's surface close enough to the 2D reference that the bond map settles?
+- **How:** first the cheap test on R/16 without a bond, then R/32 without a bond, only then with a bond.
+
+## 1. Why the sphere's surface is the right place
+
+The bond uses the smaller stretch of the two surfaces. From §84 (no bond, area stretch at the rebound, up to 0.9 R):
+
+| | R/16 | R/32 |
+|---|---|---|
+| Stretch of the sphere's surface against the 2D reference | 0.183 | 0.108 |
+| Stretch of the block's surface against the 2D reference | 0.311 | 0.172 |
+| **Strength map that follows from it (5 to 15 %) against the 2D reference** | **0.281** | **0.192** |
+| the same if only the sphere's surface were right | 0.000 | 0.000 |
+
+- **The sphere's surface stretches less than the block's everywhere up to 0.9 R,** in the 2D reference and in the particle runs. So the block's error does not enter the place of the bond at all.
+- **Today's sphere has an uneven surface layer:** the packing scatters by 8 % on R/16, 9 % on R/32 and R/64. It does not improve with the mesh. With shells: 0.7, 0.4 and 0.3 %.
+
+## 2. The new layout (built, geometry checked, not run)
+
+| Part | Layout |
+|---|---|
+| Sphere, outer 0.125 R | shells one spacing thick (2 on R/16, 4 on R/32). Each shell: rings about the vertical axis, every particle the same share of the area. All shells use the same directions |
+| Sphere, inside | today's net, for the smaller radius |
+| Block | fine to 1.2 R sideways (both directions) and 0.6 R deep, then in steps of 2^(1/3) to twice the size; surface correction F2 stays on |
+
+- The grading sits only in the block: the sphere has about 3 % of the particles.
+- **Weak point:** the four particles at the lowest point are packed 7 % looser.
+
+| | Particles, today | new | Memory | Time to 30 ns, WSL A alone (estimate) |
+|---|---|---|---|---|
+| R/16 | 155,000 | 52,000 | under 1 GB | 0.2 h |
+| R/32 | 1,240,000 | 386,000 | 4 to 6 GB | 2.5 h (today 7.9 h) |
+| R/64, four times coarser far away | does not fit | 1,450,000 | 16 to 23 GB | 18 h; tight on 23 GB, four times coarser is untested |
+
+## 3. Steps
+
+| Step | Where | Runs (600 m/s, to 30 ns) | Time |
+|---|---|---|---|
+| **A** no bond, R/16 | here, scratch build | A1 today's sphere on the graded block; A2 shells; A3 shells with the weak spring (1.25) | about 1 h each |
+| **B** no bond, R/32 | WSL A, frozen spec | shells with spring 5 and 1.25 | about 2.5 h each |
+| **C** with a bond, 5 to 15 % | WSL A, own spec | R/16 and R/32, both springs; R/64 only if it fits | to be planned after B |
+
+**Quantity in A and B:** the strength map that follows from the smaller stretch at the own rebound, against the 2D reference (axisymmetric quads R/256, §84), up to 0.9 R, weighted with area. Beside it the sphere's stretch itself.
+
+## 4. When to go on
+
+| After | Go on if | Else |
+|---|---|---|
+| A1 | the sphere's stretch is within 0.03 of §84's R/16 run | the grading changes the sphere; uniform block for A2 and A3 (about 3 h each) |
+| **A2** | map at most **0.19** on R/16 (today 0.281, a third less) | shells do not carry over to the sphere; look at the steady shortfall (section 5) first |
+| R/64 slice with shells (running) | last mesh step below 0.10 | B waits; Peter decides |
+| **B** | map at most **0.10** on R/32 (today 0.192) and spring step at most 0.10 | no bond on the sphere yet |
+
+## 5. What speaks against it
+
+- **On R/32 the sphere's surface is not uneven but steadily too low** (mean -10 %). Shells cure the unevenness. On the slice with shells a shortfall of about 5 % stayed on both meshes, cause open. A map error of 0.10 needs the stretch right to about 5 to 6 %, so this alone can decide B.
+- **The spring:** on today's R/16 sphere the weak spring lowers the surface stretch further (0.235 against 0.183 off). A3 shows whether that stays.
+- The shells were chosen after seeing the slice's results; the sphere is a new test of them.
+- Without a bond the reference is independent. With a bond there is none; C can only show that meshes agree.
+- The hold on R/32 is unexplained (20 % against 67 % left), so C can ask for the place and not for the hold until that is solved.
+- Body-fitted particle layers are a known technique.
+
+## 6. Modeller's guesses
+
+| | |
+|---|---|
+| A1 within 0.03 | 85 % |
+| A2 map | 0.17 (0.12 to 0.24); at most 0.19: 60 % |
+| B map | 0.10 (0.06 to 0.16); at most 0.10: 45 % |
+
+## 7. Step A: go-ahead and preparation (2026-12-30)
+
+- **Peter: "Yes, run step A when the hold test is done".** Steps B and C stay open.
+- **Builder checked:** with today's sphere and a uniform block it gives §84's R/16 deck again (154,797 particles at the same places, the same surface to 3·10⁻¹² R, the same masses and kernel sizes).
+- **Decks:** A1 49,899 particles, A2 and A3 50,122.
+- **Change to section 3:** the runs end at 24 ns instead of 30. Everything judged is read at the rebound (about 21 ns).
+- **Reading fixed before the runs** (`sphY.py` in the scratch build): own rebound from the sphere's momentum, nearest frame (frames every 1/3 ns), the sphere's stretch from the outlines along the axis and at 45 degrees as in section 1, the block's from u and its height. For §84's runs it returns section 1's numbers.
+- For comparison with A3: §84's weak spring on R/16 has a strength map 0.427 off.
+- **Hold (22:42 UTC):** the test before step A explains only a third of the difference (scratch engine corrected 63 %, WSL A's engine 44 %, before 73 %). C still asks for the place only. Step A has no bond and is not affected.
+
+## 8. Step A: result (2026-12-31)
+
+`kind = trial`, scratch build, no committed rows: nothing here is judged. State at the rebound (animation frame 21.33 ns).
+
+| R/16, no bond, 600 m/s | Rebound, ns | Map off the 2D mesh | of it inside 0.6 R | of it 0.6 to 0.9 R | Surface stretch, mean |
+|---|---|---|---|---|---|
+| §84, rows, uniform block | | 0.281 | 0.082 | 0.199 | -11 % |
+| A1 rows, graded block | 20.82 | 0.269 | 0.080 | 0.188 | -10 % |
+| **A2 shells** | 20.81 | **0.211** | 0.036 | 0.176 | -12 % |
+| A3 shells, weak spring | 21.09 | 0.407 | 0.173 | 0.234 | -23 % |
+| §84, rows, weak spring | | 0.427 | 0.174 | 0.253 | -22 % |
+| §84 on R/32, rows | | 0.192 | 0.067 | 0.125 | -10 % |
+
+**Against section 4:**
+
+- **A1 met:** the sphere's stretch is 0.010 from §84's R/16 run (limit 0.03). The graded block is fine.
+- **A2 missed:** 0.211 against 0.19 (guess 0.17). By the plan the steady shortfall comes first; step B is not proposed as it stands.
+- **A3: shells do not help against the spring.** Spring step of the map 0.364, with rows 0.341. (Rows on R/32: 0.119, so finer particles do help.)
+
+**What the shells do:** they more than halve the error inside 0.6 R and leave the rim as it was. The rim now holds 83 % of the error.
+
+**The spring acts on the outermost layer** (area stretch per particle layer, A3 against A2, up to 0.9 R):
+
+| Depth below the surface | Spring step | Mean against the 2D mesh, inside 0.6 R / rim, spring 5 |
+|---|---|---|
+| surface | 0.234 | +4 % / -27 % |
+| 0.03 R (layer 1) | 0.173 | -5 % / -21 % |
+| 0.09 R (layer 2) | 0.076 | -9 % / -22 % |
+| 0.16 R (layer 3) | 0.064 | -9 % / -18 % |
+
+- From the second layer on, the spring matters little inside 0.6 R (0.03 and 0.02). The surface value, which decides the bond, hangs on it.
+- With spring 5 the surface is right inside 0.6 R while the layers below stretch 5 to 9 % too little. **So the good middle may be partly luck.** Not settled.
+- At the rim all layers stretch about 20 % too little. That is not a matter of the surface alone.
+- The 2D mesh itself is settled there: R/32 to R/64 at most 0.03 in every layer.
+
+**Correction to section 7:** animation frames come every 1.333 ns, not every 1/3 ns. All runs above use the frame at 21.33 ns, up to 0.5 ns after the rebound.
+
+![Step A](opencourant/sphere_shells_stepA.png)
+
+### 8.1 Why the rim falls short (2026-12-31, from the same runs)
+
+Second particle layer (0.09 R deep) against the same material line in the 2D mesh, rim = 0.6 to 0.9 R, 21.3 ns:
+
+| | 2D mesh | Shells | Shells, weak spring |
+|---|---|---|---|
+| stretch around the axis | +17.8 % | +16.1 % | +16.2 % |
+| stretch along the surface line | -3.1 % | -4.8 % | -3.8 % |
+
+- **The bond reads the small remainder of two opposite effects.** At the rim the metal is pulled wide around the axis and squeezed along the surface line. An error of 1.7 points in each makes the area stretch about a fifth to a quarter too small.
+- **In lengths the error is small:** rim points end 0.010 to 0.016 R too close to the axis, a sixth to a quarter of a particle spacing on R/16.
+- **It builds up between about 6 and 16 ns,** while the sphere flattens, and then stays. Up to 5 ns the runs agree within 0.004 in either direction. The weak spring changes little of it at this depth.
+- **Reading (inference):** the sphere as a whole flattens slightly too little on R/16. With rows the rim's part of the map error falls from 0.199 to 0.125 on R/32, so this is at least partly a matter of particle size. Shells were not run on R/32.
+
+## 9. Proposal after the R/64 slice (2026-12-31, Peter decides)
+
+- **New since step A:** on the slice the shells pass the last mesh step (0.054, limit 0.10), and the rim improves with every mesh (particle layout note, section 5).
+- **Estimate for the R/32 sphere with shells, no bond:** map 0.12 to 0.14 off the 2D mesh (0.211 times 0.56, the slice's shells without a bond, or times 0.68, the sphere's rows). So step B's limit of 0.10 is more likely missed than met (modeller's guess: 25 % to meet it).
+- **Therefore not a frozen check now, but one trial:** R/32, shells, graded block, spring 5, no bond, on the modeller's machine, about 8 h. Weak spring only if the map comes near 0.10.
+- **What it decides:** map 0.14 or less with the rim improved: finer particles are the way, and the question is how fine the sphere must be. Map above 0.17: the rim needs another cure than finer particles.
+- **The hold waits.** At 600 m/s the slice's hold sits at the edge (gradual strength trials note), so step C can ask for the place of the bond and not for the share left.
+
+**Go-ahead (Peter, 2026-12-31: "Go ahead"), running since 08:03 German time.** 376,610 particles (35,826 in the sphere), 4 threads, spring 5, no bond, to 22.7 ns (the rebound is at about 21; step A ran to 24). Reading as in step A (`sphY.py`: own rebound, nearest frame), split at 0.6 R as in section 8, weighted with area. The limits are those above, written down before the run: 0.14 or less with a better rim, or above 0.17.
