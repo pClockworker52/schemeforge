@@ -147,3 +147,5 @@ Second particle layer (0.09 R deep) against the same material line in the 2D mes
 - **Therefore not a frozen check now, but one trial:** R/32, shells, graded block, spring 5, no bond, on the modeller's machine, about 8 h. Weak spring only if the map comes near 0.10.
 - **What it decides:** map 0.14 or less with the rim improved: finer particles are the way, and the question is how fine the sphere must be. Map above 0.17: the rim needs another cure than finer particles.
 - **The hold waits.** At 600 m/s the slice's hold sits at the edge (gradual strength trials note), so step C can ask for the place of the bond and not for the share left.
+
+**Go-ahead (Peter, 2026-12-31: "Go ahead"), running since 08:03 German time.** 376,610 particles (35,826 in the sphere), 4 threads, spring 5, no bond, to 22.7 ns (the rebound is at about 21; step A ran to 24). Reading as in step A (`sphY.py`: own rebound, nearest frame), split at 0.6 R as in section 8, weighted with area. The limits are those above, written down before the run: 0.14 or less with a better rim, or above 0.17.
