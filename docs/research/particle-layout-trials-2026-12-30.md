@@ -100,3 +100,26 @@ Same runs with the bond switched off (no bond strength anywhere, checked). Cylin
   - **0.035 or more:** another cause, to be looked for on the slice.
   - **In between:** unclear.
 - **Modeller's guess:** 0.035 or more, 60 %; the square net on R/64 also stayed low (0.066, mean -3.4 %).
+
+### 6.1 Result (2026-12-31)
+
+`kind = trial`, scratch build, no committed rows. Normal end after 4.7 h. Frame at 30.67 ns on all meshes.
+
+| Shells, no bond: stretch against the 2D mesh | R/16 | R/32 | R/64 |
+|---|---|---|---|
+| inside 0.75 R | 0.044 | 0.043 | **0.025** |
+| share of the gap at 0.75 to 0.85 R | 0.059 | 0.016 | 0.002 |
+| all to 0.85 R | 0.100 | 0.056 | **0.025** |
+| mean difference, sign kept | | -5.2 % | -2.5 % |
+
+- **By the reading fixed beforehand: "in between"** (0.022 or less, 0.035 or more), close to the lower mark. The modeller's guess (0.035 or more, 60 %) was wrong.
+- **Finer particles do reduce the shortfall in the middle:** the mean halves, from 5.2 to 2.5 %. The edge is right on R/64.
+- Read at 31.11 ns the gap inside 0.75 R is 0.029, so the reading moves by about 0.004 with the frame.
+- With shells, R/64 is closer to the 2D mesh than the square net on R/64 (0.025 against 0.067).
+- **Not shown:** that it goes on to zero; two steps, the first without gain in the middle (0.044, 0.043). On R/16 the middle may have been right partly by luck, as on the sphere.
+- In the film a few uneven spots are visible inside the cylinder where the shells meet the square net. Their effect is not measured.
+- **Program output:** on R/64 the log's internal energy is almost zero and its energy error -99 %. This is only the printout: summed over the particles (`tl_diag.csv`) the energy stays within 0.5 %, and heat and strain equal R/32. The bonded R/64 run of section 5 shows the same. Cause of the printout not known.
+
+**For the sphere (modeller's judgement):** with a middle that improves, an R/64 sphere would end at about 0.08 to 0.11 instead of the 0.11 to 0.13 in the sphere plan's section 10; about even odds for 0.10 or less. It needs a block that gets four times coarser far away (about 1.0 million particles, about 8 GB, about a day on the modeller's machine). That grading is not tested; the R/16 sphere can test it in under an hour. Peter decides.
+
+Film: `docs/research/opencourant/slice_shells_r64_nobond.mp4` (cross-section coloured by plastic strain, and the surface stretch over time against the 2D mesh at 31 ns).
