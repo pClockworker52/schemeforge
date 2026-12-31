@@ -113,3 +113,18 @@ The modeller had expected about 44 % from this one change. That is refuted; at l
 - **The pull takes the bond to its limit.** With WSL A's engine the mean pull rises to about 33 MPa at 43 to 44 ns and cannot rise further; within the next 2 ns the opening in the middle grows from about 1.5 to 12 nm. The two programs part exactly there.
 - **So a small difference in strength may decide the hold** (inference). Two runs test it, both on the trial's input: WSL A's engine with a bond 1.7 % weaker (`bond.strength` 0.983; the key allows no value above 1), and the scratch engine with the growth rule as written.
 - **Expected before the runs:** weaker bond 25 to 35 % left (44 % without); corrected growth rule close to 44 %. If the first stays at 40 % or more, the sensitivity is not the reason.
+
+**Result, weaker bond (2026-12-31): 5 % left instead of 44 %.** WSL A's engine, same input, only `bond.strength` 0.983, at 62.7 ns: 404 of 820 bonded points torn; with full strength none. Expected were 25 to 35 %, so the direction was right and the size underestimated.
+
+| Time | Opening at the axis, full / 0.983 (nm) | Mean pull (MPa) |
+|---|---|---|
+| 42.7 ns | 1.4 / 1.4 | 33.3 / 32.9 |
+| 46 ns | 13 / 16 | 27.4 / 25.7 |
+| 50 ns | 16 / 28 | 20.7 / 14.9 |
+| 54 ns | 30 / 63 (torn, toughness length 63) | 13.6 / 1.4 |
+
+- **This case sits at the edge between holding and letting go.** A bond 1.7 % weaker loses nearly everything. The share left is therefore no usable number here, neither §90's 44 % (62 ns) and 20 % (100 ns) nor the trial's 69 %.
+- **It cannot settle with the mesh in this case either:** the total strength changes by 4 to 6 % between R/32 and R/64 (§90; shells: particle layout note, section 5), more than the 1.7 % that decides here.
+- **Not affected:** where the bond forms and how strong it is at 32 ns; that is measured before the pull back.
+- **Better question for the hold:** how strong must the bond be to hold, and how far is a case from that edge. That is a proposal, not a planned run.
+- One mesh, one strength step. The second run (scratch engine, growth rule as written) is still running.

@@ -21,7 +21,7 @@ None of the physical values is measured for our case.
 | 4 | Friction before bonding | none | Peter, 2026-12-28 | decided |
 | 5 | Where it bonds | from 5 % stretch of the less stretched surface, full at 15 %; only while closed, not after the rebound | assumed | place on the slice almost settled (last step 0.106, limit 0.10, §90) |
 | 6 | Bond strength (pull) | share from 5 × the metal's current flow stress | assumed; eq. 33 | upper value about 285 MPa after the impact |
-| 7 | Sideways force | limit = strength/√3 × share left; full stiffness also when damaged; sliding never damages | assumed; eq. 34 | **not checked, and the hold depends on it** (trials note, 2026-12-30) |
+| 7 | Sideways force | limit = strength/√3 × share left; full stiffness also when damaged; sliding never damages | assumed; eq. 34 | **not checked, and the hold depends on it**; at 600 m/s the slice's hold is at the edge (1.7 % less strength: 5 % left instead of 44 %; trials note, 2026-12-31) |
 | 8 | Opening at which it is torn | 63 nm slice, 500 nm sphere | assumed | two values because the sphere's bond tears at 63 nm on R/8 (trial) |
 | 9 | Spring between particles | α 5, test 1.25 | numerical | slice R/64 0.067 (§90); **sphere open** (§89) |
 | 10 | Contact stiffness | factor 3 | numerical | not varied with a bond |
