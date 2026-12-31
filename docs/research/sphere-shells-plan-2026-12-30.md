@@ -190,3 +190,16 @@ Second particle layer (0.09 R deep) against the same material line in the 2D mes
 - **Size:** R/16 13,032 particles (A2 50,122), R/64 about 0.83 million. The sphere, its surface and the block's particles in the fine box are exactly those of A2 (checked).
 - **Reading:** as in step A, against A2. **Pass:** the sphere's stretch and the bond map each at most 0.03 from A2 (the limit A1 had).
 - **If it passes,** the same comparison on R/32 against section 10's run (about 0.1 million particles) before any R/64 sphere.
+
+![layout](opencourant/sphere_layout_nested.png)
+
+### 11.1 Result on R/16 (2026-12-31): passed
+
+| Against A2 (limit 0.03 each) | |
+|---|---|
+| sphere's stretch | **0.013** |
+| bond map | **0.017** |
+| rebound | 20.56 instead of 20.81 ns |
+
+- Map off the 2D mesh 0.223 (A2 0.211), so the coarser block costs about 0.01. 425 s on 4 threads; A2 took 2586 s on 2.
+- **Now running:** the same on R/32 (104,146 particles) against section 10's run, same limits (0.03 each), started about 19:20 German time, about 1.3 h.
