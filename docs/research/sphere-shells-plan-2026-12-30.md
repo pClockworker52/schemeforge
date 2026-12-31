@@ -86,3 +86,42 @@ The bond uses the smaller stretch of the two surfaces. From §84 (no bond, area 
 - **Reading fixed before the runs** (`sphY.py` in the scratch build): own rebound from the sphere's momentum, nearest frame (frames every 1/3 ns), the sphere's stretch from the outlines along the axis and at 45 degrees as in section 1, the block's from u and its height. For §84's runs it returns section 1's numbers.
 - For comparison with A3: §84's weak spring on R/16 has a strength map 0.427 off.
 - **Hold (22:42 UTC):** the test before step A explains only a third of the difference (scratch engine corrected 63 %, WSL A's engine 44 %, before 73 %). C still asks for the place only. Step A has no bond and is not affected.
+
+## 8. Step A: result (2026-12-31)
+
+`kind = trial`, scratch build, no committed rows: nothing here is judged. State at the rebound (animation frame 21.33 ns).
+
+| R/16, no bond, 600 m/s | Rebound, ns | Map off the 2D mesh | of it inside 0.6 R | of it 0.6 to 0.9 R | Surface stretch, mean |
+|---|---|---|---|---|---|
+| §84, rows, uniform block | | 0.281 | 0.082 | 0.199 | -11 % |
+| A1 rows, graded block | 20.82 | 0.269 | 0.080 | 0.188 | -10 % |
+| **A2 shells** | 20.81 | **0.211** | 0.036 | 0.176 | -12 % |
+| A3 shells, weak spring | 21.09 | 0.407 | 0.173 | 0.234 | -23 % |
+| §84, rows, weak spring | | 0.427 | 0.174 | 0.253 | -22 % |
+| §84 on R/32, rows | | 0.192 | 0.067 | 0.125 | -10 % |
+
+**Against section 4:**
+
+- **A1 met:** the sphere's stretch is 0.010 from §84's R/16 run (limit 0.03). The graded block is fine.
+- **A2 missed:** 0.211 against 0.19 (guess 0.17). By the plan the steady shortfall comes first; step B is not proposed as it stands.
+- **A3: shells do not help against the spring.** Spring step of the map 0.364, with rows 0.341. (Rows on R/32: 0.119, so finer particles do help.)
+
+**What the shells do:** they more than halve the error inside 0.6 R and leave the rim as it was. The rim now holds 83 % of the error.
+
+**The spring acts on the outermost layer** (area stretch per particle layer, A3 against A2, up to 0.9 R):
+
+| Depth below the surface | Spring step | Mean against the 2D mesh, inside 0.6 R / rim, spring 5 |
+|---|---|---|
+| surface | 0.234 | +4 % / -27 % |
+| 0.03 R (layer 1) | 0.173 | -5 % / -21 % |
+| 0.09 R (layer 2) | 0.076 | -9 % / -22 % |
+| 0.16 R (layer 3) | 0.064 | -9 % / -18 % |
+
+- From the second layer on, the spring matters little inside 0.6 R (0.03 and 0.02). The surface value, which decides the bond, hangs on it.
+- With spring 5 the surface is right inside 0.6 R while the layers below stretch 5 to 9 % too little. **So the good middle may be partly luck.** Not settled.
+- At the rim all layers stretch about 20 % too little. That is not a matter of the surface alone.
+- The 2D mesh itself is settled there: R/32 to R/64 at most 0.03 in every layer.
+
+**Correction to section 7:** animation frames come every 1.333 ns, not every 1/3 ns. All runs above use the frame at 21.33 ns, up to 0.5 ns after the rebound.
+
+![Step A](opencourant/sphere_shells_stepA.png)
