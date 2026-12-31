@@ -125,3 +125,17 @@ The bond uses the smaller stretch of the two surfaces. From §84 (no bond, area 
 **Correction to section 7:** animation frames come every 1.333 ns, not every 1/3 ns. All runs above use the frame at 21.33 ns, up to 0.5 ns after the rebound.
 
 ![Step A](opencourant/sphere_shells_stepA.png)
+
+### 8.1 Why the rim falls short (2026-12-31, from the same runs)
+
+Second particle layer (0.09 R deep) against the same material line in the 2D mesh, rim = 0.6 to 0.9 R, 21.3 ns:
+
+| | 2D mesh | Shells | Shells, weak spring |
+|---|---|---|---|
+| stretch around the axis | +17.8 % | +16.1 % | +16.2 % |
+| stretch along the surface line | -3.1 % | -4.8 % | -3.8 % |
+
+- **The bond reads the small remainder of two opposite effects.** At the rim the metal is pulled wide around the axis and squeezed along the surface line. An error of 1.7 points in each makes the area stretch about a fifth to a quarter too small.
+- **In lengths the error is small:** rim points end 0.010 to 0.016 R too close to the axis, a sixth to a quarter of a particle spacing on R/16.
+- **It builds up between about 6 and 16 ns,** while the sphere flattens, and then stays. Up to 5 ns the runs agree within 0.004 in either direction. The weak spring changes little of it at this depth.
+- **Reading (inference):** the sphere as a whole flattens slightly too little on R/16. With rows the rim's part of the map error falls from 0.199 to 0.125 on R/32, so this is at least partly a matter of particle size. Shells were not run on R/32.
