@@ -232,3 +232,5 @@ Second particle layer (0.09 R deep) against the same material line in the 2D mes
 - **Also reported:** step R/32 to R/64 (R/16 to R/32: 0.198; limit 0.10 as on the slice), middle and rim apart, and the depth profile of section 10. The map can pass while the step fails; then the sphere is right but not shown to be settled.
 - **Expectation:** 0.08 to 0.11, about even odds for 0.10 or less.
 - **What it does not show:** nothing about the bond or the hold, and nothing about the spring's effect with shells.
+
+**Go-ahead (Peter, 2026-12-31: "Go ahead, start the R/64 sphere on your machine"), running since 21:37 German time** on 4 threads. The engine refuses to continue a run with this contact after a break, so an interruption means starting from zero; second choice is WSL A (estimate 11 to 15 h on 24 threads, from §84's R/32).
