@@ -202,4 +202,33 @@ Second particle layer (0.09 R deep) against the same material line in the 2D mes
 | rebound | 20.56 instead of 20.81 ns |
 
 - Map off the 2D mesh 0.223 (A2 0.211), so the coarser block costs about 0.01. 425 s on 4 threads; A2 took 2586 s on 2.
-- **Now running:** the same on R/32 (104,146 particles) against section 10's run, same limits (0.03 each), started about 19:20 German time, about 1.3 h.
+- **Then** the same on R/32 (104,146 particles) against section 10's run, same limits (0.03 each): section 11.2.
+
+### 11.2 Result on R/32 (2026-12-31): passed
+
+| Against section 10's run (limit 0.03 each) | |
+|---|---|
+| sphere's stretch | **0.008** |
+| bond map | **0.015** |
+| rebound | 20.99 instead of 21.11 ns |
+
+- 104,146 particles instead of 376,610; 7071 s instead of 17,048 s, both on 4 threads. My 1.3 h was too low: it took 2.0 h.
+- Map off the 2D mesh 0.155 (section 10: 0.167; inside 0.6 R 0.040, outside 0.115). On R/16 the nested boxes read 0.012 higher, here 0.012 lower, so this is the size of the layout's effect and no gain.
+- Step R/16 to R/32 with nested boxes 0.198 (graded block 0.193): the sphere's map is not settled, as section 10 said.
+- `kind = trial`, scratch build, no committed rows.
+
+## 12. The R/64 sphere: reading fixed before the run (2026-12-31), start is Peter's decision
+
+- **Setup:** shells, nested boxes, spring 5, no bond, 600 m/s, to 23 ns. 833,300 particles (286,740 in the sphere); the deck builds, nothing has run.
+- **Cost:** about 30 h on the modeller's machine, not the 20 h said before. R/16 to R/32 took 16.6 times as long with this layout. Memory estimated at 6 to 7 GB.
+- **Read as in section 10** (`sphY.py`: own rebound, nearest frame, area weights):
+
+| Map off the 2D mesh | Meaning |
+|---|---|
+| at most 0.10 | **reaches the goal:** without a bond the sphere's surface stretch is good enough on R/64 for the map |
+| 0.10 to 0.13 | **better, goal missed:** finer particles help, but the rim needs something else as well |
+| above 0.13 | **hardly better** than R/32 (0.155): finer particles are not the way for the rim |
+
+- **Also reported:** step R/32 to R/64 (R/16 to R/32: 0.198; limit 0.10 as on the slice), middle and rim apart, and the depth profile of section 10. The map can pass while the step fails; then the sphere is right but not shown to be settled.
+- **Expectation:** 0.08 to 0.11, about even odds for 0.10 or less.
+- **What it does not show:** nothing about the bond or the hold, and nothing about the spring's effect with shells.
