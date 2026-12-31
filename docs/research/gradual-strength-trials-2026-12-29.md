@@ -104,3 +104,12 @@ The modeller had expected about 44 % from this one change. That is refuted; at l
 **Next candidate, from comparing the two sources line by line:** a point that has slid remembers its sideways zero position. WSL A's engine stores it on the edges of the surface triangle, so it turns and stretches with the metal; the scratch engine stores it as a fixed direction in space, which is wrong once the surface turns. The other differences found look too small (the shear limit right after damage starts, the closing test for growth). A run with this change on top is queued behind step A of the sphere plan.
 
 **For now:** WSL A's engine follows the design note in both places, so §90's 20 % stands as the value of the rule as written, on one mesh. Hold trials with the scratch engine do not count. The hold on R/32 depends strongly on details of the side force that no check has examined.
+
+**Second test (2026-12-31): the zero position is not it either.** Scratch engine with the zero position stored on the triangle's edges: **63 %** left at 62.7 ns, as without it (62.7 against 62.6 %). Refuted.
+
+**Third candidate, from the sources and the time histories:**
+
+- **When a bond may still gain strength.** The rule says only while closed, that is opening at most σ_B/k with the point's own strength. The scratch engine compares with the metal's full strength, so slightly opened points still gain. WSL A's engine follows the rule. Its bond is 1.7 % weaker in total (0.1311 against 0.1334).
+- **The pull takes the bond to its limit.** With WSL A's engine the mean pull rises to about 33 MPa at 43 to 44 ns and cannot rise further; within the next 2 ns the opening in the middle grows from about 1.5 to 12 nm. The two programs part exactly there.
+- **So a small difference in strength may decide the hold** (inference). Two runs test it, both on the trial's input: WSL A's engine with a bond 1.7 % weaker (`bond.strength` 0.983; the key allows no value above 1), and the scratch engine with the growth rule as written.
+- **Expected before the runs:** weaker bond 25 to 35 % left (44 % without); corrected growth rule close to 44 %. If the first stays at 40 % or more, the sensitivity is not the reason.
