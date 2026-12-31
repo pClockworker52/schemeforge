@@ -149,3 +149,36 @@ Second particle layer (0.09 R deep) against the same material line in the 2D mes
 - **The hold waits.** At 600 m/s the slice's hold sits at the edge (gradual strength trials note), so step C can ask for the place of the bond and not for the share left.
 
 **Go-ahead (Peter, 2026-12-31: "Go ahead"), running since 08:03 German time.** 376,610 particles (35,826 in the sphere), 4 threads, spring 5, no bond, to 22.7 ns (the rebound is at about 21; step A ran to 24). Reading as in step A (`sphY.py`: own rebound, nearest frame), split at 0.6 R as in section 8, weighted with area. The limits are those above, written down before the run: 0.14 or less with a better rim, or above 0.17.
+
+## 10. Result: the R/32 sphere with shells, no bond (2026-12-31)
+
+`kind = trial`, scratch build, no committed rows: nothing here is judged. Normal end after 4.7 h on 4 threads, 2.8 GB. Rebound at 21.11 ns, frame at 21.33 ns (as in step A).
+
+| No bond, 600 m/s, spring 5 | Map off the 2D mesh | of it inside 0.6 R | of it 0.6 to 0.9 R | Surface stretch: middle / rim |
+|---|---|---|---|---|
+| rows, R/16 (§84) | 0.281 | 0.082 | 0.199 | |
+| shells, R/16 (A2) | 0.211 | 0.036 | 0.176 | +4 % / -27 % |
+| rows, R/32 (§84) | 0.192 | 0.067 | 0.125 | -6 % / -14 % |
+| **shells, R/32** | **0.167** | 0.046 | 0.121 | -5 % / -15 % |
+
+**Against section 9: between the two limits (0.14 and 0.17), close to the upper one: unclear.** The modeller's guess of 0.12 to 0.14 was wrong. Step B's 0.10 is missed.
+
+**The rim in detail** (area stretch of each particle layer against the 2D mesh at the same depth, mean):
+
+| Depth | R/16: middle / rim | R/32: middle / rim |
+|---|---|---|
+| surface | +4 % / -27 % | -5 % / -15 % |
+| 0.03 R (R/32: mean of 0.016 and 0.047) | -5 % / -21 % | -6 % / -6 % |
+| 0.09 R (R/32: mean of 0.078 and 0.109) | -9 % / -22 % | -4 % / -4 % |
+| 0.16 R (R/32: 0.141) | -9 % / -18 % | -3 % / -4 % |
+
+- **Below the surface the finer mesh works:** the rim's shortfall falls from about 20 % to 4 to 6 %. A map read 0.09 R deep would be 0.048 off (R/16: 0.143). That is a diagnosis; the bond reads the surface.
+- **On the surface the rim's shortfall about halves,** and what is left sits at the very edge: 0.8 to 0.9 R holds 0.089 of the 0.167.
+- **The middle was right on R/16 partly by luck,** as section 8 suspected. Now it lies 5 % low at the surface and 3 to 6 % low below it. The slice with shells shows the same: about 5 % low inside 0.75 R on R/16 and on R/32 (particle layout note, section 4). Cause open.
+- **The map enlarges stretch errors:** at 12 % stretch the strength runs from 5 to 15 %, so 5 % less stretch is about 9 % less strength.
+- **Shells against rows on R/32: a small gain** (0.167 against 0.192). On R/16 it was larger.
+- **Steps between the meshes:** R/16 to R/32 0.193 with shells, 0.219 with rows. So the sphere's map is not settled either.
+
+**What follows (modeller's judgement):** finer particles help the rim, but nothing yet shows that they help the 5 % in the middle. If the rim halves again and the middle stays, an R/64 sphere would be about 0.11 to 0.13 off, still above 0.10. The R/64 slice with shells and without a bond (not run so far) shows for about 9 h whether the 5 % goes away; an R/64 sphere needs four-times coarser far particles (not tested) and about a day. Peter decides. The weak spring is not run now, because the map did not come near 0.10.
+
+![shells on R/32](opencourant/sphere_shells_r32.png)
