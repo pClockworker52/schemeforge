@@ -182,3 +182,11 @@ Second particle layer (0.09 R deep) against the same material line in the 2D mes
 **What follows (modeller's judgement):** finer particles help the rim, but nothing yet shows that they help the 5 % in the middle. If the rim halves again and the middle stays, an R/64 sphere would be about 0.11 to 0.13 off, still above 0.10. The R/64 slice with shells and without a bond (not run so far) shows for about 9 h whether the 5 % goes away; an R/64 sphere needs four-times coarser far particles (not tested) and about a day. Peter decides. The weak spring is not run now, because the map did not come near 0.10.
 
 ![shells on R/32](opencourant/sphere_shells_r32.png)
+
+## 11. Coarser particles far from the contact: test on R/16, reading fixed before the run (2026-12-31)
+
+- **Peter: "Go ahead, run the R/16 test."** (WSL A is off for 15 to 17 h, so everything runs on the modeller's machine.)
+- **Layout changed against the slice's grading.** There each direction coarsens on its own. At four times this gives flat cells that lose their neighbours: the kernel is round and its size follows the cell's volume. So now **nested boxes of cube-shaped cells**: size s to 1.25 R sideways and 0.625 R deep, 2 s to 2 R and 1.5 R, 4 s to 3.5 R and 3 R. The block's contact surface covers the fine box only.
+- **Size:** R/16 13,032 particles (A2 50,122), R/64 about 0.83 million. The sphere, its surface and the block's particles in the fine box are exactly those of A2 (checked).
+- **Reading:** as in step A, against A2. **Pass:** the sphere's stretch and the bond map each at most 0.03 from A2 (the limit A1 had).
+- **If it passes,** the same comparison on R/32 against section 10's run (about 0.1 million particles) before any R/64 sphere.
