@@ -89,3 +89,14 @@ Same runs with the bond switched off (no bond strength anywhere, checked). Cylin
 - **The total strength is not seen to slow down:** +4.2 %, then +5.7 %. The last step is almost all one-sided, the finer mesh being higher at nearly every place. So the shape settles, but the amount may still rise by some per cent on a finer mesh.
 - The stretch of the cylinder (with a bond) at 0.75 to 0.85 R comes closer to the 2D mesh again (its share of the gap 0.067, 0.021, 0.008).
 - **Not shown:** the weak spring with shells; the sphere (step A on R/16 missed its limit); R/64 with shells without a bond. Scratch build, no committed rows, so this is a trial and not a passed check.
+
+## 6. Shells on R/64 without a bond: go-ahead and reading, fixed before the run (2026-12-31)
+
+- **Peter: "Go ahead, run the R/64 slice. But create a animation at the end."** Started about 13:25 German time, about 9 h.
+- **Question:** do the 5 % too little stretch in the middle go away with finer particles? On the R/32 sphere they show up too (sphere plan, section 10).
+- **Case:** section 5's R/64 slice (same particles, same surface), bond off, spring 5, 32 ns. Only the picture frames are closer together (0.444 instead of 1.333 ns).
+- **Reading:** stretch gap to the 2D mesh as in section 3 (`cyl.py`), at the frame of 30.67 ns as for the other meshes. Inside 0.75 R so far: 0.044 on R/16, 0.043 on R/32.
+  - **0.022 or less** (halved): finer particles remove it, the R/64 sphere is worth proposing.
+  - **0.035 or more:** another cause, to be looked for on the slice.
+  - **In between:** unclear.
+- **Modeller's guess:** 0.035 or more, 60 %; the square net on R/64 also stayed low (0.066, mean -3.4 %).
