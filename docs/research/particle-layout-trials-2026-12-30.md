@@ -1,4 +1,4 @@
-# Particle layout trials on the slice (2026-12-30, running)
+# Particle layout trials on the slice (2026-12-30, R/64 added 2026-12-31)
 
 Modeller's scratch build, no committed rows, `kind = trial`: nothing here is judged. Asked for by Peter ("Try finer particles", "Yes, test finer depth on the slice"). Slice, 600 m/s, assumed strength law, heat H1, spring α 5, strength growing from 5 to 15 % stretch, state at 32 ns.
 
@@ -72,3 +72,20 @@ Same runs with the bond switched off (no bond strength anywhere, checked). Cylin
 - **Inside 0.75 R nothing improves from R/16 to R/32** (0.044, then 0.043): the shells stay about 5 % below the 2D mesh nearly everywhere. The square net on R/64 also lies low (mean -3.4 %). Cause open; a finer mesh alone may not remove it.
 - **Not shown:** that the last step falls below 0.10. If the step halves again, R/32 to R/64 would be about 0.06 (modeller's guess, 75 % for below 0.10). R/64 with shells and bond is running.
 - Weak spring with shells, a sphere with shells, and the combination with the grading are not tried.
+
+## 5. Shells on R/64 (2026-12-31)
+
+![shells on three meshes](opencourant/particle_layout_shells_r64.png)
+
+| Bond map at 32 ns | square net (§90) | shells |
+|---|---|---|
+| step R/16 to R/32 | 0.280 | 0.126 |
+| **step R/32 to R/64** (limit 0.10) | 0.106 | **0.054** |
+| Total strength, mean width at full strength / R, on R/16, R/32, R/64 | 0.362, 0.459, 0.478 | 0.442, 0.461, 0.487 |
+| The two layouts against each other on R/64 | | 0.068 |
+
+- **The last step is below the limit of 0.10** (0.054; the modeller had written down "about 0.06, 75 % for below 0.10" before the run). The steps halve: 0.126, then 0.054.
+- **Two different layouts give nearly the same map on R/64** (0.068 apart).
+- **The total strength is not seen to slow down:** +4.2 %, then +5.7 %. The last step is almost all one-sided, the finer mesh being higher at nearly every place. So the shape settles, but the amount may still rise by some per cent on a finer mesh.
+- The stretch of the cylinder (with a bond) at 0.75 to 0.85 R comes closer to the 2D mesh again (its share of the gap 0.067, 0.021, 0.008).
+- **Not shown:** the weak spring with shells; the sphere (step A on R/16 missed its limit); R/64 with shells without a bond. Scratch build, no committed rows, so this is a trial and not a passed check.
