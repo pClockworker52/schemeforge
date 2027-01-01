@@ -234,3 +234,5 @@ Second particle layer (0.09 R deep) against the same material line in the 2D mes
 - **What it does not show:** nothing about the bond or the hold, and nothing about the spring's effect with shells.
 
 **Go-ahead (Peter, 2026-12-31: "Go ahead, start the R/64 sphere on your machine"), running since 21:37 German time** on 4 threads. The engine refuses to continue a run with this contact after a break, so an interruption means starting from zero; second choice is WSL A (estimate 11 to 15 h on 24 threads, from §84's R/32).
+
+**First try lost, second running (2027-01-01).** The modeller's machine was reset at about 02:45 German time; the run was at 4.1 ns (18 %), nothing could be resumed. Started again from zero at 02:51, same deck and engine. New: the whole running program is saved to disk every 30 minutes (CRIU 4.1.1, built from source; 3 s per save) and can go on from there after a reset, although the engine itself cannot restart with this contact. Tested on R/16: saved, killed, resumed.
