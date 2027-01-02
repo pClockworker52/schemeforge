@@ -1,0 +1,105 @@
+--- a/engine/sigeps44.F
++++ b/engine/sigeps44.F
+@@ -147,7 +147,9 @@
+      .        QA,QB,QC,RCAP,DPCAP,RQCAP,
+      .        TREF,TMEL,TEXP,RHOCP,TS,CT,YLDD,HD
+       INTEGER IHEAT
+-      LOGICAL LIMPL
++      INTEGER ITN
++      my_real DP0,XN,XX,XP,FX,DFX,SOFT
++      LOGICAL LIMPL,LPOW
+ C=======================================================================
+ C-----------------------------------------------
+ C     MATERIAL PARAMETERS
+@@ -173,11 +175,19 @@
+       YSCALE    = UPARAM(24)
+ C     cs24: linear rate term without smoothing => solved together with
+ C     the stress (plastic rate of the step), see the radial return
+-      LIMPL = CC > ZERO .AND. CP == ONE .AND. ISRATE == 0 .AND.
++      LIMPL = CC > ZERO .AND. CP <= ONE .AND. ISRATE == 0 .AND.
+      .        VFLAG /= 1 .AND. MFUNC == 0 .AND. ICC == 1
+ C     cs24: cap of the plastic rate in that rate term (0 = no cap)
+       RCAP = ZERO
+       IF (LIMPL .AND. NUPARAM >= 25) RCAP = UPARAM(25)
++C     power law of the rate (CP < 1): UPARAM(25) is the depth of the
++C     heat softening, CT = 1 - SOFT T*^TEXP (0 = 1); no cap
++      LPOW = LIMPL .AND. CP < ONE
++      SOFT = ONE
++      IF (LPOW) THEN
++        IF (RCAP > ZERO) SOFT = RCAP
++        RCAP = ZERO
++      ENDIF
+ C     cs24: adiabatic heating in that rate term (0 = off). UVAR(I,1) is
+ C     the temperature. 1: CT on static strength and rate part,
+ C     2: CT on the static strength only; no strength at all from TMEL on
+@@ -371,7 +381,7 @@
+         IF (IHEAT > 0) THEN
+ C         temperature of the start of the step
+           TS = MIN(ONE,MAX(ZERO,(UVAR(I,1)-TREF)/(TMEL-TREF)))
+-          CT = ONE - TS**TEXP
++          CT = ONE - SOFT*TS**TEXP
+           IF (TS >= ONE) CT = ZERO
+           YLD(I) = YLD(I)*CT
+           H(I)   = H(I)*CT
+@@ -387,7 +397,25 @@
+           QA   = HD*DPDT
+           QB   = G3 + H(I) + YLDD*DPDT
+           QC   = VM - YLD(I)
+-          DPLA = TWO*QC / (QB + SQRT(QB*QB + FOUR*QA*QC))
++          IF (LPOW) THEN
++C           VM - 3G dp = YLD + H dp + (YLDD + HD dp) (dp CC/dt)**CP
++C           Newton in X = (dp CC/dt)**CP, convex, from above
++            DP0 = MAX(EM20,TIMESTEP) / CC
++            XN  = ONE / CP
++            XX  = MIN((QC/((G3+H(I))*DP0))**CP, QC/MAX(YLDD,EM20))
++            DO ITN=1,40
++              XP  = XX**XN
++              FX  = (G3+H(I))*DP0*XP + (YLDD+HD*DP0*XP)*XX - QC
++              DFX = (G3+H(I))*DP0*XN*XP/MAX(XX,EM20) + YLDD
++     .            + HD*DP0*XP*(ONE+XN)
++              FX  = FX/DFX
++              XX  = MAX(ZERO,XX - FX)
++              IF (ABS(FX) <= EM10*XX) EXIT
++            ENDDO
++            DPLA = DP0*XX**XN
++          ELSE
++            DPLA = TWO*QC / (QB + SQRT(QB*QB + FOUR*QA*QC))
++          ENDIF
+ C         above the cap: constant factor 1 + RCAP CC, dp >= RCAP dt
+           DPCAP = RCAP*TIMESTEP
+           IF (RCAP > ZERO .AND. DPLA > DPCAP) THEN
+--- a/starter/hm_read_mat44.F
++++ b/starter/hm_read_mat44.F
+@@ -236,11 +236,11 @@
+ C     cs24: without a yield function the field YLD_SCALE is unused; for the
+ C     unsmoothed linear rate term it is the cap of the plastic rate (0 = off)
+       RCAP = ZERO
+-      IF (IFUNC(1) == 0 .AND. CC > ZERO .AND. CP == ONE .AND.
++      IF (IFUNC(1) == 0 .AND. CC > ZERO .AND. CP <= ONE .AND.
+      .    ISRAT == 0 .AND. Ivflag /= 1 .AND. ICC == 1)
+      .  RCAP = MAX(ZERO,YLD_SCALE)
+       IHEAT = 0
+-      IF (IFUNC(1) == 0 .AND. CC > ZERO .AND. CP == ONE .AND.
++      IF (IFUNC(1) == 0 .AND. CC > ZERO .AND. CP <= ONE .AND.
+      .    ISRAT == 0 .AND. Ivflag /= 1 .AND. ICC == 1 .AND.
+      .    (IHEATI == 1 .OR. IHEATI == 2) .AND. HCP > ZERO .AND.
+      .    TREF > ZERO .AND. TMEL > TREF .AND. TEXP > ZERO)
+@@ -361,7 +361,8 @@
+      .        EPSP_REF,CP,ICC,ISRATE,ASRATE,Ivflag,EPSM,
+      .        EPSR1,EPSR2,IFUNC(1),YLD_SCALE
+         ENDIF
+-        IF (RCAP > ZERO) WRITE(IOUT,1400) RCAP
++        IF (RCAP > ZERO .AND. CP == ONE) WRITE(IOUT,1400) RCAP
++        IF (RCAP > ZERO .AND. CP < ONE) WRITE(IOUT,1410) RCAP
+         IF (IHEAT > 0) THEN
+           WRITE(IOUT,1500) IHEAT,HCP,TREF,TMEL,TEXP
+         ELSEIF (IHEATI /= 0 .OR. HCP /= ZERO .OR. TREF /= ZERO .OR.
+@@ -427,6 +428,8 @@
+      & 5X,'YIELD FUNCTION SCALE FACTOR  . . . . . =',1PG20.13/)
+  1400 FORMAT(
+      & 5X,'CAP OF THE PLASTIC RATE (RATE TERM). . =',1PG20.13/)
++ 1410 FORMAT(
++     & 5X,'DEPTH OF THE HEAT SOFTENING (POWER LAW) =',1PG20.13/)
+  1500 FORMAT(
+      & 5X,'PLASTIC HEATING, SOFTENING OPTION. . . =',I10/
+      & 5X,'     1  STATIC STRENGTH AND RATE PART'/
