@@ -5,6 +5,19 @@ newest open task, push results to `coldspray/opencourant-sph`. Write only your o
 opencourant-verification.md and your own scripts and results. Do not edit STATUS, HANDOFF, DECISIONS, the hunch
 files or this file. Blind-list papers stay closed.
 
+## Task 2027-01-02-a (DRAFT, not open: waits for Peter's approval of amendment 1 and the modeller's result of part A): law check, repeat, particles, heat swapped
+
+**Basis:** spec [../law-check-2027-01-02.md](../law-check-2027-01-02.md) (frozen) and its amendment 1 ([draft](../law-check-amendment-1-draft.md)). The spec holds over the task. Never edit the spec. No bond, no friction, no 800 m/s, no 3D.
+
+1. Pull `claude/exciting-fermi-qy077p` and merge it into `coldspray/opencourant-sph` (never force-push or rebase).
+2. **Do not open** `docs/research/opencourant/law_check.patch`, `scripts/law_check_runs.py` or `scripts/law_check_read.py`: your build is the check on the modeller's. `scripts/law_layer_check.py` is allowed as the reference for the rungs.
+3. **Design note and preflight,** committed before any code: how the power law goes into LAW44's stable update (quads and particles), how the heat factor and its zero at melting are set, deck lines, memory, disk and time. If the spec is unclear or wrong, stop and ask; no workaround.
+4. **Part 0:** rungs, then the repeat. Run rows are committed before any flow is read. If a check fails, stop and ask.
+5. **Part B:** layout rung with the old law, then B1, then B2 (W on R/64). Run rows before any stretch is read.
+6. **Part C,** only if the modeller's result says that U is confirmed: Ux and Wx on R/32, R/64, R/128.
+7. Verdicts by the rules, reported items of section 5 (slip, largest strain, rate, temperature, mesh distortion), one picture of the stretch: mesh against particles for both laws.
+8. **Short write-up, next free section number:** deviations first, rungs, verdicts, outcome row, prediction against result, what was read. Push and stop.
+
 ## Task 2026-12-30-a (done 2026-12-30, §90: "strength open"; spec frozen 2026-12-30): gradual strength check on the slice
 
 **Basis:** spec [../gradual-strength-check-2026-12-30.md](../gradual-strength-check-2026-12-30.md) (frozen as drafted in 3858814). The spec holds over the task. Never edit the spec. No other start or end of the growth than named, no friction, no 800 m/s. **No sphere run:** stage C and rung G7 are not part of this task.
