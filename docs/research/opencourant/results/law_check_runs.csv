@@ -1,0 +1,5 @@
+item,case,engine,t_end_ns,engine_s,t_last_ns,dt_first,dt_min,stop_message,t_rb_ns,rebound,valid,reason
+run,W-32-600,law_check.patch 30116b5e1b92,45.0,84.5,44.91865,1.306e-11,3.511e-12,,41.335820000000005,1,1,valid
+run,U-32-600,law_check.patch 30116b5e1b92,45.0,40.58,44.92265,1.306e-11,1.005e-11,,31.17191,1,1,valid
+run,W-64-600,law_check.patch 30116b5e1b92,45.0,38.82,3.416796,6.181e-12,7.598e-13,,nan,0,0,t_end not reached
+run,W-128-600,law_check.patch 30116b5e1b92,45.0,105.79,1.666789,3.003e-12,2.739e-13,,nan,0,0,t_end not reached
