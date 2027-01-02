@@ -238,3 +238,41 @@ Second particle layer (0.09 R deep) against the same material line in the 2D mes
 **First try lost, second running (2027-01-01).** The modeller's machine was reset at about 02:45 German time; the run was at 4.1 ns (18 %), nothing could be resumed. Started again from zero at 02:51, same deck and engine. New: the whole running program is saved to disk every 30 minutes (CRIU 4.1.1, built from source; 3 s per save) and can go on from there after a reset, although the engine itself cannot restart with this contact. Tested on R/16: killed and resumed twice, once after it had run on for a while after the save. Compared up to 12 ns (stopped there to free the cores): every number in the output equals the uninterrupted run exactly, all frames agree except 8 bytes in the file head.
 
 **Second reset, run resumed (2027-01-02).** The machine was reset again at about 01:08 German time, at 17.1 ns (74 %). Resumed at 01:16 from the 01:00 save. The output values rewritten after the save (`tl_diag.csv`, up to the last line before the reset) are identical to those from before the reset.
+
+## 13. Result: the R/64 sphere (2027-01-02): missed as fixed, but the reading was at fault; read like the reference the goal is reached
+
+`kind = trial`, scratch build, no committed rows: nothing here is judged. Normal end, 28,945 cycles, about 30 h on 4 threads including the resumed part. Rebound at 21.11 ns, frame at 21.33 ns.
+
+### 13.1 Read as fixed in section 12
+
+| No bond, 600 m/s, spring 5, nested boxes | R/16 | R/32 | **R/64** |
+|---|---|---|---|
+| Map off the 2D mesh | 0.223 | 0.155 | **0.119** |
+| Step from the coarser mesh, map (limit 0.10) | | 0.198 | **0.088** |
+
+By section 12's table: 0.10 to 0.13, **better, goal missed**. The expectation there was 0.08 to 0.11.
+
+### 13.2 The reading itself is at fault (found after the result)
+
+- **What it does:** `sphY.py` lays one smooth curve (polynomial, 10 terms) through the whole lower half of the ball and takes the stretch from it. The 2D reference is read directly: lengths along the surface, bin by bin.
+- **Test:** the 2D reference read with the ball's curve moves by **0.169** against itself. With 12, 16 and 20 terms it moves by 0.167, 0.113 and 0.087. So the curve alone can make an error larger than the one it was meant to measure. It produces a dip near 0.45 R, a bump near 0.7 R and a drop at the edge, which is what the R/64 ball showed.
+- **New reading (`direct2.py`):** the reference's own recipe, with positions smoothed only over 1 to 2 particle spacings.
+
+| Read like the reference | R/16 | R/32 | **R/64** |
+|---|---|---|---|
+| Map off the 2D mesh | 0.163 | 0.147 | **0.083** |
+| of it 0.6 to 0.9 R | 0.133 | 0.117 | **0.061** |
+| Surface stretch, middle / rim (mean) | +2.9 % / -29.7 % | -3.4 % / -17.6 % | **-2.5 % / -6.4 %** |
+| Total strength against the 2D mesh | -10.0 % | -14.7 % | **-8.3 %** |
+| Step from the coarser mesh, map (limit 0.10) | | 0.193 | **0.077** |
+| 2D finite elements on the same mesh, same recipe | 0.154 | 0.050 | 0.037 |
+
+- **The goal of 0.10 is reached without a bond, 0.083.** How sure: three smoothing widths give 0.083 to 0.085, the facet areas (what the bond itself reads) 0.075.
+- **Caution:** this reading was chosen after the result was seen, and it is the kinder one. The reason for it is the test on the reference, not the number. The verdict as fixed in section 12 is not changed.
+- **What is left** sits in the last bin (0.85 to 0.90 R): 6.4 % stretch instead of 8.0 %. The total strength still rises by 7 to 8 % in the last step, so it is not at rest.
+- **The middle** is 2.5 % low, as on the R/64 slice (-2.5 %). The "4 to 5 % that does not move" of section 10 was partly the curve.
+- **Earlier numbers read with the curve:** the sphere maps of sections 7 to 11. R/32 hardly changes (0.155 to 0.147), R/16 more (0.223 to 0.163). Comparisons of two particle layouts read the same way stay usable; statements about details of the profile, and the depth profile of section 10, should not be relied on until read again. Bond runs are not touched, since the engine reads facet areas.
+
+![shells on R/64](opencourant/sphere_shells_r64.png)
+
+The assessment of particles against finite elements that Peter asked for: [sph-vs-fe-assessment-2027-01-02.md](sph-vs-fe-assessment-2027-01-02.md).
