@@ -18,6 +18,8 @@ and are merged into this branch, then verified from the committed rows.
 
 ## Current state (2026-12-21)
 
+- **Strength literature (2027-01-02): our law is too strong above about 10⁷ /s** and softens too much with heat (`docs/research/strength-at-high-rates-2027-01-02.md`). Proposal before Peter: two laws that
+  enclose the evidence on the 2D quads at 600 m/s, no bond; particles against finite elements and the 3D finite element ball wait for it.
 - **Route 1(b) (boundary fix) is done** (§72–§76): VCI makes a uniform stress exact; VCIMR conserves momentum in
   motion; on the I1 impact the new host moves u by about one refinement step but keeps the step (D 0.97). A methods
   result, not the cure. Open: the S0 skin loses bonded area at the patch edge (§74).
