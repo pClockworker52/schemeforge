@@ -1,0 +1,4 @@
+item,case,runs,size_limit,last_bin,value,eps1,eps2,ratio,umax64,umax128,umax64_bin,largest_bin_change_64_128,eps_rule,value_bins0_18,eps1_bins0_18,eps2_bins0_18,stretch_eps_1,stretch_max_by_mesh,stretch_settles,slip_eps_1,slip_max_by_mesh,slip_settles,epsp_eps_1,epsp_max_by_mesh,note
+verdict,U at 600 m/s,U-32-600 U-64-600 U-128-600,0.11891058675999994,19,settles,0.006736803748961329,0.002357435878567819,0.34993388057820224,0.26092984988,0.26056972936,14,0.00160253160000004,1,settles,0.005841513772437902,0.002065627800183225,,,,,,,,,
+bond inputs,U at 600 m/s,,,19,bond inputs do not settle,,,,,,,,,,,,0.029062792428663563,0.5065 0.5068,0,0.013007806411653918,0.1083 0.1056,0,0.09886952944908335,0.634 0.5831,
+verdict,W at 600 m/s,W-32-600 W-64-600 W-128-600,0.11891058675999994,,breaks,,,,,,,,,,,,,,,,,,,,W-64-600: t_end not reached at 3.4 ns; W-128-600: t_end not reached at 1.7 ns
